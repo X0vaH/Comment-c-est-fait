@@ -1,0 +1,10 @@
+{
+  "name": "impreza-2013-anatomy",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs && node build.mjs --light",
+    "audit": "node build.mjs --audit && node build.mjs --light --audit",
+    "lines": "node scripts/lines.mjs docs/index.html && node scripts/lines.mjs docs/dark.html",
+    "check": "node scripts/check-parts.mjs"
+  }
+}

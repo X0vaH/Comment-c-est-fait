@@ -1,0 +1,66 @@
+// Roues, freins, porte-moyeux.
+import * as k from "../../kit/iso-kit.mjs";
+import * as G from "../../kit/lathe.mjs";
+import * as A from "../../kit/audit.mjs";
+import { TIRE } from "../../model.mjs";
+
+export function build(ctx) {
+  const { TAU, FA, RA, TF, TRR, WZ, HALF, P, at, S, Ln, Dots, put, box, discAt, prism, tireHalves, FLOOR_TOP, NEAR, SPIN } = ctx;
+  const RIM_FACE = 9.05;
+  function tireProfile() {
+    return [[-HALF, TIRE.rim], [-HALF, TIRE.radius - 3, 1], [-HALF + 2, TIRE.radius - 0.6, 1], [-HALF + 5, TIRE.radius, 1], [HALF - 5, TIRE.radius, 1], [HALF - 2, TIRE.radius - 0.6, 1], [HALF, TIRE.radius - 3, 1], [HALF, TIRE.rim]];
+  }
+  function windowsAt(F, s, phase) {
+    const out = [];
+    for (let i = 0; i < 5; i++) {
+      const a0 = phase + (i / 5) * TAU + 0.16;
+      const a1 = phase + ((i + 1) / 5) * TAU - 0.16;
+      const pts = [];
+      for (let t = 0; t <= 8; t++) pts.push(at(G.pointOf(F, s, 16.5, a0 + ((a1 - a0) * t) / 8)));
+      for (let t = 8; t >= 0; t--) pts.push(at(G.pointOf(F, s, 7.5, a0 + 0.12 + ((a1 - a0 - 0.24) * t) / 8)));
+      out.push(k.pathOf(pts, true));
+    }
+    return out.join("");
+  }
+  const arcPoly = (r0, r1, a0, a1, n = 8) => {
+    const pts = [];
+    for (let i = 0; i <= n; i++) pts.push([r1 * Math.cos(a0 + ((a1 - a0) * i) / n), r1 * Math.sin(a0 + ((a1 - a0) * i) / n)]);
+    for (let i = n; i >= 0; i--) pts.push([r0 * Math.cos(a0 + ((a1 - a0) * i) / n), r0 * Math.sin(a0 + ((a1 - a0) * i) / n)]);
+    return pts;
+  };
+  for (const [x, s, rear] of [[FA, 1, false], [RA, 1, true], [FA, -1, false], [RA, -1, true]]) {
+    const T = rear ? TRR : TF;
+    const cy = s * T;
+    const own = `wheel${rear ? "R" : "F"}${s}`;
+    const F = G.frameOf([x, cy, WZ], [0, s, 0], [1, 0, 0], [0, 0, 1]);
+    const prof = tireProfile();
+    const tread = k.fadedSvg(G.ribsOf(F, -HALF + 5, HALF - 5, TIRE.radius, 64, P, { fade: [0.1, 0.55], seams: true }), { tone: "lo" });
+    tireHalves(F, [x, cy, WZ], prof, S(G.lathe(prof, F, P, { smooth: true }), { tone: "hi", inner: Ln(G.arcOf(F, 0, TIRE.radius, P), { tone: "faint" }) }) + tread, `tire${rear ? "R" : "F"}${s}`);
+    if (s > 0) {
+      const frames = [];
+      for (let f = 0; f < SPIN; f++) {
+        const phase = (f / SPIN) * (TAU / 5);
+        frames.push(`<g data-frame="${f}"${f ? ' style="display:none"' : ""}><path class="iso-shade" data-shade="0" d="${windowsAt(F, RIM_FACE, phase)}"/>${Ln(windowsAt(F, RIM_FACE, phase), { tone: "lo" })}${Dots(G.dotsOf(F, RIM_FACE + 0.8, 4.2, 5, P, { all: true, phase: phase + TAU / 10 }), { size: 0.6, tone: "hi" })}</g>`);
+      }
+      const rim = S(G.disc(RIM_FACE - 1, RIM_FACE, TIRE.rim, F, P), { tone: "hi", inner: Ln(G.circleOf(F, RIM_FACE, TIRE.rim - 2.4, P), { tone: "lo" }) });
+      put("rim", G.pointOf(F, RIM_FACE, 0, 0), rim, [A.disc(F, RIM_FACE - 1, RIM_FACE, TIRE.rim)], { owner: own, bias: 0.5 });
+      const cap = S(G.disc(RIM_FACE, RIM_FACE + 0.8, 6, F, P), { tone: "mid" }) + S(G.disc(RIM_FACE + 0.8, RIM_FACE + 1.4, 2.4, F, P), { tone: "hi" });
+      put("hub", G.pointOf(F, RIM_FACE + 1, 0, 0), `<g data-spin="${NEAR.length}">${frames.join("")}</g>${cap}`, [A.disc(F, RIM_FACE, RIM_FACE + 0.8, 6), A.disc(F, RIM_FACE + 0.8, RIM_FACE + 1.4, 2.4), A.disc(F, RIM_FACE, RIM_FACE + 0.05, 16.5)], { owner: own, bias: 1 });
+      NEAR.push({ x, rear });
+    } else {
+      discAt("rim", F, RIM_FACE - 1, RIM_FACE, TIRE.rim, { tone: "mid", extra: Ln(G.circleOf(F, RIM_FACE - 1, 6.5, P), { tone: "lo" }), owner: own });
+    }
+    // Moyeu, disque, bride, étrier
+    discAt("hub", F, 2, RIM_FACE - 1, 6.5, { tone: "mid", owner: own });
+    const dr = rear ? 13.3 : 13.85; // disques 266 / 277 mm
+    const d0 = rear ? 1 : -0.4;
+    put("disc", G.pointOf(F, (d0 + 2) / 2, 0, 0), S(G.disc(d0, 2, dr, F, P), { tone: "hi", inner: Ln(G.circleOf(F, d0, dr - 3.6, P), { tone: "lo" }) }) + (rear ? "" : Ln(G.spokesOf(F, d0, dr - 3.2, dr - 0.6, 36, P), { tone: "faint" })), [A.disc(F, d0, 2, dr)], { owner: own });
+    discAt("hub", F, -4, d0, 4.5, { tone: "mid", owner: own, extra: Dots(G.dotsOf(F, d0, 3.2, 5, P, { all: true }), { size: 0.45, tone: "hi" }) });
+    const a = Math.PI * (125 / 180);
+    const half = 4.5 / 15;
+    prism("caliper", F, arcPoly(dr + 0.08, dr + 2.8, a - half, a + half), -1.8, 3.4, { tone: "hi", bias: 0.5 });
+    // Porte-moyeu
+    if (rear) box("knuckle", [RA - 6, s * 54, FLOOR_TOP], [RA + 6, s * (T - 4), 41.6], { tone: "mid", r: 1.5 });
+    else box("knuckle", [FA - 4, s * 54, FLOOR_TOP], [FA + 4, s * (T - 4), 41.6], { tone: "mid", r: 1.5 });
+  }
+}
