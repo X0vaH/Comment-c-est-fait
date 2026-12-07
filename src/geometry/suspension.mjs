@@ -24,11 +24,15 @@ export function build(ctx) {
     for (const [x0, x1] of [[-134, -131.6], [-124.4, -122]]) box("lower", [x0, s * 42, 30], [x1, s * 54, 35], { tone: "mid", r: 0.6, steps: 2 });
     box("upper", [-126, s * 52, 41.6], [-122, s * 58.5, 44], { tone: "mid", r: 0.6, steps: 2 });
   }
-  // Barres stabilisatrices : U rigide sous le berceau, deux paliers fixés au berceau,
-  // deux chapes en bout de barre et deux biellettes verticales jusqu'au dessous du bras inférieur.
-  function swayBar(id, { r, x, z, yEnd, xEnd, bush, bushX, bushZ, eye, link }) {
+  // Barres stabilisatrices : U rigide, deux paliers fixés aux longerons, deux chapes en bout de barre
+  // et deux biellettes verticales qui descendent sur le dessus du bras inférieur.
+  // Options (unités du dessin, 1 = 10 mm) : r rayon de barre ; x, z position de la partie transversale ;
+  // yEnd |y| des bras du U ; xEnd x de la face de chape où la barre se termine ; bend rayon de cintrage / r ;
+  // bush [|y|0, |y|1] des paliers, bushX / bushZ leur étendue ; eye { x, h (demi-largeur en y), z } de la chape ;
+  // link z d'appui de la biellette sur le bras.
+  function swayBar(id, { r, x, z, yEnd, xEnd, bend, bush, bushX, bushZ, eye, link }) {
     const pts = [[xEnd, -yEnd, z], [x, -yEnd, z], [x, yEnd, z], [xEnd, yEnd, z]];
-    const line = G.fillet(pts, r * 5, 10, { P, tube: r });
+    const line = G.fillet(pts, r * bend, 10, { P, tube: r });
     // Distances le long du tracé où la barre traverse les paliers
     const along = [0];
     for (let i = 1; i < line.length; i++) along.push(along[i - 1] + G.len3(G.sub3(line[i], line[i - 1])));
@@ -45,13 +49,13 @@ export function build(ctx) {
     for (const s of [-1, 1]) {
       box(id, [eye.x[0], s * (yEnd - eye.h), eye.z[0]], [eye.x[1], s * (yEnd + eye.h), eye.z[1]], { tone: "mid", r: 0.4, steps: 2, owner: `${id}Eye${s}` });
       const lx = (eye.x[0] + eye.x[1]) / 2;
-      route(id, `${id}Link${s}`, [[lx, s * yEnd, eye.z[1]], [lx, s * yEnd, link]], 0.5, { tone: "mid" });
+      route(id, `${id}Link${s}`, [[lx, s * yEnd, eye.z[0]], [lx, s * yEnd, link]], 0.5, { tone: "mid" });
     }
   }
-  // Avant : devant la traverse du berceau, sous les bras ; chapes sous les bras inférieurs
-  swayBar("swayF", { r: SWAY.front, x: 116.8, z: 16.6, yEnd: 44, xEnd: 127, bush: [20, 24], bushX: [114, 119.6], bushZ: [15.2, 19.2], eye: { x: [127, 130.4], h: 1.7, z: [15.2, 18] }, link: 21 });
-  // Arrière : derrière le différentiel, paliers suspendus à la traverse arrière ; chapes sous les bras inférieurs arrière
-  swayBar("swayR", { r: SWAY.rear, x: -148, z: 25, yEnd: 50, xEnd: -134.6, bush: [26, 30], bushX: [-150, -146], bushZ: [23.6, 35], eye: { x: [-134.6, -131], h: 1.7, z: [23.8, 26.6] }, link: 30 });
+  // Avant : derrière la crémaillère, paliers suspendus sous les longerons contre les pattes du berceau, bras du U vers l avant ; biellettes de 80 mm sur les bras inférieurs
+  swayBar("swayF", { r: SWAY.front, x: 115.8, z: 33, yEnd: 50, xEnd: 130, bend: 3, bush: [38.8, 42.5], bushX: [114, 117.6], bushZ: [31.6, 42], eye: { x: [130, 132.8], h: 1.5, z: [31.6, 34.4] }, link: FLOOR_TOP });
+  // Arrière : derrière le différentiel, au-dessus des longerons qui portent les paliers ; biellettes de 92 mm sur les bras inférieurs arrière
+  swayBar("swayR", { r: SWAY.rear, x: -152, z: 45.5, yEnd: 53, xEnd: -134.6, bend: 5, bush: [46, 50], bushX: [-154, -150], bushZ: [44, 47.4], eye: { x: [-134.6, -131], h: 1.4, z: [44.2, 47] }, link: 35 });
   // Direction : crémaillère, soufflets, biellettes, pignon, arbre intermédiaire, colonne, volant
   {
     const F = G.frameOf([119, -40, 28], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
