@@ -1,3 +1,5 @@
 node_modules/
 shots/
 *.log
+impreza-2013*.html
+.superpowers/
