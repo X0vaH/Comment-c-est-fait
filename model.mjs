@@ -65,3 +65,9 @@ export function pinOf(theta) {
   const L = ENGINE.rod;
   return r * Math.cos(theta) + Math.sqrt(L * L - r * r * Math.sin(theta) ** 2);
 }
+
+// Barres stabilisatrices (rayons en unités du dessin). Diamètres d'origine de la GJ 2.0i : avant ≈ 19 mm,
+// arrière ≈ 15 mm (valeurs du cahier des charges ; pas de fiche Subaru publique trouvée — les kits
+// de paliers Whiteline « 2008-2014 GE/GH/GP/GJ » indiquent 21 mm à l'avant selon finition, à confirmer
+// au catalogue Subaru ou au pied à coulisse).
+export const SWAY = { front: 0.95, rear: 0.75 }; // Ø 19 mm / Ø 15 mm

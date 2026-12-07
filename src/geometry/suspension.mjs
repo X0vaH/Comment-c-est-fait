@@ -2,9 +2,10 @@
 import * as k from "../../kit/iso-kit.mjs";
 import * as G from "../../kit/lathe.mjs";
 import * as A from "../../kit/audit.mjs";
+import { SWAY } from "../../model.mjs";
 
 export function build(ctx) {
-  const { TAU, FA, P, at, S, Ln, put, box, cylV, turned, slabRing, ball, rod, coilV, FLOOR_TOP } = ctx;
+  const { TAU, FA, P, at, S, Ln, put, box, cylV, turned, slabRing, ball, rod, route, coilV, FLOOR_TOP } = ctx;
   for (const s of [-1, 1]) {
     // Avant : jambe MacPherson (corps, coupelle basse, ressort, tige) sur le porte-moyeu
     const sx = FA;
@@ -23,6 +24,34 @@ export function build(ctx) {
     for (const [x0, x1] of [[-134, -131.6], [-124.4, -122]]) box("lower", [x0, s * 42, 30], [x1, s * 54, 35], { tone: "mid", r: 0.6, steps: 2 });
     box("upper", [-126, s * 52, 41.6], [-122, s * 58.5, 44], { tone: "mid", r: 0.6, steps: 2 });
   }
+  // Barres stabilisatrices : U rigide sous le berceau, deux paliers fixés au berceau,
+  // deux chapes en bout de barre et deux biellettes verticales jusqu'au dessous du bras inférieur.
+  function swayBar(id, { r, x, z, yEnd, xEnd, bush, bushX, bushZ, eye, link }) {
+    const pts = [[xEnd, -yEnd, z], [x, -yEnd, z], [x, yEnd, z], [xEnd, yEnd, z]];
+    const line = G.fillet(pts, r * 5, 10, { P, tube: r });
+    // Distances le long du tracé où la barre traverse les paliers
+    const along = [0];
+    for (let i = 1; i < line.length; i++) along.push(along[i - 1] + G.len3(G.sub3(line[i], line[i - 1])));
+    const cross = (y) => {
+      for (let i = 1; i < line.length; i++) {
+        const [a, b] = [line[i - 1][1], line[i][1]];
+        if ((a - y) * (b - y) <= 0 && a !== b) return along[i - 1] + ((y - a) / (b - a)) * (along[i] - along[i - 1]);
+      }
+      throw new Error("palier hors tracé");
+    };
+    const gaps = [[-bush[1], -bush[0]], [bush[0], bush[1]]].map(([y0, y1]) => [cross(y0), cross(y1)]);
+    for (const s of [-1, 1]) box(id, [bushX[0], s * bush[0], bushZ[0]], [bushX[1], s * bush[1], bushZ[1]], { tone: "mid", r: 0.4, steps: 2, owner: id });
+    route(id, id, line, r, { tone: "hi", raw: true, gaps, maxLength: 8 });
+    for (const s of [-1, 1]) {
+      box(id, [eye.x[0], s * (yEnd - eye.h), eye.z[0]], [eye.x[1], s * (yEnd + eye.h), eye.z[1]], { tone: "mid", r: 0.4, steps: 2, owner: `${id}Eye${s}` });
+      const lx = (eye.x[0] + eye.x[1]) / 2;
+      route(id, `${id}Link${s}`, [[lx, s * yEnd, eye.z[1]], [lx, s * yEnd, link]], 0.5, { tone: "mid" });
+    }
+  }
+  // Avant : devant la traverse du berceau, sous les bras ; chapes sous les bras inférieurs
+  swayBar("swayF", { r: SWAY.front, x: 116.8, z: 16.6, yEnd: 44, xEnd: 127, bush: [20, 24], bushX: [114, 119.6], bushZ: [15.2, 19.2], eye: { x: [127, 130.4], h: 1.7, z: [15.2, 18] }, link: 21 });
+  // Arrière : derrière le différentiel, paliers suspendus à la traverse arrière ; chapes sous les bras inférieurs arrière
+  swayBar("swayR", { r: SWAY.rear, x: -148, z: 25, yEnd: 50, xEnd: -134.6, bush: [26, 30], bushX: [-150, -146], bushZ: [23.6, 35], eye: { x: [-134.6, -131], h: 1.7, z: [23.8, 26.6] }, link: 30 });
   // Direction : crémaillère, soufflets, biellettes, pignon, arbre intermédiaire, colonne, volant
   {
     const F = G.frameOf([119, -40, 28], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
