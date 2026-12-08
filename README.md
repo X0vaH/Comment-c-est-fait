@@ -36,7 +36,8 @@ soit **119 pièces** réparties en 11 systèmes et nommées en français et en a
 - **Cliquer une catégorie dans la légende :** toutes les pièces de ce système restent seules à l'écran.
 - **Zoomer** à la molette ou au pincement, **se déplacer** en glissant. Le bouton ⟲ revient à la vue de départ.
 - **Masquer** une pièce ou un système (icône d'œil dans la légende, ou bouton de la fiche), puis **Tout afficher**.
-- **NIV (galerie) :** identité du véhicule (NHTSA vPIC), rappels du modèle (NHTSA, États-Unis) et consommation (EPA).
+- **NIV (galerie) :** identité du véhicule (NHTSA vPIC), rappels, consommation (EPA) et, pour un véhicule enregistré, huiles et capacités.
+  Rappels en français (Transport Canada) pour un véhicule enregistré, sinon de la NHTSA en anglais.
   Le NIV n'est ni conservé ni affiché, et son numéro de série ne quitte pas l'appareil.
 - **Boutons au bas de la page :** Canadian Tire, PA Super, NAPA et ProDemand.
 - **NIV (ligne de commande) :** `npm run vin` décode, `npm run add` ajoute à la file. Le NIV est demandé au clavier.

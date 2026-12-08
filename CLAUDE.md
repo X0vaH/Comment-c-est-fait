@@ -18,6 +18,8 @@ multi-véhicules, **pour l'usage du propriétaire seulement**. Véhicule de réf
   sans magasin. Les tableaux des spécifications ont été retirés de la page (`data/` sert au MCP et au terminal).
 - **NIV sur le site :** le NIV n'est ni conservé, ni affiché ; seul le motif part vers vPIC. Rappels (NHTSA) et
   consommation (EPA) sont demandés par marque, modèle et année.
+  Pour une configuration de `data/`, les huiles, les capacités et les rappels (français, Transport Canada) viennent de
+  `data/` (`src/niv-data.mjs`) ; sinon les huiles sont « indisponibles » et les rappels viennent de la NHTSA (anglais).
 - **File d'attente :** `npm run add` indique un véhicule déjà construit, sinon l'ajoute « en préparation » ; il est
   construit plus tard dans une session Claude Code, validé par le propriétaire, puis publié.
 - **Prévu, rien n'existe encore :** composants internes (reportés).

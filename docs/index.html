@@ -262,7 +262,7 @@ function matchConfigurations(raw, configurations) {
 // ---------- Identification par NIV (galerie) ----------
 // Ajouté après services/vin.mjs et services/match.mjs. Le NIV n'est ni conservé, ni affiché, ni envoyé : seul le motif
 // (sans numéro de série) part vers NHTSA vPIC. Rappels et consommation sont demandés par marque, modèle et année.
-const NIV = {"configurations":[{"id":"subaru-impreza-2013-sedan-fb20-cvt-ca","make":"Subaru","model":"Impreza","year":2013,"trim":null,"body":"sedan","market":"CA","engine":"FB20","displacement_l":2,"transmission":"CVT","drive":"AWD","drawing":"impreza-2013"}],"pages":{"impreza-2013":"impreza-2013/index.html"}}; // { configurations, pages: { slug: fichier } }
+const NIV = {"configurations":[{"id":"subaru-impreza-2013-sedan-fb20-cvt-ca","make":"Subaru","model":"Impreza","year":2013,"trim":null,"body":"sedan","market":"CA","engine":"FB20","displacement_l":2,"transmission":"CVT","drive":"AWD","drawing":"impreza-2013","details":{"variant":"FB20, CVT, AWD","fluids":[["Huile moteur","4,82 L avec filtre · 4,63 L sans filtre · 5,67 L au total (moteur à sec) · 0W-20 synthétique, API SN/SM, ILSAC GF-4/GF-5 (à confirmer)"],["Huile de transmission CVT","12,16 L · Subaru CVT oil for Lineartronic (CVTF), seulement le fluide prescrit ou un équivalent (à confirmer)"],["Différentiel avant","1,37 L · 75W-90 GL-5 (à confirmer)"],["Différentiel arrière","0,75 L · 75W-90 GL-5 (à confirmer)"],["Liquide de refroidissement","8,23 L · Subaru Super Coolant (à confirmer)"],["Liquide de frein","DOT 3 ou DOT 4 (FMVSS 116)"],["Climatisation","0,47 kg · HFC-134a ; huile de compresseur PAG 100 (à confirmer)"],["Réservoir d'essence","54,88 L"]],"fluidsSource":"Source : Mitchell 1 ProDemand, relevé le 2026-12-07","recalls":[["2013063 (2013-02-25)","Démarreur à distance installé par le concessionnaire (télécommande)."],["2018606 (2018-11-02)","Ressorts de soupape pouvant casser, avec risque de panne moteur ou de calage (NHTSA 18V772, Subaru WTY-84) ; remplacement gratuit chez le concessionnaire."],["2019104 (2019-03-01)","Commutateur des feux de freinage pouvant faillir ; avec la CVT, peut empêcher de quitter la position P (NHTSA 19V149, Subaru WUE-90) ; remplacement gratuit chez le concessionnaire."],["2019191 (2019-04-18)","Certains commutateurs d’allumage de remplacement peuvent laisser la clé quitter la position ON en roulant."]],"recallsSource":"Source : Transport Canada, relevé le 2026-12-07. Pour le modèle, pas pour ta voiture"}}],"pages":{"impreza-2013":"impreza-2013/index.html"}}; // { configurations (avec details, src/niv-data.mjs), pages: { slug: fichier } }
 const form = document.querySelector(".niv-form");
 const input = document.querySelector(".niv-input");
 const reveal = document.querySelector(".niv-reveal input");
@@ -334,11 +334,19 @@ function anatomy(raw) {
   return p;
 }
 
-async function recalls(raw) {
+// Huiles et liquides : seulement pour une configuration enregistrée, jamais empruntés à une autre variante.
+function fluids(config) {
+  if (config) return tableOf("Huiles et liquides", `Pour ${config.details.variant}. ${config.details.fluidsSource}`, config.details.fluids);
+  return tableOf("Huiles et liquides", "Pas encore enregistrés pour ce véhicule : cherche-les dans ProDemand ou le manuel du propriétaire (bouton au bas de la page)", [["Huile moteur", ""], ["Huile de transmission", ""]]);
+}
+
+// Rappels : ceux de Transport Canada, en français, s'ils sont enregistrés ; sinon NHTSA, en anglais.
+async function recalls(raw, config) {
+  if (config?.details.recalls.length) return tableOf("Rappels du modèle", config.details.recallsSource, config.details.recalls);
   const q = new URLSearchParams({ make: raw.Make, model: raw.Model, modelYear: raw.ModelYear });
   const found = list((await getJson(`${RECALLS}?${q}`)).results);
   const rows = found.map((r) => [r.NHTSACampaignNumber, [r.Component, r.Summary].filter(Boolean).join(" — "), "en"]);
-  return tableOf("Rappels du modèle", "Source : NHTSA (États-Unis), pour l'année et le modèle, pas pour ta voiture", rows.length ? rows : [["Rappels", "aucun rappel retourné"]]);
+  return tableOf("Rappels du modèle", "Source : NHTSA (États-Unis), en anglais seulement. Pour l'année et le modèle, pas pour ta voiture", rows.length ? rows : [["Rappels", "aucun rappel retourné"]]);
 }
 
 // EPA : on garde les versions de même cylindrée, transmission et carrosserie ; s'il en reste plusieurs, on les montre toutes.
@@ -418,14 +426,16 @@ form.addEventListener("submit", async (e) => {
     return;
   }
   statusLine.textContent = `${raw.ModelYear} ${raw.Make} ${raw.Model}`;
-  out.append(identity(raw), anatomy(raw));
+  const matches = matchConfigurations(raw, NIV.configurations);
+  const config = matches.length === 1 ? matches[0] : null; // plusieurs variantes possibles : on n'en choisit pas une
+  out.append(identity(raw), anatomy(raw), fluids(config));
   const slots = [
     [recalls, "Rappels indisponibles pour le moment."],
     [consumption, "Consommation indisponible pour le moment."],
   ].map(([load, failed]) => {
     const slot = el("div");
     out.append(slot);
-    return load(raw).then((node) => slot.append(node), () => slot.append(el("p", failed)));
+    return load(raw, config).then((node) => slot.append(node), () => slot.append(el("p", failed)));
   });
   await Promise.all(slots);
   if (mine === run) out.append(pdfButton(statusLine.textContent));

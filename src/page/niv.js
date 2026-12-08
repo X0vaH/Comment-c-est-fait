@@ -1,7 +1,7 @@
 // ---------- Identification par NIV (galerie) ----------
 // Ajouté après services/vin.mjs et services/match.mjs. Le NIV n'est ni conservé, ni affiché, ni envoyé : seul le motif
 // (sans numéro de série) part vers NHTSA vPIC. Rappels et consommation sont demandés par marque, modèle et année.
-const NIV = __NIV__; // { configurations, pages: { slug: fichier } }
+const NIV = __NIV__; // { configurations (avec details, src/niv-data.mjs), pages: { slug: fichier } }
 const form = document.querySelector(".niv-form");
 const input = document.querySelector(".niv-input");
 const reveal = document.querySelector(".niv-reveal input");
@@ -73,11 +73,19 @@ function anatomy(raw) {
   return p;
 }
 
-async function recalls(raw) {
+// Huiles et liquides : seulement pour une configuration enregistrée, jamais empruntés à une autre variante.
+function fluids(config) {
+  if (config) return tableOf("Huiles et liquides", `Pour ${config.details.variant}. ${config.details.fluidsSource}`, config.details.fluids);
+  return tableOf("Huiles et liquides", "Pas encore enregistrés pour ce véhicule : cherche-les dans ProDemand ou le manuel du propriétaire (bouton au bas de la page)", [["Huile moteur", ""], ["Huile de transmission", ""]]);
+}
+
+// Rappels : ceux de Transport Canada, en français, s'ils sont enregistrés ; sinon NHTSA, en anglais.
+async function recalls(raw, config) {
+  if (config?.details.recalls.length) return tableOf("Rappels du modèle", config.details.recallsSource, config.details.recalls);
   const q = new URLSearchParams({ make: raw.Make, model: raw.Model, modelYear: raw.ModelYear });
   const found = list((await getJson(`${RECALLS}?${q}`)).results);
   const rows = found.map((r) => [r.NHTSACampaignNumber, [r.Component, r.Summary].filter(Boolean).join(" — "), "en"]);
-  return tableOf("Rappels du modèle", "Source : NHTSA (États-Unis), pour l'année et le modèle, pas pour ta voiture", rows.length ? rows : [["Rappels", "aucun rappel retourné"]]);
+  return tableOf("Rappels du modèle", "Source : NHTSA (États-Unis), en anglais seulement. Pour l'année et le modèle, pas pour ta voiture", rows.length ? rows : [["Rappels", "aucun rappel retourné"]]);
 }
 
 // EPA : on garde les versions de même cylindrée, transmission et carrosserie ; s'il en reste plusieurs, on les montre toutes.
@@ -157,14 +165,16 @@ form.addEventListener("submit", async (e) => {
     return;
   }
   statusLine.textContent = `${raw.ModelYear} ${raw.Make} ${raw.Model}`;
-  out.append(identity(raw), anatomy(raw));
+  const matches = matchConfigurations(raw, NIV.configurations);
+  const config = matches.length === 1 ? matches[0] : null; // plusieurs variantes possibles : on n'en choisit pas une
+  out.append(identity(raw), anatomy(raw), fluids(config));
   const slots = [
     [recalls, "Rappels indisponibles pour le moment."],
     [consumption, "Consommation indisponible pour le moment."],
   ].map(([load, failed]) => {
     const slot = el("div");
     out.append(slot);
-    return load(raw).then((node) => slot.append(node), () => slot.append(el("p", failed)));
+    return load(raw, config).then((node) => slot.append(node), () => slot.append(el("p", failed)));
   });
   await Promise.all(slots);
   if (mine === run) out.append(pdfButton(statusLine.textContent));
