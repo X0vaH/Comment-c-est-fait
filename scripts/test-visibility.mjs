@@ -131,6 +131,22 @@ check(!n4.panel && n4.expanded === "false" && n4.focus === "sb-drawer", "Échap 
 check(n5.panel && !n5.button && n5.overflow !== "hidden" && n6.sy > n5.sy, "après élargissement : panneau visible, la page défile", `${n5.overflow} · ${n5.sy} → ${n6.sy}`);
 check(/console: clean/.test(wide.out) && /console: clean/.test(narrow.out), "panneau : console propre");
 
+// Tiroir : voile cliquable, reste de la page inerte, focus gardé au passage de 900 px
+const DRAW = `(()=>{const q=(s)=>document.querySelector(s);const b=q('.sb-backdrop');const a=document.activeElement;return {backdrop:!!b&&b.getClientRects().length>0,panel:q('.sb-legend').getClientRects().length>0,inert:['nav.nv','.iso-plate','figcaption'].map(s=>q(s).inert),work:q('.sb-work').inert,iso:q('.car').getAttribute('data-iso'),focus:a&&(a.className||a.tagName)}})()`;
+const veil = drive(
+  [["eval", DRAW], ...OPEN, ["eval", DRAW], ["click", ".sb-backdrop", 0.97, 0.5], ["wait", 300], ["eval", DRAW],
+    ...OPEN, ["size", 1200, 800], ["wait", 400], ["eval", DRAW], ["size", 390, 844], ["wait", 400], ["eval", DRAW], ["size", 1200, 800], ["wait", 400], ["eval", DRAW]],
+  ["--width", "390", "--height", "844"],
+);
+const [v0 = {}, v1 = {}, v2 = {}, v3 = {}, v4 = {}, v5 = {}] = veil.evals;
+check(v0.backdrop === false && v0.inert?.every((x) => !x), "tiroir fermé : pas de voile, rien d'inerte", JSON.stringify(v0));
+check(v1.backdrop && v1.inert?.every(Boolean) && !v1.work, "tiroir ouvert : voile ; barre, planche et légende inertes", JSON.stringify(v1));
+check(!v2.panel && !v2.backdrop && !v2.iso && v2.inert?.every((x) => !x) && v2.focus === "sb-drawer", "toucher le voile ferme le tiroir sans rien activer derrière", JSON.stringify(v2));
+check(v3.focus === "sb-search" && !v3.backdrop && v3.inert?.every((x) => !x), "élargir, tiroir ouvert : focus au champ de recherche", JSON.stringify(v3));
+check(v4.focus === "sb-drawer", "rétrécir : focus au bouton « Pièces »", v4.focus);
+check(v5.focus === "sb-search", "élargir depuis le bouton « Pièces » : focus au champ", v5.focus);
+check(/console: clean/.test(veil.out), "voile : console propre");
+
 rmSync(dir, { recursive: true, force: true });
 console.log(failures ? `\n${failures} échec(s)` : "\nPASS");
 process.exit(failures ? 1 : 0);

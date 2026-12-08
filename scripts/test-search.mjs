@@ -74,6 +74,16 @@ const [p0 = {}, p1 = {}] = phone.evals;
 check(p0.panel && p0.focus === "sb-search", "390 px : « / » ouvre le tiroir et donne le focus au champ", `${p0.panel} · ${p0.focus}`);
 check(p1.iso === "caliper" && !p1.panel, "390 px : Entrée ouvre la fiche et ferme le tiroir", `${p1.iso} · ${p1.panel}`);
 
+const esc = drive([["key", "/", ".sb-stage"], ...type("zz"), CLEAR, ["eval", STATE], CLEAR, ["eval", STATE]], ["--width", "390", "--height", "844"]);
+const [e1 = {}, e2 = {}] = esc.evals;
+check(e1.panel && e1.value === "" && e1.focus === "sb-search", "390 px : Échap vide le champ, le tiroir reste ouvert", `${e1.panel} · « ${e1.value} »`);
+check(!e2.panel, "390 px : second Échap ferme le tiroir", `${e2.panel}`);
+
+for (const [words, id] of [["pare chocs", "Poutre de pare-chocs avant"], ["maitre cylindre", "Maître-cylindre"]]) {
+  const r = drive([...type(words), ["eval", "[...document.querySelectorAll('.sb-legend li:not([hidden]) .sb-fr')].map(e=>e.textContent)"]]);
+  check(r.evals[0]?.includes(id), `« ${words} » trouve « ${id} »`, JSON.stringify(r.evals[0]));
+}
+
 rmSync(dir, { recursive: true, force: true });
 console.log(failures ? `\n${failures} échec(s)` : "\nPASS");
 process.exit(failures ? 1 : 0);

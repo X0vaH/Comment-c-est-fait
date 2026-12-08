@@ -2,8 +2,8 @@
 // Ajouté après panel.js : folds, setFold, setDrawer et narrow viennent de là ; openSheet (sheet.js) ouvre la fiche.
 const search = legendPanel.querySelector(".sb-search");
 const noMatch = legendPanel.querySelector(".sb-search-none");
-// Minuscules sans accents
-const norm = (s) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+// Minuscules sans accents ; le trait d'union compte comme une espace
+const norm = (s) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/-/g, " ");
 const names = new Map(buttons.map((b) => [b, norm(`${D.parts[b.dataset.part].fr}\n${D.parts[b.dataset.part].en}`)]));
 const matches = () => (search.value.trim() ? buttons.filter((b) => !b.closest("li").hidden) : []);
 
