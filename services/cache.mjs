@@ -1,5 +1,4 @@
 // Cache des décodages. Interface : get(motif) -> { raw, fetchedAt } | null ; set(motif, entrée).
-// Remplaçable par une implémentation Prisma (table vin_patterns).
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
