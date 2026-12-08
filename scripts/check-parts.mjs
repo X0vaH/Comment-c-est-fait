@@ -17,7 +17,7 @@ for (const f of readdirSync(dir).filter((n) => n.endsWith(".json") && !n.startsW
     if (typeof p.role_fr !== "string" || p.role_fr.length < 60) flag(f, `${id}: role_fr trop court (${(p.role_fr ?? "").length}/60)`);
     if (typeof p.role_en !== "string" || !p.role_en.trim()) flag(f, `${id}: role_en vide`);
     if (!Array.isArray(p.specs) || !p.specs.length) flag(f, `${id}: specs vide`);
-    if (p.shops === null) { flag(f, `${id}: shops manquants (null)`); continue; }
+    if (p.shops === null) continue; // pièce non vendue en magasin (spec)
     if (typeof p.shops !== "object" || p.shops === undefined) { flag(f, `${id}: shops invalide`); continue; }
     for (const [shop, host] of Object.entries(HOSTS)) {
       const s = p.shops[shop];

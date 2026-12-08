@@ -143,7 +143,7 @@
     "fr": "Module ABS / VDC",
     "en": "ABS / VDC module",
     "sys": "brake",
-    "role_fr": "Le module ABS/VDC empêche les roues de bloquer au freinage et aide la voiture à rester sur sa trajectoire sur la glace ou la neige. Il fonctionne avec la traction intégrale de la Impreza.",
+    "role_fr": "Le module ABS/VDC empêche les roues de bloquer au freinage et aide la voiture à rester sur sa trajectoire sur la glace ou la neige. Il fonctionne avec la traction intégrale de l'Impreza.",
     "role_en": "The ABS/VDC module stops the wheels from locking under braking and helps keep the car on its path on ice or snow. It works with the Impreza's all-wheel drive.",
     "specs": [
       "ABS avec répartition électronique de la force de freinage",

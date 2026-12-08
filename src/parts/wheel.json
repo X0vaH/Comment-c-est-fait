@@ -30,7 +30,7 @@
         "currency": "CAD",
         "date": "2026-12-07",
         "url": "https://www.canadiantire.ca/fr/pdp/pneu-kumho-wintercraft-ice-wi31-3084513p.4088914.html",
-        "product": "Pneu Kumho WinterCraft Ice Wi31 205/55R16 91T (#408-8914-0), prix chaque"
+        "product": "Pneu d'hiver Kumho WinterCraft Ice Wi31 205/55R16 91T (#408-8914-0) : choisi selon la dimension seulement, compatibilité non vérifiée; prix chaque"
       }
     }
   },
@@ -96,11 +96,11 @@
         "product": "Écrous de roue"
       },
       "canadiantire": {
-        "price": 11.99,
+        "price": null,
         "currency": "CAD",
         "date": "2026-12-07",
         "url": "https://www.canadiantire.ca/fr/pdp/ecrou-de-roue-hexagonal-21-12mm-x-1-25-white-knight-2415478p.2415478.html",
-        "product": "Écrou de roue hexagonal 21 12mm x 1,25 White Knight (#2415478)"
+        "product": "Écrou de roue M12x1,25 — à vérifier"
       }
     }
   }

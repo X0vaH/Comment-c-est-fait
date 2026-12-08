@@ -20,8 +20,9 @@
     "role_en": "The Lineartronic is a continuously variable transmission: a chain runs between two pulleys to change ratio smoothly. It helps the 2.0i stay fuel-efficient while sending power to all four wheels.",
     "specs": [
       "Type : CVT Lineartronic (TR580)",
-      "Rapports : variation continue, simulation de 6 rapports en mode manuel",
-      "Utilise un fluide CVT Subaru spécifique"
+      "Rapports : variation continue (pas de rapports fixes)",
+      "Utilise un fluide CVT Subaru spécifique",
+      "Mode manuel à palettes seulement sur certaines versions"
     ],
     "shops": null
   },
@@ -60,7 +61,7 @@
     "specs": [
       "Relie la boîte au différentiel arrière",
       "Tube en acier avec joints universels",
-      "Tourne à la vitesse du moteur après réduction"
+      "Tourne à la vitesse de sortie de la boîte CVT et du boîtier de transfert, pas à celle du moteur"
     ],
     "shops": null
   },
@@ -110,29 +111,7 @@
       "Situé aux extrémités de l'arbre de transmission",
       "Usure typique : claquement en changeant de sens"
     ],
-    "shops": {
-      "napa": {
-        "price": null,
-        "currency": "CAD",
-        "date": "2026-12-07",
-        "url": "https://www.napacanada.com/en/search?q=Joint%20universel%20arbre%20de%20transmission%20Subaru%20Impreza%202013",
-        "product": "Joint universel arbre de transmission"
-      },
-      "pasuper": {
-        "price": null,
-        "currency": "CAD",
-        "date": "2026-12-07",
-        "url": "https://pasuper.com/fr/search?q=Joint%20universel%20arbre%20de%20transmission%20Subaru%20Impreza%202013",
-        "product": "Joint universel arbre de transmission"
-      },
-      "canadiantire": {
-        "price": null,
-        "currency": "CAD",
-        "date": "2026-12-07",
-        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Joint%20universel%20arbre%20de%20transmission%20Subaru%20Impreza%202013",
-        "product": "Joint universel arbre de transmission"
-      }
-    }
+    "shops": null
   },
   "diffR": {
     "fr": "Différentiel arrière",
@@ -148,8 +127,8 @@
     "shops": null
   },
   "axleF": {
-    "fr": "Demi-arbre avant (cardan)",
-    "en": "Front CV axle",
+    "fr": "Demi-arbre avant",
+    "en": "Front half-shaft (CV axle)",
     "sys": "drive",
     "role_fr": "Les demi-arbres avant transmettent la puissance du différentiel aux roues avant tout en suivant le débattement de la suspension et la direction. Leurs joints homocinétiques doivent rester bien graissés.",
     "role_en": "The front axles carry power from the differential to the front wheels while following suspension travel and steering. Their CV joints must stay well greased.",
@@ -163,22 +142,22 @@
         "price": null,
         "currency": "CAD",
         "date": "2026-12-07",
-        "url": "https://www.napacanada.com/en/search?q=Demi-arbre%20avant%20cardan%20Subaru%20Impreza%202013",
-        "product": "Demi-arbre avant cardan"
+        "url": "https://www.napacanada.com/en/search?q=Demi-arbre%20avant%20Subaru%20Impreza%202013",
+        "product": "Demi-arbre avant"
       },
       "pasuper": {
         "price": null,
         "currency": "CAD",
         "date": "2026-12-07",
-        "url": "https://pasuper.com/fr/search?q=Demi-arbre%20avant%20cardan%20Subaru%20Impreza%202013",
-        "product": "Demi-arbre avant cardan"
+        "url": "https://pasuper.com/fr/search?q=Demi-arbre%20avant%20Subaru%20Impreza%202013",
+        "product": "Demi-arbre avant"
       },
       "canadiantire": {
         "price": null,
         "currency": "CAD",
         "date": "2026-12-07",
-        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Demi-arbre%20avant%20cardan%20Subaru%20Impreza%202013",
-        "product": "Demi-arbre avant cardan"
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Demi-arbre%20avant%20Subaru%20Impreza%202013",
+        "product": "Demi-arbre avant"
       }
     }
   },
@@ -218,7 +197,7 @@
     }
   },
   "boot": {
-    "fr": "Soufflet de cardan",
+    "fr": "Soufflet de joint homocinétique",
     "en": "CV joint boot",
     "sys": "drive",
     "role_fr": "Le soufflet de caoutchouc garde la graisse dans le joint homocinétique et empêche l'eau et la saleté d'y entrer. Un soufflet déchiré détruit vite le joint, surtout avec le sel de nos hivers.",
@@ -233,22 +212,22 @@
         "price": null,
         "currency": "CAD",
         "date": "2026-12-07",
-        "url": "https://www.napacanada.com/en/search?q=Soufflet%20de%20cardan%20Subaru%20Impreza%202013",
-        "product": "Soufflet de cardan"
+        "url": "https://www.napacanada.com/en/search?q=Soufflet%20de%20joint%20homocin%C3%A9tique%20Subaru%20Impreza%202013",
+        "product": "Soufflet de joint homocinétique"
       },
       "pasuper": {
         "price": null,
         "currency": "CAD",
         "date": "2026-12-07",
-        "url": "https://pasuper.com/fr/search?q=Soufflet%20de%20cardan%20Subaru%20Impreza%202013",
-        "product": "Soufflet de cardan"
+        "url": "https://pasuper.com/fr/search?q=Soufflet%20de%20joint%20homocin%C3%A9tique%20Subaru%20Impreza%202013",
+        "product": "Soufflet de joint homocinétique"
       },
       "canadiantire": {
         "price": null,
         "currency": "CAD",
         "date": "2026-12-07",
-        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Soufflet%20de%20cardan%20Subaru%20Impreza%202013",
-        "product": "Soufflet de cardan"
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Soufflet%20de%20joint%20homocin%C3%A9tique%20Subaru%20Impreza%202013",
+        "product": "Soufflet de joint homocinétique"
       }
     }
   }

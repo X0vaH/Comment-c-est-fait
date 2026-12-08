@@ -136,7 +136,7 @@
     }
   },
   "hose": {
-    "fr": "Boyaux de liquide de refroidissement (durites)",
+    "fr": "Boyaux de liquide de refroidissement",
     "en": "Coolant hoses",
     "sys": "cool",
     "role_fr": "Ces boyaux transportent le liquide de refroidissement entre le moteur, le radiateur et le chauffage. Le caoutchouc vieillit et peut craquer ou fuir.",

@@ -14,7 +14,7 @@
     "shops": null
   },
   "engmount": {
-    "fr": "Support de moteur (silentbloc)",
+    "fr": "Support de moteur",
     "en": "Engine mount",
     "sys": "engine",
     "role_fr": "Les supports de moteur fixent le moteur au châssis tout en absorbant ses vibrations, pour que l'habitacle reste silencieux. Quand le caoutchouc se fatigue, on sent des secousses au ralenti et aux changements de régime.",
@@ -24,7 +24,29 @@
       "Caoutchouc (ou hydroélastique) sur support en métal",
       "Pièce d'usure : se fatigue avec l'âge"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=support%20de%20moteur%20Subaru%20Impreza%202013",
+        "product": "support de moteur Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=support%20de%20moteur%20Subaru%20Impreza%202013",
+        "product": "support de moteur Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=support%20de%20moteur%20Subaru%20Impreza%202013",
+        "product": "support de moteur Subaru Impreza 2013"
+      }
+    }
   },
   "piston": {
     "fr": "Pistons (×4, opposés à plat)",
@@ -65,7 +87,29 @@
       "Joint d'étanchéité en caoutchouc",
       "Fixés par boulons au-dessus de chaque culasse"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=couvre-culasse%20Subaru%20Impreza%202013",
+        "product": "couvre-culasse Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=couvre-culasse%20Subaru%20Impreza%202013",
+        "product": "couvre-culasse Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=couvre-culasse%20Subaru%20Impreza%202013",
+        "product": "couvre-culasse Subaru Impreza 2013"
+      }
+    }
   },
   "pulley": {
     "fr": "Poulie de vilebrequin",
@@ -78,7 +122,29 @@
       "Fixée au nez du vilebrequin",
       "Souvent combinée à un amortisseur de vibrations"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=poulie%20de%20vilebrequin%20Subaru%20Impreza%202013",
+        "product": "poulie de vilebrequin Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=poulie%20de%20vilebrequin%20Subaru%20Impreza%202013",
+        "product": "poulie de vilebrequin Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=poulie%20de%20vilebrequin%20Subaru%20Impreza%202013",
+        "product": "poulie de vilebrequin Subaru Impreza 2013"
+      }
+    }
   },
   "belt": {
     "fr": "Courroie d'accessoires",
@@ -127,7 +193,29 @@
       "Couvercle à l'avant du moteur",
       "Contient des joints d'étanchéité d'huile"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=couvercle%20de%20cha%C3%AEne%20de%20distribution%20Subaru%20Impreza%202013",
+        "product": "couvercle de chaîne de distribution Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=couvercle%20de%20cha%C3%AEne%20de%20distribution%20Subaru%20Impreza%202013",
+        "product": "couvercle de chaîne de distribution Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=couvercle%20de%20cha%C3%AEne%20de%20distribution%20Subaru%20Impreza%202013",
+        "product": "couvercle de chaîne de distribution Subaru Impreza 2013"
+      }
+    }
   },
   "pan": {
     "fr": "Carter d'huile",
@@ -138,9 +226,31 @@
     "specs": [
       "Réservoir d'huile sous le moteur",
       "Bouchon de vidange pour les changements d'huile",
-      "Huile recommandée : 5W-30"
+      "Huile recommandée : 0W-20"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=carter%20d'huile%20Subaru%20Impreza%202013",
+        "product": "carter d'huile Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=carter%20d'huile%20Subaru%20Impreza%202013",
+        "product": "carter d'huile Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=carter%20d'huile%20Subaru%20Impreza%202013",
+        "product": "carter d'huile Subaru Impreza 2013"
+      }
+    }
   },
   "oilf": {
     "fr": "Filtre à huile",
@@ -150,7 +260,7 @@
     "role_en": "The oil filter traps metal particles and dirt so the oil stays clean as it circulates. It is replaced at every oil change.",
     "specs": [
       "Filtre à huile à visser (cartouche)",
-      "Huile recommandée : 5W-30",
+      "Huile recommandée : 0W-20",
       "À remplacer à chaque vidange"
     ],
     "shops": {
@@ -186,9 +296,31 @@
     "specs": [
       "Tige métallique avec repères min. et max.",
       "Se vérifie moteur arrêté, sur terrain plat",
-      "Huile recommandée : 5W-30"
+      "Huile recommandée : 0W-20"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=jauge%20d'huile%20Subaru%20Impreza%202013",
+        "product": "jauge d'huile Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=jauge%20d'huile%20Subaru%20Impreza%202013",
+        "product": "jauge d'huile Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=jauge%20d'huile%20Subaru%20Impreza%202013",
+        "product": "jauge d'huile Subaru Impreza 2013"
+      }
+    }
   },
   "coil": {
     "fr": "Bobines d'allumage",

@@ -3,7 +3,7 @@
     "fr": "Jambe de force MacPherson et ressort",
     "en": "MacPherson strut and coil spring",
     "sys": "susp",
-    "role_fr": "Dans la jambe de force avant, l'amortisseur contrôle les rebonds et le ressort porte le poids de l'auto. La Impreza utilise un montage MacPherson qui sert aussi de pivot à la direction.",
+    "role_fr": "Dans la jambe de force avant, l'amortisseur contrôle les rebonds et le ressort porte le poids de l'auto. L'Impreza utilise un montage MacPherson qui sert aussi de pivot à la direction.",
     "role_en": "The front strut combines the shock absorber and the coil spring, holding the car up and damping bounces. The Impreza uses a MacPherson design that also acts as the steering pivot.",
     "specs": [
       "Type : MacPherson avec ressort hélicoïdal",
@@ -38,7 +38,7 @@
     "fr": "Coupelle d'amortisseur",
     "en": "Strut top mount",
     "sys": "susp",
-    "role_fr": "La coupelle fixe le haut de la jambe de force à la caisse et contient un roulement qui lui permet de tourner avec la direction. Elle absorbe aussi les bruits et vibrations de la route.",
+    "role_fr": "La coupelle relie le haut de la jambe de force à la caisse. Elle contient un roulement qui lui permet de tourner avec la direction et absorbe les bruits et les vibrations de la route.",
     "role_en": "The top mount attaches the strut to the body and holds a bearing that lets it turn with the steering. It also isolates road noise and vibration.",
     "specs": [
       "Fixée aux trois goujons de la tour d'amortisseur",
@@ -205,7 +205,7 @@
         "currency": "CAD",
         "date": "2026-12-07",
         "url": "https://www.canadiantire.ca/fr/pdp/ensemble-de-fixation-de-tringle-a-barre-pour-suspension-pro-series-oe-avant-0224905p.1227918.html",
-        "product": "Biellette de barre stabilisatrice : ensemble de fixation de tringle à barre PRO-SERIES OE+, avant, #SL72125XL (#122-7918-6)"
+        "product": "Biellette de barre stabilisatrice : ensemble de fixation de tringle à barre PRO-SERIES OE+, avant, #SL72125XL (#122-7918-6) (prix chacun)"
       }
     }
   },
@@ -217,7 +217,7 @@
     "role_en": "The rear anti-roll bar reduces rear body roll and balances the car's handling in turns. The end links and bushings wear and can clunk.",
     "specs": [
       "Barre en acier à ressort torsion",
-      "Fixée à la caisse par des bagues",
+      "Fixée au berceau arrière par des bagues",
       "Reliée à la suspension par des biellettes"
     ],
     "shops": {
@@ -275,7 +275,7 @@
         "currency": "CAD",
         "date": "2026-12-07",
         "url": "https://www.canadiantire.ca/fr/pdp/jambe-de-suspension-complete-monroe-quick-strut-0222262p.1227575.html",
-        "product": "Jambe de suspension complète arrière Monroe Quick-Strut #172696 (#122-7575-0)"
+        "product": "Jambe de suspension complète arrière Monroe Quick-Strut #172696 (#122-7575-0) (prix chacun)"
       }
     }
   },
@@ -353,7 +353,7 @@
     "fr": "Crémaillère de direction assistée électrique",
     "en": "Electric power steering rack",
     "sys": "susp",
-    "role_fr": "La crémaillère transforme la rotation du volant en mouvement latéral des roues avant. Sur la Impreza 2013, un moteur électrique l'assiste, ce qui allège la direction sans pompe hydraulique.",
+    "role_fr": "La crémaillère transforme la rotation du volant en mouvement latéral des roues avant. Sur l'Impreza 2013, un moteur électrique l'assiste, ce qui allège la direction sans pompe hydraulique.",
     "role_en": "The steering rack turns the steering wheel's rotation into sideways movement of the front wheels. On the 2013 Impreza an electric motor assists it, so there is no hydraulic pump.",
     "specs": [
       "Direction à crémaillère à assistance électrique",

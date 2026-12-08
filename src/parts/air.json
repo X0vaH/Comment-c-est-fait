@@ -286,7 +286,7 @@
     }
   },
   "o2": {
-    "fr": "Capteur d'oxygène (sonde lambda)",
+    "fr": "Capteur d'oxygène",
     "en": "Oxygen sensor",
     "sys": "air",
     "role_fr": "Cette sonde mesure l'oxygène restant dans les gaz brûlés. L'ordinateur s'en sert pour ajuster le mélange air-essence et garder le moteur propre et économe.",

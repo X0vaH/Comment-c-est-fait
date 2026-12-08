@@ -3,7 +3,7 @@
     "fr": "Volant",
     "en": "Steering wheel",
     "sys": "cabin",
-    "role_fr": "Le volant est le lien direct entre le conducteur et la direction. Il porte aussi le coussin gonflable du conducteur et, sur la Impreza 2013, les commandes de la chaîne audio et du régulateur de vitesse.",
+    "role_fr": "Le volant est le lien direct entre le conducteur et la direction. Il porte aussi le coussin gonflable du conducteur et, sur l'Impreza 2013, les commandes de la système audio et du régulateur de vitesse.",
     "role_en": "The steering wheel is the driver's direct link to the steering. It also houses the driver's airbag and, on the 2013 Impreza, the audio and cruise-control switches.",
     "specs": [
       "Direction à crémaillère assistée",
@@ -68,11 +68,11 @@
     "fr": "Enrouleur de ceinture",
     "en": "Seat-belt retractor",
     "sys": "cabin",
-    "role_fr": "L'enrouleur de ceinture garde la ceinture tendue contre le corps et la bloque d'un coup sec lors d'un choc ou d'un freinage brusque. Sur la Impreza, un prétendeur peut aussi tirer la ceinture pour mieux retenir l'occupant.",
+    "role_fr": "L'enrouleur de ceinture garde la ceinture tendue contre le corps et la bloque d'un coup sec lors d'un choc ou d'un freinage brusque. Sur l'Impreza, un prétensionneur peut aussi tirer la ceinture pour mieux retenir l'occupant.",
     "role_en": "The seat-belt retractor keeps the belt snug against the body and locks it instantly in a crash or hard braking. On the Impreza, a pretensioner can also pull the belt tight to hold the occupant better.",
     "specs": [
       "Ceinture à trois points avec enrouleur à blocage d'urgence",
-      "Prétendeur pyrotechnique à l'avant",
+      "Prétensionneur pyrotechnique à l'avant",
       "À remplacer après un accident où il s'est déclenché"
     ],
     "shops": null

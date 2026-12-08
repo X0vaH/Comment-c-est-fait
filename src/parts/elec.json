@@ -70,15 +70,14 @@
     }
   },
   "fuel": {
-    "fr": "Réservoir d'essence 55 L (en selle)",
-    "en": "55 L saddle fuel tank",
+    "fr": "Réservoir d'essence (en selle)",
+    "en": "Saddle fuel tank",
     "sys": "elec",
     "role_fr": "Le réservoir stocke l'essence et se loge en selle autour de l'arbre de transmission arrière de la traction intégrale. Sa forme en selle permet d'utiliser l'espace sous la banquette arrière.",
     "role_en": "The tank stores the gasoline and is saddle-shaped to fit around the rear driveshaft of the all-wheel-drive system.",
     "specs": [
-      "Capacité d'environ 55 L",
-      "Forme en selle autour de l'arbre arrière",
-      "Réservoir en selle (plastique ou acier selon l'année)"
+      "Capacité : environ 60 L (15,9 gal US)",
+      "Forme en selle autour de l'arbre arrière"
     ],
     "shops": {
       "napa": {
@@ -217,7 +216,7 @@
     "role_en": "The battery supplies power to start the engine and runs electronics when it is off. In cold Quebec winters it weakens fast, so pick strong cold-cranking power.",
     "specs": [
       "Batterie 12 V au plomb",
-      "Le groupe exact est à confirmer selon le catalogue du magasin",
+      "Groupe BCI 35",
       "Pensez au courant de démarrage à froid (CCA) pour l'hiver québécois"
     ],
     "shops": {
@@ -290,29 +289,7 @@
       "Mémorise les codes d'erreur (OBD-II)",
       "Remplacé rarement, souvent reprogrammé"
     ],
-    "shops": {
-      "napa": {
-        "price": null,
-        "currency": "CAD",
-        "date": "2026-12-07",
-        "url": "https://www.napacanada.com/en/search?text=calculateur%20moteur%20ECU%20Subaru%20Impreza%202013",
-        "product": "calculateur moteur ECU Subaru Impreza 2013"
-      },
-      "pasuper": {
-        "price": null,
-        "currency": "CAD",
-        "date": "2026-12-07",
-        "url": "https://pasuper.com/fr/search?q=calculateur%20moteur%20ECU%20Subaru%20Impreza%202013",
-        "product": "calculateur moteur ECU Subaru Impreza 2013"
-      },
-      "canadiantire": {
-        "price": null,
-        "currency": "CAD",
-        "date": "2026-12-07",
-        "url": "https://www.canadiantire.ca/fr/search-results.html?q=calculateur%20moteur%20ECU%20Subaru%20Impreza%202013",
-        "product": "calculateur moteur ECU Subaru Impreza 2013"
-      }
-    }
+    "shops": null
   },
   "harness": {
     "fr": "Faisceau électrique",
