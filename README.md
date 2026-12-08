@@ -22,10 +22,9 @@ Aujourd'hui, le projet est un site statique qui présente un seul véhicule, ma 
 | Masquer des pièces, vue éclatée | ✅ Disponible |
 | Composants internes | 🔜 Prévu |
 | Identification par NIV en ligne de commande | ✅ Disponible |
-| Identification par NIV dans le site | 🔜 Prévu |
 | Tableau des spécifications sourcées (Impreza) | ✅ Disponible |
-| API des comptes et véhicules enregistrés (pas encore en ligne) | 🚧 En développement |
-| Connexion et « mes véhicules » dans le site | 🔜 Prévu |
+| Comptes, « mes véhicules » et ajout par NIV (en local seulement) | 🚧 En développement |
+| Mise en ligne des comptes | 🔜 Prévu |
 | Serveur MCP local pour les agents IA (lecture seule) | ✅ Disponible |
 
 ## Fonctionnalités actuelles
@@ -52,12 +51,11 @@ Rien de cette section n'est encore développé.
 L'anatomie reste en **dessin isométrique** ; il n'y aura pas de 3D ni de rotation libre de la caméra. Prévu :
 composants internes (vilebrequin, soupapes, intérieur de la CVT et des différentiels), présentés comme des schémas.
 
-### Identification par NIV dans le site
+### Mise en ligne des comptes
 
-Saisie des 17 caractères, décodage avec l'API [NHTSA vPIC](https://vpic.nhtsa.dot.gov/api/), puis association à une
-configuration exacte. Le numéro de série ne sera pas envoyé à l'API. vPIC ne donne ni le code moteur, ni la traction,
-ni les fluides : ces renseignements viendront des configurations enregistrées. Un véhicule identifié mais pas encore
-dessiné sera annoncé comme tel.
+La page *Mon compte* et l'API fonctionnent sur un ordinateur (`npm run dev`), pas encore sur la démo en ligne.
+Un véhicule identifié mais pas encore dessiné est annoncé comme tel. Restent à ajouter : vérification du courriel et
+réinitialisation du mot de passe.
 
 ### Spécifications techniques
 
@@ -144,6 +142,8 @@ Copier `.env.example` vers `.env` et remplir les trois variables (ne jamais comm
 npx prisma migrate deploy
 npx prisma db seed
 ```
+
+`npm run dev` sert ensuite le site et l'API sur http://localhost:3000 (page *Mon compte*).
 
 Relancer le seed après chaque changement dans `data/`. Les tests de la base exigent une base locale :
 `npx prisma dev --detach`, puis `npm run test:db` avec `TEST_DATABASE_URL` réglée sur son adresse.

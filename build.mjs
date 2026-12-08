@@ -11,6 +11,7 @@ import * as A from "./kit/audit.mjs";
 import { kitScript } from "./scripts/inline-kit.mjs";
 import { makeCtx } from "./src/ctx.mjs";
 import { buildGallery } from "./src/gallery.mjs";
+import { buildAccount } from "./src/account.mjs";
 import { specsTables } from "./src/specs-table.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -23,7 +24,7 @@ if (at >= 0 && !VEHICLES.some((v) => v.slug === only)) {
   process.exit(1);
 }
 for (const vehicle of only ? VEHICLES.filter((v) => v.slug === only) : VEHICLES.filter((v) => v.statut === "publié")) await buildVehicle(vehicle);
-if (!only) console.log("wrote", buildGallery({ root: HERE, vehicles: VEHICLES, theme: THEME }));
+if (!only) console.log("wrote", buildGallery({ root: HERE, vehicles: VEHICLES, theme: THEME }), buildAccount({ root: HERE, theme: THEME }));
 
 async function buildVehicle(vehicle) {
   const dir = join(HERE, "vehicles", vehicle.slug);

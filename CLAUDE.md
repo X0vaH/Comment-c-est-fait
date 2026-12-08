@@ -13,9 +13,8 @@ multi-véhicules et, plus tard, multi-utilisateurs. Véhicule de référence : S
   JavaScript sans framework, publié sur GitHub Pages. 93 pièces, 11 systèmes, fiches, isolation d'une pièce ou d'un
   système, masquage, vue éclatée (décalages par système : `FIGURE.explode`), zoom, accélérateur animé, deux thèmes,
   galerie, tableaux des spécifications (`data/`), identification par NIV en ligne de commande (`services/`), serveur MCP local en lecture seule (`mcp/`, `npm run mcp`).
-- **Prévu, rien n'existe encore :** composants internes (reportés), saisie du NIV, connexion et « mes véhicules » dans le
-  site, mise en ligne sur Vercel.
-- **Backend écrit, pas déployé :** `api/` (fonctions Vercel), Better Auth, Prisma 7 + Prisma Postgres (`prisma/`),
+- **Prévu, rien n'existe encore :** composants internes (reportés), mise en ligne sur Vercel.
+- **Comptes, en local seulement (`npm run dev`) :** page `compte.html` (`src/account.mjs`, `src/page/account.js`), `api/` (fonctions Vercel), Better Auth, Prisma 7 + Prisma Postgres (`prisma/`),
   base migrée et chargée. `services/vehicles.mjs` est le seul accès à `UserVehicle`, toujours filtré par utilisateur.
 
 ### Décisions
@@ -103,6 +102,7 @@ ouvrir `docs/index.html`.
 |---|---|
 | Décoder un NIV | `npm run vin -- <NIV>` |
 | Si le backend change | `npm run test:db` (base locale `prisma dev`, `TEST_DATABASE_URL`) |
+| Essayer le site avec l'API | `npm run dev` (http://localhost:3000, utilise `.env`) |
 | Construire | `npm run build` (un seul véhicule : `node build.mjs --light --vehicle <slug>`) |
 | Avant toute intégration | `npm run build`, puis `npm run check` et `npm test` |
 | Si la géométrie change | `npm run audit` et `npm run lines` (le calcul de l'ordre prend environ une minute par thème) |

@@ -22,7 +22,7 @@ export function buildGallery({ root, vehicles, theme }) {
   const next = `<li class="mv-card mv-next"><span class="mv-plus" aria-hidden="true">+</span><h2 class="mv-title">Prochain véhicule</h2><p class="mv-sum">Bientôt : mon prochain véhicule</p><p class="mv-sum-en" lang="en">Coming soon: my next vehicle</p></li>`;
   const themeLink = light ? `<a href="dark.html">Thème sombre</a>` : `<a href="index.html">Thème clair</a>`;
   const css = readFileSync(join(root, "src/page/gallery.css"), "utf8");
-  const body = `<style>${css}</style><header class="mv-head"><p class="mv-kicker"><span>Anatomies isométriques</span><span class="mv-theme">${themeLink}</span></p><h1>Mes véhicules <span lang="en">· My vehicles</span></h1><p class="mv-lede">Mes véhicules démontés en isométrique : pièces nommées en français et en anglais, fiches et prix en magasin.</p></header><ul class="mv-grid">${vehicles.map(card).join("")}${next}</ul>`;
+  const body = `<style>${css}</style><header class="mv-head"><p class="mv-kicker"><span>Anatomies isométriques</span><span class="mv-theme"><a href="${light ? "compte.html" : "compte-dark.html"}">Mon compte</a> · ${themeLink}</span></p><h1>Mes véhicules <span lang="en">· My vehicles</span></h1><p class="mv-lede">Mes véhicules démontés en isométrique : pièces nommées en français et en anglais, fiches et prix en magasin.</p></header><ul class="mv-grid">${vehicles.map(card).join("")}${next}</ul>`;
   const html = k.pageHtml({ title: "Mes véhicules · My vehicles", theme, body, width: 1240 }).replace('<html lang="en">', '<html lang="fr-CA">');
   const name = `docs/${page}`;
   mkdirSync(join(root, "docs"), { recursive: true });
