@@ -50,3 +50,8 @@
 .sb-shop-link:hover,.sb-shop-link:focus-visible{background:var(--anatomy-face);box-shadow:0 0 0 1px var(--anatomy-hi)}
 .sb-shop-none{margin:0;color:var(--anatomy-muted)}
 @media (max-width:760px){.sb-sheet{position:static;width:auto;margin-top:16px;overflow:visible}}
+.sb-sys h3 .sb-cat{display:block;width:auto;margin:0 0 0 -6px;padding:3px 6px}
+.sb-sys h3 .sb-cat::after{content:" →"/"";color:var(--anatomy-muted)}
+.sb-sheet-parts{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.sb-sheet-part{all:unset;box-sizing:border-box;display:grid;width:100%;padding:4px 8px;margin-left:-8px;cursor:pointer;border-radius:3px}
+.sb-sheet-part:hover,.sb-sheet-part:focus-visible{background:var(--anatomy-face);box-shadow:0 0 0 1px var(--anatomy-lo)}

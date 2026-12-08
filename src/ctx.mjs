@@ -31,18 +31,9 @@ const CYL = [
 const PISTON_LEN = 5;
 
 // ---------- Pièces : nom français, nom anglais, système ----------
-const SYSTEMS = {
-  body: ["Caisse et structure", "Body structure"],
-  engine: ["Moteur boxer FB20", "FB20 boxer engine"],
-  air: ["Admission et échappement", "Intake and exhaust"],
-  cool: ["Refroidissement", "Cooling"],
-  drive: ["Transmission intégrale", "Symmetrical AWD drivetrain"],
-  susp: ["Suspension et direction", "Suspension and steering"],
-  brake: ["Freins", "Brakes"],
-  wheel: ["Roues et pneus", "Wheels and tires"],
-  elec: ["Carburant et électricité", "Fuel and electrical"],
-  cabin: ["Habitacle", "Interior"],
-};
+// Systèmes : src/parts/_systems.json ({ clé: { fr, en, role_fr, role_en } }), dans l'ordre de la légende.
+const SYSINFO = JSON.parse(readFileSync(new URL("./parts/_systems.json", import.meta.url), "utf8"));
+const SYSTEMS = Object.fromEntries(Object.entries(SYSINFO).map(([key, s]) => [key, [s.fr, s.en]]));
 // Fiches : src/parts/<système>.json ; _order.json garde l'ordre historique des pièces (les ids absents suivent).
 const PARTS = {};
 const SHEETS = {}; // fiche complète par id (rôle, caractéristiques, magasins), pour la page
@@ -217,7 +208,7 @@ export function makeCtx({ theme = "dark" } = {}) {
 
   return {
     theme, TAU, W, H, FA, RA, TF, TRR, WZ, HALF, CRANK_Z, BORE_R, CYL, PISTON_LEN,
-    P, V, at, S, Ln, Dots, TOWARD, SYSTEMS, PARTS, SHEETS, R, used, ROUTES,
+    P, V, at, S, Ln, Dots, TOWARD, SYSTEMS, SYSINFO, PARTS, SHEETS, R, used, ROUTES,
     rec, put, box, cylV, turned, discAt, ringAt, prism, slabRing, ball, rod, route, coilV, tireHalves,
     XF, YF, seam, outline, screws, FLOOR_TOP, fx, PISTONS, NEAR, SPIN,
   };

@@ -8,12 +8,24 @@ const HOSTS = { napa: "napacanada.com", pasuper: "pasuper.com", canadiantire: "c
 const bad = new Map(); // fichier -> [messages]
 const flag = (file, msg) => (bad.get(file) ?? bad.set(file, []).get(file)).push(msg);
 
+// Systèmes (_systems.json) : un fichier <clé>.json par système, rôle de 60 caractères ou plus, nom FR et EN.
+const SYSTEMS = JSON.parse(readFileSync(new URL("_systems.json", dir), "utf8"));
+const files = readdirSync(dir).filter((n) => n.endsWith(".json") && !n.startsWith("_")).sort();
+for (const [key, s] of Object.entries(SYSTEMS)) {
+  if (!files.includes(`${key}.json`)) flag("_systems.json", `${key}: fichier ${key}.json absent`);
+  if (!s.fr || !s.en) flag("_systems.json", `${key}: nom fr ou en vide`);
+  if (typeof s.role_fr !== "string" || s.role_fr.length < 60) flag("_systems.json", `${key}: role_fr trop court (${(s.role_fr ?? "").length}/60)`);
+  if (typeof s.role_en !== "string" || !s.role_en.trim()) flag("_systems.json", `${key}: role_en vide`);
+}
+
 const sheets = new Map(); // id -> fichier
-for (const f of readdirSync(dir).filter((n) => n.endsWith(".json") && !n.startsWith("_")).sort()) {
+for (const f of files) {
   const data = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
+  if (!SYSTEMS[f.slice(0, -5)]) flag(f, "système absent de _systems.json");
   for (const [id, p] of Object.entries(data)) {
     if (sheets.has(id)) flag(f, `${id}: id en double (aussi dans ${sheets.get(id)})`);
     sheets.set(id, f);
+    if (`${p.sys}.json` !== f) flag(f, `${id}: sys « ${p.sys} » ne correspond pas au fichier`);
     if (typeof p.role_fr !== "string" || p.role_fr.length < 60) flag(f, `${id}: role_fr trop court (${(p.role_fr ?? "").length}/60)`);
     if (typeof p.role_en !== "string" || !p.role_en.trim()) flag(f, `${id}: role_en vide`);
     if (!Array.isArray(p.specs) || !p.specs.length) flag(f, `${id}: specs vide`);
@@ -35,7 +47,7 @@ for (const f of readdirSync(dir).filter((n) => n.endsWith(".json") && !n.startsW
 
 // Capacités (model.mjs, Mitchell 1) : chaque valeur portée par une fiche y figure mot pour mot.
 const { CAPACITIES } = await import(new URL("model.mjs", root));
-const specText = readdirSync(dir).filter((n) => n.endsWith(".json") && !n.startsWith("_")).flatMap((f) => Object.values(JSON.parse(readFileSync(new URL(f, dir), "utf8"))).flatMap((p) => p.specs ?? [])).join("\n");
+const specText = files.flatMap((f) => Object.values(JSON.parse(readFileSync(new URL(f, dir), "utf8"))).flatMap((p) => p.specs ?? [])).join("\n");
 for (const [key, value] of Object.entries(CAPACITIES)) if (key !== "manualTransmission" && !specText.includes(value)) flag("(capacités)", `${key}: « ${value} » absent des fiches`);
 
 const html = readFileSync(new URL("docs/index.html", root), "utf8");

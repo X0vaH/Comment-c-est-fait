@@ -1,0 +1,68 @@
+{
+  "body": {
+    "fr": "Caisse et structure",
+    "en": "Body structure",
+    "role_fr": "La caisse monocoque en acier porte tous les organes de la voiture et protège les occupants avec ses longerons, ses traverses et ses zones de déformation.",
+    "role_en": "The steel unibody carries every component and protects the occupants with its rails, crossmembers and crumple zones."
+  },
+  "engine": {
+    "fr": "Moteur boxer FB20",
+    "en": "FB20 boxer engine",
+    "role_fr": "Le boxer FB20 de 2,0 L, monté bas et en long, brûle l'essence pour faire tourner le vilebrequin et envoie ses 148 ch à la transmission.",
+    "role_en": "The low, longitudinal 2.0 L FB20 boxer burns fuel to turn the crankshaft and sends its 148 hp to the transmission."
+  },
+  "air": {
+    "fr": "Admission",
+    "en": "Intake",
+    "role_fr": "L'admission aspire l'air frais par le conduit et le filtre, le dose avec le corps de papillon et le répartit entre les quatre cylindres du boxer.",
+    "role_en": "The intake draws fresh air through the duct and filter, meters it with the throttle body and shares it among the boxer's four cylinders."
+  },
+  "exh": {
+    "fr": "Échappement",
+    "en": "Exhaust",
+    "role_fr": "L'échappement recueille les gaz brûlés à la sortie des cylindres, les dépollue dans le convertisseur catalytique et les rejette à l'arrière en atténuant le bruit.",
+    "role_en": "The exhaust collects burnt gases from the cylinders, cleans them in the catalytic converter and releases them at the rear while muffling the noise."
+  },
+  "cool": {
+    "fr": "Refroidissement",
+    "en": "Cooling",
+    "role_fr": "Le refroidissement fait circuler le liquide entre le moteur et le radiateur pour garder le boxer à sa température de fonctionnement ; la climatisation y loge aussi son condenseur.",
+    "role_en": "Cooling circulates coolant between the engine and the radiator to keep the boxer at operating temperature; the A/C condenser sits up front with it."
+  },
+  "drive": {
+    "fr": "Transmission intégrale",
+    "en": "Symmetrical AWD drivetrain",
+    "role_fr": "La CVT Lineartronic et la transmission intégrale symétrique répartissent le couple du moteur entre les quatre roues, environ 60/40 à vitesse stabilisée.",
+    "role_en": "The Lineartronic CVT and symmetrical all-wheel drive share the engine's torque among the four wheels, about 60/40 at a steady speed."
+  },
+  "susp": {
+    "fr": "Suspension et direction",
+    "en": "Suspension and steering",
+    "role_fr": "Les jambes MacPherson à l'avant et la double triangulation à l'arrière gardent les pneus collés à la route, pendant que la crémaillère oriente les roues avant.",
+    "role_en": "MacPherson struts up front and double wishbones at the rear keep the tires on the road, while the rack steers the front wheels."
+  },
+  "brake": {
+    "fr": "Freins",
+    "en": "Brakes",
+    "role_fr": "Les freins à disque aux quatre roues, aidés du servofrein et de l'ABS, changent la pression sur la pédale en force de freinage à chaque roue.",
+    "role_en": "Disc brakes at all four wheels, helped by the booster and ABS, turn pedal pressure into braking force at each wheel."
+  },
+  "wheel": {
+    "fr": "Roues et pneus",
+    "en": "Wheels and tires",
+    "role_fr": "Les jantes de 16 po et les pneus 205/55 R16 portent la voiture, transmettent l'accélération et le freinage à la chaussée et amortissent les petites bosses.",
+    "role_en": "The 16-inch rims and 205/55 R16 tires carry the car, pass acceleration and braking to the road and soak up small bumps."
+  },
+  "elec": {
+    "fr": "Carburant et électricité",
+    "en": "Fuel and electrical",
+    "role_fr": "Le réservoir en selle alimente le moteur en essence par la pompe et la conduite, pendant que la batterie, les fusibles et le calculateur gèrent l'électricité.",
+    "role_en": "The saddle tank feeds fuel to the engine through the pump and line, while the battery, fuses and ECU manage the electrical system."
+  },
+  "cabin": {
+    "fr": "Habitacle",
+    "en": "Interior",
+    "role_fr": "L'habitacle accueille le conducteur et les passagers : sièges, banquette, pédalier, ceintures et traverse de la planche de bord, à l'abri de la caisse.",
+    "role_en": "The interior holds the driver and passengers: seats, rear bench, pedals, belts and the dashboard beam, inside the body shell."
+  }
+}

@@ -23,7 +23,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
 
 const ctx = makeCtx({ theme: THEME });
-const { W, H, P, R, Ln, used, SYSTEMS, PARTS, SHEETS, PISTONS, NEAR, SPIN } = ctx;
+const { W, H, P, R, Ln, used, SYSTEMS, SYSINFO, PARTS, SHEETS, PISTONS, NEAR, SPIN } = ctx;
 // L'ordre d'appel fixe les noms (R.nameFor) et l'ordre des éléments : ne pas le changer.
 for (const system of [caisse, moteur, admission, refroidissement, transmission, roues, suspension, freins, electricite, habitacle]) system.build(ctx);
 
@@ -87,13 +87,14 @@ const legend = Object.entries(SYSTEMS)
   .map(([sys, [fr, en]]) => {
     const list = Object.entries(PARTS).filter(([id, p]) => p[2] === sys && used.has(id));
     if (!list.length) return "";
-    return `<section class="sb-sys"><h3>${fr} <span>· ${en}</span></h3><ol>${list.map(([id, p]) => `<li><button type="button" data-part="${id}"><span class="sb-n">${String(++n).padStart(2, "0")}</span><span class="sb-fr">${p[0]}</span><span class="sb-en">${p[1]}</span></button></li>`).join("")}</ol></section>`;
+    return `<section class="sb-sys"><h3><button type="button" class="sb-cat" data-sys="${sys}" title="Isoler toute la catégorie">${fr} <span>· ${en}</span></button></h3><ol>${list.map(([id, p]) => `<li><button type="button" data-part="${id}"><span class="sb-n">${String(++n).padStart(2, "0")}</span><span class="sb-fr">${p[0]}</span><span class="sb-en">${p[1]}</span></button></li>`).join("")}</ol></section>`;
   })
   .join("");
 
 const DATA = {
   P,
   systems: SYSTEMS,
+  roles: Object.fromEntries(Object.entries(SYSINFO).map(([key, s]) => [key, { role_fr: s.role_fr, role_en: s.role_en }])),
   // Fiches des pièces dessinées, sans le nom de produit ; la devise n'est gardée que si elle n'est pas le dollar canadien.
   parts: Object.fromEntries(
     Object.keys(PARTS)

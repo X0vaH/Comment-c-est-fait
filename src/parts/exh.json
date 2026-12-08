@@ -1,0 +1,240 @@
+{
+  "header": {
+    "fr": "Collecteur d'échappement",
+    "en": "Exhaust manifold",
+    "sys": "exh",
+    "role_fr": "Il recueille les gaz brûlés des cylindres de chaque côté du moteur boxer et les dirige vers le convertisseur catalytique. Il doit résister à une chaleur très élevée.",
+    "role_en": "It collects burned gases from the cylinders on each side of the boxer engine and sends them to the catalytic converter. It must withstand very high heat.",
+    "specs": [
+      "Collecteurs de chaque côté du moteur boxer",
+      "Fonte ou acier résistant à la chaleur"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=collecteur%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "collecteur d'échappement"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=collecteur%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "collecteur d'échappement"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=collecteur%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "collecteur d'échappement"
+      }
+    }
+  },
+  "cat": {
+    "fr": "Convertisseur catalytique",
+    "en": "Catalytic converter",
+    "sys": "exh",
+    "role_fr": "Il transforme les gaz les plus nocifs (monoxyde de carbone, hydrocarbures, oxydes d'azote) en gaz moins polluants. Un convertisseur défectueux fait allumer le témoin moteur.",
+    "role_en": "It turns the most harmful gases (carbon monoxide, hydrocarbons, nitrogen oxides) into less polluting ones. A failing converter turns on the check engine light.",
+    "specs": [
+      "Catalyseur trois voies",
+      "Contient des métaux précieux (platine, palladium, rhodium)"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=convertisseur%20catalytique%20Subaru%20Impreza%202013",
+        "product": "convertisseur catalytique"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=convertisseur%20catalytique%20Subaru%20Impreza%202013",
+        "product": "convertisseur catalytique"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=convertisseur%20catalytique%20Subaru%20Impreza%202013",
+        "product": "convertisseur catalytique"
+      }
+    }
+  },
+  "pipe": {
+    "fr": "Tuyau d'échappement",
+    "en": "Exhaust pipe",
+    "sys": "exh",
+    "role_fr": "Ce tuyau conduit les gaz d'échappement du catalyseur jusqu'aux silencieux, sous le plancher de la voiture, puis vers l'arrière.",
+    "role_en": "This pipe carries exhaust gases from the catalytic converter to the mufflers, under the floor and toward the rear.",
+    "specs": [
+      "Tuyau en acier",
+      "Passe sous le plancher, entre les deux essieux"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=tuyau%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "tuyau d'échappement"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=tuyau%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "tuyau d'échappement"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=tuyau%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "tuyau d'échappement"
+      }
+    }
+  },
+  "reso": {
+    "fr": "Silencieux intermédiaire",
+    "en": "Resonator",
+    "sys": "exh",
+    "role_fr": "Il atténue certains sons graves et bourdonnements de l'échappement avant qu'ils n'atteignent le silencieux arrière, pour une conduite plus silencieuse.",
+    "role_en": "It reduces some low drones in the exhaust before they reach the rear muffler, for quieter driving.",
+    "specs": [
+      "Placé entre le catalyseur et le silencieux arrière",
+      "Chambre de résonance en acier"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=silencieux%20interm%C3%A9diaire%20Subaru%20Impreza%202013",
+        "product": "silencieux intermédiaire"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=silencieux%20interm%C3%A9diaire%20Subaru%20Impreza%202013",
+        "product": "silencieux intermédiaire"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=silencieux%20interm%C3%A9diaire%20Subaru%20Impreza%202013",
+        "product": "silencieux intermédiaire"
+      }
+    }
+  },
+  "muffler": {
+    "fr": "Silencieux arrière",
+    "en": "Rear muffler",
+    "sys": "exh",
+    "role_fr": "Le silencieux arrière réduit fortement le bruit des gaz d'échappement par des chicanes internes. Rouillé ou percé, il rend la voiture bruyante.",
+    "role_en": "The rear muffler greatly reduces exhaust noise using internal baffles. When rusted or holed, the car becomes loud.",
+    "specs": [
+      "Acier, chicanes internes",
+      "Remplacement courant après des hivers au sel"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=silencieux%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "silencieux arrière"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=silencieux%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "silencieux arrière"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=silencieux%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "silencieux arrière"
+      }
+    }
+  },
+  "tip": {
+    "fr": "Embout d'échappement",
+    "en": "Exhaust tip",
+    "sys": "exh",
+    "role_fr": "L'embout est la sortie visible de l'échappement, à l'arrière. Il donne aussi une touche de finition à la voiture.",
+    "role_en": "The tip is the visible exit of the exhaust at the rear. It also gives the car a finishing touch.",
+    "specs": [
+      "Fixé à la sortie du silencieux arrière",
+      "Acier chromé ou inoxydable"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=embout%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "embout d'échappement"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=embout%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "embout d'échappement"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=embout%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "embout d'échappement"
+      }
+    }
+  },
+  "o2": {
+    "fr": "Capteur d'oxygène",
+    "en": "Oxygen sensor",
+    "sys": "exh",
+    "role_fr": "Cette sonde mesure l'oxygène restant dans les gaz brûlés. L'ordinateur s'en sert pour ajuster le mélange air-essence et garder le moteur propre et économe.",
+    "role_en": "This sensor measures the oxygen left in the burned gases. The computer uses it to adjust the air-fuel mix and keep the engine clean and efficient.",
+    "specs": [
+      "Sonde en amont et en aval du catalyseur",
+      "Défaillance : témoin moteur et consommation accrue"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=capteur%20d'oxyg%C3%A8ne%20Subaru%20Impreza%202013",
+        "product": "capteur d'oxygène"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=capteur%20d'oxyg%C3%A8ne%20Subaru%20Impreza%202013",
+        "product": "capteur d'oxygène"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=capteur%20d'oxyg%C3%A8ne%20Subaru%20Impreza%202013",
+        "product": "capteur d'oxygène"
+      }
+    }
+  }
+}

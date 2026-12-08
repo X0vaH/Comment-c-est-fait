@@ -1,6 +1,8 @@
 # Fiches de pièces
 
-Un fichier par système (`body`, `engine`, `air`, `cool`, `drive`, `susp`, `brake`, `wheel`, `elec`, `cabin`).
+Un fichier par système (`body`, `engine`, `air`, `exh`, `cool`, `drive`, `susp`, `brake`, `wheel`, `elec`, `cabin`).
+Les systèmes eux-mêmes (ordre de la légende, noms, rôle affiché en mode catégorie) sont dans `_systems.json` :
+`{ "<clé>": { fr, en, role_fr, role_en } }`, `role_fr` d'au moins 60 caractères. `sys` de chaque fiche = nom de son fichier.
 Chaque entrée : `"<id>": { fr, en, sys, role_fr, role_en, specs: [..], shops }`.
 Ne touchez pas à `fr`, `en`, `sys`, ni aux ids. `_order.json` fixe l'ordre historique : ne pas y toucher.
 

@@ -1,4 +1,4 @@
-// ---------- Fiche pièce isolée ----------
+// ---------- Fiche pièce isolée, ou catégorie entière ----------
 // Ajouté après live.js dans le même module : svg, car, stage, still et D viennent de là.
 const view = document.querySelector(".sb-view");
 const panel = document.querySelector(".sb-sheet");
@@ -14,8 +14,11 @@ const safeUrl = (url, host) => {
   }
 };
 const money = (v, currency = "CAD") => new Intl.NumberFormat("fr-CA", { style: "currency", currency }).format(v);
-let current = null;
+let current = null; // pièce affichée
+let category = null; // système isolé en entier (mode « catégorie ») ; reste posé pendant la fiche d'une de ses pièces
 let opener = null;
+const PAD_PART = 1.15;
+const PAD_CAT = 1.08;
 let shown = HOME.slice();
 let glide = 0;
 
@@ -29,10 +32,8 @@ function make(tag, cls, text) {
 function fill(id) {
   const p = D.parts[id];
   const [sysFr, sysEn] = D.systems[p.sys];
-  const back = make("button", "sb-sheet-back", "← Retour");
-  back.type = "button";
-  back.setAttribute("aria-label", "Retour à la voiture entière");
-  back.addEventListener("click", closeSheet);
+  const from = category;
+  const back = backButton(from ? `Retour à la catégorie ${D.systems[from][0]}` : "Retour à la voiture entière", from ? () => openCategory(from, null, id) : closeSheet);
   const head = make("header", "sb-sheet-head");
   head.append(make("p", "sb-sheet-sys", `${sysFr} · ${sysEn}`), Object.assign(make("h2", "sb-sheet-fr", p.fr), { id: "sb-sheet-title" }), make("p", "sb-sheet-en", p.en));
   const nodes = [back, head, make("p", "sb-sheet-role", p.role_fr), make("p", "sb-sheet-role-en", p.role_en)];
@@ -70,6 +71,40 @@ function fill(id) {
   return back;
 }
 
+function backButton(label, action) {
+  const back = make("button", "sb-sheet-back", "← Retour");
+  back.type = "button";
+  back.setAttribute("aria-label", label);
+  back.addEventListener("click", action);
+  return back;
+}
+
+// Panneau « catégorie » : nom du système, son rôle dans cette voiture, ses pièces (chaque bouton ouvre la fiche).
+function fillCategory(sys, ids) {
+  const [fr, en] = D.systems[sys];
+  const role = D.roles[sys] ?? {};
+  const back = backButton("Retour à la voiture entière", closeSheet);
+  const head = make("header", "sb-sheet-head");
+  head.append(make("p", "sb-sheet-sys", "Catégorie · Category"), Object.assign(make("h2", "sb-sheet-fr", fr), { id: "sb-sheet-title" }), make("p", "sb-sheet-en", en));
+  const nodes = [back, head];
+  if (role.role_fr) nodes.push(make("p", "sb-sheet-role", role.role_fr));
+  if (role.role_en) nodes.push(make("p", "sb-sheet-role-en", role.role_en));
+  const list = make("ul", "sb-sheet-parts");
+  for (const id of ids) {
+    const b = make("button", "sb-sheet-part");
+    b.type = "button";
+    b.dataset.sheetPart = id;
+    b.append(make("span", "sb-fr", D.parts[id].fr), make("span", "sb-en", D.parts[id].en));
+    b.addEventListener("click", () => openSheet(id));
+    const li = make("li");
+    li.append(b);
+    list.append(li);
+  }
+  nodes.push(make("h3", null, `Pièces (${ids.length})`), list);
+  panel.replaceChildren(...nodes);
+  return back;
+}
+
 // Éléments isolés : pour une pièce en plusieurs exemplaires, seulement l'instance la plus proche (data-one, posé au build).
 function partsOf(id) {
   const all = [...car.querySelectorAll(`.it[data-p="${id}"]`)];
@@ -77,24 +112,28 @@ function partsOf(id) {
   return one.length ? one : all;
 }
 
+// Tous les éléments, toutes instances, des pièces d'un système
+const idsOf = (sys) => Object.keys(D.parts).filter((id) => D.parts[id].sys === sys);
+const catItems = (sys) => [...car.querySelectorAll(".it")].filter((el) => D.parts[el.dataset.p]?.sys === sys);
+
 // Boîte des éléments isolés (unités du viewBox), mesurée pendant qu'ils sont affichés
-function boxOf(id) {
+function boxOf(els) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const el of partsOf(id)) {
+  for (const el of els) {
     const b = el.getBBox();
     x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
   }
   return x0 < x1 ? [x0, y0, x1 - x0, y1 - y0] : HOME;
 }
 
-// viewBox de même proportion que l'original (la hauteur du SVG ne bouge pas), pièce + 15 % centrée dans la partie libre
-// à gauche du panneau quand il recouvre la figure.
-function fit([x, y, w, h]) {
+// viewBox de même proportion que l'original (la hauteur du SVG ne bouge pas), pièce + 15 % (catégorie + 8 %) centrée
+// dans la partie libre à gauche du panneau quand il recouvre la figure.
+function fit([x, y, w, h], pad = PAD_PART) {
   const s = svg.getBoundingClientRect();
   const over = getComputedStyle(panel).position === "absolute";
   const free = over ? Math.max(120, panel.getBoundingClientRect().left - s.left - 12) : s.width;
   const k = s.width / free;
-  const bw = w * 1.15, bh = h * 1.15;
+  const bw = w * pad, bh = h * pad;
   const vw = Math.max(bw * k, (bh * HOME[2]) / HOME[3]);
   const vh = (vw * HOME[3]) / HOME[2];
   return [x + w / 2 - vw / (2 * k), y + h / 2 - vh / 2, vw, vh];
@@ -120,30 +159,59 @@ function animate(to) {
   glide = requestAnimationFrame(step);
 }
 
-function openSheet(id, from) {
-  if (!D.parts[id]) return;
-  if (from || !current) opener = from ?? null;
-  current = id;
+// Isole les éléments donnés (les autres en display:none) et ouvre le panneau ; rend la boîte mesurée avant l'isolation.
+function isolate(els, tag) {
   car.removeAttribute("data-iso");
-  const box = boxOf(id);
-  const keep = new Set(partsOf(id));
+  const box = boxOf(els);
+  const keep = new Set(els);
   for (const el of car.querySelectorAll(".it")) el.toggleAttribute("data-keep", keep.has(el));
   stage.tabIndex = -1; // la scène isolée sort de l'ordre de tabulation (les pièces cachées sont en display:none)
-  car.setAttribute("data-iso", id);
+  car.setAttribute("data-iso", tag);
   hover = null;
   select(null); // un survol resté sur une pièce maintenant cachée
-  const back = fill(id);
   panel.hidden = false;
   view.setAttribute("data-open", "");
+  return box;
+}
+
+function reveal() {
+  const r = view.getBoundingClientRect();
+  if (r.top < 0 || r.top > innerHeight * 0.5) view.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" });
+}
+
+// from : bouton de légende d'origine (le focus y revient à la fermeture). Sans from, depuis la voiture ou la liste d'une catégorie.
+function openSheet(id, from) {
+  if (!D.parts[id]) return;
+  if (from) { opener = from; category = null; }
+  else if (!current && !category) opener = null;
+  if (category && D.parts[id].sys !== category) category = null;
+  current = id;
+  const box = isolate(partsOf(id), id);
+  const back = fill(id);
   animate(fit(box));
   back.focus({ preventScroll: true });
-  const r = view.getBoundingClientRect();
-  if (from && (r.top < 0 || r.top > innerHeight * 0.5)) view.scrollIntoView({ block: "start", behavior: still.matches ? "auto" : "smooth" });
+  if (from) reveal();
+}
+
+// Catégorie : toutes les pièces du système, toutes instances. focusPart : bouton de la liste à focaliser (retour d'une fiche).
+function openCategory(sys, from, focusPart) {
+  const ids = idsOf(sys);
+  if (!ids.length) return;
+  if (from) opener = from;
+  else if (!current && !category) opener = null;
+  category = sys;
+  current = null;
+  const box = isolate(catItems(sys), `cat:${sys}`);
+  const back = fillCategory(sys, ids);
+  animate(fit(box, PAD_CAT));
+  (panel.querySelector(`[data-sheet-part="${focusPart}"]`) ?? back).focus({ preventScroll: true });
+  if (from) reveal();
 }
 
 function closeSheet() {
-  if (!current) return;
+  if (!current && !category) return;
   current = null;
+  category = null;
   car.removeAttribute("data-iso");
   for (const el of car.querySelectorAll(".it[data-keep]")) el.removeAttribute("data-keep");
   panel.hidden = true;
@@ -158,13 +226,14 @@ function closeSheet() {
 }
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && current) {
+  if (e.key === "Escape" && (current || category)) {
     e.preventDefault();
     closeSheet();
   }
 });
 addEventListener("resize", () => {
-  if (!current) return;
+  if (!current && !category) return;
   cancelAnimationFrame(glide);
-  setBox(fit(boxOf(current)));
+  setBox(current ? fit(boxOf(partsOf(current))) : fit(boxOf(catItems(category)), PAD_CAT));
 });
+for (const b of document.querySelectorAll(".sb-legend button[data-sys]")) b.addEventListener("click", () => openCategory(b.dataset.sys, b));

@@ -112,10 +112,78 @@ for (const [name, price, url] of [
 const ct = row(hub, "Canadian Tire");
 check(ct.price === "Prix non relevé" && !ct.date && ct.link && ct.link[0] === "Chercher chez Canadian Tire", "moyeu, Canadian Tire (prix null) : « Prix non relevé », « Chercher chez Canadian Tire »", JSON.stringify(ct));
 
+// ---------- Catégorie entière : bouton de titre de système dans la légende ----------
+// Ids attendus : boutons de pièce de la section de légende du système ; toutes les instances de ces pièces doivent rester affichées.
+const CAT = (sys) => `(()=>{const svg=document.querySelector('.sb-stage svg');const head=document.querySelector('.sb-cat[data-sys="${sys}"]');const ids=[...head.closest('.sb-sys').querySelectorAll('button[data-part]')].map(b=>b.dataset.part);const its=[...svg.querySelectorAll('.car .it')];const vis=e=>getComputedStyle(e).display!=='none';const shown=its.filter(vis);const mine=its.filter(e=>ids.includes(e.dataset.p));const sheet=document.querySelector('.sb-sheet');const a=document.activeElement;return {ids,vb:svg.getAttribute('viewBox'),iso:svg.querySelector('.car').getAttribute('data-iso'),shownIds:[...new Set(shown.map(e=>e.dataset.p))],mine:mine.length,mineShown:mine.filter(vis).length,shown:shown.length,total:its.length,open:!sheet.hidden&&getComputedStyle(sheet).display!=='none',title:(document.getElementById('sb-sheet-title')||{}).textContent||null,listed:[...sheet.querySelectorAll('[data-sheet-part]')].map(b=>b.dataset.sheetPart),text:sheet.textContent,focus:a?(a.dataset.sys?'sys:'+a.dataset.sys:a.dataset.sheetPart?'part:'+a.dataset.sheetPart:a.className):null}})()`;
+const cat = drive([
+  ["scroll", ".sb-stage"],
+  ["eval", CAT("brake")],
+  ["scroll", '.sb-cat[data-sys="brake"]'],
+  ["click", '.sb-cat[data-sys="brake"]'],
+  ["wait", 600],
+  ["eval", CAT("brake")],
+  ["key", "Escape", ".sb-sheet-back"],
+  ["wait", 600],
+  ["eval", CAT("brake")],
+  ["scroll", '.sb-cat[data-sys="exh"]'],
+  ["click", '.sb-cat[data-sys="exh"]'],
+  ["wait", 600],
+  ["eval", CAT("exh")],
+  ["click", '.sb-sheet-part[data-sheet-part="muffler"]'],
+  ["wait", 600],
+  ["eval", CAT("exh")],
+  ["click", ".sb-sheet-back"],
+  ["wait", 600],
+  ["eval", CAT("exh")],
+  ["click", ".sb-sheet-back"],
+  ["wait", 600],
+  ["eval", CAT("exh")],
+  ["key", "Enter", '.sb-cat[data-sys="susp"]', "Enter"],
+  ["wait", 600],
+  ["eval", CAT("susp")],
+  ["key", "Escape", ".sb-sheet-back"],
+  ["wait", 600],
+  ["eval", CAT("susp")],
+]);
+if (cat.evals.length < 9) {
+  console.log(cat.out);
+  process.exit(1);
+}
+const [c0, cBrake, cEsc, cExh, cMuffler, cBack, cClose, cSusp, cSuspEsc] = cat.evals;
+const same = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
+check(cBrake.iso === "cat:brake", "clic sur « Freins » : car[data-iso=cat:brake]", cBrake.iso);
+check(cBrake.ids.length >= 5 && same(cBrake.shownIds, cBrake.ids), "Freins : seules les pièces de freins visibles, toutes présentes", `${cBrake.shownIds.join(",")} / ${cBrake.ids.join(",")}`);
+check(cBrake.mineShown === cBrake.mine && cBrake.shown === cBrake.mine, "Freins : toutes les instances affichées", `${cBrake.mineShown}/${cBrake.mine} · ${cBrake.shown} visibles`);
+check(cBrake.vb !== c0.vb, "Freins : viewBox changé", `${c0.vb} → ${cBrake.vb}`);
+check(cBrake.open && cBrake.title === "Freins" && /Brakes/.test(cBrake.text) && same(cBrake.listed, cBrake.ids), "Freins : panneau catégorie (FR, EN, liste des pièces)", `${cBrake.title} · ${cBrake.listed.length} pièces`);
+check(!cEsc.iso && cEsc.shown === cEsc.total && !cEsc.open && cEsc.vb === c0.vb, "Échap : tout visible, viewBox initial, panneau fermé", `${cEsc.shown}/${cEsc.total} · ${cEsc.vb}`);
+check(cEsc.focus === "sys:brake", "Échap : focus rendu au titre « Freins »", cEsc.focus);
+check(cExh.iso === "cat:exh" && same(cExh.shownIds, cExh.ids) && cExh.mineShown === cExh.mine, "Échappement : seules les pièces d'échappement visibles, toutes instances", cExh.shownIds.join(","));
+check(same(cExh.ids, ["header", "cat", "pipe", "reso", "muffler", "tip", "o2"]), "Échappement : header, cat, pipe, reso, muffler, tip, o2", cExh.ids.join(","));
+check(same(cExh.listed, cExh.ids) && cExh.title === "Échappement" && /Exhaust/.test(cExh.text), "Échappement : le panneau liste ses pièces", cExh.listed.join(","));
+check(cMuffler.iso === "muffler" && cMuffler.open && cMuffler.title === "Silencieux arrière", "clic sur une pièce de la liste : sa fiche", `${cMuffler.iso} · ${cMuffler.title}`);
+check(cBack.iso === "cat:exh" && same(cBack.listed, cExh.ids) && cBack.focus === "part:muffler", "« Retour » de la fiche : retour à la catégorie, focus sur la pièce", `${cBack.iso} · ${cBack.focus}`);
+check(!cClose.iso && !cClose.open && cClose.shown === cClose.total && cClose.vb === c0.vb && cClose.focus === "sys:exh", "« Retour » de la catégorie : tout fermé, focus au titre", `${cClose.shown}/${cClose.total} · ${cClose.focus}`);
+check(cSusp.iso === "cat:susp" && same(cSusp.shownIds, cSusp.ids) && cSusp.title === "Suspension et direction", "Entrée sur « Suspension et direction » : catégorie isolée", cSusp.iso);
+check(!cSuspEsc.iso && cSuspEsc.focus === "sys:susp", "Échap : focus rendu au titre « Suspension et direction »", cSuspEsc.focus);
+check(/console: clean/.test(cat.out), "catégories : console propre", cat.out.split(/\r?\n/).filter((l) => /console|exception/.test(l)).join(" "));
+
 const phone = drive(
   [
     ["scroll", '.sb-legend button[data-part="caliper"]'],
     ["click", '.sb-legend button[data-part="caliper"]'],
+    ["wait", 600],
+    ["eval", `({sw:document.documentElement.scrollWidth,w:390,iso:document.querySelector('.car').getAttribute('data-iso')})`],
+    ["key", "Escape", ".sb-sheet-back"],
+    ["wait", 400],
+    ["scroll", '.sb-cat[data-sys="brake"]'],
+    ["click", '.sb-cat[data-sys="brake"]'],
+    ["wait", 600],
+    ["eval", `({sw:document.documentElement.scrollWidth,w:390,iso:document.querySelector('.car').getAttribute('data-iso')})`],
+    ["key", "Escape", ".sb-sheet-back"],
+    ["wait", 400],
+    ["scroll", '.sb-cat[data-sys="exh"]'],
+    ["click", '.sb-cat[data-sys="exh"]'],
     ["wait", 600],
     ["eval", `({sw:document.documentElement.scrollWidth,w:390,iso:document.querySelector('.car').getAttribute('data-iso')})`],
   ],
@@ -124,6 +192,9 @@ const phone = drive(
 const p = phone.evals[0] ?? {};
 check(p.iso === "caliper", "390 px : fiche ouverte", p.iso);
 check(p.sw <= p.w, "390 px : pas de défilement horizontal", `${p.sw} ≤ ${p.w}`);
+for (const [q = {}, sys] of [[phone.evals[1], "brake"], [phone.evals[2], "exh"]]) {
+  check(q.iso === `cat:${sys}` && q.sw <= q.w, `390 px, catégorie ${sys} : ouverte, pas de défilement horizontal`, `${q.iso} · ${q.sw} ≤ ${q.w}`);
+}
 
 rmSync(dir, { recursive: true, force: true });
 console.log(failures ? `\n${failures} échec(s)` : "\nPASS");
