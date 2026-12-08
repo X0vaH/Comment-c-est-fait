@@ -95,6 +95,23 @@ check(zoom.ratio >= 0.25, "piston isolé : ≥ 25 % de la largeur", `${(zoom.rat
 check(zoom.a !== zoom.b, "piston isolé : le transform change en 300 ms");
 check(/console: clean/.test(main.out), "console propre", main.out.split(/\r?\n/).filter((l) => /console|exception/.test(l)).join(" "));
 
+// Lignes de magasin rendues : nom, prix, date, lien (texte normalisé : espaces insécables → espace)
+const ROWS = `[...document.querySelectorAll('.sb-sheet .sb-shop')].map(r=>({name:r.querySelector('.sb-shop-name').textContent,price:r.querySelector('.sb-shop-price').textContent.replace(/\\s/g,' '),date:(r.querySelector('.sb-shop-date')||{}).textContent||null,link:r.querySelector('a')?[r.querySelector('a').textContent,r.querySelector('a').href]:null}))`;
+const open = (id) => [["scroll", `.sb-legend button[data-part="${id}"]`], ["click", `.sb-legend button[data-part="${id}"]`], ["wait", 500], ["eval", ROWS], ["key", "Escape", ".sb-sheet-back"], ["wait", 400]];
+const prices = drive([...open("oilf"), ...open("hub")]);
+const [oilf = [], hub = []] = prices.evals;
+const row = (rows, name) => rows.find((r) => r.name === name) ?? {};
+for (const [name, price, url] of [
+  ["PA Super", "10,81 $", "https://pasuper.com/fr/catalogue/product/30bbf52d-8c7f-4461-82b5-106bace08aa9"],
+  ["Canadian Tire", "9,99 $", "https://www.canadiantire.ca/fr/pdp/filtre-a-huile-fram-extra-guard-ph7317-0175533p.0175533.html"],
+]) {
+  const r = row(oilf, name);
+  check(r.price === price && r.date === "relevé le 2026-12-07", `filtre à huile, ${name} : « ${price} », « relevé le 2026-12-07 »`, `${r.price} · ${r.date}`);
+  check(r.link && r.link[0] === `Voir chez ${name}` && r.link[1] === url, `filtre à huile, ${name} : « Voir chez ${name} » vers la fiche produit`, JSON.stringify(r.link));
+}
+const ct = row(hub, "Canadian Tire");
+check(ct.price === "Prix non relevé" && !ct.date && ct.link && ct.link[0] === "Chercher chez Canadian Tire", "moyeu, Canadian Tire (prix null) : « Prix non relevé », « Chercher chez Canadian Tire »", JSON.stringify(ct));
+
 const phone = drive(
   [
     ["scroll", '.sb-legend button[data-part="caliper"]'],
