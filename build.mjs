@@ -40,8 +40,41 @@ async function buildVehicle(vehicle) {
   A.settle(R, P);
   console.timeEnd("settle");
   R.items.sort((a, b) => a.key - b.key);
+  // ---------- Centre d'un élément (vue éclatée, instances) ----------
+  const mean = (pts) => pts.reduce((a, p) => a.map((v, i) => v + p[i] / pts.length), [0, 0, 0]);
+  const at3 = (s) => {
+    if (s.o) return s.o;
+    if (s.points) return mean(s.points);
+    const flat = s.poly[0].length === 3;
+    const c = mean(s.poly.map((p) => (flat ? p : [p[0], p[1], 0])));
+    if (flat) return c;
+    const h = ((s.s0 ?? 0) + (s.s1 ?? 0)) / 2;
+    return [0, 1, 2].map((i) => s.F.o[i] + s.F.u[i] * c[0] + s.F.v[i] * c[1] + s.F.a[i] * h);
+  };
+
   const one = nearestInstance(R.items);
-  const groups = R.items.map((item) => `<g class="it" data-p="${item.piece}" data-n="${item.name}"${one.has(item) ? " data-one" : ""}${item.tag ? " " + item.tag : ""}>${item.svg}</g>`);
+  const apart = explode(R.items);
+  const groups = R.items.map((item, i) => `<g class="it" data-p="${item.piece}" data-n="${item.name}" data-x="${apart[i].x}" data-z="${apart[i].z}"${one.has(item) ? " data-one" : ""}${item.tag ? " " + item.tag : ""}>${item.svg}</g>`);
+
+  // ---------- Vue éclatée : décalage écran de chaque élément et son ordre de peinture une fois écarté ----------
+  // Présentation pédagogique, pas un ordre de démontage.
+  function explode(items) {
+    // Déplacement [avant, écart de l'axe, haut] par système, en unités du dessin (surcharge : FIGURE.explode).
+    const by = { body: [0, 0, 0], cabin: [-70, 0, 140], engine: [100, 0, 140], air: [100, 0, 235], cool: [200, 0, 70], elec: [-20, 0, 265], drive: [20, 0, -130], exh: [0, 0, -265], susp: [0, 45, 0], brake: [0, 85, 0], wheel: [0, 140, 0], ...FIGURE.explode };
+    // La composante y écarte de l'axe : chaque côté part du sien ; les tuyaux et ce qui est près de l'axe ne s'écartent pas.
+    const moved = items.map((item) => {
+      const [dx, dy, dz] = by[PARTS[item.piece][2]] ?? [0, 0, 0];
+      const y = mean(item.shapes.map(at3))[1];
+      const side = item.route || Math.abs(y) < 30 ? 0 : Math.sign(y);
+      return { ...item, move: [dx, dy * side, dz] };
+    });
+    const overlaps = A.overlapsOf(moved, P, { states: [1], skip: A.sameRun });
+    const { keys } = A.orderKeys(moved, overlaps);
+    const depth = moved.map((item, i) => A.keyAt({ ...item, key: keys[i] }, 1, overlaps.V));
+    const rank = [];
+    depth.map((_, i) => i).sort((a, b) => depth[a] - depth[b] || a - b).forEach((i, z) => (rank[i] = z));
+    return moved.map((item, i) => ({ x: k.axisVector(P, item.move).map((v) => Math.round(v * 10) / 10).join(" "), z: rank[i] }));
+  }
 
   // ---------- Fiche : une seule instance des pièces en plusieurs exemplaires ----------
   // Une pièce a plusieurs instances quand ses éléments sont tous hors de l'axe et que chaque élément du côté le moins
@@ -49,16 +82,6 @@ async function buildVehicle(vehicle) {
   // l'observateur (plus grande clé de peinture : avant gauche). Plancher, banquette, durites, tablier et traverse de planche de bord restent entiers.
   function nearestInstance(items) {
     const WHOLE = new Set(["floor", "bench", "hose", "firewall", "beam"]);
-    const mean = (pts) => pts.reduce((a, p) => a.map((v, i) => v + p[i] / pts.length), [0, 0, 0]);
-    const at3 = (s) => {
-      if (s.o) return s.o;
-      if (s.points) return mean(s.points);
-      const flat = s.poly[0].length === 3;
-      const c = mean(s.poly.map((p) => (flat ? p : [p[0], p[1], 0])));
-      if (flat) return c;
-      const h = ((s.s0 ?? 0) + (s.s1 ?? 0)) / 2;
-      return [0, 1, 2].map((i) => s.F.o[i] + s.F.u[i] * c[0] + s.F.v[i] * c[1] + s.F.a[i] * h);
-    };
     const { FA, RA } = ctx;
     const byPart = new Map();
     for (const item of items) {
@@ -88,13 +111,16 @@ async function buildVehicle(vehicle) {
   const LABEL = FIGURE.label;
   const svg = k.figureSvg({ width: W, height: H, label: LABEL, body: [halo, ground, `<g class="car">${groups.join("")}</g>`] });
 
+  // Bouton œil : masque une pièce ou un système (aria-pressed = masqué).
+  const eye = (attr, name) => `<button type="button" class="sb-eye" ${attr} aria-pressed="false" aria-label="Masquer ${name.replace(/"/g, "&quot;")}" title="Masquer ou afficher"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8z"/><circle cx="8" cy="8" r="2"/><path class="sb-slash" d="M3 14 13 2"/></svg></button>`;
+
   // Légende : toutes les pièces dessinées, groupées par système, en français et en anglais
   let n = 0;
   const legend = Object.entries(SYSTEMS)
     .map(([sys, [fr, en]]) => {
       const list = Object.entries(PARTS).filter(([id, p]) => p[2] === sys && used.has(id));
       if (!list.length) return "";
-      return `<section class="sb-sys"><h3><button type="button" class="sb-cat" data-sys="${sys}" title="Isoler toute la catégorie">${fr} <span>· ${en}</span></button></h3><ol>${list.map(([id, p]) => `<li><button type="button" data-part="${id}"><span class="sb-n">${String(++n).padStart(2, "0")}</span><span class="sb-fr">${p[0]}</span><span class="sb-en">${p[1]}</span></button></li>`).join("")}</ol></section>`;
+      return `<section class="sb-sys"><div class="sb-row sb-head"><h3><button type="button" class="sb-cat" data-sys="${sys}" title="Isoler toute la catégorie">${fr} <span>· ${en}</span></button></h3>${eye(`data-hide-sys="${sys}"`, `le système ${fr}`)}</div><ol>${list.map(([id, p]) => `<li class="sb-row"><button type="button" data-part="${id}"><span class="sb-n">${String(++n).padStart(2, "0")}</span><span class="sb-fr">${p[0]}</span><span class="sb-en">${p[1]}</span></button>${eye(`data-hide="${id}"`, p[0])}</li>`).join("")}</ol></section>`;
     })
     .join("");
 
@@ -121,15 +147,16 @@ async function buildVehicle(vehicle) {
   };
 
   const CSS = readFileSync(join(HERE, "src/page/page.css"), "utf8");
-  const LIVE = (readFileSync(join(HERE, "src/page/live.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/sheet.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/zoom.js"), "utf8")).replace("__DATA__", JSON.stringify(DATA)).replace("__PIN__", pinOf.toString()).replace("__DRIVE__", drive.toString());
+  const LIVE = (readFileSync(join(HERE, "src/page/live.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/sheet.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/zoom.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/visibility.js"), "utf8")).replace("__DATA__", JSON.stringify(DATA)).replace("__PIN__", pinOf.toString()).replace("__DRIVE__", drive.toString());
   const corners = `<div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 1</span><span class="iso-plate-corner" data-corner="title">${FIGURE.corner}</span><span class="iso-plate-corner" data-corner="hint">Cliquez une pièce · ←/→ accélérateur</span><span class="iso-plate-corner" data-corner="readout" data-readout>750 tr/min · 0 km/h</span></div>`;
   const controls = `<div class="sb-controls"><label class="sb-throttle"><span>Accélérateur · Throttle</span><input type="range" min="0" max="100" value="0" data-throttle aria-label="Accélérateur"></label><div class="sb-part" data-name aria-live="polite"><span class="sb-part-fr">Survolez une pièce</span><span class="sb-part-en">Hover a part</span></div></div>`;
+  const tools = `<div class="sb-tools"><button type="button" data-explode aria-pressed="false">Vue éclatée</button><button type="button" data-show-all disabled>Tout afficher</button><span class="sb-note" data-note hidden>Présentation pédagogique, pas un ordre de démontage.</span></div>`;
   const zoom = `<div class="sb-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="in" aria-label="Zoom avant">+</button><button type="button" data-zoom="out" aria-label="Zoom arrière">−</button><button type="button" data-zoom="reset" aria-label="Réinitialiser le zoom">⟲</button></div>`;
   const stage = `<div class="sb-view"><div class="sb-stage" tabindex="0" aria-label="${LABEL}">${svg}</div>${zoom}<aside class="sb-sheet" role="dialog" aria-labelledby="sb-sheet-title" hidden></aside></div>`;
   const caption = FIGURE.caption;
   // Liens relatifs : retour à la galerie du même thème, puis l'autre thème de cette page.
   const themeLink = THEME === "light" ? `<a href="../index.html">← Mes véhicules</a> · <a href="dark.html">Thème sombre</a>` : `<a href="../dark.html">← Mes véhicules</a> · <a href="index.html">Thème clair</a>`;
-  const body = `<figure class="iso-figure sb"><div class="iso-plate">${corners}${stage}${controls}</div><p class="sb-theme">${themeLink}</p><figcaption class="iso-legend"><div class="sb-legend">${legend}</div><span class="iso-caption">${caption}</span></figcaption></figure>`;
+  const body = `<figure class="iso-figure sb"><div class="iso-plate">${corners}${stage}${controls}${tools}</div><p class="sb-theme">${themeLink}</p><figcaption class="iso-legend"><div class="sb-legend">${legend}</div><span class="iso-caption">${caption}</span></figcaption></figure>`;
   const page = k.pageHtml({ title: FIGURE.title, theme: THEME, body: `<style>${CSS}</style>${body}`, script: kitScript() + LIVE, width: 1240 }).replace('<html lang="en">', '<html lang="fr-CA">');
   const name = `docs/${vehicle.slug}/${THEME === "light" ? "index" : "dark"}.html`;
   mkdirSync(join(HERE, "docs", vehicle.slug), { recursive: true });

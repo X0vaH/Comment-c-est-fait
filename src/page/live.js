@@ -22,7 +22,8 @@ function select(part) {
   for (const el of car.querySelectorAll(".it[data-on]")) el.removeAttribute("data-on");
   if (part) {
     for (const el of car.querySelectorAll(`.it[data-p="${part}"]`)) el.setAttribute("data-on", "");
-    car.setAttribute("data-sel", "");
+    // Une pièce masquée n'atténue pas le reste.
+    car.toggleAttribute("data-sel", !!car.querySelector(`.it[data-p="${part}"]:not([data-off])`));
     const { fr, en, sys } = D.parts[part];
     const [sysFr, sysEn] = D.systems[sys];
     nameFr.textContent = fr;

@@ -19,7 +19,8 @@ Aujourd'hui, le projet est un site statique qui présente un seul véhicule, ma 
 | Anatomie isométrique de l'Impreza 2013 | ✅ Disponible |
 | Fiches de pièces et sources | ✅ Disponible |
 | Galerie et gabarit pour un autre véhicule | ✅ Disponible |
-| Masquer des pièces, vue éclatée, composants internes | 🔜 Prévu |
+| Masquer des pièces, vue éclatée | ✅ Disponible |
+| Composants internes | 🔜 Prévu |
 | Identification par NIV | 🔜 Prévu |
 | Spécifications sourcées valeur par valeur | 🔜 Prévu |
 | Comptes et véhicules enregistrés | 🔜 Prévu |
@@ -33,6 +34,8 @@ soit **93 pièces** réparties en 11 systèmes et nommées en français et en an
 - **Cliquer une pièce :** elle reste seule à l'écran avec sa fiche (rôle, caractéristiques, magasins).
 - **Cliquer une catégorie dans la légende :** toutes les pièces de ce système restent seules à l'écran.
 - **Zoomer** à la molette ou au pincement, **se déplacer** en glissant. Le bouton ⟲ revient à la vue de départ.
+- **Masquer** une pièce ou un système (icône d'œil dans la légende, ou bouton de la fiche), puis **Tout afficher**.
+- **Vue éclatée :** les systèmes s'écartent. C'est une présentation pédagogique, pas un ordre de démontage.
 - **Accélérateur :** les pistons, les roues et l'affichage (régime, vitesse, rapport) réagissent.
 - **Thème clair ou sombre** et galerie *Mes véhicules*.
 
@@ -43,8 +46,7 @@ Rien de cette section n'est encore développé.
 ### Anatomie
 
 L'anatomie reste en **dessin isométrique** ; il n'y aura pas de 3D ni de rotation libre de la caméra. Prévu :
-masquer et afficher des pièces, vue éclatée, puis composants internes (vilebrequin, soupapes, intérieur de la CVT et
-des différentiels), présentés comme des schémas.
+composants internes (vilebrequin, soupapes, intérieur de la CVT et des différentiels), présentés comme des schémas.
 
 ### Identification par NIV
 
@@ -125,7 +127,7 @@ Ouvrir ensuite `docs/index.html` dans un navigateur.
 | `npm run audit` | Vérifie la géométrie : collisions, fixations des tuyaux, ordre de dessin. |
 | `npm run lines` | Vérifie que chaque trait se termine sur un contour. |
 | `npm run check` | Vérifie les fiches : une par pièce dessinée, rôle rédigé, prix datés, liens valides. |
-| `npm test` | Teste la fiche de pièce, le zoom et la galerie dans Chrome sans fenêtre. |
+| `npm test` | Teste la fiche de pièce, le zoom, la galerie, le masquage et la vue éclatée dans Chrome sans fenêtre. |
 | `npm run preview` | Refait l'image d'aperçu de la galerie. |
 | `npm run new-vehicle -- <slug> "<Titre>"` | Crée le gabarit d'un véhicule ([mode d'emploi](vehicles/README.md)). |
 

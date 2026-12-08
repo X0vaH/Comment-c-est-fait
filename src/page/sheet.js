@@ -41,7 +41,7 @@ function fill(id) {
   const back = backButton(from ? `Retour à la catégorie ${D.systems[from][0]}` : "Retour à la voiture entière", from ? () => openCategory(from, null, id) : closeSheet);
   const head = make("header", "sb-sheet-head");
   head.append(make("p", "sb-sheet-sys", `${sysFr} · ${sysEn}`), Object.assign(make("h2", "sb-sheet-fr", p.fr), { id: "sb-sheet-title" }), make("p", "sb-sheet-en", p.en));
-  const nodes = [back, head, make("p", "sb-sheet-role", p.role_fr), make("p", "sb-sheet-role-en", p.role_en)];
+  const nodes = [back, head, hideButton(id), make("p", "sb-sheet-role", p.role_fr), make("p", "sb-sheet-role-en", p.role_en)];
   if (p.specs?.length) {
     const list = make("ul", "sb-sheet-specs");
     for (const s of p.specs) list.append(make("li", null, s));
@@ -122,12 +122,17 @@ function partsOf(id) {
 const idsOf = (sys) => Object.keys(D.parts).filter((id) => D.parts[id].sys === sys);
 const catItems = (sys) => [...car.querySelectorAll(".it")].filter((el) => D.parts[el.dataset.p]?.sys === sys);
 
-// Boîte des éléments isolés (unités du viewBox), mesurée pendant qu'ils sont affichés
-function boxOf(els) {
+// Vue éclatée (visibility.js) : décalage écran de chaque élément, que getBBox ne voit pas.
+let exploded = false;
+const shiftOf = (el) => el.dataset.x.split(" ").map(Number);
+
+// Boîte des éléments donnés (unités du viewBox), mesurée pendant qu'ils sont affichés
+function boxOf(els, apart = exploded) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const el of els) {
     const b = el.getBBox();
-    x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
+    const [dx, dy] = apart ? shiftOf(el) : [0, 0];
+    x0 = Math.min(x0, b.x + dx); y0 = Math.min(y0, b.y + dy); x1 = Math.max(x1, b.x + dx + b.width); y1 = Math.max(y1, b.y + dy + b.height);
   }
   return x0 < x1 ? [x0, y0, x1 - x0, y1 - y0] : HOME;
 }
@@ -144,6 +149,15 @@ function fit([x, y, w, h], pad = PAD_PART) {
   const vh = (vw * HOME[3]) / HOME[2];
   return [x + w / 2 - vw / (2 * k), y + h / 2 - vh / 2, vw, vh];
 }
+
+// Vue d'ensemble : la figure d'origine, ou tout l'éclaté, mesuré au chargement pendant que rien n'est masqué.
+const SPREAD = (([x, y, w, h]) => {
+  const vw = Math.max(w * 1.04, (h * 1.04 * HOME[2]) / HOME[3]);
+  const vh = (vw * HOME[3]) / HOME[2];
+  return [x + w / 2 - vw / 2, y + h / 2 - vh / 2, vw, vh];
+})(boxOf([...car.querySelectorAll(".it")], true));
+const overview = () => (exploded ? SPREAD : HOME);
+const refit = () => (current ? fit(boxOf(partsOf(current))) : category ? fit(boxOf(catItems(category)), PAD_CAT) : overview());
 
 function setBox(b) {
   shown = b;
@@ -205,7 +219,7 @@ function zoomAt(f, v, smooth = true) {
 const centre = () => [goal[0] + goal[2] / 2, goal[1] + goal[3] / 2];
 const zoomReset = () => aim(home);
 
-function animate(to) {
+function animate(to, ms = 300) {
   rest(to);
   cancelAnimationFrame(glide);
   if (still.matches) return setBox(to);
@@ -213,7 +227,7 @@ function animate(to) {
   let t0 = 0;
   const step = (now) => {
     t0 ||= now;
-    const t = Math.min(1, (now - t0) / 300);
+    const t = Math.min(1, (now - t0) / ms);
     const e = 1 - (1 - t) ** 3; // ease-out
     setBox(from.map((v, i) => v + (to[i] - v) * e));
     glide = t < 1 ? requestAnimationFrame(step) : 0;
@@ -221,14 +235,13 @@ function animate(to) {
   glide = requestAnimationFrame(step);
 }
 
-// Isole les éléments donnés (les autres en display:none) et ouvre le panneau ; rend la boîte mesurée avant l'isolation.
+// Isole les éléments donnés (les autres en display:none) et ouvre le panneau ; rend leur boîte.
 function isolate(els, tag) {
-  car.removeAttribute("data-iso");
-  const box = boxOf(els);
   const keep = new Set(els);
   for (const el of car.querySelectorAll(".it")) el.toggleAttribute("data-keep", keep.has(el));
   stage.tabIndex = -1; // la scène isolée sort de l'ordre de tabulation (les pièces cachées sont en display:none)
   car.setAttribute("data-iso", tag);
+  const box = boxOf(els); // après data-iso : une pièce masquée est affichée dans sa fiche
   hover = null;
   select(null); // un survol resté sur une pièce maintenant cachée
   panel.hidden = false;
@@ -280,7 +293,7 @@ function closeSheet() {
   panel.replaceChildren();
   view.removeAttribute("data-open");
   stage.tabIndex = 0;
-  animate(HOME);
+  animate(overview());
   const to = opener;
   opener = null;
   if (to) to.focus();
@@ -296,7 +309,7 @@ document.addEventListener("keydown", (e) => {
 addEventListener("resize", () => {
   if (!current && !category) return;
   cancelAnimationFrame(glide);
-  const to = current ? fit(boxOf(partsOf(current))) : fit(boxOf(catItems(category)), PAD_CAT);
+  const to = refit();
   rest(to);
   setBox(to);
 });
