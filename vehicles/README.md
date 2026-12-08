@@ -15,14 +15,17 @@ vehicles/
 ## Construire un véhicule de la file
 
 `npm run add` crée l'entrée « en préparation » de `vehicles.json` et sa configuration
-(`data/configurations/<id>.json`, champ `configuration` de l'entrée). La construction se fait ensuite dans une session
-Claude Code (« construis `<slug>` ») :
+(`data/configurations/<id>.json`, champ `configuration` de l'entrée). Lancée au terminal, elle ouvre ensuite Claude Code
+(s'il est installé) pour la construction ; sinon, lui demander « construis `<slug>` » :
 
 1. **Compléter la configuration.** Demander au propriétaire les champs restés à `null` (ou le laisser relancer
    `npm run add` avec les options). Ne rien deviner, ne pas demander le NIV.
 2. **Gabarit** (agent principal) : `npm run new-vehicle -- <slug>` ; le titre et l'entrée de la file sont gardés.
 3. **En parallèle**, au plus deux sous-agents, jamais sur les mêmes fichiers :
-   - `anatomy` : `vehicles/<slug>/geometry/` et `parts/` (dessin complet) ;
+   - `anatomy` : `vehicles/<slug>/geometry/` et `parts/`. Dessin **complet** : dresser d'abord l'inventaire de toutes
+     les pièces de la variante exacte, système par système, dont les pièces d'entretien et d'usure (plaquettes, bougies,
+     filtres, courroies, pompe à eau, thermostat, capteurs, roulements, rotules, bagues, ampoules, balais), la caisse,
+     l'éclairage et l'habitacle ; comparer au dessin et nommer chaque pièce absente avec sa raison ;
    - `vehicle-data` : `data/specs/<id>.json`, `data/recalls/<id>.json`, `data/sources.json`, avec la source et la date de
      chaque valeur ; une valeur introuvable reste `indisponible`.
 4. **Agent principal :** remplir `model.mjs` (valeurs sourcées), mettre `"drawing": "<slug>"` dans la configuration,

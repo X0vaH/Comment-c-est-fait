@@ -1,5 +1,6 @@
 // Usage : npm run add   (le NIV est demandé) ; options : --transmission, --drive, --body, --engine, --market.
 // N'écrit ni n'affiche jamais le NIV. MYCAR_ROOT : autre racine du projet (tests).
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -21,6 +22,18 @@ function options() {
   } catch {
     throw new Error(USAGE); // le message de parseArgs reprendrait l'argument, peut-être un NIV
   }
+}
+
+// Ouvre Claude Code pour dessiner le véhicule. Seul le slug lui est transmis, jamais le NIV.
+// Au terminal seulement : une exécution par un script ou un test ne lance rien.
+function draw(slug, root) {
+  const request = `Construis le vehicule ${slug} de la file en suivant vehicles/README.md.`;
+  if (process.stdin.isTTY && process.stdout.isTTY) {
+    console.log("\nOuverture de Claude Code pour dessiner le véhicule (/exit pour quitter)...\n");
+    // Un shell pour trouver claude.cmd sous Windows ; le slug ne contient que [a-z0-9-].
+    if (spawnSync(`claude "${request}"`, { cwd: root, shell: true, stdio: "inherit" }).status === 0) return;
+  }
+  console.log(`\nPour le dessiner, dans Claude Code : « ${request} »`);
 }
 
 try {
@@ -53,6 +66,7 @@ try {
       console.log(`${why} : ${options.join(", ")}.`);
     }
   }
+  if (result.status !== "published") draw(result.vehicles[0].slug, root);
 } catch (e) {
   console.error(e.message);
   process.exitCode = 1;

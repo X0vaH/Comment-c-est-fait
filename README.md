@@ -52,8 +52,8 @@ La commande demande le NIV, identifie le véhicule avec NHTSA vPIC (sans le num�
 
 - **déjà construit :** elle donne sa page ;
 - **sinon :** elle l'ajoute « en préparation » (`vehicles/vehicles.json` et `data/configurations/`) et met la galerie à
-  jour. Il est ensuite construit dans une session Claude Code, validé, puis publié
-  ([marche à suivre](vehicles/README.md#construire-un-véhicule-de-la-file)).
+  jour, puis ouvre Claude Code (s'il est installé, avec votre abonnement) pour le dessiner. Vous le validez avant sa
+  publication ([marche à suivre](vehicles/README.md#construire-un-véhicule-de-la-file)).
 
 Ce que vPIC ne dit pas (souvent le code moteur, le rouage et le marché) reste inconnu et est signalé. Si vous le savez :
 `npm run add -- --transmission manual --drive AWD` (aussi `--body`, `--engine`, `--market`).
