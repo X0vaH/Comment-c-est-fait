@@ -65,8 +65,9 @@ appelée par la page.
   fichiers, et aucun sous-agent n'en lance d'autres. Ils ne committent pas.
 - L'agent principal intègre et vérifie avant d'annoncer qu'une étape est faite.
 
-Travail par phases : 1 audit ✅, 2 architecture ✅, 3 README ✅, 4 anatomie, 5 données, 6 intégration, 7 validation.
-Faire valider chaque phase avant de passer à la suivante.
+Phases (2026-12-08) : 1 audit ✅, 2 architecture ✅, 3 README ✅, 4 anatomie ✅ (composants internes reportés),
+5 données ✅ (les valeurs absentes restent « indisponible »), 6 intégration ✅, 7 validation ✅.
+Pour tout nouveau chantier, faire valider chaque étape avant de passer à la suivante.
 
 ## Conventions
 
