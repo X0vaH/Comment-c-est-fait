@@ -18,7 +18,7 @@ export function buildGallery({ root, vehicles, theme }) {
     const meta = `<p class="mv-meta"><span>${esc(v.annee)}</span><span>${esc(v.moteur)}</span></p>`;
     const text = `<h2 class="mv-title">${esc(v.titre)}</h2><p class="mv-title-en" lang="en">${esc(v.title)}</p><p class="mv-sum">${esc(v.resume_fr)}</p><p class="mv-sum-en" lang="en">${esc(v.resume_en)}</p>`;
     if (!ready) return `<li class="mv-card" data-statut="prep"><div class="mv-shot">${img}<span class="mv-badge">En préparation</span></div>${meta}${text}</li>`;
-    return `<li class="mv-card"><a class="mv-link" href="${esc(v.slug)}/${page}"><div class="mv-shot">${img}</div>${meta}${text}<span class="mv-go">Voir l'anatomie →</span></a></li>`;
+    return `<li class="mv-card"><a class="mv-link" href="${esc(v.slug)}/${page}"><div class="mv-shot">${img}</div>${meta}${text}<span class="mv-go">Voir l'anatomie</span></a></li>`;
   };
   const next = `<li class="mv-card mv-next"><span class="mv-plus" aria-hidden="true">+</span><h2 class="mv-title">Prochain véhicule</h2><p class="mv-sum">Bientôt : mon prochain véhicule</p><p class="mv-sum-en" lang="en">Coming soon: my next vehicle</p></li>`;
   // nav.css est lu à côté du module : root peut ne contenir que les données de la galerie (tests).

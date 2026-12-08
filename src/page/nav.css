@@ -1,7 +1,13 @@
-.nv{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:0 0 24px;padding-bottom:10px;border-bottom:1px solid var(--anatomy-lo);font:11px/1.3 var(--anatomy-mono);letter-spacing:.08em;text-transform:uppercase}
-.nv a{padding:5px 0;color:var(--anatomy-muted);text-decoration:none}
-.nv a:hover,.nv a:focus-visible{color:var(--anatomy-strong);text-decoration:underline}
-.nv .nv-brand{color:var(--anatomy-strong)}
+/* Jetons communs : bleu « World Rally » et or des jantes ; titres en DIN (Bahnschrift), sans police externe. */
+.iso{--mc-blue:#123a82;--mc-gold:#f2b705;--mc-accent:#1b4fb0;--mc-on-accent:#fff;--mc-display:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+.iso[data-theme="light"]{--anatomy-muted:#66666b}
+.iso[data-theme="dark"]{--mc-blue:#0f2f6b;--mc-accent:#8fb2ff;--mc-on-accent:#0b0b0b;--anatomy-muted:#8d8d8d}
+.iso-page{margin-top:0}
+.nv{display:flex;flex-wrap:wrap;align-items:stretch;gap:0 22px;margin:0 0 22px;background:var(--mc-blue);box-shadow:0 0 0 100vmax var(--mc-blue);clip-path:inset(0 -100vmax);font:15px/1.2 var(--mc-display)}
+.nv a{display:flex;align-items:center;min-height:52px;border-block:3px solid transparent;color:#dbe5fb;text-decoration:none}
+.nv a:hover{color:#fff;border-bottom-color:var(--mc-gold)}
+.nv a:focus-visible{outline:2px solid var(--mc-gold);outline-offset:-4px;color:#fff}
+.nv .nv-brand{margin-right:10px;color:#fff;font-size:22px;font-weight:700}
 .nv .nv-theme{margin-left:auto}
-.iso-page{margin-top:24px}
+@media (max-width:560px){.nv{gap:0 12px;font-size:13px}.nv a{min-height:40px}.nv .nv-brand{flex-basis:100%;min-height:36px}.nv .nv-brand:hover{border-color:transparent}}
 [id=anatomie],[id=specifications]{scroll-margin-top:12px}

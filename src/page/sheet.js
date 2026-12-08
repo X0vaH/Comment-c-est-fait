@@ -3,7 +3,7 @@
 const view = document.querySelector(".sb-view");
 const panel = document.querySelector(".sb-sheet");
 const HOME = (({ x, y, width, height }) => [x, y, width, height])(svg.viewBox.baseVal);
-const STORES = [["napa", "NAPA", "napacanada.com"], ["pasuper", "PA Super", "pasuper.com"], ["canadiantire", "Canadian Tire", "canadiantire.ca"]];
+const STORES = [["canadiantire", "Canadian Tire", "canadiantire.ca"], ["pasuper", "PA Super", "pasuper.com"], ["napa", "NAPA", "napacanada.com"]];
 // Seuls les liens https vers le site du magasin sont gardés.
 const safeUrl = (url, host) => {
   try {

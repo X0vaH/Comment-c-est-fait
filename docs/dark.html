@@ -111,12 +111,18 @@ html{color-scheme:dark}
 body[data-theme="light"]{color-scheme:light}
 body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 .iso-page{width:min(1240px,100% - 32px);margin:64px auto 96px}
-</style></head><body class="iso" data-theme="dark"><main class="iso-page"><style>.nv{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin:0 0 24px;padding-bottom:10px;border-bottom:1px solid var(--anatomy-lo);font:11px/1.3 var(--anatomy-mono);letter-spacing:.08em;text-transform:uppercase}
-.nv a{padding:5px 0;color:var(--anatomy-muted);text-decoration:none}
-.nv a:hover,.nv a:focus-visible{color:var(--anatomy-strong);text-decoration:underline}
-.nv .nv-brand{color:var(--anatomy-strong)}
+</style></head><body class="iso" data-theme="dark"><main class="iso-page"><style>/* Jetons communs : bleu « World Rally » et or des jantes ; titres en DIN (Bahnschrift), sans police externe. */
+.iso{--mc-blue:#123a82;--mc-gold:#f2b705;--mc-accent:#1b4fb0;--mc-on-accent:#fff;--mc-display:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",system-ui,sans-serif}
+.iso[data-theme="light"]{--anatomy-muted:#66666b}
+.iso[data-theme="dark"]{--mc-blue:#0f2f6b;--mc-accent:#8fb2ff;--mc-on-accent:#0b0b0b;--anatomy-muted:#8d8d8d}
+.iso-page{margin-top:0}
+.nv{display:flex;flex-wrap:wrap;align-items:stretch;gap:0 22px;margin:0 0 22px;background:var(--mc-blue);box-shadow:0 0 0 100vmax var(--mc-blue);clip-path:inset(0 -100vmax);font:15px/1.2 var(--mc-display)}
+.nv a{display:flex;align-items:center;min-height:52px;border-block:3px solid transparent;color:#dbe5fb;text-decoration:none}
+.nv a:hover{color:#fff;border-bottom-color:var(--mc-gold)}
+.nv a:focus-visible{outline:2px solid var(--mc-gold);outline-offset:-4px;color:#fff}
+.nv .nv-brand{margin-right:10px;color:#fff;font-size:22px;font-weight:700}
 .nv .nv-theme{margin-left:auto}
-.iso-page{margin-top:24px}
+@media (max-width:560px){.nv{gap:0 12px;font-size:13px}.nv a{min-height:40px}.nv .nv-brand{flex-basis:100%;min-height:36px}.nv .nv-brand:hover{border-color:transparent}}
 [id=anatomie],[id=specifications]{scroll-margin-top:12px}
 .mv-head{margin:0 0 28px}
 .mv-kicker{display:flex;justify-content:space-between;gap:12px;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--anatomy-lo);font:11px/1.3 var(--anatomy-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--anatomy-muted)}
@@ -144,4 +150,14 @@ body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px
 .mv-plus{font:300 30px/1 var(--anatomy-mono);color:var(--anatomy-muted);margin-bottom:10px}
 .mv-next .mv-title{color:var(--anatomy-text)}
 @media (max-width:560px){.iso-page{margin:20px auto 64px}.mv-head h1{font-size:23px}}
-</style><nav class="nv" aria-label="Principale"><a class="nv-brand" href="dark.html">My car</a><a href="dark.html">Mes véhicules</a><a class="nv-theme" href="index.html">Thème clair</a></nav><header class="mv-head"><p class="mv-kicker"><span>Anatomies isométriques</span></p><h1>Mes véhicules <span lang="en">· My vehicles</span></h1><p class="mv-lede">Mes véhicules démontés en isométrique : pièces nommées en français et en anglais, fiches et prix en magasin.</p></header><ul class="mv-grid"><li class="mv-card"><a class="mv-link" href="impreza-2013/dark.html"><div class="mv-shot"><img src="impreza-2013/preview-dark.png" alt="Aperçu : Subaru Impreza 2013 2.0i berline" width="1200" height="610" loading="lazy"></div><p class="mv-meta"><span>2013</span><span>FB20 · 4 cyl. à plat 2,0 L · CVT</span></p><h2 class="mv-title">Subaru Impreza 2013 2.0i berline</h2><p class="mv-title-en" lang="en">2013 Subaru Impreza 2.0i sedan</p><p class="mv-sum">Châssis roulant en isométrique : boxer FB20, CVT, transmission intégrale, 93 pièces avec fiches et prix en magasin.</p><p class="mv-sum-en" lang="en">Isometric rolling chassis: FB20 boxer, CVT, all-wheel drive, 93 parts with sheets and store prices.</p><span class="mv-go">Voir l'anatomie →</span></a></li><li class="mv-card mv-next"><span class="mv-plus" aria-hidden="true">+</span><h2 class="mv-title">Prochain véhicule</h2><p class="mv-sum">Bientôt : mon prochain véhicule</p><p class="mv-sum-en" lang="en">Coming soon: my next vehicle</p></li></ul></main></body></html>
+.mv-kicker{border:0;padding:0;margin-bottom:6px;font:14px/1.3 var(--mc-display);letter-spacing:0;text-transform:none;color:var(--mc-accent)}
+.mv-head h1{font:600 40px/1.1 var(--mc-display)}
+.mv-title{font:600 22px/1.2 var(--mc-display)}
+.mv-meta,.mv-go,.mv-badge{font:14px/1.3 var(--mc-display);letter-spacing:0;text-transform:none}
+.mv-go{color:var(--mc-accent)}
+.mv-card{border-radius:8px;box-shadow:0 0 0 1px var(--anatomy-faint)}
+.mv-link{border-radius:8px}
+.mv-link:hover,.mv-link:focus-visible{box-shadow:0 0 0 2px var(--mc-accent)}
+.mv-next{border-radius:8px;box-shadow:none}
+@media (max-width:560px){.iso-page{margin-top:0}.mv-head h1{font-size:30px}}
+</style><nav class="nv" aria-label="Principale"><a class="nv-brand" href="dark.html">My car</a><a href="dark.html">Mes véhicules</a><a class="nv-theme" href="index.html">Thème clair</a></nav><header class="mv-head"><p class="mv-kicker"><span>Anatomies isométriques</span></p><h1>Mes véhicules <span lang="en">· My vehicles</span></h1><p class="mv-lede">Mes véhicules démontés en isométrique : pièces nommées en français et en anglais, fiches et prix en magasin.</p></header><ul class="mv-grid"><li class="mv-card"><a class="mv-link" href="impreza-2013/dark.html"><div class="mv-shot"><img src="impreza-2013/preview-dark.png" alt="Aperçu : Subaru Impreza 2013 2.0i berline" width="1200" height="610" loading="lazy"></div><p class="mv-meta"><span>2013</span><span>FB20 · 4 cyl. à plat 2,0 L · CVT</span></p><h2 class="mv-title">Subaru Impreza 2013 2.0i berline</h2><p class="mv-title-en" lang="en">2013 Subaru Impreza 2.0i sedan</p><p class="mv-sum">Châssis roulant en isométrique : boxer FB20, CVT, transmission intégrale, 93 pièces avec fiches et prix en magasin.</p><p class="mv-sum-en" lang="en">Isometric rolling chassis: FB20 boxer, CVT, all-wheel drive, 93 parts with sheets and store prices.</p><span class="mv-go">Voir l'anatomie</span></a></li><li class="mv-card mv-next"><span class="mv-plus" aria-hidden="true">+</span><h2 class="mv-title">Prochain véhicule</h2><p class="mv-sum">Bientôt : mon prochain véhicule</p><p class="mv-sum-en" lang="en">Coming soon: my next vehicle</p></li></ul></main></body></html>
