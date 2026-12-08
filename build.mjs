@@ -23,7 +23,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
 
 const ctx = makeCtx({ theme: THEME });
-const { W, H, P, R, Ln, used, SYSTEMS, PARTS, PISTONS, NEAR, SPIN } = ctx;
+const { W, H, P, R, Ln, used, SYSTEMS, PARTS, SHEETS, PISTONS, NEAR, SPIN } = ctx;
 // L'ordre d'appel fixe les noms (R.nameFor) et l'ordre des éléments : ne pas le changer.
 for (const system of [caisse, moteur, admission, refroidissement, transmission, roues, suspension, freins, electricite, habitacle]) system.build(ctx);
 
@@ -54,7 +54,17 @@ const legend = Object.entries(SYSTEMS)
 
 const DATA = {
   P,
-  parts: Object.fromEntries(Object.entries(PARTS).filter(([id]) => used.has(id)).map(([id, p]) => [id, [p[0], p[1], SYSTEMS[p[2]][0], SYSTEMS[p[2]][1]]])),
+  systems: SYSTEMS,
+  // Fiches des pièces dessinées, sans le nom de produit ; la devise n'est gardée que si elle n'est pas le dollar canadien.
+  parts: Object.fromEntries(
+    Object.keys(PARTS)
+      .filter((id) => used.has(id))
+      .map((id) => {
+        const { fr, en, sys, role_fr, role_en, specs, shops } = SHEETS[id];
+        const shop = (s) => ({ price: s.price, date: s.date, url: s.url, ...(s.currency && s.currency !== "CAD" ? { currency: s.currency } : {}) });
+        return [id, { fr, en, sys, role_fr, role_en, specs, shops: shops ? Object.fromEntries(Object.entries(shops).map(([k, v]) => [k, shop(v)])) : null }];
+      }),
+  ),
   pistons: PISTONS,
   engine: ENGINE,
   drive: DRIVE,
@@ -64,10 +74,10 @@ const DATA = {
 };
 
 const CSS = readFileSync(join(HERE, "src/page/page.css"), "utf8");
-const LIVE = readFileSync(join(HERE, "src/page/live.js"), "utf8").replace("__DATA__", JSON.stringify(DATA)).replace("__PIN__", pinOf.toString()).replace("__DRIVE__", drive.toString());
-const corners = `<div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 1</span><span class="iso-plate-corner" data-corner="title">Subaru Impreza 2013 · 2.0i berline</span><span class="iso-plate-corner" data-corner="hint">Survolez une pièce · ←/→ accélérateur</span><span class="iso-plate-corner" data-corner="readout" data-readout>750 tr/min · 0 km/h</span></div>`;
+const LIVE = (readFileSync(join(HERE, "src/page/live.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/sheet.js"), "utf8")).replace("__DATA__", JSON.stringify(DATA)).replace("__PIN__", pinOf.toString()).replace("__DRIVE__", drive.toString());
+const corners = `<div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 1</span><span class="iso-plate-corner" data-corner="title">Subaru Impreza 2013 · 2.0i berline</span><span class="iso-plate-corner" data-corner="hint">Cliquez une pièce · ←/→ accélérateur</span><span class="iso-plate-corner" data-corner="readout" data-readout>750 tr/min · 0 km/h</span></div>`;
 const controls = `<div class="sb-controls"><label class="sb-throttle"><span>Accélérateur · Throttle</span><input type="range" min="0" max="100" value="0" data-throttle aria-label="Accélérateur"></label><div class="sb-part" data-name aria-live="polite"><span class="sb-part-fr">Survolez une pièce</span><span class="sb-part-en">Hover a part</span></div></div>`;
-const stage = `<div class="sb-stage" tabindex="0" aria-label="${LABEL}">${svg}</div>`;
+const stage = `<div class="sb-view"><div class="sb-stage" tabindex="0" aria-label="${LABEL}">${svg}</div><aside class="sb-sheet" aria-label="Fiche pièce" hidden></aside></div>`;
 const caption = `Subaru Impreza 2013 2.0i berline (${CAR.length * 10} mm, empattement ${CAR.wheelbase * 10} mm, voies ${CAR.trackFront * 10}/${CAR.trackRear * 10} mm, environ ${CAR.curbKg.toLocaleString("fr-CA")} kg). Le moteur ${ENGINE.code} est un 4 cylindres à plat de ${ENGINE.cc} cm³ (alésage 84 × course 90 mm, ${ENGINE.hp} ch à ${ENGINE.hpRpm} tr/min, ${ENGINE.torqueNm} N·m à ${ENGINE.torqueRpm} tr/min) monté en long, derrière lui la CVT Lineartronic (${DRIVE.cvtLow}–${DRIVE.cvtHigh}, pont ${DRIVE.finalDrive}) et l'embrayage de transfert qui envoie le couple vers l'arbre et le pont arrière, environ ${DRIVE.split} à vitesse stabilisée. Les pistons opposés se déplacent en miroir, au ralenti 40× ; la vitesse affichée vient du régime, du rapport CVT et du pneu ${TIRE.size}. Caisse, vitres et panneaux retirés ; le tablier est coupé à mi-hauteur.`;
 const body = `<figure class="iso-figure sb"><div class="iso-plate">${corners}${stage}${controls}</div><figcaption class="iso-legend"><div class="sb-legend">${legend}</div><span class="iso-caption">${caption}</span></figcaption></figure>`;
 const page = k.pageHtml({ title: "Subaru Impreza 2013 · anatomie", theme: THEME, body: `<style>${CSS}</style>${body}`, script: kitScript() + LIVE, width: 1240 });

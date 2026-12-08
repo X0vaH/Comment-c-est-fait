@@ -18,14 +18,13 @@ const fmt = (v, d = 0) => v.toLocaleString("fr-CA", { minimumFractionDigits: d, 
 
 // ---------- Sélection d'une pièce ----------
 let hover = null;
-let pinned = null;
-function select(id) {
-  const part = id ?? pinned;
+function select(part) {
   for (const el of car.querySelectorAll(".it[data-on]")) el.removeAttribute("data-on");
   if (part) {
     for (const el of car.querySelectorAll(`.it[data-p="${part}"]`)) el.setAttribute("data-on", "");
     car.setAttribute("data-sel", "");
-    const [fr, en, sysFr, sysEn] = D.parts[part];
+    const { fr, en, sys } = D.parts[part];
+    const [sysFr, sysEn] = D.systems[sys];
     nameFr.textContent = fr;
     nameEn.textContent = `${en} · ${sysFr} / ${sysEn}`;
   } else {
@@ -42,17 +41,18 @@ car.addEventListener("pointerover", (e) => {
   select(hover);
 });
 car.addEventListener("pointerleave", () => { hover = null; select(null); });
+// Le clic ouvre la fiche (sheet.js) ; un clic sur le fond la referme.
 car.addEventListener("click", (e) => {
   const it = e.target.closest(".it");
-  pinned = it && pinned !== it.dataset.p ? it.dataset.p : null;
-  select(pinned);
+  if (it) openSheet(it.dataset.p);
 });
+svg.addEventListener("click", (e) => { if (!e.target.closest(".car .it")) closeSheet(); });
 for (const b of buttons) {
   b.addEventListener("pointerenter", () => select(b.dataset.part));
   b.addEventListener("pointerleave", () => select(null));
   b.addEventListener("focus", () => select(b.dataset.part));
   b.addEventListener("blur", () => select(null));
-  b.addEventListener("click", () => { pinned = pinned === b.dataset.part ? null : b.dataset.part; select(pinned); });
+  b.addEventListener("click", () => openSheet(b.dataset.part, b));
 }
 
 // ---------- Conduite ----------

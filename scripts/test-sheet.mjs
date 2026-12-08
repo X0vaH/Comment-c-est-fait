@@ -1,0 +1,107 @@
+// Fiche pièce isolée : pilote la page construite dans Chrome sans tête (scripts/drive.mjs) et vérifie le comportement.
+// node scripts/test-sheet.mjs [docs/index.html]
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const PAGE = process.argv[2] ?? join(HERE, "../docs/index.html");
+const dir = mkdtempSync(join(tmpdir(), "test-sheet-"));
+
+function drive(actions, extra = []) {
+  const file = join(dir, `a${Math.random().toString(36).slice(2)}.json`);
+  writeFileSync(file, JSON.stringify(actions));
+  const run = spawnSync(process.execPath, [join(HERE, "drive.mjs"), PAGE, "--actions", file, ...extra], { encoding: "utf8", timeout: 180000 });
+  const out = (run.stdout ?? "") + (run.stderr ?? "");
+  const evals = out.split(/\r?\n/).filter((l) => l.startsWith("eval: ")).map((l) => JSON.parse(l.slice(6)));
+  return { out, evals, code: run.status };
+}
+
+let failures = 0;
+const check = (ok, label, detail = "") => {
+  console.log(`${ok ? "ok  " : "FAIL"}  ${label}${detail ? `  (${detail})` : ""}`);
+  if (!ok) failures++;
+};
+
+// L'étrier est entièrement caché derrière les pneus et les jantes dans cette vue : on l'ouvre par son bouton de légende.
+// Un point de chaque pièce où elle est vraiment au premier plan (le centre de la boîte est souvent couvert).
+const HIT = (id) => `(()=>{for(const e of document.querySelectorAll('.car .it[data-p="${id}"]')){const r=e.getBoundingClientRect();for(let j=1;j<20;j++)for(let i=1;i<20;i++){const x=r.left+r.width*i/20,y=r.top+r.height*j/20;const h=document.elementFromPoint(x,y);if(h&&h.closest('.it')===e)return {n:e.dataset.n,fx:i/20,fy:j/20}}}return null})()`;
+const probe = drive([["scroll", ".sb-stage"], ["eval", HIT("floor")]]);
+const [floorHit] = probe.evals;
+check(floorHit, "point visible du plancher", JSON.stringify(probe.evals));
+if (!floorHit) {
+  console.log(probe.out);
+  process.exit(1);
+}
+const at = (hit) => `.it[data-n="${hit.n}"]`;
+
+const STATE = `(()=>{const svg=document.querySelector('.sb-stage svg');const its=[...svg.querySelectorAll('.car .it')];const shown=its.filter(e=>getComputedStyle(e).display!=='none');const sheet=document.querySelector('.sb-sheet');const links=[...document.querySelectorAll('.sb-sheet a')];return {vb:svg.getAttribute('viewBox'),iso:svg.querySelector('.car').getAttribute('data-iso'),shown:shown.length,total:its.length,shownIds:[...new Set(shown.map(e=>e.dataset.p))],open:!!sheet&&!sheet.hidden&&getComputedStyle(sheet).display!=='none',shops:document.querySelectorAll('.sb-sheet .sb-shop').length,text:sheet?sheet.textContent:'',links:links.map(a=>[a.target,a.rel,a.textContent]),focus:document.activeElement?(document.activeElement.dataset.part||document.activeElement.className):null}})()`;
+const ZOOM = `(()=>{const svg=document.querySelector('.sb-stage svg');const s=svg.getBoundingClientRect();let x0=1e9,x1=-1e9;for(const e of svg.querySelectorAll('.car .it[data-p="piston"]')){const r=e.getBoundingClientRect();x0=Math.min(x0,r.left);x1=Math.max(x1,r.right)}const t=()=>[...svg.querySelectorAll('.car .it[data-p="piston"]')].map(e=>e.getAttribute('transform')).join('|');const a=t();return new Promise(done=>setTimeout(()=>done({ratio:(x1-x0)/s.width,a,b:t()}),300))})()`;
+
+const main = drive([
+  ["scroll", ".sb-stage"],
+  ["eval", STATE],
+  ["scroll", '.sb-legend button[data-part="caliper"]'],
+  ["click", '.sb-legend button[data-part="caliper"]'],
+  ["wait", 600],
+  ["eval", STATE],
+  ["key", "Escape", ".sb-sheet-back"],
+  ["wait", 600],
+  ["eval", STATE],
+  ["scroll", ".sb-stage"],
+  ["click", at(floorHit), floorHit.fx, floorHit.fy],
+  ["wait", 600],
+  ["eval", STATE],
+  ["key", "Escape", ".sb-sheet-back"],
+  ["wait", 600],
+  ["key", "Enter", '.sb-legend button[data-part="piston"]', "Enter"],
+  ["wait", 600],
+  ["eval", STATE],
+  ["key", "Escape", ".sb-sheet-back"],
+  ["wait", 600],
+  ["eval", STATE],
+  ["scroll", '.sb-legend button[data-part="piston"]'],
+  ["click", '.sb-legend button[data-part="piston"]'],
+  ["wait", 600],
+  ["eval", STATE],
+  ["eval", ZOOM],
+]);
+const [s0, sCal, sEsc, sFloor, sPiston, sBack, sPiston2, zoom] = main.evals;
+if (main.evals.length < 8) {
+  console.log(main.out);
+  process.exit(1);
+}
+check(s0.vb && !s0.iso && s0.shown === s0.total, "état initial : tout visible", `${s0.shown}/${s0.total} · ${s0.vb}`);
+check(sCal.iso === "caliper", "clic sur [data-part=caliper] : car[data-iso=caliper]", sCal.iso);
+check(sCal.shownIds.length === 1 && sCal.shownIds[0] === "caliper" && sCal.shown >= 1, "seuls les .it[data-p=caliper] visibles", sCal.shownIds.join(","));
+check(sCal.vb !== s0.vb, "viewBox changé", sCal.vb);
+check(sCal.open && sCal.shops === 3, "panneau ouvert avec 3 lignes de magasin", `${sCal.shops} lignes`);
+check(sCal.links.length === 3 && sCal.links.every(([t, r]) => t === "_blank" && r.includes("noopener")), "liens target=_blank rel=noopener", JSON.stringify(sCal.links));
+check(sEsc.shown === sEsc.total && !sEsc.iso && !sEsc.open, "Échap : tout visible, panneau fermé", `${sEsc.shown}/${sEsc.total}`);
+check(sEsc.vb === s0.vb, "Échap : viewBox initial", sEsc.vb);
+check(sFloor.iso === "floor" && /non vendue en magasin/.test(sFloor.text), "plancher : « non vendue en magasin »", sFloor.iso);
+check(sPiston.iso === "piston" && sPiston.open, "Entrée sur le bouton de légende piston : fiche ouverte", sPiston.iso);
+check(!sBack.iso && sBack.focus === "piston", "Échap : focus rendu au bouton piston", sBack.focus);
+check(sPiston2.iso === "piston", "clic sur le bouton piston : isolé", sPiston2.iso);
+check(zoom.ratio >= 0.25, "piston isolé : ≥ 25 % de la largeur", `${(zoom.ratio * 100).toFixed(1)} %`);
+check(zoom.a !== zoom.b, "piston isolé : le transform change en 300 ms");
+check(/console: clean/.test(main.out), "console propre", main.out.split(/\r?\n/).filter((l) => /console|exception/.test(l)).join(" "));
+
+const phone = drive(
+  [
+    ["scroll", '.sb-legend button[data-part="caliper"]'],
+    ["click", '.sb-legend button[data-part="caliper"]'],
+    ["wait", 600],
+    ["eval", `({sw:document.documentElement.scrollWidth,w:390,iso:document.querySelector('.car').getAttribute('data-iso')})`],
+  ],
+  ["--width", "390", "--height", "844"],
+);
+const p = phone.evals[0] ?? {};
+check(p.iso === "caliper", "390 px : fiche ouverte", p.iso);
+check(p.sw <= p.w, "390 px : pas de défilement horizontal", `${p.sw} ≤ ${p.w}`);
+
+rmSync(dir, { recursive: true, force: true });
+console.log(failures ? `\n${failures} échec(s)` : "\nPASS");
+process.exit(failures ? 1 : 0);
