@@ -3,90 +3,328 @@
     "fr": "Alternateur",
     "en": "Alternator",
     "sys": "elec",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "L'alternateur recharge la batterie et alimente tout le système électrique quand le moteur tourne. Il est entraîné par la courroie d'accessoires du moteur boxer.",
+    "role_en": "The alternator recharges the battery and powers the electrical system while the engine runs. It is driven by the boxer engine's accessory belt.",
+    "specs": [
+      "Tension de charge d'environ 14 V",
+      "Entraîné par courroie d'accessoires",
+      "Un témoin de batterie s'allume s'il ne charge plus"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=alternateur%20Subaru%20Impreza%202013",
+        "product": "alternateur Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=alternateur%20Subaru%20Impreza%202013",
+        "product": "alternateur Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=alternateur%20Subaru%20Impreza%202013",
+        "product": "alternateur Subaru Impreza 2013"
+      }
+    }
   },
   "starter": {
     "fr": "Démarreur",
     "en": "Starter motor",
     "sys": "elec",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le démarreur est un moteur électrique qui fait tourner le moteur à essence pour qu'il démarre. Il tire beaucoup de courant de la batterie, surtout par grand froid.",
+    "role_en": "The starter is an electric motor that turns the engine over so it can start. It draws a lot of current from the battery, especially in extreme cold.",
+    "specs": [
+      "Moteur électrique 12 V",
+      "Engrène sur la couronne du volant moteur ou de la plaque flexible",
+      "Sollicité fortement par temps froid"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=d%C3%A9marreur%20Subaru%20Impreza%202013",
+        "product": "démarreur Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=d%C3%A9marreur%20Subaru%20Impreza%202013",
+        "product": "démarreur Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=d%C3%A9marreur%20Subaru%20Impreza%202013",
+        "product": "démarreur Subaru Impreza 2013"
+      }
+    }
   },
   "fuel": {
     "fr": "Réservoir d'essence 55 L (en selle)",
     "en": "55 L saddle fuel tank",
     "sys": "elec",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le réservoir stocke l'essence et se loge en selle autour de l'arbre de transmission arrière de la traction intégrale. Sa forme en selle permet d'utiliser l'espace sous la banquette arrière.",
+    "role_en": "The tank stores the gasoline and is saddle-shaped to fit around the rear driveshaft of the all-wheel-drive system.",
+    "specs": [
+      "Capacité d'environ 55 L",
+      "Forme en selle autour de l'arbre arrière",
+      "Réservoir en selle (plastique ou acier selon l'année)"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=r%C3%A9servoir%20essence%20Subaru%20Impreza%202013",
+        "product": "réservoir essence Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=r%C3%A9servoir%20essence%20Subaru%20Impreza%202013",
+        "product": "réservoir essence Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=r%C3%A9servoir%20essence%20Subaru%20Impreza%202013",
+        "product": "réservoir essence Subaru Impreza 2013"
+      }
+    }
   },
   "pump": {
     "fr": "Pompe à essence",
     "en": "Fuel pump",
     "sys": "elec",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "La pompe à essence, dans le réservoir, envoie le carburant à haute pression vers le moteur. Elle contient aussi la jauge de niveau et un filtre.",
+    "role_en": "The fuel pump, inside the tank, sends fuel under pressure to the engine. It also holds the level sender and a strainer.",
+    "specs": [
+      "Pompe électrique immergée dans le réservoir",
+      "Incluse dans un module avec jauge de niveau",
+      "Alimente le moteur à haute pression"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=pompe%20%C3%A0%20essence%20Subaru%20Impreza%202013",
+        "product": "pompe à essence Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=pompe%20%C3%A0%20essence%20Subaru%20Impreza%202013",
+        "product": "pompe à essence Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=pompe%20%C3%A0%20essence%20Subaru%20Impreza%202013",
+        "product": "pompe à essence Subaru Impreza 2013"
+      }
+    }
   },
   "filler": {
     "fr": "Goulotte de remplissage",
     "en": "Fuel filler neck",
     "sys": "elec",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "La goulotte relie le bouchon de remplissage au réservoir et guide l'essence sans éclaboussures. Elle protège aussi contre l'entrée de saleté et d'eau.",
+    "role_en": "The filler neck connects the fuel cap to the tank and guides gasoline without spilling. It also blocks dirt and water.",
+    "specs": [
+      "Tube métallique avec tuyau souple",
+      "Ouverture à bouchon à vis",
+      "Relié au système de récupération des vapeurs"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=goulotte%20remplissage%20essence%20Subaru%20Impreza%202013",
+        "product": "goulotte remplissage essence Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=goulotte%20remplissage%20essence%20Subaru%20Impreza%202013",
+        "product": "goulotte remplissage essence Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=goulotte%20remplissage%20essence%20Subaru%20Impreza%202013",
+        "product": "goulotte remplissage essence Subaru Impreza 2013"
+      }
+    }
   },
   "fline": {
     "fr": "Conduite d'essence",
     "en": "Fuel line",
     "sys": "elec",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Les conduites d'essence transportent le carburant du réservoir jusqu'au moteur. Elles passent sous la caisse et peuvent rouiller avec le sel d'hiver.",
+    "role_en": "The fuel lines carry fuel from the tank to the engine. They run under the body and can rust with winter road salt.",
+    "specs": [
+      "Conduites rigides et tuyaux souples",
+      "Passent sous le plancher",
+      "Raccords rapides à clip"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=conduite%20essence%20Subaru%20Impreza%202013",
+        "product": "conduite essence Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=conduite%20essence%20Subaru%20Impreza%202013",
+        "product": "conduite essence Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=conduite%20essence%20Subaru%20Impreza%202013",
+        "product": "conduite essence Subaru Impreza 2013"
+      }
+    }
   },
   "battery": {
     "fr": "Batterie 12 V",
     "en": "12 V battery",
     "sys": "elec",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "La batterie fournit le courant pour démarrer le moteur et alimente l'électronique quand il est arrêté. Au Québec, le froid la fatigue vite : choisissez une bonne puissance au démarrage à froid.",
+    "role_en": "The battery supplies power to start the engine and runs electronics when it is off. In cold Quebec winters it weakens fast, so pick strong cold-cranking power.",
+    "specs": [
+      "Batterie 12 V au plomb",
+      "Le groupe exact est à confirmer selon le catalogue du magasin",
+      "Pensez au courant de démarrage à froid (CCA) pour l'hiver québécois"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=batterie%20Subaru%20Impreza%202013",
+        "product": "batterie Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=batterie%20Subaru%20Impreza%202013",
+        "product": "batterie Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": 224.99,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/pdp/batterie-motomaster-oeplus-groupe-35-640-adf-0103585p.0103585.html",
+        "product": "Batterie MotoMaster OEPLUS, groupe 35, 640 ADF (#010-3585-6)"
+      }
+    }
   },
   "fuse": {
     "fr": "Boîte à fusibles",
     "en": "Fuse box",
     "sys": "elec",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "La boîte à fusibles protège chaque circuit électrique de l'auto contre les surcharges. Un fusible grillé coupe un circuit précis sans endommager le reste.",
+    "role_en": "The fuse box protects each electrical circuit from overload. A blown fuse cuts one circuit without damaging the rest.",
+    "specs": [
+      "Fusibles à lame",
+      "Boîte sous le tableau de bord et boîte sous le capot",
+      "Schéma imprimé sur le couvercle"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=fusible%20Subaru%20Impreza%202013",
+        "product": "fusible Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=fusible%20Subaru%20Impreza%202013",
+        "product": "fusible Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=fusible%20Subaru%20Impreza%202013",
+        "product": "fusible Subaru Impreza 2013"
+      }
+    }
   },
   "ecu": {
     "fr": "Calculateur moteur (ECU)",
     "en": "Engine control unit (ECU)",
     "sys": "elec",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le calculateur lit les capteurs et commande l'allumage et l'injection du moteur boxer pour une bonne puissance et de faibles émissions. Il gère aussi des diagnostics et la CVT selon la version.",
+    "role_en": "The ECU reads the sensors and controls ignition and fuel injection of the boxer engine for good power and low emissions. It also runs diagnostics.",
+    "specs": [
+      "Gère l'injection et l'allumage du FB20",
+      "Mémorise les codes d'erreur (OBD-II)",
+      "Remplacé rarement, souvent reprogrammé"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=calculateur%20moteur%20ECU%20Subaru%20Impreza%202013",
+        "product": "calculateur moteur ECU Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=calculateur%20moteur%20ECU%20Subaru%20Impreza%202013",
+        "product": "calculateur moteur ECU Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=calculateur%20moteur%20ECU%20Subaru%20Impreza%202013",
+        "product": "calculateur moteur ECU Subaru Impreza 2013"
+      }
+    }
   },
   "harness": {
     "fr": "Faisceau électrique",
     "en": "Wiring harness",
     "sys": "elec",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le faisceau est l'ensemble des fils qui relie les capteurs, la batterie, les phares et les calculateurs. Un fil abîmé ou rongé peut causer des pannes difficiles à trouver.",
+    "role_en": "The wiring harness is the bundle of wires linking sensors, battery, lights and control modules. A damaged wire can cause hard-to-find faults.",
+    "specs": [
+      "Fils regroupés par zone de l'auto",
+      "Connecteurs étanches",
+      "Parcours le long de la caisse"
+    ],
     "shops": null
   }
 }

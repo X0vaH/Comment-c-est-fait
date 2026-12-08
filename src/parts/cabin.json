@@ -3,72 +3,78 @@
     "fr": "Volant",
     "en": "Steering wheel",
     "sys": "cabin",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le volant est le lien direct entre le conducteur et la direction. Il porte aussi le coussin gonflable du conducteur et, sur la Impreza 2013, les commandes de la chaîne audio et du régulateur de vitesse.",
+    "role_en": "The steering wheel is the driver's direct link to the steering. It also houses the driver's airbag and, on the 2013 Impreza, the audio and cruise-control switches.",
+    "specs": [
+      "Direction à crémaillère assistée",
+      "Coussin gonflable du conducteur intégré",
+      "Commandes audio et régulateur de vitesse sur les branches"
+    ],
     "shops": null
   },
   "seat": {
     "fr": "Siège avant",
     "en": "Front seat",
     "sys": "cabin",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le siège avant tient le conducteur et le passager en place et se règle pour que le volant et les pédales soient à la bonne distance. Il intègre la glissière, le dossier inclinable et l'appui-tête qui protège le cou en cas de choc arrière.",
+    "role_en": "The front seat holds driver and passenger in place and adjusts so the wheel and pedals sit at the right distance. It combines the slide rails, the reclining back and the head restraint that protects the neck in a rear impact.",
+    "specs": [
+      "Glissières et dossier réglables",
+      "Appui-tête réglable",
+      "Ceinture de sécurité à trois points"
+    ],
     "shops": null
   },
   "bench": {
     "fr": "Banquette arrière",
     "en": "Rear bench seat",
     "sys": "cabin",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "La banquette arrière accueille jusqu'à trois passagers. Son dossier se rabat souvent en deux parties pour agrandir l'espace de chargement de la berline.",
+    "role_en": "The rear bench seats up to three passengers. Its back often folds in sections to extend the sedan's cargo space.",
+    "specs": [
+      "Place pour trois passagers",
+      "Dossier rabattable en deux sections",
+      "Ancrages pour sièges d'enfant (système LATCH)"
+    ],
     "shops": null
   },
   "beam": {
     "fr": "Traverse de tableau de bord",
     "en": "Dashboard cross-car beam",
     "sys": "cabin",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "La traverse de tableau de bord est une poutre d'acier cachée derrière la planche de bord, d'une portière à l'autre. Elle rigidifie l'habitacle, supporte la colonne de direction et loge les conduits de chauffage et le câblage.",
+    "role_en": "The dashboard cross-car beam is a steel beam hidden behind the dash, door to door. It stiffens the cabin, supports the steering column and carries the HVAC ducts and wiring.",
+    "specs": [
+      "Poutre d'acier d'une portière à l'autre",
+      "Supporte la colonne de direction",
+      "Porte les conduits de chauffage et de climatisation"
+    ],
     "shops": null
   },
   "pedal": {
     "fr": "Ensemble de pédales",
     "en": "Pedal assembly",
     "sys": "cabin",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
-  },
-  "shifter": {
-    "fr": "Levier de vitesses",
-    "en": "Gear selector",
-    "sys": "cabin",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
-  },
-  "console": {
-    "fr": "Console centrale",
-    "en": "Centre console",
-    "sys": "cabin",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "L'ensemble de pédales regroupe l'accélérateur, le frein et, avec la boîte manuelle, l'embrayage. Le pied du conducteur transmet ses ordres de vitesse et de freinage à toute la voiture.",
+    "role_en": "The pedal assembly groups the accelerator, the brake and, with the manual gearbox, the clutch. The driver's foot sends speed and braking commands to the whole car.",
+    "specs": [
+      "Pédale d'accélérateur et pédale de frein",
+      "Pédale d'embrayage seulement avec la boîte manuelle à 5 rapports",
+      "Pédale de frein reliée au servofrein"
+    ],
     "shops": null
   },
   "belt3": {
     "fr": "Enrouleur de ceinture",
     "en": "Seat-belt retractor",
     "sys": "cabin",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "L'enrouleur de ceinture garde la ceinture tendue contre le corps et la bloque d'un coup sec lors d'un choc ou d'un freinage brusque. Sur la Impreza, un prétendeur peut aussi tirer la ceinture pour mieux retenir l'occupant.",
+    "role_en": "The seat-belt retractor keeps the belt snug against the body and locks it instantly in a crash or hard braking. On the Impreza, a pretensioner can also pull the belt tight to hold the occupant better.",
+    "specs": [
+      "Ceinture à trois points avec enrouleur à blocage d'urgence",
+      "Prétendeur pyrotechnique à l'avant",
+      "À remplacer après un accident où il s'est déclenché"
+    ],
     "shops": null
   }
 }

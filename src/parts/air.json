@@ -3,108 +3,320 @@
     "fr": "Collecteur d'admission",
     "en": "Intake manifold",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Reçoit l'air du corps de papillon et le répartit vers les quatre tubulures qui alimentent les cylindres du moteur boxer FB20. Sa forme influence la souplesse et la puissance du moteur.",
+    "role_en": "Receives air from the throttle body and shares it among the runners feeding the FB20 boxer cylinders. Its shape affects how smooth and strong the engine feels.",
+    "specs": [
+      "Moteur FB20 2,0 L, 4 cylindres à plat",
+      "Pièce moulée, non vendue seule en magasin"
+    ],
     "shops": null
   },
   "runner": {
     "fr": "Tubulures d'admission",
     "en": "Intake runners",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Ces conduits amènent l'air du collecteur jusqu'aux soupapes d'admission de chaque cylindre, de chaque côté du moteur boxer. Leur longueur et leur forme aident le moteur à bien respirer.",
+    "role_en": "These passages carry air from the plenum to each cylinder's intake valves on both sides of the boxer engine. Their length and shape help the engine breathe well.",
+    "specs": [
+      "Un conduit par cylindre (4)",
+      "Intégrés au collecteur d'admission"
+    ],
     "shops": null
   },
   "throttle": {
     "fr": "Corps de papillon",
     "en": "Throttle body",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le papillon s'ouvre quand vous appuyez sur l'accélérateur et règle la quantité d'air qui entre dans le moteur. Sur l'Impreza 2013, il est commandé électroniquement (sans câble).",
+    "role_en": "The throttle plate opens as you press the accelerator and sets how much air enters the engine. On the 2013 Impreza it is electronically controlled (no cable).",
+    "specs": [
+      "Commande électronique du papillon",
+      "Nettoyage périodique recommandé contre l'encrassement"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=corps%20de%20papillon%20Subaru%20Impreza%202013",
+        "product": "corps de papillon"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=corps%20de%20papillon%20Subaru%20Impreza%202013",
+        "product": "corps de papillon"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=corps%20de%20papillon%20Subaru%20Impreza%202013",
+        "product": "corps de papillon"
+      }
+    }
   },
   "airbox": {
     "fr": "Boîtier de filtre à air",
     "en": "Air filter box",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Ce boîtier loge le filtre à air et garde la poussière hors du moteur tout en laissant passer l'air propre. Un filtre propre aide la consommation et la performance.",
+    "role_en": "This box holds the air filter and keeps dust out of the engine while letting clean air through. A clean filter helps fuel economy and performance.",
+    "specs": [
+      "Contient un filtre à air de remplacement standard",
+      "Remplacer le filtre selon l'entretien du manuel"
+    ],
     "shops": null
   },
   "snorkel": {
     "fr": "Conduit d'admission d'air",
     "en": "Air intake duct",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Ce conduit capte l'air frais à l'avant de la voiture et l'envoie vers le boîtier de filtre. De l'air plus frais est plus dense, ce qui aide le moteur.",
+    "role_en": "This duct picks up fresh air at the front of the car and sends it to the filter box. Cooler air is denser, which helps the engine.",
+    "specs": [
+      "Conduit en plastique moulé",
+      "Relie la prise d'air au boîtier de filtre"
+    ],
     "shops": null
   },
   "header": {
     "fr": "Collecteur d'échappement",
     "en": "Exhaust manifold",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Il recueille les gaz brûlés des cylindres de chaque côté du moteur boxer et les dirige vers le convertisseur catalytique. Il doit résister à une chaleur très élevée.",
+    "role_en": "It collects burned gases from the cylinders on each side of the boxer engine and sends them to the catalytic converter. It must withstand very high heat.",
+    "specs": [
+      "Collecteurs de chaque côté du moteur boxer",
+      "Fonte ou acier résistant à la chaleur"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=collecteur%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "collecteur d'échappement"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=collecteur%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "collecteur d'échappement"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=collecteur%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "collecteur d'échappement"
+      }
+    }
   },
   "cat": {
     "fr": "Convertisseur catalytique",
     "en": "Catalytic converter",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Il transforme les gaz les plus nocifs (monoxyde de carbone, hydrocarbures, oxydes d'azote) en gaz moins polluants. Un convertisseur défectueux fait allumer le témoin moteur.",
+    "role_en": "It turns the most harmful gases (carbon monoxide, hydrocarbons, nitrogen oxides) into less polluting ones. A failing converter turns on the check engine light.",
+    "specs": [
+      "Catalyseur trois voies",
+      "Contient des métaux précieux (platine, palladium, rhodium)"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=convertisseur%20catalytique%20Subaru%20Impreza%202013",
+        "product": "convertisseur catalytique"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=convertisseur%20catalytique%20Subaru%20Impreza%202013",
+        "product": "convertisseur catalytique"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=convertisseur%20catalytique%20Subaru%20Impreza%202013",
+        "product": "convertisseur catalytique"
+      }
+    }
   },
   "pipe": {
     "fr": "Tuyau d'échappement",
     "en": "Exhaust pipe",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Ce tuyau conduit les gaz d'échappement du catalyseur jusqu'aux silencieux, sous le plancher de la voiture, puis vers l'arrière.",
+    "role_en": "This pipe carries exhaust gases from the catalytic converter to the mufflers, under the floor and toward the rear.",
+    "specs": [
+      "Tuyau en acier",
+      "Passe sous le plancher, entre les deux essieux"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=tuyau%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "tuyau d'échappement"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=tuyau%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "tuyau d'échappement"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=tuyau%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "tuyau d'échappement"
+      }
+    }
   },
   "reso": {
     "fr": "Silencieux intermédiaire",
     "en": "Resonator",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Il atténue certains sons graves et bourdonnements de l'échappement avant qu'ils n'atteignent le silencieux arrière, pour une conduite plus silencieuse.",
+    "role_en": "It reduces some low drones in the exhaust before they reach the rear muffler, for quieter driving.",
+    "specs": [
+      "Placé entre le catalyseur et le silencieux arrière",
+      "Chambre de résonance en acier"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=silencieux%20interm%C3%A9diaire%20Subaru%20Impreza%202013",
+        "product": "silencieux intermédiaire"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=silencieux%20interm%C3%A9diaire%20Subaru%20Impreza%202013",
+        "product": "silencieux intermédiaire"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=silencieux%20interm%C3%A9diaire%20Subaru%20Impreza%202013",
+        "product": "silencieux intermédiaire"
+      }
+    }
   },
   "muffler": {
     "fr": "Silencieux arrière",
     "en": "Rear muffler",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le silencieux arrière réduit fortement le bruit des gaz d'échappement par des chicanes internes. Rouillé ou percé, il rend la voiture bruyante.",
+    "role_en": "The rear muffler greatly reduces exhaust noise using internal baffles. When rusted or holed, the car becomes loud.",
+    "specs": [
+      "Acier, chicanes internes",
+      "Remplacement courant après des hivers au sel"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=silencieux%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "silencieux arrière"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=silencieux%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "silencieux arrière"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=silencieux%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "silencieux arrière"
+      }
+    }
   },
   "tip": {
     "fr": "Embout d'échappement",
     "en": "Exhaust tip",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "L'embout est la sortie visible de l'échappement, à l'arrière. Il donne aussi une touche de finition à la voiture.",
+    "role_en": "The tip is the visible exit of the exhaust at the rear. It also gives the car a finishing touch.",
+    "specs": [
+      "Fixé à la sortie du silencieux arrière",
+      "Acier chromé ou inoxydable"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=embout%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "embout d'échappement"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=embout%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "embout d'échappement"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=embout%20d'%C3%A9chappement%20Subaru%20Impreza%202013",
+        "product": "embout d'échappement"
+      }
+    }
   },
   "o2": {
     "fr": "Capteur d'oxygène (sonde lambda)",
     "en": "Oxygen sensor",
     "sys": "air",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Cette sonde mesure l'oxygène restant dans les gaz brûlés. L'ordinateur s'en sert pour ajuster le mélange air-essence et garder le moteur propre et économe.",
+    "role_en": "This sensor measures the oxygen left in the burned gases. The computer uses it to adjust the air-fuel mix and keep the engine clean and efficient.",
+    "specs": [
+      "Sonde en amont et en aval du catalyseur",
+      "Défaillance : témoin moteur et consommation accrue"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=capteur%20d'oxyg%C3%A8ne%20Subaru%20Impreza%202013",
+        "product": "capteur d'oxygène"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=capteur%20d'oxyg%C3%A8ne%20Subaru%20Impreza%202013",
+        "product": "capteur d'oxygène"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=capteur%20d'oxyg%C3%A8ne%20Subaru%20Impreza%202013",
+        "product": "capteur d'oxygène"
+      }
+    }
   }
 }

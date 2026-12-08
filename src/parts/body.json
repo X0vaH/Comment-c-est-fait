@@ -3,126 +3,204 @@
     "fr": "Plancher",
     "en": "Floor pan",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le plancher est la grande tôle qui ferme le dessous de l'habitacle et rigidifie toute la caisse de la Impreza. Il porte les sièges, protège les occupants de la route et sert d'appui au tunnel central où passe l'arbre de transmission de la traction intégrale.",
+    "role_en": "The floor pan is the large sheet-metal panel closing the underside of the cabin and stiffening the whole Impreza body. It carries the seats, shields occupants from the road and forms the central tunnel that clears the AWD driveshaft.",
+    "specs": [
+      "Acier embouti soudé à la caisse monocoque",
+      "Tunnel central pour l'arbre de transmission AWD",
+      "Plateforme GJ de 2013"
+    ],
     "shops": null
   },
   "radsup": {
     "fr": "Support de radiateur",
     "en": "Radiator core support",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Ce cadre à l'avant tient le radiateur, le condenseur de climatisation et le verrou de capot. Il relie les deux longerons et garde l'avant de la voiture rigide et bien aligné.",
+    "role_en": "This frame at the front holds the radiator, the A/C condenser and the hood latch. It ties the two front rails together and keeps the nose of the car stiff and aligned.",
+    "specs": [
+      "Support avant en acier soudé aux longerons",
+      "Reçoit radiateur, condenseur et serrure de capot",
+      "Pièce de carrosserie, remplacée après une collision"
+    ],
     "shops": null
   },
   "sill": {
     "fr": "Bas de caisse",
     "en": "Rocker panel (sill)",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le bas de caisse est la poutre étroite qui longe le seuil de chaque porte, entre les roues avant et arrière. Il rigidifie la caisse, aide à absorber un impact latéral et, au Québec, c'est l'endroit où le sel de déglaçage fait rouiller en premier.",
+    "role_en": "The rocker panel is the narrow beam running along each door threshold between the front and rear wheels. It stiffens the body, helps absorb side impacts and, in Québec, is one of the first places road salt causes rust.",
+    "specs": [
+      "Section fermée en acier, soudée à la caisse",
+      "Sensible à la corrosion due au sel de déglaçage",
+      "Une paire : côté gauche et côté droit"
+    ],
     "shops": null
   },
   "rail": {
     "fr": "Longeron avant",
     "en": "Front frame rail",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Les longerons avant sont deux poutres creuses qui partent de l'avant vers l'habitacle. Ils se plient de façon contrôlée lors d'un choc frontal pour absorber l'énergie, et le moteur boxer à plat est suspendu entre eux.",
+    "role_en": "The front frame rails are two hollow beams running from the nose toward the cabin. They crumple in a controlled way in a frontal crash to absorb energy, and the flat boxer engine sits between them.",
+    "specs": [
+      "Poutres en acier de section fermée",
+      "Zones de déformation programmée",
+      "Moteur boxer et berceau avant fixés entre les deux"
+    ],
     "shops": null
   },
   "tower": {
     "fr": "Tourelle d'amortisseur",
     "en": "Strut tower",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "La tourelle est le renfort de tôle qui reçoit le haut de l'amortisseur de chaque roue avant. Elle encaisse les forces de la suspension et de la route sans que la caisse ne bouge.",
+    "role_en": "The strut tower is the reinforced sheet-metal pocket that takes the top of each front strut. It absorbs suspension and road loads so the body does not flex.",
+    "specs": [
+      "Suspension avant : jambe de force MacPherson",
+      "Acier embouti soudé à la caisse",
+      "Reçoit le haut de l'amortisseur et du ressort"
+    ],
     "shops": null
   },
   "apron": {
     "fr": "Passage de roue",
     "en": "Wheelhouse (inner fender apron)",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le passage de roue est la tôle courbe qui entoure chaque roue et sépare le compartiment moteur de la roue. Il protège le moteur des éclaboussures, de la neige et du gravier et sert d'appui à la tourelle.",
+    "role_en": "The wheelhouse is the curved panel around each wheel that separates the engine bay from the wheel. It shields the engine from spray, snow and gravel and supports the strut tower.",
+    "specs": [
+      "Tôle emboutie soudée à la tourelle et au longeron",
+      "Protège le compartiment moteur de l'eau et du gravier",
+      "Une pièce par roue avant"
+    ],
     "shops": null
   },
   "firewall": {
     "fr": "Tablier (coupe)",
     "en": "Firewall (cut away)",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le tablier est la cloison qui sépare le compartiment moteur de l'habitacle. Il bloque la chaleur, le bruit et les vapeurs du moteur et laisse passer les câbles, les tuyaux et la colonne de direction par des traversées scellées.",
+    "role_en": "The firewall is the bulkhead between the engine bay and the cabin. It blocks heat, noise and fumes from the engine and lets cables, hoses and the steering column pass through sealed grommets.",
+    "specs": [
+      "Cloison d'acier avec isolant acoustique",
+      "Traversées scellées pour câbles et tuyaux",
+      "Représenté en coupe pour voir l'intérieur"
+    ],
     "shops": null
   },
   "crossF": {
     "fr": "Berceau avant",
     "en": "Front subframe",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le berceau avant est le cadre d'acier boulonné sous le moteur. Il porte les bras de suspension, la crémaillère de direction et une partie du moteur, et il relie le tout à la caisse.",
+    "role_en": "The front subframe is the steel cradle bolted under the engine. It carries the suspension arms, the steering rack and part of the engine, and ties them all to the body.",
+    "specs": [
+      "Cadre d'acier boulonné à la caisse",
+      "Porte les bras inférieurs et la crémaillère",
+      "Les caoutchoucs de fixation s'usent avec les années"
+    ],
     "shops": null
   },
   "crossR": {
     "fr": "Berceau arrière",
     "en": "Rear subframe",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le berceau arrière est le cadre qui porte le différentiel arrière et les bras de suspension arrière. Il isole les bruits de la route de l'habitacle et garde la géométrie des roues arrière constante.",
+    "role_en": "The rear subframe is the cradle that carries the rear differential and the rear suspension arms. It isolates road noise from the cabin and keeps the rear wheel geometry consistent.",
+    "specs": [
+      "Suspension arrière à double triangulation",
+      "Porte le différentiel arrière de la traction intégrale",
+      "Cadre d'acier fixé par des coussinets de caoutchouc"
+    ],
     "shops": null
   },
   "bumperF": {
     "fr": "Poutre de pare-chocs avant",
     "en": "Front bumper beam",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "La poutre avant est la barre d'acier cachée derrière le pare-chocs en plastique. Elle répartit la force d'un impact à basse vitesse sur les deux longerons pour protéger le radiateur et l'avant de la voiture.",
+    "role_en": "The front beam is the steel bar hidden behind the plastic bumper cover. It spreads the force of a low-speed impact across both rails to protect the radiator and the nose.",
+    "specs": [
+      "Barre d'acier fixée aux absorbeurs de choc",
+      "Cachée sous le revêtement de pare-chocs en plastique",
+      "Pièce de structure, remplacée après un impact"
+    ],
     "shops": null
   },
   "bumperR": {
     "fr": "Poutre de pare-chocs arrière",
     "en": "Rear bumper beam",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "La poutre arrière est la barre d'acier derrière le pare-chocs arrière. Elle répartit l'énergie d'un impact par l'arrière vers la structure de la caisse et protège le coffre et le réservoir.",
+    "role_en": "The rear beam is the steel bar behind the rear bumper cover. It spreads the energy of a rear impact into the body structure and protects the trunk and fuel tank.",
+    "specs": [
+      "Barre d'acier fixée aux absorbeurs de choc",
+      "Cachée sous le revêtement de pare-chocs en plastique",
+      "Pièce de structure, remplacée après un impact"
+    ],
     "shops": null
   },
   "crash": {
     "fr": "Absorbeur de choc",
     "en": "Crash box",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "L'absorbeur de choc est un petit tube d'acier entre la poutre de pare-chocs et le longeron. Il s'écrase volontairement lors d'un impact à basse vitesse pour que la caisse reste intacte et que la réparation coûte moins cher.",
+    "role_en": "The crash box is a small steel tube between the bumper beam and the frame rail. It crushes on purpose in a low-speed impact so the body stays intact and repairs cost less.",
+    "specs": [
+      "Tube d'acier à déformation programmée",
+      "Entre la poutre de pare-chocs et le longeron",
+      "Une pièce à chaque coin du pare-chocs"
+    ],
     "shops": null
   },
   "trunk": {
     "fr": "Plancher de coffre",
     "en": "Trunk floor",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le plancher de coffre est le fond de tôle du compartiment à bagages de la berline. Il porte la charge, loge la roue de secours en dessous et protège le réservoir et l'échappement.",
+    "role_en": "The trunk floor is the sheet-metal bottom of the sedan's luggage compartment. It carries the load, houses the spare wheel below and shields the fuel tank and exhaust.",
+    "specs": [
+      "Tôle emboutie avec renforts",
+      "Puits central pour la roue de secours",
+      "Coffre de berline, soudé à la caisse"
+    ],
     "shops": null
   },
   "spare": {
     "fr": "Roue de secours",
     "en": "Spare wheel",
     "sys": "body",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "La roue de secours compacte est rangée dans le puits du coffre. Elle sert à reprendre la route après une crevaison, à vitesse réduite, le temps d'aller faire réparer le pneu.",
+    "role_en": "The compact spare wheel is stowed in the trunk well. It gets you back on the road after a flat, at reduced speed, until the tire can be repaired.",
+    "specs": [
+      "Roue compacte de dépannage",
+      "Rangée sous le plancher du coffre",
+      "Vitesse réduite requise avec une roue compacte"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/fr/search?q=roue%20de%20secours%20compacte%20Subaru%20Impreza%202013",
+        "product": "roue de secours compacte Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=roue%20de%20secours%20compacte%20Subaru%20Impreza%202013",
+        "product": "roue de secours compacte Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=roue%20de%20secours%20compacte%20Subaru%20Impreza%202013",
+        "product": "roue de secours compacte Subaru Impreza 2013"
+      }
+    }
   }
 }

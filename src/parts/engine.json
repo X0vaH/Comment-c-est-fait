@@ -3,108 +3,226 @@
     "fr": "Bloc-cylindres",
     "en": "Cylinder block",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le bloc est la base du moteur : il contient les quatre cylindres, placés deux à deux de chaque côté du vilebrequin, et guide l'huile et le liquide de refroidissement. Dans l'Impreza, sa forme à plat (boxer) abaisse le centre de gravité.",
+    "role_en": "The block is the foundation of the engine. It holds the four cylinders, two on each side of the crankshaft, and carries oil and coolant passages. In the Impreza, the flat (boxer) layout keeps the center of gravity low.",
+    "specs": [
+      "Moteur FB20, 4 cylindres à plat (boxer)",
+      "Cylindrée : 2,0 L (1 995 cc)",
+      "Alésage × course : 84 × 90 mm",
+      "Bloc en alliage d'aluminium"
+    ],
     "shops": null
   },
   "engmount": {
     "fr": "Support de moteur (silentbloc)",
     "en": "Engine mount",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Les supports de moteur fixent le moteur au châssis tout en absorbant ses vibrations, pour que l'habitacle reste silencieux. Quand le caoutchouc se fatigue, on sent des secousses au ralenti et aux changements de régime.",
+    "role_en": "Engine mounts hold the engine to the chassis while soaking up its vibration so the cabin stays quiet. When the rubber wears out you feel shaking at idle and when changing speed.",
+    "specs": [
+      "Moteur monté longitudinalement",
+      "Caoutchouc (ou hydroélastique) sur support en métal",
+      "Pièce d'usure : se fatigue avec l'âge"
+    ],
     "shops": null
   },
   "piston": {
     "fr": "Pistons (×4, opposés à plat)",
     "en": "Pistons (×4, horizontally opposed)",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Les pistons montent et descendent (ici, d'avant en arrière) dans les cylindres pour transformer la pression du mélange air-essence en mouvement. Dans un boxer, les pistons opposés s'équilibrent, ce qui donne un moteur plus doux.",
+    "role_en": "The pistons slide back and forth in the cylinders, turning the pressure of the burning air-fuel mix into motion. In a boxer, opposed pistons cancel each other out, which makes the engine smoother.",
+    "specs": [
+      "4 pistons, 2 de chaque côté",
+      "Alésage : 84 mm; course : 90 mm",
+      "Rapport volumétrique : 10,5:1",
+      "Ordre d'allumage : 1-3-2-4"
+    ],
     "shops": null
   },
   "head": {
     "fr": "Culasse",
     "en": "Cylinder head",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Les culasses ferment le haut des cylindres et abritent les soupapes, les conduits d'admission et d'échappement et les bougies. Le FB20 en a une de chaque côté du bloc, avec deux arbres à cames en tête chacune.",
+    "role_en": "The cylinder heads seal the top of the cylinders and house the valves, intake and exhaust ports and spark plugs. The FB20 has one on each side of the block, each with two overhead camshafts.",
+    "specs": [
+      "2 culasses (une par rangée de cylindres)",
+      "Distribution à 4 arbres à cames en tête (DACT)",
+      "16 soupapes au total",
+      "Alliage d'aluminium"
+    ],
     "shops": null
   },
   "cam": {
     "fr": "Couvre-culasse",
     "en": "Valve cover",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Les couvre-culasses protègent le dessus des culasses et gardent l'huile à l'intérieur, près des arbres à cames et des soupapes. Un joint usé peut causer des fuites d'huile visibles sur les côtés du moteur.",
+    "role_en": "The valve covers protect the top of each cylinder head and keep oil in around the camshafts and valves. A worn gasket can leak oil that shows up on the sides of the engine.",
+    "specs": [
+      "2 couvre-culasses (gauche et droit)",
+      "Joint d'étanchéité en caoutchouc",
+      "Fixés par boulons au-dessus de chaque culasse"
+    ],
     "shops": null
   },
   "pulley": {
     "fr": "Poulie de vilebrequin",
     "en": "Crankshaft pulley",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "La poulie de vilebrequin est fixée au bout du vilebrequin et entraîne la courroie d'accessoires, qui fait tourner l'alternateur et le compresseur de climatisation.",
+    "role_en": "The crankshaft pulley sits on the end of the crankshaft and drives the accessory belt, which spins the alternator and the A/C compressor.",
+    "specs": [
+      "Entraîne la courroie d'accessoires",
+      "Fixée au nez du vilebrequin",
+      "Souvent combinée à un amortisseur de vibrations"
+    ],
     "shops": null
   },
   "belt": {
     "fr": "Courroie d'accessoires",
     "en": "Accessory (serpentine) belt",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "La courroie d'accessoires est une longue courroie unique qui relie la poulie du vilebrequin à l'alternateur et au compresseur de climatisation. Si elle casse, la batterie ne se recharge plus. Elle se vérifie à l'œil : fissures et usure.",
+    "role_en": "The accessory belt is one long belt linking the crankshaft pulley to the alternator and the A/C compressor. If it breaks, the battery stops charging. It can be checked by eye for cracks and wear.",
+    "specs": [
+      "Courroie unique à nervures (type serpentine)",
+      "Tendeur automatique",
+      "Entraîne l'alternateur et le compresseur de climatisation",
+      "À inspecter régulièrement; pièce d'usure"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?q=Courroie+d'accessoires+Subaru+Impreza+2013",
+        "product": "Courroie d'accessoires Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=Courroie+d'accessoires+Subaru+Impreza+2013",
+        "product": "Courroie d'accessoires Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Courroie+d'accessoires+Subaru+Impreza+2013",
+        "product": "Courroie d'accessoires Subaru Impreza 2013"
+      }
+    }
   },
   "timing": {
     "fr": "Couvercle de chaîne de distribution",
     "en": "Timing chain cover",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le couvercle de distribution ferme l'avant du moteur et protège la chaîne qui synchronise le vilebrequin et les arbres à cames. Contrairement à une courroie, la chaîne du FB20 est conçue pour durer longtemps.",
+    "role_en": "The timing cover closes the front of the engine and protects the chain that keeps the crankshaft and camshafts in sync. Unlike a belt, the FB20 chain is built to last.",
+    "specs": [
+      "Le FB20 utilise une chaîne de distribution, pas une courroie",
+      "Couvercle à l'avant du moteur",
+      "Contient des joints d'étanchéité d'huile"
+    ],
     "shops": null
   },
   "pan": {
     "fr": "Carter d'huile",
     "en": "Oil pan",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le carter d'huile est le réservoir sous le moteur : il contient l'huile qui lubrifie le moteur et abrite le bouchon de vidange. Sa position basse en fait aussi une pièce exposée aux chocs.",
+    "role_en": "The oil pan is the reservoir under the engine. It holds the oil that lubricates the engine and carries the drain plug. Being low, it is also exposed to impacts.",
+    "specs": [
+      "Réservoir d'huile sous le moteur",
+      "Bouchon de vidange pour les changements d'huile",
+      "Huile recommandée : 5W-30"
+    ],
     "shops": null
   },
   "oilf": {
     "fr": "Filtre à huile",
     "en": "Oil filter",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le filtre à huile retient les particules de métal et la saleté pour que l'huile reste propre en circulant dans le moteur. On le remplace à chaque changement d'huile.",
+    "role_en": "The oil filter traps metal particles and dirt so the oil stays clean as it circulates. It is replaced at every oil change.",
+    "specs": [
+      "Filtre à huile à visser (cartouche)",
+      "Huile recommandée : 5W-30",
+      "À remplacer à chaque vidange"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?q=Filtre+%C3%A0+huile+Subaru+Impreza+2013",
+        "product": "Filtre à huile Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": 10.81,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/catalogue/product/30bbf52d-8c7f-4461-82b5-106bace08aa9",
+        "product": "FRAM Engine Oil Filter #FRA PH7317"
+      },
+      "canadiantire": {
+        "price": 9.99,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/pdp/filtre-a-huile-fram-extra-guard-ph7317-0175533p.0175533.html",
+        "product": "Filtre à huile FRAM Extra Guard PH7317 (#017-5533-4)"
+      }
+    }
   },
   "dip": {
     "fr": "Jauge d'huile",
     "en": "Oil dipstick",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "La jauge d'huile sert à vérifier le niveau d'huile du moteur : on la retire, on l'essuie, on la remet puis on lit la marque. Une vérification régulière évite d'abîmer le moteur par manque d'huile.",
+    "role_en": "The dipstick is how you check the engine oil level: pull it out, wipe it, reinsert it and read the mark. Checking regularly prevents engine damage from low oil.",
+    "specs": [
+      "Tige métallique avec repères min. et max.",
+      "Se vérifie moteur arrêté, sur terrain plat",
+      "Huile recommandée : 5W-30"
+    ],
     "shops": null
   },
   "coil": {
     "fr": "Bobines d'allumage",
     "en": "Ignition coils",
     "sys": "engine",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Les bobines d'allumage transforment le courant de 12 V de la batterie en haute tension pour créer l'étincelle des bougies. Le FB20 a une bobine par cylindre, posée directement sur la bougie.",
+    "role_en": "The ignition coils turn the battery's 12 V into the high voltage needed for the spark plugs. The FB20 has one coil per cylinder, mounted directly on the plug.",
+    "specs": [
+      "4 bobines, une par cylindre",
+      "Bobine montée directement sur la bougie",
+      "Ordre d'allumage : 1-3-2-4"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?q=Bobine+d'allumage+Subaru+Impreza+2013",
+        "product": "Bobine d'allumage Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=Bobine+d'allumage+Subaru+Impreza+2013",
+        "product": "Bobine d'allumage Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Bobine+d'allumage+Subaru+Impreza+2013",
+        "product": "Bobine d'allumage Subaru Impreza 2013"
+      }
+    }
   }
 }

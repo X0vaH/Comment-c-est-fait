@@ -3,27 +3,105 @@
     "fr": "Pneu 205/55 R16",
     "en": "Tire 205/55 R16",
     "sys": "wheel",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le pneu est le seul contact entre la voiture et la route. Sur une traction intégrale, on doit garder quatre pneus de même taille et à usure semblable; au Québec, les pneus d'hiver sont obligatoires du 1er décembre au 15 mars.",
+    "role_en": "The tire is the car's only contact with the road. On an AWD car, keep all four tires the same size and similar wear; in Québec, winter tires are mandatory from December 1 to March 15.",
+    "specs": [
+      "Dimension : 205/55 R16",
+      "Largeur 205 mm, hauteur de flanc 55 % de la largeur",
+      "Diamètre de jante : 16 po"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?q=Pneu%20205%2F55R16%20Subaru%20Impreza%202013",
+        "product": "Pneu 205/55R16"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=Pneu%20205%2F55R16%20Subaru%20Impreza%202013",
+        "product": "Pneu 205/55R16"
+      },
+      "canadiantire": {
+        "price": 175.49,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/pdp/pneu-kumho-wintercraft-ice-wi31-3084513p.4088914.html",
+        "product": "Pneu Kumho WinterCraft Ice Wi31 205/55R16 91T (#408-8914-0), prix chaque"
+      }
+    }
   },
   "rim": {
     "fr": "Jante 16 po",
     "en": "16 in wheel",
     "sys": "wheel",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "La jante porte le pneu et transmet les forces de la voiture vers la route. Celle de 16 po de l'Impreza 2.0i est en alliage ou en acier selon la version.",
+    "role_en": "The wheel carries the tire and passes the car's forces to the road. The Impreza 2.0i's 16 in wheel is alloy or steel depending on trim.",
+    "specs": [
+      "Diamètre : 16 po",
+      "Boulonnerie : 5 × 100 mm",
+      "Matériau : alliage ou acier selon la version"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?q=Jante%2016%20pouces%205x100%20Subaru%20Impreza%202013",
+        "product": "Jante 16 pouces 5x100"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=Jante%2016%20pouces%205x100%20Subaru%20Impreza%202013",
+        "product": "Jante 16 pouces 5x100"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Jante%2016%20pouces%205x100%20Subaru%20Impreza%202013",
+        "product": "Jante 16 pouces 5x100"
+      }
+    }
   },
   "hub": {
     "fr": "Moyeu et écrous de roue",
     "en": "Hub and lug nuts",
     "sys": "wheel",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le moyeu tient la roue et son roulement, et les écrous la serrent sur le moyeu. Un bon serrage est important pour la sécurité et pour éviter les vibrations.",
+    "role_en": "The hub holds the wheel and its bearing, and the lug nuts clamp the wheel to it. Correct tightening matters for safety and to avoid vibration.",
+    "specs": [
+      "5 goujons par roue",
+      "Entraxe : 5 × 100 mm",
+      "Serrer les écrous en étoile au couple prescrit"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?q=%C3%89crous%20de%20roue%20Subaru%20Impreza%202013",
+        "product": "Écrous de roue"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=%C3%89crous%20de%20roue%20Subaru%20Impreza%202013",
+        "product": "Écrous de roue"
+      },
+      "canadiantire": {
+        "price": 11.99,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/pdp/ecrou-de-roue-hexagonal-21-12mm-x-1-25-white-knight-2415478p.2415478.html",
+        "product": "Écrou de roue hexagonal 21 12mm x 1,25 White Knight (#2415478)"
+      }
+    }
   }
 }

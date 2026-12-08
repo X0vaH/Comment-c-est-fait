@@ -3,54 +3,210 @@
     "fr": "Disque de frein",
     "en": "Brake disc (rotor)",
     "sys": "brake",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le disque tourne avec la roue; les plaquettes le serrent pour ralentir la voiture en transformant le mouvement en chaleur. Il doit rester lisse et assez épais pour freiner efficacement.",
+    "role_en": "The disc spins with the wheel; the pads clamp it to slow the car by turning motion into heat. It must stay smooth and thick enough to brake well.",
+    "specs": [
+      "Disque avant ventilé",
+      "Épaisseur minimale gravée sur le disque",
+      "Remplacer avec les plaquettes si usé ou voilé"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=disque%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "disque de frein Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=disque%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "disque de frein Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=disque%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "disque de frein Subaru Impreza 2013"
+      }
+    }
   },
   "caliper": {
     "fr": "Étrier de frein",
     "en": "Brake caliper",
     "sys": "brake",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "L'étrier contient un ou des pistons qui poussent les plaquettes contre le disque quand vous appuyez sur la pédale. S'il grippe, la voiture tire d'un côté ou les freins surchauffent.",
+    "role_en": "The caliper holds a piston that pushes the pads against the disc when you press the pedal. If it sticks, the car pulls to one side or the brakes overheat.",
+    "specs": [
+      "Étrier flottant à piston",
+      "Fixé à la fusée",
+      "Remplacer par paire par essieu est recommandé"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=%C3%A9trier%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "étrier de frein Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=%C3%A9trier%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "étrier de frein Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=%C3%A9trier%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "étrier de frein Subaru Impreza 2013"
+      }
+    }
   },
   "booster": {
     "fr": "Servofrein",
     "en": "Brake booster",
     "sys": "brake",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le servofrein utilise le vide du moteur pour multiplier la force de votre pied sur la pédale. Sans lui, la pédale serait très dure et il faudrait pousser bien plus fort.",
+    "role_en": "The brake booster uses engine vacuum to multiply the force of your foot on the pedal. Without it the pedal would be very stiff.",
+    "specs": [
+      "Servofrein à dépression",
+      "Situé entre la pédale et le maître-cylindre",
+      "Alimenté par le vide du collecteur d'admission"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=servofrein%20Subaru%20Impreza%202013",
+        "product": "servofrein Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=servofrein%20Subaru%20Impreza%202013",
+        "product": "servofrein Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=servofrein%20Subaru%20Impreza%202013",
+        "product": "servofrein Subaru Impreza 2013"
+      }
+    }
   },
   "master": {
     "fr": "Maître-cylindre",
     "en": "Brake master cylinder",
     "sys": "brake",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le maître-cylindre transforme la poussée de la pédale en pression d'huile de frein envoyée aux quatre roues. Il a deux circuits séparés pour que l'auto puisse encore freiner si un circuit fuit.",
+    "role_en": "The master cylinder turns pedal push into brake fluid pressure sent to all four wheels. It has two separate circuits so the car can still brake if one leaks.",
+    "specs": [
+      "Maître-cylindre à deux circuits",
+      "Réservoir de liquide de frein intégré",
+      "Liquide de frein DOT 3 ou DOT 4"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=ma%C3%AEtre-cylindre%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "maître-cylindre de frein Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=ma%C3%AEtre-cylindre%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "maître-cylindre de frein Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=ma%C3%AEtre-cylindre%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "maître-cylindre de frein Subaru Impreza 2013"
+      }
+    }
   },
   "abs": {
     "fr": "Module ABS / VDC",
     "en": "ABS / VDC module",
     "sys": "brake",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le module ABS/VDC empêche les roues de bloquer au freinage et aide la voiture à rester sur sa trajectoire sur la glace ou la neige. Il fonctionne avec la traction intégrale de la Impreza.",
+    "role_en": "The ABS/VDC module stops the wheels from locking under braking and helps keep the car on its path on ice or snow. It works with the Impreza's all-wheel drive.",
+    "specs": [
+      "ABS avec répartition électronique de la force de freinage",
+      "Contrôle de stabilité du véhicule (VDC)",
+      "Utilise les capteurs de vitesse de roue"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=module%20ABS%20Subaru%20Impreza%202013",
+        "product": "module ABS Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=module%20ABS%20Subaru%20Impreza%202013",
+        "product": "module ABS Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=module%20ABS%20Subaru%20Impreza%202013",
+        "product": "module ABS Subaru Impreza 2013"
+      }
+    }
   },
   "line": {
     "fr": "Conduites de frein et raccord",
     "en": "Brake lines and junction",
     "sys": "brake",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Les conduites de frein et leur raccord transportent le liquide sous pression du maître-cylindre aux étriers. Le sel d'hiver québécois peut les rouiller; une fuite est dangereuse.",
+    "role_en": "The brake lines and junction carry pressurized fluid from the master cylinder to the calipers. Quebec's winter road salt can rust them, and a leak is dangerous.",
+    "specs": [
+      "Conduites rigides en acier",
+      "Flexibles en caoutchouc vers chaque roue",
+      "Circuit hydraulique à deux circuits"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=conduite%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "conduite de frein Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=conduite%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "conduite de frein Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=conduite%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "conduite de frein Subaru Impreza 2013"
+      }
+    }
   }
 }

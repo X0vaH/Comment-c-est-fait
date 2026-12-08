@@ -3,54 +3,204 @@
     "fr": "Compresseur de climatisation",
     "en": "A/C compressor",
     "sys": "cool",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le compresseur met le réfrigérant sous pression pour que la climatisation refroidisse l'habitacle. Il est entraîné par une courroie du moteur.",
+    "role_en": "The compressor pressurizes the refrigerant so the A/C can cool the cabin. It is driven by a belt from the engine.",
+    "specs": [
+      "Entraîné par courroie d'accessoires",
+      "Réfrigérant R-134a (type courant à cette époque)"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=compresseur%20de%20climatisation%20Subaru%20Impreza%202013",
+        "product": "compresseur de climatisation"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=compresseur%20de%20climatisation%20Subaru%20Impreza%202013",
+        "product": "compresseur de climatisation"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=compresseur%20de%20climatisation%20Subaru%20Impreza%202013",
+        "product": "compresseur de climatisation"
+      }
+    }
   },
   "rad": {
     "fr": "Radiateur",
     "en": "Radiator",
     "sys": "cool",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le radiateur évacue la chaleur du liquide de refroidissement du moteur vers l'air qui passe à l'avant de la voiture. Il évite la surchauffe, même en hiver québécois avec l'antigel.",
+    "role_en": "The radiator releases heat from the engine coolant into the air passing through the front of the car. It prevents overheating.",
+    "specs": [
+      "Aluminium avec réservoirs en plastique",
+      "Utiliser le liquide de refroidissement recommandé par Subaru"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=radiateur%20Subaru%20Impreza%202013",
+        "product": "radiateur"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=radiateur%20Subaru%20Impreza%202013",
+        "product": "radiateur"
+      },
+      "canadiantire": {
+        "price": 249.99,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/pdp/radiateur-spectra-de-qualite-superieure-0140200p.1140167.html",
+        "product": "Radiateur Spectra de qualité supérieure #CU2777 (#114-0167-4)"
+      }
+    }
   },
   "cond": {
     "fr": "Condenseur de climatisation",
     "en": "A/C condenser",
     "sys": "cool",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Placé devant le radiateur, le condenseur refroidit le réfrigérant chaud de la climatisation pour le ramener à l'état liquide.",
+    "role_en": "Placed in front of the radiator, the condenser cools the hot A/C refrigerant back into a liquid.",
+    "specs": [
+      "Échangeur en aluminium",
+      "Devant le radiateur"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=condenseur%20de%20climatisation%20Subaru%20Impreza%202013",
+        "product": "condenseur de climatisation"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=condenseur%20de%20climatisation%20Subaru%20Impreza%202013",
+        "product": "condenseur de climatisation"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=condenseur%20de%20climatisation%20Subaru%20Impreza%202013",
+        "product": "condenseur de climatisation"
+      }
+    }
   },
   "fan": {
     "fr": "Ventilateurs de refroidissement",
     "en": "Cooling fans",
     "sys": "cool",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Les ventilateurs poussent de l'air à travers le radiateur et le condenseur quand la voiture roule lentement ou est arrêtée, pour éviter la surchauffe.",
+    "role_en": "The fans pull air through the radiator and condenser when the car is slow or stopped, to prevent overheating.",
+    "specs": [
+      "Ventilateurs électriques",
+      "Commandés par l'ordinateur selon la température"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=ventilateur%20de%20refroidissement%20Subaru%20Impreza%202013",
+        "product": "ventilateur de refroidissement"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=ventilateur%20de%20refroidissement%20Subaru%20Impreza%202013",
+        "product": "ventilateur de refroidissement"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=ventilateur%20de%20refroidissement%20Subaru%20Impreza%202013",
+        "product": "ventilateur de refroidissement"
+      }
+    }
   },
   "hose": {
     "fr": "Boyaux de liquide de refroidissement (durites)",
     "en": "Coolant hoses",
     "sys": "cool",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Ces boyaux transportent le liquide de refroidissement entre le moteur, le radiateur et le chauffage. Le caoutchouc vieillit et peut craquer ou fuir.",
+    "role_en": "These hoses carry coolant between the engine, radiator and heater. Rubber ages and can crack or leak.",
+    "specs": [
+      "Caoutchouc renforcé",
+      "À inspecter à chaque entretien"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=boyau%20de%20radiateur%20Subaru%20Impreza%202013",
+        "product": "boyau de radiateur"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=boyau%20de%20radiateur%20Subaru%20Impreza%202013",
+        "product": "boyau de radiateur"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=boyau%20de%20radiateur%20Subaru%20Impreza%202013",
+        "product": "boyau de radiateur"
+      }
+    }
   },
   "tank": {
     "fr": "Réservoir d'expansion du liquide de refroidissement",
     "en": "Coolant reservoir",
     "sys": "cool",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Ce réservoir reçoit le surplus de liquide quand le moteur chauffe et le renvoie quand il refroidit. Il permet aussi de vérifier le niveau d'un coup d'œil.",
+    "role_en": "This reservoir takes extra coolant as the engine warms and returns it as it cools. It also lets you check the level at a glance.",
+    "specs": [
+      "Plastique translucide avec repères min/max",
+      "Bouchon sous pression"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?text=r%C3%A9servoir%20d'expansion%20Subaru%20Impreza%202013",
+        "product": "réservoir d'expansion"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=r%C3%A9servoir%20d'expansion%20Subaru%20Impreza%202013",
+        "product": "réservoir d'expansion"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=r%C3%A9servoir%20d'expansion%20Subaru%20Impreza%202013",
+        "product": "réservoir d'expansion"
+      }
+    }
   }
 }

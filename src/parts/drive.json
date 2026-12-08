@@ -3,99 +3,253 @@
     "fr": "Carter de convertisseur de couple",
     "en": "Torque converter housing",
     "sys": "drive",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Fait le lien entre le moteur boxer et la boîte CVT : il loge le convertisseur de couple, qui transmet la puissance sans embrayage à pédale. Sur l'Impreza, il est boulonné directement au bloc moteur.",
+    "role_en": "Links the boxer engine to the CVT and houses the torque converter, which transmits power without a clutch pedal. On the Impreza it bolts straight to the engine block.",
+    "specs": [
+      "Boîte Lineartronic TR580",
+      "Boulonné à l'arrière du bloc FB20",
+      "Boîtier en aluminium moulé"
+    ],
     "shops": null
   },
   "cvt": {
     "fr": "Transmission CVT Lineartronic",
     "en": "Lineartronic CVT",
     "sys": "drive",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "La Lineartronic est une boîte à variation continue : une chaîne glisse entre deux poulies pour changer de rapport sans à-coups. Elle aide le 2.0i à rester économe en carburant tout en envoyant la puissance aux quatre roues.",
+    "role_en": "The Lineartronic is a continuously variable transmission: a chain runs between two pulleys to change ratio smoothly. It helps the 2.0i stay fuel-efficient while sending power to all four wheels.",
+    "specs": [
+      "Type : CVT Lineartronic (TR580)",
+      "Rapports : variation continue, simulation de 6 rapports en mode manuel",
+      "Utilise un fluide CVT Subaru spécifique"
+    ],
     "shops": null
   },
   "transfer": {
     "fr": "Embrayage de transfert (MP-T)",
     "en": "Transfer clutch (MP-T)",
     "sys": "drive",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Cet embrayage multidisque envoie une partie du couple vers l'arrière pour la traction intégrale symétrique. Il répartit la force selon l'adhérence, ce qui aide sur la neige et la glace.",
+    "role_en": "This multi-plate clutch sends part of the torque rearward for symmetrical AWD. It shifts power according to grip, which helps on snow and ice.",
+    "specs": [
+      "Répartition active du couple (MP-T)",
+      "Répartition de base : environ 60 % avant / 40 % arrière",
+      "Commandé électroniquement"
+    ],
     "shops": null
   },
   "diffF": {
     "fr": "Différentiel avant",
     "en": "Front differential",
     "sys": "drive",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le différentiel avant répartit la puissance entre les deux roues avant et leur permet de tourner à des vitesses différentes dans les virages. Dans l'Impreza, il est intégré au carter de la boîte.",
+    "role_en": "The front differential splits power between the two front wheels and lets them turn at different speeds in corners. In the Impreza it is built into the transmission case.",
+    "specs": [
+      "Intégré au carter de la boîte",
+      "Type : engrenages hypoïdes à pignon conique",
+      "Huile de différentiel avant distincte du fluide CVT"
+    ],
     "shops": null
   },
   "shaft": {
     "fr": "Arbre de transmission",
     "en": "Propeller shaft",
     "sys": "drive",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "L'arbre de transmission court sous la voiture et envoie la puissance de la boîte vers le différentiel arrière. C'est lui qui fait de l'Impreza une vraie traction intégrale plutôt qu'une simple traction avant.",
+    "role_en": "The propeller shaft runs under the car and carries power from the transmission to the rear differential. It makes the Impreza true all-wheel drive rather than front-drive only.",
+    "specs": [
+      "Relie la boîte au différentiel arrière",
+      "Tube en acier avec joints universels",
+      "Tourne à la vitesse du moteur après réduction"
+    ],
     "shops": null
   },
   "bearing": {
     "fr": "Palier central",
     "en": "Centre support bearing",
     "sys": "drive",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Ce palier soutient le milieu de l'arbre de transmission avec un support en caoutchouc. Il évite les vibrations et les claquements, surtout à l'accélération.",
+    "role_en": "This bearing supports the middle of the propeller shaft in a rubber mount. It prevents vibration and clunks, especially under acceleration.",
+    "specs": [
+      "Support en caoutchouc avec roulement à billes",
+      "Fixé au dessous de la carrosserie",
+      "Usure typique : vibration à vitesse de route"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?q=Palier%20central%20arbre%20de%20transmission%20Subaru%20Impreza%202013",
+        "product": "Palier central arbre de transmission"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=Palier%20central%20arbre%20de%20transmission%20Subaru%20Impreza%202013",
+        "product": "Palier central arbre de transmission"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Palier%20central%20arbre%20de%20transmission%20Subaru%20Impreza%202013",
+        "product": "Palier central arbre de transmission"
+      }
+    }
   },
   "ujoint": {
     "fr": "Joint universel (cardan)",
     "en": "Universal joint",
     "sys": "drive",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le joint universel permet à l'arbre de transmission de transmettre la puissance même quand l'angle change avec le mouvement de la suspension. Un joint usé produit un claquement ou une vibration.",
+    "role_en": "The universal joint lets the propeller shaft keep transmitting power as the angle changes with suspension movement. A worn joint causes a clunk or vibration.",
+    "specs": [
+      "Joint de type croisillon",
+      "Situé aux extrémités de l'arbre de transmission",
+      "Usure typique : claquement en changeant de sens"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?q=Joint%20universel%20arbre%20de%20transmission%20Subaru%20Impreza%202013",
+        "product": "Joint universel arbre de transmission"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=Joint%20universel%20arbre%20de%20transmission%20Subaru%20Impreza%202013",
+        "product": "Joint universel arbre de transmission"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Joint%20universel%20arbre%20de%20transmission%20Subaru%20Impreza%202013",
+        "product": "Joint universel arbre de transmission"
+      }
+    }
   },
   "diffR": {
     "fr": "Différentiel arrière",
     "en": "Rear differential",
     "sys": "drive",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
+    "role_fr": "Le différentiel arrière envoie la puissance aux roues arrière en les laissant tourner à des vitesses différentes dans les courbes. Il complète la traction intégrale symétrique de l'Impreza.",
+    "role_en": "The rear differential sends power to the rear wheels and lets them spin at different speeds in turns. It completes the Impreza's symmetrical AWD.",
+    "specs": [
+      "Type : engrenages hypoïdes",
+      "Huile de différentiel arrière à changer périodiquement",
+      "Boulonné à la sous-structure arrière"
+    ],
     "shops": null
   },
   "axleF": {
     "fr": "Demi-arbre avant (cardan)",
     "en": "Front CV axle",
     "sys": "drive",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Les demi-arbres avant transmettent la puissance du différentiel aux roues avant tout en suivant le débattement de la suspension et la direction. Leurs joints homocinétiques doivent rester bien graissés.",
+    "role_en": "The front axles carry power from the differential to the front wheels while following suspension travel and steering. Their CV joints must stay well greased.",
+    "specs": [
+      "Un demi-arbre par côté, gauche et droit",
+      "Joints homocinétiques à chaque extrémité",
+      "Usure typique : claquement dans les virages serrés"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?q=Demi-arbre%20avant%20cardan%20Subaru%20Impreza%202013",
+        "product": "Demi-arbre avant cardan"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=Demi-arbre%20avant%20cardan%20Subaru%20Impreza%202013",
+        "product": "Demi-arbre avant cardan"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Demi-arbre%20avant%20cardan%20Subaru%20Impreza%202013",
+        "product": "Demi-arbre avant cardan"
+      }
+    }
   },
   "axleR": {
     "fr": "Demi-arbre arrière",
     "en": "Rear CV axle",
     "sys": "drive",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Les demi-arbres arrière envoient la puissance du différentiel arrière aux roues arrière. Ils permettent à la suspension de bouger sans interrompre la traction.",
+    "role_en": "The rear axles send power from the rear differential to the rear wheels. They let the suspension move without interrupting drive.",
+    "specs": [
+      "Un demi-arbre par côté, gauche et droit",
+      "Joints homocinétiques aux deux extrémités",
+      "Utilisés pour la traction intégrale"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?q=Demi-arbre%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "Demi-arbre arrière"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=Demi-arbre%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "Demi-arbre arrière"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Demi-arbre%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "Demi-arbre arrière"
+      }
+    }
   },
   "boot": {
     "fr": "Soufflet de cardan",
     "en": "CV joint boot",
     "sys": "drive",
-    "role_fr": "",
-    "role_en": "",
-    "specs": [],
-    "shops": null
+    "role_fr": "Le soufflet de caoutchouc garde la graisse dans le joint homocinétique et empêche l'eau et la saleté d'y entrer. Un soufflet déchiré détruit vite le joint, surtout avec le sel de nos hivers.",
+    "role_en": "The rubber boot keeps grease inside the CV joint and dirt and water out. A torn boot quickly ruins the joint, especially with winter road salt.",
+    "specs": [
+      "Caoutchouc ou thermoplastique flexible",
+      "Fixé par deux colliers de serrage",
+      "À inspecter à chaque changement d'huile"
+    ],
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.napacanada.com/en/search?q=Soufflet%20de%20cardan%20Subaru%20Impreza%202013",
+        "product": "Soufflet de cardan"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://pasuper.com/fr/search?q=Soufflet%20de%20cardan%20Subaru%20Impreza%202013",
+        "product": "Soufflet de cardan"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-07",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=Soufflet%20de%20cardan%20Subaru%20Impreza%202013",
+        "product": "Soufflet de cardan"
+      }
+    }
   }
 }
