@@ -132,6 +132,6 @@ Page d'accueil seulement (voir `vehicles/impreza-2013/parts/README.md`), non vé
 
 ## Produits Canadian Tire ajustés à la voiture (2026-12-08)
 
-32 fiches portent un produit dont la page affichait « CONFIRMÉ » pour une 2013 Subaru Impreza (CAN, Base, FB20, berline). Retirés : le prix de `swayF` (c'était une biellette, déplacée sur `swlink`) et celui de `tire` (« PAS CONVENABLE »).
+30 fiches portent un produit dont la page affichait « CONFIRMÉ » pour une 2013 Subaru Impreza (CAN, Base, FB20, berline). Retirés : le prix de `swayF` (c'était une biellette, déplacée sur `swlink`) et celui de `tire` (« PAS CONVENABLE »).
 
-À confirmer : dimension réelle des pneus (le site refuse 205/55 R16 pour la version Base) et démarreur selon la transmission (non demandée par le site).
+À confirmer : dimension réelle des pneus (le site refuse 205/55 R16 pour la version Base) et démarreur selon la transmission (non demandée par le site; aucun prix enregistré).

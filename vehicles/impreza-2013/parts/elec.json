@@ -61,11 +61,11 @@
         "product": "démarreur Subaru Impreza 2013"
       },
       "canadiantire": {
-        "price": 212.49,
+        "price": null,
         "currency": "CAD",
         "date": "2026-12-08",
-        "url": "https://www.canadiantire.ca/fr/pdp/demarreurs-reusines-remy-de-qualite-superieure-0190100p.0196354.html",
-        "product": "Démarreurs réusinés Remy de qualité supérieure (17526) ; dépôt de reprise de 7,50 $ indiqué"
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=d%C3%A9marreur%20Subaru%20Impreza%202013",
+        "product": "démarreur Subaru Impreza 2013"
       }
     }
   },
@@ -240,7 +240,7 @@
         "currency": "CAD",
         "date": "2026-12-08",
         "url": "https://www.canadiantire.ca/fr/pdp/batterie-motomaster-oeplus-groupe-35-640-adf-0103585p.0103585.html",
-        "product": "Batterie MotoMaster OEPLUS, groupe 35, 640 ADF (#010-3585-6)"
+        "product": "Batterie MotoMaster OEPLUS, groupe 35, 640 ADF"
       }
     }
   },
