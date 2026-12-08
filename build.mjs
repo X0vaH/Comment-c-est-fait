@@ -11,8 +11,7 @@ import * as A from "./kit/audit.mjs";
 import { kitScript } from "./scripts/inline-kit.mjs";
 import { makeCtx } from "./src/ctx.mjs";
 import { buildGallery } from "./src/gallery.mjs";
-import { specsTables } from "./src/specs-table.mjs";
-import { navHtml } from "./src/nav.mjs";
+import { footerHtml, navHtml } from "./src/nav.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
@@ -158,7 +157,7 @@ async function buildVehicle(vehicle) {
   const drawer = `<button type="button" class="sb-drawer" aria-expanded="false" aria-controls="sb-panel">Pièces</button>`;
   const aside = `<aside class="sb-legend" id="sb-panel" aria-label="Liste des pièces"><button type="button" class="sb-drawer-close">Fermer</button><input type="search" class="sb-search" placeholder="Chercher une pièce  /" aria-label="Chercher une pièce" autocomplete="off" spellcheck="false"><p class="sb-search-none" role="status"></p>${legend}</aside><div class="sb-backdrop"></div>`;
   const caption = FIGURE.caption;
-  const body = `${navHtml({ theme: THEME, vehicle: true })}<figure class="iso-figure sb" id="anatomie"><div class="sb-work">${drawer}${aside}<div class="iso-plate">${corners}${stage}${controls}${tools}</div></div><figcaption class="iso-legend">${specsTables(vehicle.slug)}<span class="iso-caption">${caption}</span></figcaption></figure>`;
+  const body = `${navHtml({ theme: THEME, vehicle: true })}<figure class="iso-figure sb" id="anatomie"><div class="sb-work">${drawer}${aside}<div class="iso-plate">${corners}${stage}${controls}${tools}</div></div><figcaption class="iso-legend"><span class="iso-caption">${caption}</span></figcaption></figure>${footerHtml()}`;
   const page = k.pageHtml({ title: FIGURE.title, theme: THEME, body: `<style>${CSS}</style>${body}`, script: kitScript() + LIVE, width: 1440 }).replace('<html lang="en">', '<html lang="fr-CA">');
   const name = `docs/${vehicle.slug}/${THEME === "light" ? "index" : "dark"}.html`;
   mkdirSync(join(HERE, "docs", vehicle.slug), { recursive: true });

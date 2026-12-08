@@ -26,7 +26,7 @@ const check = (ok, label, detail = "") => {
   if (!ok) failures++;
 };
 
-const STATE = `(async()=>{const cards=[...document.querySelectorAll('.mv-card')];const imgs=[...document.images];await Promise.all(imgs.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));return {lang:document.documentElement.lang,theme:document.body.dataset.theme,h1:document.querySelector('h1').textContent,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,cols:new Set(cards.map(c=>Math.round(c.getBoundingClientRect().left))).size,cards:cards.map(c=>({prep:c.dataset.statut==='prep',next:c.classList.contains('mv-next'),links:[...c.querySelectorAll('a')].map(a=>a.getAttribute('href')),buttons:c.querySelectorAll('button,input,form').length,text:c.textContent,img:(c.querySelector('img')||{}).naturalWidth||0})),hrefs:[...document.querySelectorAll('a')].map(a=>a.getAttribute('href'))}})()`;
+const STATE = `(async()=>{const cards=[...document.querySelectorAll('.mv-card')];const imgs=[...document.images];await Promise.all(imgs.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));return {lang:document.documentElement.lang,theme:document.body.dataset.theme,h1:document.querySelector('h1').textContent,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,cols:new Set(cards.map(c=>Math.round(c.getBoundingClientRect().left))).size,cards:cards.map(c=>({prep:c.dataset.statut==='prep',next:c.classList.contains('mv-next'),links:[...c.querySelectorAll('a')].map(a=>a.getAttribute('href')),buttons:c.querySelectorAll('button,input,form').length,text:c.textContent,img:(c.querySelector('img')||{}).naturalWidth||0})),hrefs:[...document.querySelectorAll('a:not(.ft a)')].map(a=>a.getAttribute('href'))}})()`;
 const abs = (hrefs) => hrefs.filter((h) => /^(\/|[a-z]+:)/i.test(h));
 
 // ---------- Galerie publiée ----------
@@ -61,27 +61,27 @@ check(card.prep && /En préparation/.test(card.text) && !card.links.length && /A
 check(t.cards?.length === vehicles.length + 2 && t.cards.at(-1).next, "« Prochain véhicule » reste la dernière carte");
 
 // ---------- Barre de navigation : galerie et pages des véhicules, même thème ----------
-const NAV = `(()=>{const n=document.querySelector('nav.nv');const d=document.documentElement;return {label:n&&n.getAttribute('aria-label'),links:[...document.querySelectorAll('.nv a')].map(a=>[a.getAttribute('href'),a.textContent]),theme:(document.querySelector('.nv a.nv-theme')||{getAttribute:()=>null}).getAttribute('href'),anchors:[...document.querySelectorAll('.nv a[href^="#"]')].map(a=>!!document.querySelector(a.getAttribute('href'))),old:document.querySelectorAll('.sb-theme,.mv-theme').length,sw:d.scrollWidth,cw:d.clientWidth}})()`;
+const NAV = `(()=>{const n=document.querySelector('nav.nv');const d=document.documentElement;return {label:n&&n.getAttribute('aria-label'),links:[...document.querySelectorAll('.nv a')].map(a=>[a.getAttribute('href'),a.getAttribute('aria-label')||a.textContent]),theme:(document.querySelector('.nv a.nv-theme')||{getAttribute:()=>null}).getAttribute('href'),anchors:[...document.querySelectorAll('.nv a[href^="#"]')].map(a=>!!document.querySelector(a.getAttribute('href'))),old:document.querySelectorAll('.sb-theme,.mv-theme').length,sw:d.scrollWidth,cw:d.clientWidth}})()`;
 const navOf = (page, extra) => drive(join(ROOT, page), [["eval", NAV]], extra).evals[0] ?? {};
 const PHONE = ["--width", "390", "--height", "844"];
 for (const [page, theme, gallery, other, label] of [
-  ["docs/impreza-2013/index.html", "Thème sombre", "../index.html", "dark.html", "page claire"],
-  ["docs/impreza-2013/dark.html", "Thème clair", "../dark.html", "index.html", "page sombre"],
+  ["docs/impreza-2013/index.html", "Passer au thème sombre", "../index.html", "dark.html", "page claire"],
+  ["docs/impreza-2013/dark.html", "Passer au thème clair", "../dark.html", "index.html", "page sombre"],
 ]) {
   const n = navOf(page);
-  const want = [[gallery, "My car"], [gallery, "Mes véhicules"], ["#anatomie", "Anatomie"], ["#specifications", "Spécifications"], [other, theme]];
+  const want = [[gallery, "My car"], [gallery, "Mes véhicules"], ["#anatomie", "Anatomie"], [`${gallery}#niv`, "NIV"], [other, theme]];
   check(n.label === "Principale" && JSON.stringify(n.links) === JSON.stringify(want), `${label} : barre avec retour à la galerie du même thème`, JSON.stringify(n.links));
   check(n.theme === other && n.old === 0, `${label} : a.nv-theme vers l'autre thème, anciens liens retirés`, `${n.theme} · ${n.old}`);
-  check(n.anchors?.length === 2 && n.anchors.every(Boolean), `${label} : les ancres existent`, JSON.stringify(n.anchors));
+  check(n.anchors?.length === 1 && n.anchors.every(Boolean), `${label} : les ancres existent`, JSON.stringify(n.anchors));
   const p = navOf(page, PHONE);
   check(p.label && p.sw <= p.cw, `${label}, 390 px : pas de défilement horizontal`, `${p.sw}/${p.cw}`);
 }
 for (const [page, theme, gallery, other, label] of [
-  ["docs/index.html", "Thème sombre", "index.html", "dark.html", "galerie claire"],
-  ["docs/dark.html", "Thème clair", "dark.html", "index.html", "galerie sombre"],
+  ["docs/index.html", "Passer au thème sombre", "index.html", "dark.html", "galerie claire"],
+  ["docs/dark.html", "Passer au thème clair", "dark.html", "index.html", "galerie sombre"],
 ]) {
   const n = navOf(page);
-  check(JSON.stringify(n.links) === JSON.stringify([[gallery, "My car"], [gallery, "Mes véhicules"], [other, theme]]) && n.theme === other && n.old === 0, `${label} : barre sans ancres de véhicule`, JSON.stringify(n.links));
+  check(JSON.stringify(n.links) === JSON.stringify([[gallery, "My car"], [gallery, "Mes véhicules"], ["#niv", "NIV"], [other, theme]]) && n.theme === other && n.old === 0, `${label} : barre sans ancres de véhicule`, JSON.stringify(n.links));
   const p = navOf(page, PHONE);
   check(p.label && p.sw <= p.cw, `${label}, 390 px : pas de défilement horizontal`, `${p.sw}/${p.cw}`);
 }

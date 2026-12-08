@@ -22,8 +22,8 @@ aujourd'hui un seul véhicule construit, ma **Subaru Impreza 2013 2.0i berline**
 | Galerie et gabarit pour un autre véhicule | ✅ Disponible |
 | Masquer des pièces, vue éclatée | ✅ Disponible |
 | Composants internes | 🔜 Prévu |
-| Identification par NIV en ligne de commande | ✅ Disponible |
-| Tableau des spécifications sourcées (Impreza) | ✅ Disponible |
+| Identification par NIV (galerie et ligne de commande) | ✅ Disponible |
+| Spécifications sourcées (Impreza, serveur MCP) | ✅ Disponible |
 | Ajout d'un véhicule par NIV à la file « en préparation » | ✅ Disponible |
 | Serveur MCP local pour les agents IA (lecture seule) | ✅ Disponible |
 
@@ -37,7 +37,9 @@ soit **119 pièces** réparties en 11 systèmes et nommées en français et en a
 - **Zoomer** à la molette ou au pincement, **se déplacer** en glissant. Le bouton ⟲ revient à la vue de départ.
 - **Masquer** une pièce ou un système (icône d'œil dans la légende, ou bouton de la fiche), puis **Tout afficher**.
 - **Vue éclatée :** les systèmes s'écartent. C'est une présentation pédagogique, pas un ordre de démontage.
-- **Tableaux sous la légende :** spécifications avec source, date et confiance, puis rappels.
+- **NIV (galerie) :** identité du véhicule (NHTSA vPIC), rappels du modèle (NHTSA, États-Unis) et consommation (EPA).
+  Le NIV n'est ni conservé ni affiché, et son numéro de série ne quitte pas l'appareil.
+- **Boutons au bas de la page :** Canadian Tire, PA Super, NAPA et ProDemand.
 - **NIV (ligne de commande) :** `npm run vin` décode, `npm run add` ajoute à la file. Le NIV est demandé au clavier.
 - **Accélérateur :** les pistons, les roues et l'affichage (régime, vitesse, rapport) réagissent.
 - **Thème clair ou sombre** et galerie *Mes véhicules*.

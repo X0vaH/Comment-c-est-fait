@@ -10,10 +10,15 @@ Vision : une encyclopédie automobile personnelle (NIV → identification → an
 multi-véhicules, **pour l'usage du propriétaire seulement**. Véhicule de référence : Subaru Impreza 2013 2.0i berline.
 
 - **Présent :** site statique généré par Node (modules ES), SVG isométrique, HTML, CSS et
-  JavaScript sans framework, publié sur GitHub Pages. 93 pièces, 11 systèmes, fiches, isolation d'une pièce ou d'un
-  système, masquage, vue éclatée (décalages par système : `FIGURE.explode`), zoom, accélérateur animé, deux thèmes,
-  galerie, tableaux des spécifications (`data/`), identification par NIV et file d'attente en ligne de commande
-  (`services/`), serveur MCP local en lecture seule (`mcp/`, `npm run mcp`).
+  JavaScript sans framework, publié sur GitHub Pages. 119 pièces, 11 systèmes, fiches avec liens de magasin, panneau
+  latéral avec recherche, isolation d'une pièce ou d'un système, masquage, vue éclatée (décalages par système :
+  `FIGURE.explode`), zoom, accélérateur animé, deux thèmes, galerie, identification par NIV sur la galerie et en ligne
+  de commande, file d'attente (`services/`), serveur MCP local en lecture seule (`mcp/`, `npm run mcp`).
+- **Page :** barre de navigation et boutons des fournisseurs (`src/nav.mjs`). Les prix Canadian Tire ne sont inscrits
+  que pour un produit que le site confirme pour la voiture (2013 Impreza Base). `UNSOLD` (`model.mjs`) liste les pièces
+  sans magasin. Les tableaux des spécifications ont été retirés de la page (`data/` sert au MCP et au terminal).
+- **NIV sur le site :** le NIV n'est ni conservé, ni affiché ; seul le motif part vers vPIC. Rappels (NHTSA) et
+  consommation (EPA) sont demandés par marque, modèle et année.
 - **File d'attente :** `npm run add` indique un véhicule déjà construit, sinon l'ajoute « en préparation » ; il est
   construit plus tard dans une session Claude Code, validé par le propriétaire, puis publié.
 - **Prévu, rien n'existe encore :** composants internes (reportés).
@@ -48,8 +53,8 @@ multi-véhicules, **pour l'usage du propriétaire seulement**. Véhicule de réf
 | `scripts/` | vérifications, tests, captures, gabarit |
 | `docs/` | **site généré et committé** (ne pas éditer les `.html` à la main), plus la documentation |
 
-**Aujourd'hui :** `model.mjs` + `geometry/` + `parts/` → `build.mjs` → page HTML autonome. Aucun serveur, aucune API
-appelée par la page.
+**Aujourd'hui :** `model.mjs` + `geometry/` + `parts/` → `build.mjs` → page HTML autonome. Aucun serveur. Seule la
+galerie appelle des services publics (vPIC, rappels NHTSA, EPA), et seulement quand on identifie un NIV.
 ## Sous-agents
 
 | | [`anatomy`](.claude/agents/anatomy.md) | `vehicle-data` (`.claude/agents/vehicle-data.md`) |
