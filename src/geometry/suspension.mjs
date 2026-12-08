@@ -10,17 +10,19 @@ export function build(ctx) {
     // Avant : jambe MacPherson (corps, coupelle basse, ressort, tige) sur le porte-moyeu
     const sx = FA;
     const sy = s * 58;
-    const c = coilV(sx, sy, 6.2, 60.2, 77.8, 5.5);
-    put("strut", [sx, sy, 60], S(k.cylinder(sx, sy, 3, 41.6, 16.4, P, 20), { tone: "hi" }) + S(k.cylinder(sx, sy, 7, 58, 2, P, 28), { tone: "mid" }) + Ln(c.back, { tone: "lo" }) + S(k.cylinder(sx, sy, 1.2, 60, 18, P, 12), { tone: "hi" }) + Ln(c.front, { tone: "hi" }), [A.cylinder(sx, sy, 3, 41.6, 16.4), A.cylinder(sx, sy, 7, 58, 2), A.cylinder(sx, sy, 6.4, 60, 18)], { owner: `strut${s}` });
+    // Coupelle basse à z 50, ressort de 256 mm autour du corps d'amortisseur
+    const c = coilV(sx, sy, 6.2, 52.2, 77.8, 6.5);
+    put("strut", [sx, sy, 60], S(k.cylinder(sx, sy, 3, 41.6, 8.4, P, 20), { tone: "hi" }) + S(k.cylinder(sx, sy, 7, 50, 2, P, 28), { tone: "mid" }) + Ln(c.back, { tone: "lo" }) + S(k.cylinder(sx, sy, 3, 52, 8, P, 20), { tone: "hi" }) + S(k.cylinder(sx, sy, 1.2, 60, 18, P, 12), { tone: "hi" }) + Ln(c.front, { tone: "hi" }), [A.cylinder(sx, sy, 3, 41.6, 18.4), A.cylinder(sx, sy, 7, 50, 2), A.cylinder(sx, sy, 6.4, 52, 26)], { owner: `strut${s}` });
     put("mount", [sx, sy, 80], S(k.cylinder(sx, sy, 7, 78, 2, P, 28), { tone: "mid" }) + S(k.cylinder(sx, sy, 5, 80, 2, P, 24), { tone: "mid" }), [A.cylinder(sx, sy, 7, 78, 2), A.cylinder(sx, sy, 5, 80, 2)], { owner: `strut${s}` });
     // Bras inférieur triangulé du berceau au porte-moyeu
-    const arm = [[106.5, 16], [113.5, 16], [140, 57], [133, 57]].map(([px, py]) => [px, s * py]);
+    const arm = [[106.5, 16], [113.5, 16], [138.06, 54], [131.06, 54]].map(([px, py]) => [px, s * py]);
     slabRing("arm", s > 0 ? arm : arm.slice().reverse(), 21, FLOOR_TOP, { tone: "mid" });
     // Arrière : amortisseur et ressort, bras inférieurs, bras supérieur
     const rx = -131;
     const ry = s * 58;
-    const rc = coilV(rx, ry, 6, 58, 72, 5);
-    put("shock", [rx, ry, 56], S(k.cylinder(rx, ry, 2.4, 41.6, 14.4, P, 18), { tone: "hi" }) + S(k.cylinder(rx, ry, 6, 56, 2, P, 24), { tone: "mid" }) + Ln(rc.back, { tone: "lo" }) + S(k.cylinder(rx, ry, 1, 58, 14, P, 10), { tone: "hi" }) + Ln(rc.front, { tone: "hi" }) + S(k.cylinder(rx, ry, 6, 72, 2, P, 24), { tone: "mid" }), [A.cylinder(rx, ry, 2.4, 41.6, 14.4), A.cylinder(rx, ry, 6, 56, 2), A.cylinder(rx, ry, 6, 58, 14), A.cylinder(rx, ry, 6, 72, 2)], { owner: `shock${s}` });
+    // Ressort arrière de 180 mm entre coupelle basse (z 52) et coupelle haute
+    const rc = coilV(rx, ry, 6, 54, 72, 6);
+    put("shock", [rx, ry, 56], S(k.cylinder(rx, ry, 2.4, 41.6, 10.4, P, 18), { tone: "hi" }) + S(k.cylinder(rx, ry, 6, 52, 2, P, 24), { tone: "mid" }) + Ln(rc.back, { tone: "lo" }) + S(k.cylinder(rx, ry, 1, 54, 18, P, 10), { tone: "hi" }) + Ln(rc.front, { tone: "hi" }) + S(k.cylinder(rx, ry, 6, 72, 2, P, 24), { tone: "mid" }), [A.cylinder(rx, ry, 2.4, 41.6, 10.4), A.cylinder(rx, ry, 6, 52, 2), A.cylinder(rx, ry, 6, 54, 18), A.cylinder(rx, ry, 6, 72, 2)], { owner: `shock${s}` });
     for (const [x0, x1] of [[-134, -131.6], [-124.4, -122]]) box("lower", [x0, s * 42, 30], [x1, s * 54, 35], { tone: "mid", r: 0.6, steps: 2 });
     box("upper", [-126, s * 52, 41.6], [-122, s * 58.5, 44], { tone: "mid", r: 0.6, steps: 2 });
   }
@@ -52,8 +54,8 @@ export function build(ctx) {
       route(id, `${id}Link${s}`, [[lx, s * yEnd, eye.z[0]], [lx, s * yEnd, link]], 0.5, { tone: "mid" });
     }
   }
-  // Avant : derrière la crémaillère, paliers suspendus sous les longerons contre les pattes du berceau, bras du U vers l avant ; biellettes de 80 mm sur les bras inférieurs
-  swayBar("swayF", { r: SWAY.front, x: 115.8, z: 33, yEnd: 50, xEnd: 130, bend: 3, bush: [38.8, 42.5], bushX: [114, 117.6], bushZ: [31.6, 42], eye: { x: [130, 132.8], h: 1.5, z: [31.6, 34.4] }, link: FLOOR_TOP });
+  // Avant : derrière la crémaillère, paliers suspendus sous les longerons contre les pattes du berceau, bras du U vers l'avant ; biellettes de 80 mm sur les bras inférieurs
+  swayBar("swayF", { r: SWAY.front, x: 115.8, z: 33, yEnd: 50, xEnd: 130, bend: 3, bush: [41, 45], bushX: [114, 117.6], bushZ: [31.6, 42], eye: { x: [130, 132.8], h: 1.5, z: [31.6, 34.4] }, link: FLOOR_TOP });
   // Arrière : derrière le différentiel, au-dessus des longerons qui portent les paliers ; biellettes de 92 mm sur les bras inférieurs arrière
   swayBar("swayR", { r: SWAY.rear, x: -152, z: 45.5, yEnd: 53, xEnd: -134.6, bend: 5, bush: [46, 50], bushX: [-154, -150], bushZ: [44, 47.4], eye: { x: [-134.6, -131], h: 1.4, z: [44.2, 47] }, link: 35 });
   // Direction : crémaillère, soufflets, biellettes, pignon, arbre intermédiaire, colonne, volant

@@ -40,12 +40,12 @@ export function build(ctx) {
       const frames = [];
       for (let f = 0; f < SPIN; f++) {
         const phase = (f / SPIN) * (TAU / 5);
-        frames.push(`<g data-frame="${f}"${f ? ' style="display:none"' : ""}><path class="iso-shade" data-shade="0" d="${windowsAt(F, RIM_FACE, phase)}"/>${Ln(windowsAt(F, RIM_FACE, phase), { tone: "lo" })}${Dots(G.dotsOf(F, RIM_FACE + 0.8, 4.2, 5, P, { all: true, phase: phase + TAU / 10 }), { size: 0.6, tone: "hi" })}</g>`);
+        frames.push(`<g data-frame="${f}"${f ? ' style="display:none"' : ""}><path class="iso-shade" data-shade="0" d="${windowsAt(F, RIM_FACE, phase)}"/>${Ln(windowsAt(F, RIM_FACE, phase), { tone: "lo" })}${Dots(G.dotsOf(F, RIM_FACE + 0.8, 5, 5, P, { all: true, phase: phase + TAU / 10 }), { size: 0.6, tone: "hi" })}</g>`);
       }
       const rim = S(G.disc(RIM_FACE - 1, RIM_FACE, TIRE.rim, F, P), { tone: "hi", inner: Ln(G.circleOf(F, RIM_FACE, TIRE.rim - 2.4, P), { tone: "lo" }) });
       put("rim", G.pointOf(F, RIM_FACE, 0, 0), rim, [A.disc(F, RIM_FACE - 1, RIM_FACE, TIRE.rim)], { owner: own, bias: 0.5 });
       const cap = S(G.disc(RIM_FACE, RIM_FACE + 0.8, 6, F, P), { tone: "mid" }) + S(G.disc(RIM_FACE + 0.8, RIM_FACE + 1.4, 2.4, F, P), { tone: "hi" });
-      put("hub", G.pointOf(F, RIM_FACE + 1, 0, 0), `<g data-spin="${NEAR.length}">${frames.join("")}</g>${cap}`, [A.disc(F, RIM_FACE, RIM_FACE + 0.8, 6), A.disc(F, RIM_FACE + 0.8, RIM_FACE + 1.4, 2.4), A.disc(F, RIM_FACE, RIM_FACE + 0.05, 16.5)], { owner: own, bias: 1 });
+      put("hub", G.pointOf(F, RIM_FACE + 1, 0, 0), `${cap}<g data-spin="${NEAR.length}">${frames.join("")}</g>`, [A.disc(F, RIM_FACE, RIM_FACE + 0.8, 6), A.disc(F, RIM_FACE + 0.8, RIM_FACE + 1.4, 2.4), A.disc(F, RIM_FACE, RIM_FACE + 0.05, 16.5)], { owner: own, bias: 1 });
       NEAR.push({ x, rear });
     } else {
       discAt("rim", F, RIM_FACE - 1, RIM_FACE, TIRE.rim, { tone: "mid", extra: Ln(G.circleOf(F, RIM_FACE - 1, 6.5, P), { tone: "lo" }), owner: own });
@@ -59,8 +59,8 @@ export function build(ctx) {
     const a = Math.PI * (125 / 180);
     const half = 4.5 / 15;
     prism("caliper", F, arcPoly(dr + 0.08, dr + 2.8, a - half, a + half), -1.8, 3.4, { tone: "hi", bias: 0.5 });
-    // Porte-moyeu
-    if (rear) box("knuckle", [RA - 6, s * 54, FLOOR_TOP], [RA + 6, s * (T - 4), 41.6], { tone: "mid", r: 1.5 });
-    else box("knuckle", [FA - 4, s * 54, FLOOR_TOP], [FA + 4, s * (T - 4), 41.6], { tone: "mid", r: 1.5 });
+    // Fusée (porte-moyeu) : de la rotule basse (~170 mm) au pied de jambe ou d'amortisseur
+    if (rear) box("knuckleR", [RA - 6, s * 54, 17], [RA + 6, s * (T - 4), 41.6], { tone: "mid", r: 1.5 });
+    else box("knuckle", [FA - 4, s * 54, 17], [FA + 6, s * (T - 4), 41.6], { tone: "mid", r: 1.5 });
   }
 }

@@ -39,7 +39,7 @@ const halo = `<path class="iso-halo" d="${k.haloOf(footprint, -2, 2, P)}"/>`;
 const ground = Ln(k.planOutline(footprint, 0, P, 10), { tone: "faint" });
 
 const LABEL =
-  "Châssis roulant d'une Subaru Impreza 2013 2.0i berline vu de trois quarts avant gauche : moteur boxer FB20 avec les pistons visibles en coupe, boîte CVT Lineartronic, transmission intégrale symétrique, suspensions MacPherson et double triangulation, freins à disque, échappement, réservoir en selle, sièges et planche de bord.";
+  "Châssis roulant d'une Subaru Impreza 2013 2.0i berline vu de trois quarts avant gauche : moteur boxer FB20 avec les pistons visibles en coupe, boîte CVT Lineartronic, transmission intégrale symétrique, suspensions MacPherson et double triangulation, freins à disque, échappement, réservoir en selle, sièges et tableau de bord.";
 const svg = k.figureSvg({ width: W, height: H, label: LABEL, body: [halo, ground, `<g class="car">${groups.join("")}</g>`] });
 
 // Légende : toutes les pièces dessinées, groupées par système, en français et en anglais

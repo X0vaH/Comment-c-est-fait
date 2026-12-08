@@ -1,4 +1,4 @@
-// Habitacle : planche de bord, pédalier, sièges, banquette, ceintures.
+// Habitacle : tableau de bord, pédales, sièges, banquette, ceintures.
 import * as k from "../../kit/iso-kit.mjs";
 import * as G from "../../kit/lathe.mjs";
 import * as A from "../../kit/audit.mjs";
@@ -14,11 +14,12 @@ export function build(ctx) {
     box("pedal", [86.4, py - (py > 34 ? 3 : 2), 30], [89.2, py + (py > 34 ? 3 : 2), 31], { tone: "hi", r: 0.6, steps: 2 });
   }
   function seat(id, x0, y0, wid) {
-    box(id, [x0 + 2, y0 + 6, FLOOR_TOP], [x0 + 48, y0 + wid - 6, FLOOR_TOP + 8], { tone: "lo", r: 2, steps: 2, bevel: 0 });
-    box(id, [x0, y0, FLOOR_TOP + 8], [x0 + 50, y0 + wid, FLOOR_TOP + 16], { tone: "mid", r: 6, steps: 6, bevel: 1, extra: (plan) => outline(k.insetPlan(plan, 6), FLOOR_TOP + 16, 6) });
-    const zb = FLOOR_TOP + 16;
-    const zt = zb + 44;
-    const lean = 12.3;
+    // Assise à ~280 mm du plancher, dossier de 500 mm incliné de 15,6°
+    box(id, [x0 + 2, y0 + 6, FLOOR_TOP], [x0 + 48, y0 + wid - 6, FLOOR_TOP + 16], { tone: "lo", r: 2, steps: 2, bevel: 0 });
+    box(id, [x0, y0, FLOOR_TOP + 16], [x0 + 50, y0 + wid, FLOOR_TOP + 24], { tone: "mid", r: 6, steps: 6, bevel: 1, extra: (plan) => outline(k.insetPlan(plan, 6), FLOOR_TOP + 24, 6) });
+    const zb = FLOOR_TOP + 24;
+    const zt = zb + 50;
+    const lean = 14;
     prism(id, YF, [[x0 + 2, -zb], [x0 + 10, -zb], [x0 + 10 - lean, -zt], [x0 + 2 - lean, -zt]], y0 + 1, y0 + wid - 1, { tone: "mid" });
     const hx = x0 + 2 - lean;
     prism(id, YF, [[hx - 1, -(zt + 2)], [hx + 7, -(zt + 2)], [hx + 6, -(zt + 10)], [hx, -(zt + 10)]], y0 + wid / 2 - 9, y0 + wid / 2 + 9, { tone: "mid" });
@@ -28,13 +29,15 @@ export function build(ctx) {
       put(id, p0, Ln(k.pathOf([at(p0), at(p1)]), { tone: "mid" }), [A.tube([p0, p1], 0.5)]);
     }
   }
-  seat("seat", 28, 14, 42);
-  seat("seat", 28, -56, 42);
-  // Banquette 60/40 : dossiers rabattus à plat sur l'assise
+  // Bord avant d'assise à ~240 mm des patins de pédale
+  seat("seat", 12, 14, 42);
+  seat("seat", 12, -56, 42);
+  // Banquette (rabattable 60/40 sur la vraie voiture) dessinée en deux moitiés égales de part et d'autre du tunnel,
+  // dossiers rabattus à plat sur l'assise
   for (const [ya, yb] of [[-58, -13], [13, 58]]) {
     box("bench", [-70, ya + 4, FLOOR_TOP], [-30, yb - 4, FLOOR_TOP + 8], { tone: "lo", r: 2, steps: 2, bevel: 0 });
     box("bench", [-72, ya, FLOOR_TOP + 8], [-28, yb, FLOOR_TOP + 16], { tone: "mid", r: 6, steps: 6, bevel: 1 });
     box("bench", [-70, ya + 0.5, FLOOR_TOP + 16], [-30, yb - 0.5, FLOOR_TOP + 22], { tone: "mid", r: 5, steps: 5, bevel: 1, extra: (plan) => outline(k.insetPlan(plan, 5), FLOOR_TOP + 22, 5) });
   }
-  for (const s of [-1, 1]) box("belt3", [16, s * 57, FLOOR_TOP], [21, s * 61, FLOOR_TOP + 7], { tone: "mid", r: 1, steps: 2 });
+  for (const s of [-1, 1]) box("belt3", [15, s * 56, FLOOR_TOP], [23, s * 62, FLOOR_TOP + 11], { tone: "mid", r: 1, steps: 2 });
 }
