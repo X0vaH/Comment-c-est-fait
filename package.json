@@ -6,6 +6,6 @@
     "audit": "node build.mjs --audit && node build.mjs --light --audit",
     "lines": "node scripts/lines.mjs docs/index.html && node scripts/lines.mjs docs/dark.html",
     "check": "node scripts/check-parts.mjs",
-    "test": "node scripts/test-sheet.mjs"
+    "test": "node scripts/test-sheet.mjs && node scripts/test-zoom.mjs"
   }
 }

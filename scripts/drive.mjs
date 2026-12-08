@@ -35,6 +35,7 @@ Fractions are 0..1 across the element.
   ["drag", sel, fx0, fy0, fx1, fy1, steps?]
                                           press at one point of the element, glide to another in steps (20) one frame apart,
                                           release: real pointer events (pointerId 1), so setPointerCapture works
+  ["wheel", sel, fx, fy, deltaY]          turn the mouse wheel over a point of the element (deltaY < 0: up)
   ["key", key, sel?, code?]               focus sel (default [tabindex="0"]) and press a key ("i", "Escape", "ArrowRight", " ", "7");
                                           pass code for keys that share a name ("Shift" + "ShiftRight", "Enter" + "NumpadEnter")
   ["slow", factor]                        run the page's requestAnimationFrame and performance.now clock at factor x real
@@ -112,7 +113,7 @@ async function main() {
   }
   const [target, script] = rest;
   const actions = options.actions ?? JSON.parse(script ?? "[]");
-  const kinds = new Set(["scroll", "wait", "move", "click", "drag", "key", "slow", "until", "eval", "shot", "lines", "turn", "orbit", "sheet"]);
+  const kinds = new Set(["scroll", "wait", "move", "click", "drag", "wheel", "key", "slow", "until", "eval", "shot", "lines", "turn", "orbit", "sheet"]);
   if (!Array.isArray(actions)) throw new Error("actions must be an array");
   for (const action of actions) {
     if (!Array.isArray(action) || !kinds.has(action[0])) throw new Error(`unknown action ${Array.isArray(action) ? action[0] : action}`);
@@ -251,6 +252,12 @@ async function main() {
           await sleep(16);
         }
         await send("Input.dispatchMouseEvent", { type: "mouseReleased", x: to[0], y: to[1], button: "left", buttons: 0, clickCount: 1 });
+        mouse = to;
+      } else if (kind === "wheel") {
+        const box = await boxOf(args[0]);
+        const to = [box.x + box.w * args[1], box.y + box.h * args[2]];
+        await send("Input.dispatchMouseEvent", { type: "mouseMoved", x: to[0], y: to[1] });
+        await send("Input.dispatchMouseEvent", { type: "mouseWheel", x: to[0], y: to[1], deltaX: 0, deltaY: args[3] });
         mouse = to;
       } else if (kind === "key") {
         await evaluate(`(()=>{const el=${targetOf(args[1], '[tabindex="0"]')};if(el)el.focus()})()`);

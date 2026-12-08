@@ -19,8 +19,13 @@ let category = null; // système isolé en entier (mode « catégorie ») ; rest
 let opener = null;
 const PAD_PART = 1.15;
 const PAD_CAT = 1.08;
+// Seul propriétaire du viewBox : home = vue de repos (voiture entière, ou boîte de la pièce/catégorie isolée),
+// goal = vue visée (zoom et déplacement, zoom.js), shown = vue affichée.
 let shown = HOME.slice();
+let home = HOME.slice();
+let goal = HOME.slice();
 let glide = 0;
+const ZOOM_MAX = 10;
 
 function make(tag, cls, text) {
   const node = document.createElement(tag);
@@ -143,9 +148,65 @@ function fit([x, y, w, h], pad = PAD_PART) {
 function setBox(b) {
   shown = b;
   svg.setAttribute("viewBox", b.map((v) => Math.round(v * 10) / 10).join(" "));
+  // Hors de la vue d'ensemble, ce qui dépasse du cadre est coupé (le SVG du kit est en overflow:visible).
+  stage.toggleAttribute("data-clip", b.some((v, i) => Math.abs(v - HOME[i]) > 0.05));
 }
 
+// Nouvelle vue de repos : le zoom repart de là.
+function rest(to) {
+  home = to.slice();
+  goal = to.slice();
+  stage.removeAttribute("data-zoomed");
+}
+
+// Garde la vue dans la vue de repos : largeur entre home/10 et home, boîte contenue dans home.
+function clampBox([x, y, w]) {
+  const nw = Math.min(home[2], Math.max(home[2] / ZOOM_MAX, w));
+  const nh = (nw * home[3]) / home[2];
+  const nx = Math.min(home[0] + home[2] - nw, Math.max(home[0], x));
+  const ny = Math.min(home[1] + home[3] - nh, Math.max(home[1], y));
+  return [nx, ny, nw, nh];
+}
+
+// Point d'écran → coordonnées du viewBox b (preserveAspectRatio xMidYMid meet)
+function toView(cx, cy, b = goal) {
+  const r = svg.getBoundingClientRect();
+  const s = Math.min(r.width / b[2], r.height / b[3]);
+  return [b[0] + (cx - r.left - (r.width - b[2] * s) / 2) / s, b[1] + (cy - r.top - (r.height - b[3] * s) / 2) / s];
+}
+const pxPerUnit = (b = goal) => { const r = svg.getBoundingClientRect(); return Math.min(r.width / b[2], r.height / b[3]); };
+
+// Vise b (borné) : lissé vers la cible, ou tout de suite (glisser, pincer, mouvement réduit).
+function aim(b, smooth = true) {
+  goal = clampBox(b);
+  stage.toggleAttribute("data-zoomed", goal[2] < home[2] * 0.999);
+  cancelAnimationFrame(glide);
+  glide = 0;
+  if (!smooth || still.matches) return setBox(goal);
+  let last = 0;
+  const step = (now) => {
+    const dt = last ? Math.min(now - last, 100) : 16;
+    last = now;
+    const a = 1 - Math.exp(-dt / 60);
+    const next = shown.map((v, i) => v + (goal[i] - v) * a);
+    const done = next.every((v, i) => Math.abs(goal[i] - v) < goal[2] / 2000);
+    setBox(done ? goal.slice() : next);
+    glide = done ? 0 : requestAnimationFrame(step);
+  };
+  glide = requestAnimationFrame(step);
+}
+
+// Zoom de facteur f (> 1 : avant) autour du point v du viewBox, qui reste sous le pointeur.
+function zoomAt(f, v, smooth = true) {
+  const w = Math.min(home[2], Math.max(home[2] / ZOOM_MAX, goal[2] / f));
+  const r = w / goal[2];
+  aim([v[0] - (v[0] - goal[0]) * r, v[1] - (v[1] - goal[1]) * r, w], smooth);
+}
+const centre = () => [goal[0] + goal[2] / 2, goal[1] + goal[3] / 2];
+const zoomReset = () => aim(home);
+
 function animate(to) {
+  rest(to);
   cancelAnimationFrame(glide);
   if (still.matches) return setBox(to);
   const from = shown.slice();
@@ -235,6 +296,8 @@ document.addEventListener("keydown", (e) => {
 addEventListener("resize", () => {
   if (!current && !category) return;
   cancelAnimationFrame(glide);
-  setBox(current ? fit(boxOf(partsOf(current))) : fit(boxOf(catItems(category)), PAD_CAT));
+  const to = current ? fit(boxOf(partsOf(current))) : fit(boxOf(catItems(category)), PAD_CAT);
+  rest(to);
+  setBox(to);
 });
 for (const b of document.querySelectorAll(".sb-legend button[data-sys]")) b.addEventListener("click", () => openCategory(b.dataset.sys, b));

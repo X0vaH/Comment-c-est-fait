@@ -58,3 +58,12 @@
 .sb-sheet-parts{list-style:none;margin:0;padding:0;display:grid;gap:1px}
 .sb-sheet-part{all:unset;box-sizing:border-box;display:grid;width:100%;padding:4px 8px;margin-left:-8px;cursor:pointer;border-radius:3px}
 .sb-sheet-part:hover,.sb-sheet-part:focus-visible{background:var(--anatomy-face);box-shadow:0 0 0 1px var(--anatomy-lo)}
+.sb-stage svg{touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
+.sb-stage[data-zoomed] svg{touch-action:none;cursor:grab}
+.sb-stage[data-clip] svg{overflow:hidden}
+.sb-stage[data-zoomed] svg:active{cursor:grabbing}
+.sb-zoom{position:absolute;top:0;left:0;z-index:1;display:flex;gap:1px;padding:1px;background:var(--anatomy-mid);border-radius:4px}
+.sb-zoom button{all:unset;box-sizing:border-box;display:grid;place-items:center;width:30px;height:28px;background:var(--anatomy-card);color:var(--anatomy-text);font:14px/1 var(--anatomy-mono);cursor:pointer}
+.sb-zoom button:first-child{border-radius:3px 0 0 3px}
+.sb-zoom button:last-child{border-radius:0 3px 3px 0}
+.sb-zoom button:hover,.sb-zoom button:focus-visible{background:var(--anatomy-face);color:var(--anatomy-strong)}
