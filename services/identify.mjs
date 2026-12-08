@@ -26,9 +26,10 @@ export function matchConfigurations(raw, configurations) {
   );
 }
 
-export async function identify(vin, options = {}) {
+export const identify = async (vin, options) => identifyPattern(vinPattern(vin), options);
+
+export async function identifyPattern(pattern, options = {}) {
   const { configurations = loadConfigurations(), ...decodeOptions } = options;
-  const pattern = vinPattern(vin);
   const raw = await decodePattern(pattern, decodeOptions);
   const decoded = { make: raw.Make ?? "", model: raw.Model ?? "", year: Number(raw.ModelYear) || 0 };
   if (!decoded.make || !decoded.model || !decoded.year) return { pattern, decoded, status: "unknown", candidates: [] };

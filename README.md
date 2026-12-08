@@ -25,7 +25,7 @@ Aujourd'hui, le projet est un site statique qui présente un seul véhicule, ma 
 | Identification par NIV dans le site | 🔜 Prévu |
 | Tableau des spécifications sourcées (Impreza) | ✅ Disponible |
 | Comptes et véhicules enregistrés | 🔜 Prévu |
-| Serveur MCP pour les agents IA | 🔜 Prévu |
+| Serveur MCP local pour les agents IA (lecture seule) | ✅ Disponible |
 
 ## Fonctionnalités actuelles
 
@@ -63,6 +63,17 @@ dessiné sera annoncé comme tel.
 Huile, filtre, fluides et capacités, réservoir et intervalles d'entretien. Chaque valeur portera son unité, sa source,
 son URL, sa date de vérification, son niveau de confiance et la variante concernée. **Une valeur introuvable sera
 affichée comme indisponible, jamais devinée.**
+
+## Serveur MCP
+
+Pour qu'un agent IA consulte les données (le site n'en a pas besoin). Avec Claude Code, depuis le dossier du projet :
+
+```
+claude mcp add my-car -- node mcp/server.mjs
+```
+
+Outils : `decode_vin`, `get_vehicle_specs`, `get_engine_specs`, `get_fluid_capacities`, `get_maintenance_schedule`,
+`get_vehicle_components`. Un NIV donné à un agent passe par la conversation ; le motif sans numéro de série suffit.
 
 ## Sources et exactitude
 

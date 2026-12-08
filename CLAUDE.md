@@ -12,8 +12,8 @@ multi-véhicules et, plus tard, multi-utilisateurs. Véhicule de référence : S
 - **Présent :** site statique généré par Node (modules ES, aucune dépendance npm), SVG isométrique, HTML, CSS et
   JavaScript sans framework, publié sur GitHub Pages. 93 pièces, 11 systèmes, fiches, isolation d'une pièce ou d'un
   système, masquage, vue éclatée (décalages par système : `FIGURE.explode`), zoom, accélérateur animé, deux thèmes,
-  galerie, tableaux des spécifications (`data/`), identification par NIV en ligne de commande (`services/`).
-- **Prévu, rien n'existe encore :** composants internes (reportés), saisie du NIV dans le site, backend, base de données, comptes, serveur MCP.
+  galerie, tableaux des spécifications (`data/`), identification par NIV en ligne de commande (`services/`), serveur MCP local en lecture seule (`mcp/`, `npm run mcp`).
+- **Prévu, rien n'existe encore :** composants internes (reportés), saisie du NIV dans le site, backend, base de données, comptes.
 
 ### Décisions
 
@@ -39,6 +39,7 @@ multi-véhicules et, plus tard, multi-utilisateurs. Véhicule de référence : S
 | `contracts/` | formats communs des données |
 | `data/` | configurations, spécifications, sources, rappels |
 | `services/` | NIV, vPIC, cache (`.cache/`, ignoré), lecture de `data/`, tests |
+| `mcp/` | serveur MCP (stdio, sans dépendance) et tests |
 | `kit/` | moteur isométrique et audit, code tiers (MIT) : à modifier le moins possible |
 | `scripts/` | vérifications, tests, captures, gabarit |
 | `docs/` | **site généré et committé** (ne pas éditer les `.html` à la main), plus la documentation |
