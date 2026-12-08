@@ -32,7 +32,46 @@ console.time("settle");
 A.settle(R, P);
 console.timeEnd("settle");
 R.items.sort((a, b) => a.key - b.key);
-const groups = R.items.map((item) => `<g class="it" data-p="${item.piece}" data-n="${item.name}"${item.tag ? " " + item.tag : ""}>${item.svg}</g>`);
+const one = nearestInstance(R.items);
+const groups = R.items.map((item) => `<g class="it" data-p="${item.piece}" data-n="${item.name}"${one.has(item) ? " data-one" : ""}${item.tag ? " " + item.tag : ""}>${item.svg}</g>`);
+
+// ---------- Fiche : une seule instance des pièces en plusieurs exemplaires ----------
+// Une pièce a plusieurs instances quand ses éléments sont tous hors de l'axe et que chaque élément du côté le moins
+// garni a son reflet en y de l'autre côté (à 8 unités près), puis, d'un même côté, se répartissent sur les deux essieux. La fiche isole l'instance la plus proche de
+// l'observateur (plus grande clé de peinture : avant gauche). Plancher, banquette, durites, tablier et traverse de planche de bord restent entiers.
+function nearestInstance(items) {
+  const WHOLE = new Set(["floor", "bench", "hose", "firewall", "beam"]);
+  const mean = (pts) => pts.reduce((a, p) => a.map((v, i) => v + p[i] / pts.length), [0, 0, 0]);
+  const at3 = (s) => {
+    if (s.o) return s.o;
+    if (s.points) return mean(s.points);
+    const flat = s.poly[0].length === 3;
+    const c = mean(s.poly.map((p) => (flat ? p : [p[0], p[1], 0])));
+    if (flat) return c;
+    const h = ((s.s0 ?? 0) + (s.s1 ?? 0)) / 2;
+    return [0, 1, 2].map((i) => s.F.o[i] + s.F.u[i] * c[0] + s.F.v[i] * c[1] + s.F.a[i] * h);
+  };
+  const { FA, RA } = ctx;
+  const byPart = new Map();
+  for (const item of items) {
+    if (!byPart.has(item.piece)) byPart.set(item.piece, []);
+    byPart.get(item.piece).push({ item, p: mean(item.shapes.map(at3)) });
+  }
+  const best = (groups) => groups.reduce((a, b) => (Math.max(...b.map((e) => e.item.key)) > Math.max(...a.map((e) => e.item.key)) ? b : a));
+  const out = new Set();
+  for (const [id, list] of byPart) {
+    if (list.length < 2 || WHOLE.has(id)) continue;
+    let pick = list;
+    const left = list.filter((e) => e.p[1] > 8), right = list.filter((e) => e.p[1] < -8);
+    const [few, many] = left.length <= right.length ? [left, right] : [right, left];
+    const mirror = few.length && left.length + right.length === list.length && few.every((a) => many.some((b) => Math.abs(a.p[0] - b.p[0]) < 8 && Math.abs(a.p[1] + b.p[1]) < 8));
+    if (mirror) pick = best([left, right]);
+    const front = pick.filter((e) => Math.abs(e.p[0] - FA) < 25), rear = pick.filter((e) => Math.abs(e.p[0] - RA) < 25);
+    if (front.length && rear.length && front.length + rear.length === pick.length) pick = best([front, rear]);
+    if (pick.length < list.length) for (const e of pick) out.add(e.item);
+  }
+  return out;
+}
 
 const footprint = { x: -200, y: -80, w: 410, d: 160, r: 30 };
 const halo = `<path class="iso-halo" d="${k.haloOf(footprint, -2, 2, P)}"/>`;
@@ -77,7 +116,7 @@ const CSS = readFileSync(join(HERE, "src/page/page.css"), "utf8");
 const LIVE = (readFileSync(join(HERE, "src/page/live.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/sheet.js"), "utf8")).replace("__DATA__", JSON.stringify(DATA)).replace("__PIN__", pinOf.toString()).replace("__DRIVE__", drive.toString());
 const corners = `<div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 1</span><span class="iso-plate-corner" data-corner="title">Subaru Impreza 2013 · 2.0i berline</span><span class="iso-plate-corner" data-corner="hint">Cliquez une pièce · ←/→ accélérateur</span><span class="iso-plate-corner" data-corner="readout" data-readout>750 tr/min · 0 km/h</span></div>`;
 const controls = `<div class="sb-controls"><label class="sb-throttle"><span>Accélérateur · Throttle</span><input type="range" min="0" max="100" value="0" data-throttle aria-label="Accélérateur"></label><div class="sb-part" data-name aria-live="polite"><span class="sb-part-fr">Survolez une pièce</span><span class="sb-part-en">Hover a part</span></div></div>`;
-const stage = `<div class="sb-view"><div class="sb-stage" tabindex="0" aria-label="${LABEL}">${svg}</div><aside class="sb-sheet" aria-label="Fiche pièce" hidden></aside></div>`;
+const stage = `<div class="sb-view"><div class="sb-stage" tabindex="0" aria-label="${LABEL}">${svg}</div><aside class="sb-sheet" role="dialog" aria-labelledby="sb-sheet-title" hidden></aside></div>`;
 const caption = `Subaru Impreza 2013 2.0i berline (${CAR.length * 10} mm, empattement ${CAR.wheelbase * 10} mm, voies ${CAR.trackFront * 10}/${CAR.trackRear * 10} mm, environ ${CAR.curbKg.toLocaleString("fr-CA")} kg). Le moteur ${ENGINE.code} est un 4 cylindres à plat de ${ENGINE.cc} cm³ (alésage 84 × course 90 mm, ${ENGINE.hp} ch à ${ENGINE.hpRpm} tr/min, ${ENGINE.torqueNm} N·m à ${ENGINE.torqueRpm} tr/min) monté en long, derrière lui la CVT Lineartronic (${DRIVE.cvtLow}–${DRIVE.cvtHigh}, pont ${DRIVE.finalDrive}) et l'embrayage de transfert qui envoie le couple vers l'arbre et le pont arrière, environ ${DRIVE.split} à vitesse stabilisée. Les pistons opposés se déplacent en miroir, au ralenti 40× ; la vitesse affichée vient du régime, du rapport CVT et du pneu ${TIRE.size}. Caisse, vitres et panneaux retirés ; le tablier est coupé à mi-hauteur.`;
 const body = `<figure class="iso-figure sb"><div class="iso-plate">${corners}${stage}${controls}</div><figcaption class="iso-legend"><div class="sb-legend">${legend}</div><span class="iso-caption">${caption}</span></figcaption></figure>`;
 const page = k.pageHtml({ title: "Subaru Impreza 2013 · anatomie", theme: THEME, body: `<style>${CSS}</style>${body}`, script: kitScript() + LIVE, width: 1240 });

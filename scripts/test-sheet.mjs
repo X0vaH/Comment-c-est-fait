@@ -37,7 +37,8 @@ if (!floorHit) {
 }
 const at = (hit) => `.it[data-n="${hit.n}"]`;
 
-const STATE = `(()=>{const svg=document.querySelector('.sb-stage svg');const its=[...svg.querySelectorAll('.car .it')];const shown=its.filter(e=>getComputedStyle(e).display!=='none');const sheet=document.querySelector('.sb-sheet');const links=[...document.querySelectorAll('.sb-sheet a')];return {vb:svg.getAttribute('viewBox'),iso:svg.querySelector('.car').getAttribute('data-iso'),shown:shown.length,total:its.length,shownIds:[...new Set(shown.map(e=>e.dataset.p))],open:!!sheet&&!sheet.hidden&&getComputedStyle(sheet).display!=='none',shops:document.querySelectorAll('.sb-sheet .sb-shop').length,text:sheet?sheet.textContent:'',links:links.map(a=>[a.target,a.rel,a.textContent]),focus:document.activeElement?(document.activeElement.dataset.part||document.activeElement.className):null}})()`;
+const STATE = `(()=>{const svg=document.querySelector('.sb-stage svg');const its=[...svg.querySelectorAll('.car .it')];const shown=its.filter(e=>getComputedStyle(e).display!=='none');const sheet=document.querySelector('.sb-sheet');const links=[...document.querySelectorAll('.sb-sheet a')];return {vb:svg.getAttribute('viewBox'),iso:svg.querySelector('.car').getAttribute('data-iso'),shown:shown.length,total:its.length,shownIds:[...new Set(shown.map(e=>e.dataset.p))],open:!!sheet&&!sheet.hidden&&getComputedStyle(sheet).display!=='none',shops:document.querySelectorAll('.sb-sheet .sb-shop').length,text:sheet?sheet.textContent:'',links:links.map(a=>[a.target,a.rel,a.textContent]),dialog:sheet?[sheet.getAttribute('role'),(document.getElementById(sheet.getAttribute('aria-labelledby')||'')||{}).tagName]:null,stageTab:document.querySelector('.sb-stage').tabIndex,focus:document.activeElement?(document.activeElement.dataset.part||document.activeElement.className):null}})()`;
+const WIDTH = (id) => `(()=>{const svg=document.querySelector('.sb-stage svg');const s=svg.getBoundingClientRect();let x0=1e9,x1=-1e9;for(const e of svg.querySelectorAll('.car .it[data-p="${id}"]')){if(getComputedStyle(e).display==='none')continue;const r=e.getBoundingClientRect();x0=Math.min(x0,r.left);x1=Math.max(x1,r.right)}return (x1-x0)/s.width})()`;
 const ZOOM = `(()=>{const svg=document.querySelector('.sb-stage svg');const s=svg.getBoundingClientRect();let x0=1e9,x1=-1e9;for(const e of svg.querySelectorAll('.car .it[data-p="piston"]')){const r=e.getBoundingClientRect();x0=Math.min(x0,r.left);x1=Math.max(x1,r.right)}const t=()=>[...svg.querySelectorAll('.car .it[data-p="piston"]')].map(e=>e.getAttribute('transform')).join('|');const a=t();return new Promise(done=>setTimeout(()=>done({ratio:(x1-x0)/s.width,a,b:t()}),300))})()`;
 
 const main = drive([
@@ -47,6 +48,7 @@ const main = drive([
   ["click", '.sb-legend button[data-part="caliper"]'],
   ["wait", 600],
   ["eval", STATE],
+  ["eval", WIDTH("caliper")],
   ["key", "Escape", ".sb-sheet-back"],
   ["wait", 600],
   ["eval", STATE],
@@ -68,8 +70,8 @@ const main = drive([
   ["eval", STATE],
   ["eval", ZOOM],
 ]);
-const [s0, sCal, sEsc, sFloor, sPiston, sBack, sPiston2, zoom] = main.evals;
-if (main.evals.length < 8) {
+const [s0, sCal, calWidth, sEsc, sFloor, sPiston, sBack, sPiston2, zoom] = main.evals;
+if (main.evals.length < 9) {
   console.log(main.out);
   process.exit(1);
 }
@@ -77,6 +79,10 @@ check(s0.vb && !s0.iso && s0.shown === s0.total, "état initial : tout visible",
 check(sCal.iso === "caliper", "clic sur [data-part=caliper] : car[data-iso=caliper]", sCal.iso);
 check(sCal.shownIds.length === 1 && sCal.shownIds[0] === "caliper" && sCal.shown >= 1, "seuls les .it[data-p=caliper] visibles", sCal.shownIds.join(","));
 check(sCal.vb !== s0.vb, "viewBox changé", sCal.vb);
+check(calWidth >= 0.25, "étrier isolé (une instance) : ≥ 25 % de la largeur", `${(calWidth * 100).toFixed(1)} %`);
+check(sCal.shown < 4, "une seule instance d'étrier affichée", `${sCal.shown} élément(s)`);
+check(sCal.dialog && sCal.dialog[0] === "dialog" && sCal.dialog[1] === "H2", "panneau role=dialog, aria-labelledby vers son h2", JSON.stringify(sCal.dialog));
+check(sCal.stageTab === -1 && s0.stageTab === 0 && sEsc.stageTab === 0, "scène hors tabulation pendant l'isolation, rendue ensuite", `${s0.stageTab} → ${sCal.stageTab} → ${sEsc.stageTab}`);
 check(sCal.open && sCal.shops === 3, "panneau ouvert avec 3 lignes de magasin", `${sCal.shops} lignes`);
 check(sCal.links.length === 3 && sCal.links.every(([t, r]) => t === "_blank" && r.includes("noopener")), "liens target=_blank rel=noopener", JSON.stringify(sCal.links));
 check(sEsc.shown === sEsc.total && !sEsc.iso && !sEsc.open, "Échap : tout visible, panneau fermé", `${sEsc.shown}/${sEsc.total}`);
