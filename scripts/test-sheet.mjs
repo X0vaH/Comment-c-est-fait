@@ -100,25 +100,25 @@ check(/console: clean/.test(main.out), "console propre", main.out.split(/\r?\n/)
 const ROWS = `[...document.querySelectorAll('.sb-sheet .sb-shop')].map(r=>({name:r.querySelector('.sb-shop-name').textContent,price:r.querySelector('.sb-shop-price').textContent.replace(/\\s/g,' '),date:(r.querySelector('.sb-shop-date')||{}).textContent||null,link:r.querySelector('a')?[r.querySelector('a').textContent,r.querySelector('a').href]:null}))`;
 const open = (id) => [["scroll", `.sb-legend button[data-part="${id}"]`], ["click", `.sb-legend button[data-part="${id}"]`], ["wait", 500], ["eval", ROWS], ["key", "Escape", ".sb-sheet-back"], ["wait", 400]];
 const PROD = `[...document.querySelectorAll('.sb-sheet .sb-shop')].map(r=>({name:r.querySelector('.sb-shop-name').textContent,product:(r.querySelector('.sb-shop-product')||{}).textContent||null}))`;
-const prices = drive([...open("oilf"), ...open("hub"), ["scroll", `.sb-legend button[data-part="swayF"]`], ["click", `.sb-legend button[data-part="swayF"]`], ["wait", 500], ["eval", PROD], ["key", "Escape", ".sb-sheet-back"], ["wait", 400], ...open("pad")]);
+const prices = drive([...open("oilf"), ...open("hub"), ["scroll", `.sb-legend button[data-part="swlink"]`], ["click", `.sb-legend button[data-part="swlink"]`], ["wait", 500], ["eval", PROD], ["key", "Escape", ".sb-sheet-back"], ["wait", 400], ...open("pad")]);
 const [oilf = [], hub = [], sway = [], pad = []] = prices.evals;
 const row = (rows, name) => rows.find((r) => r.name === name) ?? {};
-for (const [name, price, url] of [
-  ["PA Super", "10,81 $", "https://pasuper.com/fr/catalogue/product/30bbf52d-8c7f-4461-82b5-106bace08aa9"],
-  ["Canadian Tire", "9,99 $", "https://www.canadiantire.ca/fr/pdp/filtre-a-huile-fram-extra-guard-ph7317-0175533p.0175533.html"],
+for (const [name, price, url, date] of [
+  ["PA Super", "10,81 $", "https://pasuper.com/fr/catalogue/product/30bbf52d-8c7f-4461-82b5-106bace08aa9", "2026-12-07"],
+  ["Canadian Tire", "9,99 $", "https://www.canadiantire.ca/fr/pdp/filtre-a-huile-fram-extra-guard-ph7317-0175533p.0175533.html", "2026-12-08"],
 ]) {
   const r = row(oilf, name);
-  check(r.price === price && r.date === "relevé le 2026-12-07", `filtre à huile, ${name} : « ${price} », « relevé le 2026-12-07 »`, `${r.price} · ${r.date}`);
+  check(r.price === price && r.date === `relevé le ${date}`, `filtre à huile, ${name} : « ${price} », « relevé le ${date} »`, `${r.price} · ${r.date}`);
   check(r.link && r.link[0] === `Voir chez ${name}` && r.link[1] === url, `filtre à huile, ${name} : « Voir chez ${name} » vers la fiche produit`, JSON.stringify(r.link));
 }
 const ct = row(hub, "Canadian Tire");
 check(ct.price === "Prix non relevé" && !ct.date && ct.link && ct.link[0] === "Chercher chez Canadian Tire", "moyeu, Canadian Tire (prix null) : « Prix non relevé », « Chercher chez Canadian Tire »", JSON.stringify(ct));
 
 const swayCt = sway.find((r) => r.name === "Canadian Tire") ?? {};
-check(/biellette/i.test(swayCt.product ?? ""), "barre stabilisatrice avant, Canadian Tire : le produit (biellette) est affiché sous le prix", swayCt.product);
+check(/biellette/i.test(swayCt.product ?? ""), "biellettes de barre stabilisatrice, Canadian Tire : le produit (biellette) est affiché sous le prix", swayCt.product);
 
 const padLinks = pad.map((r) => r.link?.[0]);
-check(pad.length === 3 && ["Ouvrir NAPA", "Chercher chez PA Super", "Chercher chez Canadian Tire"].every((l) => padLinks.includes(l)), "plaquettes : 3 magasins, « Ouvrir NAPA » et « Chercher chez … »", JSON.stringify(padLinks));
+check(pad.length === 3 && ["Ouvrir NAPA", "Chercher chez PA Super", "Voir chez Canadian Tire"].every((l) => padLinks.includes(l)), "plaquettes : 3 magasins, « Ouvrir NAPA », « Chercher chez PA Super » et « Voir chez Canadian Tire »", JSON.stringify(padLinks));
 
 // ---------- Catégorie entière : bouton de titre de système dans la légende ----------
 // Ids attendus : boutons de pièce de la section de légende du système ; toutes les instances de ces pièces doivent rester affichées.

@@ -20,3 +20,5 @@ Ne touchez pas à `fr`, `en`, `sys`, ni aux ids. `_order.json` fixe l'ordre hist
 
 Vérification : `npm run check` (liste par fichier ce qui manque, sort 0 seulement si tout passe).
 Le build (`npm run build`) lit ces JSON via `src/ctx.mjs`.
+
+Canadian Tire : un prix n'est enregistré que si la fiche produit affiche « CONFIRMÉ » pour la voiture et que le produit est bien la pièce de la fiche; sinon, lien de recherche et `price` null.

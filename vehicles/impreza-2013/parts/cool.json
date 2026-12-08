@@ -65,9 +65,9 @@
       "canadiantire": {
         "price": 249.99,
         "currency": "CAD",
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "url": "https://www.canadiantire.ca/fr/pdp/radiateur-spectra-de-qualite-superieure-0140200p.1140167.html",
-        "product": "Radiateur Spectra de qualité supérieure #CU2777 (#114-0167-4)"
+        "product": "Radiateur Spectra de qualité supérieure (CU2777)"
       }
     }
   },
@@ -100,11 +100,11 @@
         "product": "condenseur de climatisation"
       },
       "canadiantire": {
-        "price": null,
+        "price": 259.99,
         "currency": "CAD",
-        "date": "2026-12-07",
-        "url": "https://www.canadiantire.ca/fr/search-results.html?q=condenseur%20de%20climatisation%20Subaru%20Impreza%202013",
-        "product": "condenseur de climatisation"
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/pdp/condensateur-de-climatiseur-spectra-0140403p.1147029.html",
+        "product": "Condensateur De climatiseur Spectra (7-3689)"
       }
     }
   },
@@ -171,11 +171,11 @@
         "product": "boyau de radiateur"
       },
       "canadiantire": {
-        "price": null,
+        "price": 36.99,
         "currency": "CAD",
-        "date": "2026-12-07",
-        "url": "https://www.canadiantire.ca/fr/search-results.html?q=boyau%20de%20radiateur%20Subaru%20Impreza%202013",
-        "product": "boyau de radiateur"
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/pdp/durite-de-radiateur-continental-0141701p.1143248.html",
+        "product": "Durite de radiateur Continental (66319) ; boyau supérieur seulement"
       }
     }
   },
@@ -279,11 +279,11 @@
         "product": "thermostat Subaru Impreza 2013"
       },
       "canadiantire": {
-        "price": null,
+        "price": 19.99,
         "currency": "CAD",
         "date": "2026-12-08",
-        "url": "https://www.canadiantire.ca/fr/search-results.html?q=thermostat%20Subaru%20Impreza%202013",
-        "product": "thermostat Subaru Impreza 2013"
+        "url": "https://www.canadiantire.ca/fr/pdp/thermostat-standard-motorad-d-origine-d-origine-avec-boitier-en-cuivre-0143706p.1142025.html",
+        "product": "Thermostat standard MotoRad d'origine/d'origine avec boîtier en cuivre (1071-198)"
       }
     }
   },
@@ -314,11 +314,11 @@
         "product": "bouchon de radiateur Subaru Impreza 2013"
       },
       "canadiantire": {
-        "price": null,
+        "price": 14.99,
         "currency": "CAD",
         "date": "2026-12-08",
-        "url": "https://www.canadiantire.ca/fr/search-results.html?q=bouchon%20de%20radiateur%20Subaru%20Impreza%202013",
-        "product": "bouchon de radiateur Subaru Impreza 2013"
+        "url": "https://www.canadiantire.ca/fr/pdp/bouchon-de-radiateur-motorad-0140076p.0141008.html",
+        "product": "Bouchon de radiateur MotoRad (T16R)"
       }
     }
   },
