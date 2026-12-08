@@ -1,5 +1,7 @@
 // Lecture des données de data/.
 import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const DATA = new URL("../data/", import.meta.url);
 const read = (file) => JSON.parse(readFileSync(new URL(file, DATA), "utf8"));
@@ -16,8 +18,10 @@ const known = (id) => {
   return id;
 };
 
-export const loadConfigurations = () =>
-  readdirSync(new URL("configurations/", DATA)).filter((f) => f.endsWith(".json")).map((f) => read(`configurations/${f}`));
+export function loadConfigurations(dataDir = fileURLToPath(DATA)) {
+  const dir = join(dataDir, "configurations");
+  return readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(join(dir, f), "utf8")));
+}
 export const loadSources = () => read("sources.json");
 
 // Chaque entrée reçoit sa source résolue (ou null).

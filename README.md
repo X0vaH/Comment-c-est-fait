@@ -12,7 +12,8 @@
 identification, on explore son anatomie et on consulte les renseignements nécessaires pour le comprendre, l'entretenir
 et le réparer. Les priorités sont la précision mécanique, la qualité du dessin et la fiabilité des données.
 
-Aujourd'hui, le projet est un site statique qui présente un seul véhicule, ma **Subaru Impreza 2013 2.0i berline**.
+C'est un projet personnel : un site statique, gratuit, sans compte ni serveur, qui fonctionne sans IA. Il présente
+aujourd'hui un seul véhicule construit, ma **Subaru Impreza 2013 2.0i berline**.
 
 | Fonctionnalité | État |
 |---|---|
@@ -23,8 +24,7 @@ Aujourd'hui, le projet est un site statique qui présente un seul véhicule, ma 
 | Composants internes | 🔜 Prévu |
 | Identification par NIV en ligne de commande | ✅ Disponible |
 | Tableau des spécifications sourcées (Impreza) | ✅ Disponible |
-| Comptes, « mes véhicules » et ajout par NIV (en local seulement) | 🚧 En développement |
-| Mise en ligne des comptes | 🔜 Prévu |
+| Ajout d'un véhicule par NIV à la file « en préparation » | ✅ Disponible |
 | Serveur MCP local pour les agents IA (lecture seule) | ✅ Disponible |
 
 ## Fonctionnalités actuelles
@@ -38,9 +38,29 @@ soit **93 pièces** réparties en 11 systèmes et nommées en français et en an
 - **Masquer** une pièce ou un système (icône d'œil dans la légende, ou bouton de la fiche), puis **Tout afficher**.
 - **Vue éclatée :** les systèmes s'écartent. C'est une présentation pédagogique, pas un ordre de démontage.
 - **Tableaux sous la légende :** spécifications avec source, date et confiance, puis rappels.
-- **NIV (ligne de commande) :** `npm run vin -- <NIV>`. Le numéro de série n'est pas envoyé à l'API.
+- **NIV (ligne de commande) :** `npm run vin` décode, `npm run add` ajoute à la file. Le NIV est demandé au clavier.
 - **Accélérateur :** les pistons, les roues et l'affichage (régime, vitesse, rapport) réagissent.
 - **Thème clair ou sombre** et galerie *Mes véhicules*.
+
+## Ajouter un véhicule
+
+```powershell
+npm run add
+```
+
+La commande demande le NIV, identifie le véhicule avec NHTSA vPIC (sans le numéro de série), puis :
+
+- **déjà construit :** elle donne sa page ;
+- **sinon :** elle l'ajoute « en préparation » (`vehicles/vehicles.json` et `data/configurations/`) et met la galerie à
+  jour. Il est ensuite construit dans une session Claude Code, validé, puis publié
+  ([marche à suivre](vehicles/README.md#construire-un-véhicule-de-la-file)).
+
+Ce que vPIC ne dit pas (souvent le code moteur, le rouage et le marché) reste inconnu et est signalé. Si vous le savez :
+`npm run add -- --transmission manual --drive AWD` (aussi `--body`, `--engine`, `--market`).
+
+**Le NIV n'est jamais conservé.** Ne le mettez pas dans la commande : l'historique du terminal et les journaux de npm
+garderaient la ligne. Le motif sans numéro de série reste dans le cache local `.cache/`, non committé. Une fois
+poussée, la file (année, marque, modèle, motorisation) est visible sur le site public.
 
 ## Fonctionnalités prévues
 
@@ -50,12 +70,6 @@ Rien de cette section n'est encore développé.
 
 L'anatomie reste en **dessin isométrique** ; il n'y aura pas de 3D ni de rotation libre de la caméra. Prévu :
 composants internes (vilebrequin, soupapes, intérieur de la CVT et des différentiels), présentés comme des schémas.
-
-### Mise en ligne des comptes
-
-La page *Mon compte* et l'API fonctionnent sur un ordinateur (`npm run dev`), pas encore sur la démo en ligne.
-Un véhicule identifié mais pas encore dessiné est annoncé comme tel. Restent à ajouter : vérification du courriel et
-réinitialisation du mot de passe.
 
 ### Spécifications techniques
 
@@ -108,18 +122,13 @@ docs/                    site publié sur GitHub Pages et documentation
 build.mjs                génération du site
 ```
 
-L'architecture cible ajoute un backend sur Vercel, une base Prisma Postgres et des comptes. Elle est décrite dans le
-[document d'architecture](docs/superpowers/specs/2026-12-08-my-car-architecture-design.md).
+Les configurations, spécifications, sources et rappels sont dans `data/`. Il n'y a ni backend ni base de données. Voir
+le [document d'architecture](docs/superpowers/specs/2026-12-08-my-car-architecture-design.md).
 
 ## Technologies
 
-| Utilisées | Prévues |
-|---|---|
-| Node.js (modules ES) | Mise en ligne de l'API sur Vercel |
-| SVG, HTML, CSS et JavaScript sans framework | Pages de connexion |
-| GitHub Pages | |
-| Prisma ORM, Prisma Postgres, Better Auth | |
-| API NHTSA vPIC, Chrome pour les tests | |
+Node.js (modules ES), SVG, HTML, CSS et JavaScript sans framework, GitHub Pages, API NHTSA vPIC, Chrome pour les tests.
+Aucune dépendance npm.
 
 ## Installation
 
@@ -128,25 +137,10 @@ Il faut Git et Node 22 ou plus récent.
 ```
 git clone https://github.com/X0vaH/My-car.git
 cd My-car
-npm install
 npm run build
 ```
 
 Ouvrir ensuite `docs/index.html` dans un navigateur.
-
-### Backend (comptes et véhicules)
-
-Copier `.env.example` vers `.env` et remplir les trois variables (ne jamais committer `.env`), puis :
-
-```
-npx prisma migrate deploy
-npx prisma db seed
-```
-
-`npm run dev` sert ensuite le site et l'API sur http://localhost:3000 (page *Mon compte*).
-
-Relancer le seed après chaque changement dans `data/`. Les tests de la base exigent une base locale :
-`npx prisma dev --detach`, puis `npm run test:db` avec `TEST_DATABASE_URL` réglée sur son adresse.
 
 ## Commandes de développement et de tests
 
@@ -157,6 +151,8 @@ Relancer le seed après chaque changement dans `data/`. Les tests de la base exi
 | `npm run lines` | Vérifie que chaque trait se termine sur un contour. |
 | `npm run check` | Vérifie les fiches : une par pièce dessinée, rôle rédigé, prix datés, liens valides. |
 | `npm test` | Teste la fiche de pièce, le zoom, la galerie, le masquage et la vue éclatée dans Chrome sans fenêtre. |
+| `npm run vin` | Décode un NIV et affiche les spécifications connues. |
+| `npm run add` | Ajoute un véhicule par son NIV à la file « en préparation ». |
 | `npm run preview` | Refait l'image d'aperçu de la galerie. |
 | `npm run new-vehicle -- <slug> "<Titre>"` | Crée le gabarit d'un véhicule ([mode d'emploi](vehicles/README.md)). |
 

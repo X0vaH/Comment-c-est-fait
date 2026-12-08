@@ -56,7 +56,7 @@ const prep = { slug: "test-auto", titre: "Auto d'essai 2030", title: "Test car 2
 buildGallery({ root: dir, vehicles: [...vehicles, prep], theme: "light" });
 const tp = drive(join(dir, "docs/index.html"), [["eval", STATE]]);
 const [t = {}] = tp.evals;
-const card = t.cards?.find((c) => c.prep) ?? {};
+const card = t.cards?.find((c) => c.prep && /Auto d'essai/.test(c.text)) ?? {};
 check(card.prep && /En préparation/.test(card.text) && !card.links.length && /Auto d'essai 2030/.test(card.text), "véhicule « en préparation » : carte grisée « En préparation », sans lien", card.text);
 check(t.cards?.length === vehicles.length + 2 && t.cards.at(-1).next, "« Prochain véhicule » reste la dernière carte");
 

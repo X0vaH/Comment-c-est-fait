@@ -6,16 +6,17 @@ Détails : [README.md](README.md) (présentation, commandes),
 
 ## Projet
 
-Vision : une encyclopédie automobile personnalisée (NIV → identification → anatomie → spécifications sourcées),
-multi-véhicules et, plus tard, multi-utilisateurs. Véhicule de référence : Subaru Impreza 2013 2.0i berline.
+Vision : une encyclopédie automobile personnelle (NIV → identification → anatomie → spécifications sourcées),
+multi-véhicules, **pour l'usage du propriétaire seulement**. Véhicule de référence : Subaru Impreza 2013 2.0i berline.
 
 - **Présent :** site statique généré par Node (modules ES), SVG isométrique, HTML, CSS et
   JavaScript sans framework, publié sur GitHub Pages. 93 pièces, 11 systèmes, fiches, isolation d'une pièce ou d'un
   système, masquage, vue éclatée (décalages par système : `FIGURE.explode`), zoom, accélérateur animé, deux thèmes,
-  galerie, tableaux des spécifications (`data/`), identification par NIV en ligne de commande (`services/`), serveur MCP local en lecture seule (`mcp/`, `npm run mcp`).
-- **Prévu, rien n'existe encore :** composants internes (reportés), mise en ligne sur Vercel.
-- **Comptes, en local seulement (`npm run dev`) :** page `compte.html` (`src/account.mjs`, `src/page/account.js`), `api/` (fonctions Vercel), Better Auth, Prisma 7 + Prisma Postgres (`prisma/`),
-  base migrée et chargée. `services/vehicles.mjs` est le seul accès à `UserVehicle`, toujours filtré par utilisateur.
+  galerie, tableaux des spécifications (`data/`), identification par NIV et file d'attente en ligne de commande
+  (`services/`), serveur MCP local en lecture seule (`mcp/`, `npm run mcp`).
+- **File d'attente :** `npm run add` indique un véhicule déjà construit, sinon l'ajoute « en préparation » ; il est
+  construit plus tard dans une session Claude Code, validé par le propriétaire, puis publié.
+- **Prévu, rien n'existe encore :** composants internes (reportés).
 
 ### Décisions
 
@@ -40,8 +41,7 @@ multi-véhicules et, plus tard, multi-utilisateurs. Véhicule de référence : S
 | `src/gallery.mjs` | galerie |
 | `contracts/` | formats communs des données |
 | `data/` | configurations, spécifications, sources, rappels |
-| `api/`, `prisma/` | fonctions Vercel ; schéma, migrations, seed (relancer après un changement de `data/`) |
-| `services/` | NIV, vPIC, cache (`.cache/`, ignoré), lecture de `data/`, tests |
+| `services/` | NIV, vPIC, cache (`.cache/`, ignoré), file d'attente, lecture de `data/`, tests |
 | `mcp/` | serveur MCP (stdio, sans dépendance) et tests |
 | `kit/` | moteur isométrique et audit, code tiers (MIT) : à modifier le moins possible |
 | `scripts/` | vérifications, tests, captures, gabarit |
@@ -57,8 +57,8 @@ Le navigateur ne parle jamais à la base. Les spécifications sont saisies dans 
 
 | | [`anatomy`](.claude/agents/anatomy.md) | `vehicle-data` (`.claude/agents/vehicle-data.md`) |
 |---|---|---|
-| Rôle | dessin, fiches, interactions | NIV, spécifications, sources, backend, MCP |
-| Écrit dans | `vehicles/*/geometry/`, `vehicles/*/parts/` (noms, rôles), `src/`, `kit/` | `data/`, `prisma/`, `api/`, `services/`, `mcp/` |
+| Rôle | dessin, fiches, interactions | NIV, spécifications, sources, file d'attente, MCP |
+| Écrit dans | `vehicles/*/geometry/`, `vehicles/*/parts/` (noms, rôles), `src/`, `kit/` | `data/`, `services/`, `mcp/` |
 | Ne touche pas | données techniques | moteur graphique |
 
 - L'agent principal possède `contracts/` (formats communs), `build.mjs`, `scripts/`, `package.json`,
@@ -95,14 +95,13 @@ Faire valider chaque phase avant de passer à la suivante.
 
 ## Commandes
 
-Node 22 ou plus récent ; Chrome pour les tests ; `npm install`. Pas de serveur de développement : construire puis
+Node 22 ou plus récent ; Chrome pour les tests ; aucune dépendance npm. Pas de serveur de développement : construire puis
 ouvrir `docs/index.html`.
 
 | Quand | Commande |
 |---|---|
-| Décoder un NIV | `npm run vin -- <NIV>` |
-| Si le backend change | `npm run test:db` (base locale `prisma dev`, `TEST_DATABASE_URL`) |
-| Essayer le site avec l'API | `npm run dev` (http://localhost:3000, utilise `.env`) |
+| Décoder un NIV | `npm run vin` (NIV demandé au clavier) |
+| Ajouter un véhicule à la file | `npm run add` |
 | Construire | `npm run build` (un seul véhicule : `node build.mjs --light --vehicle <slug>`) |
 | Avant toute intégration | `npm run build`, puis `npm run check` et `npm test` |
 | Si la géométrie change | `npm run audit` et `npm run lines` (le calcul de l'ordre prend environ une minute par thème) |

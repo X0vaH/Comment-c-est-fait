@@ -12,7 +12,24 @@ vehicles/
     parts/                 _systems.json, _order.json, une fiche JSON par système (voir impreza-2013/parts/README.md)
 ```
 
-## Ajouter un véhicule
+## Construire un véhicule de la file
+
+`npm run add` crée l'entrée « en préparation » de `vehicles.json` et sa configuration
+(`data/configurations/<id>.json`, champ `configuration` de l'entrée). La construction se fait ensuite dans une session
+Claude Code (« construis `<slug>` ») :
+
+1. **Compléter la configuration.** Demander au propriétaire les champs restés à `null` (ou le laisser relancer
+   `npm run add` avec les options). Ne rien deviner, ne pas demander le NIV.
+2. **Gabarit** (agent principal) : `npm run new-vehicle -- <slug>` ; le titre et l'entrée de la file sont gardés.
+3. **En parallèle**, au plus deux sous-agents, jamais sur les mêmes fichiers :
+   - `anatomy` : `vehicles/<slug>/geometry/` et `parts/` (dessin complet) ;
+   - `vehicle-data` : `data/specs/<id>.json`, `data/recalls/<id>.json`, `data/sources.json`, avec la source et la date de
+     chaque valeur ; une valeur introuvable reste `indisponible`.
+4. **Agent principal :** remplir `model.mjs` (valeurs sourcées), mettre `"drawing": "<slug>"` dans la configuration,
+   puis construire et vérifier (étape 4 ci-dessous).
+5. **Validation par le propriétaire**, puis publication (étape 5). Le `push` attend son accord.
+
+## Créer un véhicule à la main
 
 1. **Gabarit** : `npm run new-vehicle -- <slug> "<Titre>"` (ex. : `npm run new-vehicle -- civic-2019 "Honda Civic 2019"`).
    Le slug ne prend que des minuscules, des chiffres et des tirets. Le script crée `vehicles/<slug>/` (un plancher

@@ -1,8 +1,8 @@
-// Usage : node services/cli.mjs <NIV>   (ou NIV sur l'entrée standard, pour éviter l'historique du terminal)
+// Usage : npm run vin   (le NIV est demandé, ou lu sur l'entrée standard) ; npm run vin -- <NIV> reste accepté.
 // N'écrit ni n'affiche jamais le NIV complet.
-import { readFileSync } from "node:fs";
 import { fileCache } from "./cache.mjs";
 import { identify } from "./identify.mjs";
+import { readVin } from "./read-vin.mjs";
 import { getRecalls, getSpecs, loadConfigurations } from "./specs.mjs";
 
 const STATUS = {
@@ -13,7 +13,7 @@ const STATUS = {
 };
 
 try {
-  const vin = process.argv[2] ?? (process.stdin.isTTY ? "" : readFileSync(0, "utf8").trim());
+  const vin = process.argv[2] ?? (await readVin());
   if (!vin) throw new Error("Usage : node services/cli.mjs <NIV>");
   const result = await identify(vin, { cache: fileCache() });
   const { make, model, year } = result.decoded;
