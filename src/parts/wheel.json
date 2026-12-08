@@ -1,0 +1,29 @@
+{
+  "tire": {
+    "fr": "Pneu 205/55 R16",
+    "en": "Tire 205/55 R16",
+    "sys": "wheel",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "rim": {
+    "fr": "Jante 16 po",
+    "en": "16 in wheel",
+    "sys": "wheel",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "hub": {
+    "fr": "Moyeu et écrous de roue",
+    "en": "Hub and lug nuts",
+    "sys": "wheel",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  }
+}

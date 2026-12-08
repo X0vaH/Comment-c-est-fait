@@ -1,0 +1,74 @@
+{
+  "wheelS": {
+    "fr": "Volant",
+    "en": "Steering wheel",
+    "sys": "cabin",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "seat": {
+    "fr": "Siège avant",
+    "en": "Front seat",
+    "sys": "cabin",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "bench": {
+    "fr": "Banquette arrière",
+    "en": "Rear bench seat",
+    "sys": "cabin",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "beam": {
+    "fr": "Traverse de tableau de bord",
+    "en": "Dashboard cross-car beam",
+    "sys": "cabin",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "pedal": {
+    "fr": "Ensemble de pédales",
+    "en": "Pedal assembly",
+    "sys": "cabin",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "shifter": {
+    "fr": "Levier de vitesses",
+    "en": "Gear selector",
+    "sys": "cabin",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "console": {
+    "fr": "Console centrale",
+    "en": "Centre console",
+    "sys": "cabin",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "belt3": {
+    "fr": "Enrouleur de ceinture",
+    "en": "Seat-belt retractor",
+    "sys": "cabin",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  }
+}

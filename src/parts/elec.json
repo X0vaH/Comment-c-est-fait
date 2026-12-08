@@ -1,0 +1,92 @@
+{
+  "alt": {
+    "fr": "Alternateur",
+    "en": "Alternator",
+    "sys": "elec",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "starter": {
+    "fr": "Démarreur",
+    "en": "Starter motor",
+    "sys": "elec",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "fuel": {
+    "fr": "Réservoir d'essence 55 L (en selle)",
+    "en": "55 L saddle fuel tank",
+    "sys": "elec",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "pump": {
+    "fr": "Pompe à essence",
+    "en": "Fuel pump",
+    "sys": "elec",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "filler": {
+    "fr": "Goulotte de remplissage",
+    "en": "Fuel filler neck",
+    "sys": "elec",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "fline": {
+    "fr": "Conduite d'essence",
+    "en": "Fuel line",
+    "sys": "elec",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "battery": {
+    "fr": "Batterie 12 V",
+    "en": "12 V battery",
+    "sys": "elec",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "fuse": {
+    "fr": "Boîte à fusibles",
+    "en": "Fuse box",
+    "sys": "elec",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "ecu": {
+    "fr": "Calculateur moteur (ECU)",
+    "en": "Engine control unit (ECU)",
+    "sys": "elec",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "harness": {
+    "fr": "Faisceau électrique",
+    "en": "Wiring harness",
+    "sys": "elec",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  }
+}

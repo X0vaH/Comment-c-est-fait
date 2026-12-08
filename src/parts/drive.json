@@ -1,0 +1,101 @@
+{
+  "bell": {
+    "fr": "Carter de convertisseur de couple",
+    "en": "Torque converter housing",
+    "sys": "drive",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "cvt": {
+    "fr": "Transmission CVT Lineartronic",
+    "en": "Lineartronic CVT",
+    "sys": "drive",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "transfer": {
+    "fr": "Embrayage de transfert (MP-T)",
+    "en": "Transfer clutch (MP-T)",
+    "sys": "drive",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "diffF": {
+    "fr": "Différentiel avant",
+    "en": "Front differential",
+    "sys": "drive",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "shaft": {
+    "fr": "Arbre de transmission",
+    "en": "Propeller shaft",
+    "sys": "drive",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "bearing": {
+    "fr": "Palier central",
+    "en": "Centre support bearing",
+    "sys": "drive",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "ujoint": {
+    "fr": "Joint universel (cardan)",
+    "en": "Universal joint",
+    "sys": "drive",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "diffR": {
+    "fr": "Différentiel arrière",
+    "en": "Rear differential",
+    "sys": "drive",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "axleF": {
+    "fr": "Demi-arbre avant (cardan)",
+    "en": "Front CV axle",
+    "sys": "drive",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "axleR": {
+    "fr": "Demi-arbre arrière",
+    "en": "Rear CV axle",
+    "sys": "drive",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "boot": {
+    "fr": "Soufflet de cardan",
+    "en": "CV joint boot",
+    "sys": "drive",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  }
+}

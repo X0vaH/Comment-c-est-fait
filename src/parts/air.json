@@ -1,0 +1,110 @@
+{
+  "plenum": {
+    "fr": "Collecteur d'admission",
+    "en": "Intake manifold",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "runner": {
+    "fr": "Tubulures d'admission",
+    "en": "Intake runners",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "throttle": {
+    "fr": "Corps de papillon",
+    "en": "Throttle body",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "airbox": {
+    "fr": "Boîtier de filtre à air",
+    "en": "Air filter box",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "snorkel": {
+    "fr": "Conduit d'admission d'air",
+    "en": "Air intake duct",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "header": {
+    "fr": "Collecteur d'échappement",
+    "en": "Exhaust manifold",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "cat": {
+    "fr": "Convertisseur catalytique",
+    "en": "Catalytic converter",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "pipe": {
+    "fr": "Tuyau d'échappement",
+    "en": "Exhaust pipe",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "reso": {
+    "fr": "Silencieux intermédiaire",
+    "en": "Resonator",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "muffler": {
+    "fr": "Silencieux arrière",
+    "en": "Rear muffler",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "tip": {
+    "fr": "Embout d'échappement",
+    "en": "Exhaust tip",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "o2": {
+    "fr": "Capteur d'oxygène (sonde lambda)",
+    "en": "Oxygen sensor",
+    "sys": "air",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  }
+}

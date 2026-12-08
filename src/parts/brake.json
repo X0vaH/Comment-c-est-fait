@@ -1,0 +1,56 @@
+{
+  "disc": {
+    "fr": "Disque de frein",
+    "en": "Brake disc (rotor)",
+    "sys": "brake",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "caliper": {
+    "fr": "Étrier de frein",
+    "en": "Brake caliper",
+    "sys": "brake",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "booster": {
+    "fr": "Servofrein",
+    "en": "Brake booster",
+    "sys": "brake",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "master": {
+    "fr": "Maître-cylindre",
+    "en": "Brake master cylinder",
+    "sys": "brake",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "abs": {
+    "fr": "Module ABS / VDC",
+    "en": "ABS / VDC module",
+    "sys": "brake",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "line": {
+    "fr": "Conduites de frein et raccord",
+    "en": "Brake lines and junction",
+    "sys": "brake",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  }
+}

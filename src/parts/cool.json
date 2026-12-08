@@ -1,0 +1,56 @@
+{
+  "ac": {
+    "fr": "Compresseur de climatisation",
+    "en": "A/C compressor",
+    "sys": "cool",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "rad": {
+    "fr": "Radiateur",
+    "en": "Radiator",
+    "sys": "cool",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "cond": {
+    "fr": "Condenseur de climatisation",
+    "en": "A/C condenser",
+    "sys": "cool",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "fan": {
+    "fr": "Ventilateurs de refroidissement",
+    "en": "Cooling fans",
+    "sys": "cool",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "hose": {
+    "fr": "Boyaux de liquide de refroidissement (durites)",
+    "en": "Coolant hoses",
+    "sys": "cool",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "tank": {
+    "fr": "Réservoir d'expansion du liquide de refroidissement",
+    "en": "Coolant reservoir",
+    "sys": "cool",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  }
+}

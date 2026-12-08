@@ -1,0 +1,119 @@
+{
+  "strut": {
+    "fr": "Jambe de force MacPherson et ressort",
+    "en": "MacPherson strut and coil spring",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "mount": {
+    "fr": "Coupelle d'amortisseur",
+    "en": "Strut top mount",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "arm": {
+    "fr": "Bras inférieur",
+    "en": "Lower control arm",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "knuckle": {
+    "fr": "Fusée avant (porte-moyeu)",
+    "en": "Steering knuckle",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "knuckleR": {
+    "fr": "Fusée arrière (porte-moyeu)",
+    "en": "Rear knuckle (hub carrier)",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "swayF": {
+    "fr": "Barre stabilisatrice avant",
+    "en": "Front anti-roll bar",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "swayR": {
+    "fr": "Barre stabilisatrice arrière",
+    "en": "Rear anti-roll bar",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "shock": {
+    "fr": "Amortisseur et ressort arrière",
+    "en": "Rear shock and coil spring",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "upper": {
+    "fr": "Bras supérieur arrière",
+    "en": "Rear upper control arm",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "lower": {
+    "fr": "Bras inférieur arrière",
+    "en": "Rear lower arm",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "rack": {
+    "fr": "Crémaillère de direction assistée électrique",
+    "en": "Electric power steering rack",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "tie": {
+    "fr": "Biellette de direction",
+    "en": "Tie rod",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "column": {
+    "fr": "Colonne de direction",
+    "en": "Steering column",
+    "sys": "susp",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  }
+}

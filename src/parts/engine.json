@@ -1,0 +1,110 @@
+{
+  "block": {
+    "fr": "Bloc-cylindres",
+    "en": "Cylinder block",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "engmount": {
+    "fr": "Support de moteur (silentbloc)",
+    "en": "Engine mount",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "piston": {
+    "fr": "Pistons (×4, opposés à plat)",
+    "en": "Pistons (×4, horizontally opposed)",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "head": {
+    "fr": "Culasse",
+    "en": "Cylinder head",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "cam": {
+    "fr": "Couvre-culasse",
+    "en": "Valve cover",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "pulley": {
+    "fr": "Poulie de vilebrequin",
+    "en": "Crankshaft pulley",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "belt": {
+    "fr": "Courroie d'accessoires",
+    "en": "Accessory (serpentine) belt",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "timing": {
+    "fr": "Couvercle de chaîne de distribution",
+    "en": "Timing chain cover",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "pan": {
+    "fr": "Carter d'huile",
+    "en": "Oil pan",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "oilf": {
+    "fr": "Filtre à huile",
+    "en": "Oil filter",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "dip": {
+    "fr": "Jauge d'huile",
+    "en": "Oil dipstick",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "coil": {
+    "fr": "Bobines d'allumage",
+    "en": "Ignition coils",
+    "sys": "engine",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  }
+}

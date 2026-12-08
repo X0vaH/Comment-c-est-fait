@@ -1,4 +1,5 @@
 // Contexte de dessin partagé par les modules de géométrie : projection, enregistreur, outils de forme, registre des pièces.
+import { readFileSync } from "node:fs";
 import * as k from "../kit/iso-kit.mjs";
 import * as G from "../kit/lathe.mjs";
 import * as A from "../kit/audit.mjs";
@@ -42,103 +43,19 @@ const SYSTEMS = {
   elec: ["Carburant et électricité", "Fuel and electrical"],
   cabin: ["Habitacle", "Interior"],
 };
-const PARTS = {
-  floor: ["Plancher", "Floor pan", "body"],
-  radsup: ["Support de radiateur", "Radiator core support", "body"],
-  sill: ["Bas de caisse", "Rocker panel (sill)", "body"],
-  rail: ["Longeron avant", "Front frame rail", "body"],
-  tower: ["Tourelle d'amortisseur", "Strut tower", "body"],
-  apron: ["Passage de roue", "Wheelhouse (inner fender apron)", "body"],
-  firewall: ["Tablier (coupe)", "Firewall (cut away)", "body"],
-  crossF: ["Berceau avant", "Front subframe", "body"],
-  crossR: ["Berceau arrière", "Rear subframe", "body"],
-  bumperF: ["Poutre de pare-chocs avant", "Front bumper beam", "body"],
-  bumperR: ["Poutre de pare-chocs arrière", "Rear bumper beam", "body"],
-  crash: ["Absorbeur de choc", "Crash box", "body"],
-  trunk: ["Plancher de coffre", "Trunk floor", "body"],
-  spare: ["Roue de secours", "Spare wheel", "body"],
-  block: ["Bloc-cylindres", "Cylinder block", "engine"],
-  engmount: ["Support de moteur (silentbloc)", "Engine mount", "engine"],
-  piston: ["Pistons (×4, opposés à plat)", "Pistons (×4, horizontally opposed)", "engine"],
-  head: ["Culasse", "Cylinder head", "engine"],
-  cam: ["Couvre-culasse", "Valve cover", "engine"],
-  pulley: ["Poulie de vilebrequin", "Crankshaft pulley", "engine"],
-  belt: ["Courroie d'accessoires", "Accessory (serpentine) belt", "engine"],
-  timing: ["Couvercle de chaîne de distribution", "Timing chain cover", "engine"],
-  pan: ["Carter d'huile", "Oil pan", "engine"],
-  oilf: ["Filtre à huile", "Oil filter", "engine"],
-  dip: ["Jauge d'huile", "Oil dipstick", "engine"],
-  alt: ["Alternateur", "Alternator", "elec"],
-  ac: ["Compresseur de climatisation", "A/C compressor", "cool"],
-  starter: ["Démarreur", "Starter motor", "elec"],
-  coil: ["Bobines d'allumage", "Ignition coils", "engine"],
-  plenum: ["Collecteur d'admission", "Intake manifold", "air"],
-  runner: ["Tubulures d'admission", "Intake runners", "air"],
-  throttle: ["Corps de papillon", "Throttle body", "air"],
-  airbox: ["Boîtier de filtre à air", "Air filter box", "air"],
-  snorkel: ["Conduit d'admission d'air", "Air intake duct", "air"],
-  header: ["Collecteur d'échappement", "Exhaust manifold", "air"],
-  cat: ["Convertisseur catalytique", "Catalytic converter", "air"],
-  pipe: ["Tuyau d'échappement", "Exhaust pipe", "air"],
-  reso: ["Silencieux intermédiaire", "Resonator", "air"],
-  muffler: ["Silencieux arrière", "Rear muffler", "air"],
-  tip: ["Embout d'échappement", "Exhaust tip", "air"],
-  o2: ["Capteur d'oxygène (sonde lambda)", "Oxygen sensor", "air"],
-  rad: ["Radiateur", "Radiator", "cool"],
-  cond: ["Condenseur de climatisation", "A/C condenser", "cool"],
-  fan: ["Ventilateurs de refroidissement", "Cooling fans", "cool"],
-  hose: ["Boyaux de liquide de refroidissement (durites)", "Coolant hoses", "cool"],
-  tank: ["Réservoir d'expansion du liquide de refroidissement", "Coolant reservoir", "cool"],
-  bell: ["Carter de convertisseur de couple", "Torque converter housing", "drive"],
-  cvt: ["Transmission CVT Lineartronic", "Lineartronic CVT", "drive"],
-  transfer: ["Embrayage de transfert (MP-T)", "Transfer clutch (MP-T)", "drive"],
-  diffF: ["Différentiel avant", "Front differential", "drive"],
-  shaft: ["Arbre de transmission", "Propeller shaft", "drive"],
-  bearing: ["Palier central", "Centre support bearing", "drive"],
-  ujoint: ["Joint universel (cardan)", "Universal joint", "drive"],
-  diffR: ["Différentiel arrière", "Rear differential", "drive"],
-  axleF: ["Demi-arbre avant (cardan)", "Front CV axle", "drive"],
-  axleR: ["Demi-arbre arrière", "Rear CV axle", "drive"],
-  boot: ["Soufflet de cardan", "CV joint boot", "drive"],
-  strut: ["Jambe de force MacPherson et ressort", "MacPherson strut and coil spring", "susp"],
-  mount: ["Coupelle d'amortisseur", "Strut top mount", "susp"],
-  arm: ["Bras inférieur", "Lower control arm", "susp"],
-  knuckle: ["Fusée avant (porte-moyeu)", "Steering knuckle", "susp"],
-  knuckleR: ["Fusée arrière (porte-moyeu)", "Rear knuckle (hub carrier)", "susp"],
-  swayF: ["Barre stabilisatrice avant", "Front anti-roll bar", "susp"],
-  swayR: ["Barre stabilisatrice arrière", "Rear anti-roll bar", "susp"],
-  shock: ["Amortisseur et ressort arrière", "Rear shock and coil spring", "susp"],
-  upper: ["Bras supérieur arrière", "Rear upper control arm", "susp"],
-  lower: ["Bras inférieur arrière", "Rear lower arm", "susp"],
-  rack: ["Crémaillère de direction assistée électrique", "Electric power steering rack", "susp"],
-  tie: ["Biellette de direction", "Tie rod", "susp"],
-  column: ["Colonne de direction", "Steering column", "susp"],
-  wheelS: ["Volant", "Steering wheel", "cabin"],
-  disc: ["Disque de frein", "Brake disc (rotor)", "brake"],
-  caliper: ["Étrier de frein", "Brake caliper", "brake"],
-  booster: ["Servofrein", "Brake booster", "brake"],
-  master: ["Maître-cylindre", "Brake master cylinder", "brake"],
-  abs: ["Module ABS / VDC", "ABS / VDC module", "brake"],
-  line: ["Conduites de frein et raccord", "Brake lines and junction", "brake"],
-  tire: ["Pneu 205/55 R16", "Tire 205/55 R16", "wheel"],
-  rim: ["Jante 16 po", "16 in wheel", "wheel"],
-  hub: ["Moyeu et écrous de roue", "Hub and lug nuts", "wheel"],
-  fuel: ["Réservoir d'essence 55 L (en selle)", "55 L saddle fuel tank", "elec"],
-  pump: ["Pompe à essence", "Fuel pump", "elec"],
-  filler: ["Goulotte de remplissage", "Fuel filler neck", "elec"],
-  fline: ["Conduite d'essence", "Fuel line", "elec"],
-  battery: ["Batterie 12 V", "12 V battery", "elec"],
-  fuse: ["Boîte à fusibles", "Fuse box", "elec"],
-  ecu: ["Calculateur moteur (ECU)", "Engine control unit (ECU)", "elec"],
-  harness: ["Faisceau électrique", "Wiring harness", "elec"],
-  seat: ["Siège avant", "Front seat", "cabin"],
-  bench: ["Banquette arrière", "Rear bench seat", "cabin"],
-  beam: ["Traverse de tableau de bord", "Dashboard cross-car beam", "cabin"],
-  pedal: ["Ensemble de pédales", "Pedal assembly", "cabin"],
-  shifter: ["Levier de vitesses", "Gear selector", "cabin"],
-  console: ["Console centrale", "Centre console", "cabin"],
-  belt3: ["Enrouleur de ceinture", "Seat-belt retractor", "cabin"],
-};
+// Fiches : src/parts/<système>.json ; _order.json garde l'ordre historique des pièces (les ids absents suivent).
+const PARTS = {};
+for (const sys of Object.keys(SYSTEMS)) {
+  const file = new URL(`./parts/${sys}.json`, import.meta.url);
+  for (const [id, p] of Object.entries(JSON.parse(readFileSync(file, "utf8")))) PARTS[id] = [p.fr, p.en, p.sys];
+}
+{
+  const order = JSON.parse(readFileSync(new URL("./parts/_order.json", import.meta.url), "utf8"));
+  const rank = (id) => (order.includes(id) ? order.indexOf(id) : order.length);
+  const sorted = Object.entries(PARTS).sort((a, b) => rank(a[0]) - rank(b[0]));
+  for (const id of Object.keys(PARTS)) delete PARTS[id];
+  for (const [id, v] of sorted) PARTS[id] = v;
+}
 
 export function makeCtx({ theme = "dark" } = {}) {
   const P = k.fitProjection(

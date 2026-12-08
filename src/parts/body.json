@@ -1,0 +1,128 @@
+{
+  "floor": {
+    "fr": "Plancher",
+    "en": "Floor pan",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "radsup": {
+    "fr": "Support de radiateur",
+    "en": "Radiator core support",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "sill": {
+    "fr": "Bas de caisse",
+    "en": "Rocker panel (sill)",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "rail": {
+    "fr": "Longeron avant",
+    "en": "Front frame rail",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "tower": {
+    "fr": "Tourelle d'amortisseur",
+    "en": "Strut tower",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "apron": {
+    "fr": "Passage de roue",
+    "en": "Wheelhouse (inner fender apron)",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "firewall": {
+    "fr": "Tablier (coupe)",
+    "en": "Firewall (cut away)",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "crossF": {
+    "fr": "Berceau avant",
+    "en": "Front subframe",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "crossR": {
+    "fr": "Berceau arrière",
+    "en": "Rear subframe",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "bumperF": {
+    "fr": "Poutre de pare-chocs avant",
+    "en": "Front bumper beam",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "bumperR": {
+    "fr": "Poutre de pare-chocs arrière",
+    "en": "Rear bumper beam",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "crash": {
+    "fr": "Absorbeur de choc",
+    "en": "Crash box",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "trunk": {
+    "fr": "Plancher de coffre",
+    "en": "Trunk floor",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  },
+  "spare": {
+    "fr": "Roue de secours",
+    "en": "Spare wheel",
+    "sys": "body",
+    "role_fr": "",
+    "role_en": "",
+    "specs": [],
+    "shops": null
+  }
+}
