@@ -10,6 +10,19 @@
     "vin": "node services/cli.mjs",
     "test": "node --test services/test.mjs mcp/test.mjs && node scripts/test-sheet.mjs && node scripts/test-zoom.mjs && node scripts/test-gallery.mjs && node scripts/test-visibility.mjs",
     "preview": "node scripts/preview.mjs",
-    "new-vehicle": "node scripts/new-vehicle.mjs"
+    "new-vehicle": "node scripts/new-vehicle.mjs",
+    "postinstall": "prisma generate",
+    "test:db": "node --test services/db.test.mjs"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "better-auth": "^1.7.30"
+  },
+  "devDependencies": {
+    "prisma": "^7.10.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }

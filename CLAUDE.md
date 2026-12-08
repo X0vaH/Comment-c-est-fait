@@ -9,11 +9,14 @@ Détails : [README.md](README.md) (présentation, commandes),
 Vision : une encyclopédie automobile personnalisée (NIV → identification → anatomie → spécifications sourcées),
 multi-véhicules et, plus tard, multi-utilisateurs. Véhicule de référence : Subaru Impreza 2013 2.0i berline.
 
-- **Présent :** site statique généré par Node (modules ES, aucune dépendance npm), SVG isométrique, HTML, CSS et
+- **Présent :** site statique généré par Node (modules ES), SVG isométrique, HTML, CSS et
   JavaScript sans framework, publié sur GitHub Pages. 93 pièces, 11 systèmes, fiches, isolation d'une pièce ou d'un
   système, masquage, vue éclatée (décalages par système : `FIGURE.explode`), zoom, accélérateur animé, deux thèmes,
   galerie, tableaux des spécifications (`data/`), identification par NIV en ligne de commande (`services/`), serveur MCP local en lecture seule (`mcp/`, `npm run mcp`).
-- **Prévu, rien n'existe encore :** composants internes (reportés), saisie du NIV dans le site, backend, base de données, comptes.
+- **Prévu, rien n'existe encore :** composants internes (reportés), saisie du NIV, connexion et « mes véhicules » dans le
+  site, mise en ligne sur Vercel.
+- **Backend écrit, pas déployé :** `api/` (fonctions Vercel), Better Auth, Prisma 7 + Prisma Postgres (`prisma/`),
+  base migrée et chargée. `services/vehicles.mjs` est le seul accès à `UserVehicle`, toujours filtré par utilisateur.
 
 ### Décisions
 
@@ -38,6 +41,7 @@ multi-véhicules et, plus tard, multi-utilisateurs. Véhicule de référence : S
 | `src/gallery.mjs` | galerie |
 | `contracts/` | formats communs des données |
 | `data/` | configurations, spécifications, sources, rappels |
+| `api/`, `prisma/` | fonctions Vercel ; schéma, migrations, seed (relancer après un changement de `data/`) |
 | `services/` | NIV, vPIC, cache (`.cache/`, ignoré), lecture de `data/`, tests |
 | `mcp/` | serveur MCP (stdio, sans dépendance) et tests |
 | `kit/` | moteur isométrique et audit, code tiers (MIT) : à modifier le moins possible |
@@ -92,12 +96,13 @@ Faire valider chaque phase avant de passer à la suivante.
 
 ## Commandes
 
-Node 20 ou plus récent ; Chrome pour les tests. Aucun `npm install`. Pas de serveur de développement : construire puis
+Node 22 ou plus récent ; Chrome pour les tests ; `npm install`. Pas de serveur de développement : construire puis
 ouvrir `docs/index.html`.
 
 | Quand | Commande |
 |---|---|
 | Décoder un NIV | `npm run vin -- <NIV>` |
+| Si le backend change | `npm run test:db` (base locale `prisma dev`, `TEST_DATABASE_URL`) |
 | Construire | `npm run build` (un seul véhicule : `node build.mjs --light --vehicle <slug>`) |
 | Avant toute intégration | `npm run build`, puis `npm run check` et `npm test` |
 | Si la géométrie change | `npm run audit` et `npm run lines` (le calcul de l'ordre prend environ une minute par thème) |

@@ -1,0 +1,16 @@
+{
+  "framework": null,
+  "buildCommand": "prisma generate",
+  "outputDirectory": "docs",
+  "rewrites": [
+    {
+      "source": "/api/auth/:path*",
+      "destination": "/api/auth?__path=:path*"
+    }
+  ],
+  "functions": {
+    "api/vin.mjs": {
+      "includeFiles": "data/**"
+    }
+  }
+}

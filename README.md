@@ -24,7 +24,8 @@ Aujourd'hui, le projet est un site statique qui présente un seul véhicule, ma 
 | Identification par NIV en ligne de commande | ✅ Disponible |
 | Identification par NIV dans le site | 🔜 Prévu |
 | Tableau des spécifications sourcées (Impreza) | ✅ Disponible |
-| Comptes et véhicules enregistrés | 🔜 Prévu |
+| API des comptes et véhicules enregistrés (pas encore en ligne) | 🚧 En développement |
+| Connexion et « mes véhicules » dans le site | 🔜 Prévu |
 | Serveur MCP local pour les agents IA (lecture seule) | ✅ Disponible |
 
 ## Fonctionnalités actuelles
@@ -116,22 +117,36 @@ L'architecture cible ajoute un backend sur Vercel, une base Prisma Postgres et d
 
 | Utilisées | Prévues |
 |---|---|
-| Node.js (modules ES, aucune dépendance npm) | Prisma ORM et Prisma Postgres |
-| SVG, HTML, CSS et JavaScript sans framework | Better Auth |
-| GitHub Pages | Fonctions Vercel |
-| Chrome pour les tests | API NHTSA vPIC, serveur MCP |
+| Node.js (modules ES) | Mise en ligne de l'API sur Vercel |
+| SVG, HTML, CSS et JavaScript sans framework | Pages de connexion |
+| GitHub Pages | |
+| Prisma ORM, Prisma Postgres, Better Auth | |
+| API NHTSA vPIC, Chrome pour les tests | |
 
 ## Installation
 
-Il faut Git et Node 20 ou plus récent. Il n'y a rien à installer avec `npm install`.
+Il faut Git et Node 22 ou plus récent.
 
 ```
 git clone https://github.com/X0vaH/My-car.git
 cd My-car
+npm install
 npm run build
 ```
 
 Ouvrir ensuite `docs/index.html` dans un navigateur.
+
+### Backend (comptes et véhicules)
+
+Copier `.env.example` vers `.env` et remplir les trois variables (ne jamais committer `.env`), puis :
+
+```
+npx prisma migrate deploy
+npx prisma db seed
+```
+
+Relancer le seed après chaque changement dans `data/`. Les tests de la base exigent une base locale :
+`npx prisma dev --detach`, puis `npm run test:db` avec `TEST_DATABASE_URL` réglée sur son adresse.
 
 ## Commandes de développement et de tests
 
