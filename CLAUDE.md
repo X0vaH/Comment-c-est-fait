@@ -2,7 +2,7 @@
 
 Référence des sessions Claude Code. À mettre à jour dès que l'architecture ou une convention change.
 Détails : [README.md](README.md) (présentation, commandes),
-[architecture cible](docs/superpowers/specs/2026-12-08-my-car-architecture-design.md) (modèle de données, NIV, cache).
+[architecture](docs/superpowers/specs/2026-12-08-my-car-architecture-design.md) (données, NIV, file d'attente).
 
 ## Projet
 
@@ -23,9 +23,10 @@ multi-véhicules, **pour l'usage du propriétaire seulement**. Véhicule de réf
 | Confirmées (2026-12-08) | À prendre |
 |---|---|
 | Anatomie isométrique seulement : pas de 3D | Source des fluides pour remplacer Mitchell 1 (manuel du propriétaire proposé) |
-| Prisma ORM + Prisma Postgres, Better Auth, fonctions Vercel | Fournisseur de données commercial : non évalué |
+| Usage personnel : ni comptes, ni Vercel, ni Prisma, ni backend | Fournisseur de données commercial : non évalué |
 | NHTSA vPIC pour le décodage, sans le numéro de série | Licence du code hors `kit/` |
-| L'application ne dépend ni du MCP ni de Claude | |
+| Le NIV n'est jamais conservé | |
+| Site gratuit, qui fonctionne sans IA, sans dépendre du MCP ni de Claude | |
 
 ## Architecture
 
@@ -49,10 +50,6 @@ multi-véhicules, **pour l'usage du propriétaire seulement**. Véhicule de réf
 
 **Aujourd'hui :** `model.mjs` + `geometry/` + `parts/` → `build.mjs` → page HTML autonome. Aucun serveur, aucune API
 appelée par la page.
-
-**Cible :** frontend statique → fonctions Vercel (Better Auth, service véhicule, Prisma) → Prisma Postgres et vPIC.
-Le navigateur ne parle jamais à la base. Les spécifications sont saisies dans le dépôt puis chargées dans la base.
-
 ## Sous-agents
 
 | | [`anatomy`](.claude/agents/anatomy.md) | `vehicle-data` (`.claude/agents/vehicle-data.md`) |
@@ -80,8 +77,8 @@ Faire valider chaque phase avant de passer à la suivante.
 - Dans la page, insérer le texte avec `textContent` et valider les liens externes (`safeUrl` dans `src/page/sheet.js`).
 - Messages de commit : `feat:`, `fix:`, `docs:`, `refactor:`, `chore:`, en français.
 - Commits et pushs avec le compte GitHub **X0vaH** seulement.
-- Sécurité : aucune clé ni adresse de base dans le dépôt ou le frontend ; aucun vrai NIV dans le dépôt, les tests ou
-  les journaux.
+- Sécurité : aucune clé dans le dépôt ; aucun vrai NIV ni numéro de série dans un fichier, le cache, les journaux, les
+  tests ou git.
 
 ## Règles importantes
 
