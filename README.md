@@ -1,72 +1,136 @@
 # My car
 
-**Anatomie interactive de mes véhicules — Interactive anatomy of my vehicles**
+**L'anatomie interactive de ma voiture, pièce par pièce.**
 
 ![Subaru Impreza 2013 en isométrique](docs/impreza-2013/preview.png)
 
 **Démo : https://x0vah.github.io/My-car/**
 
-## Français
+## Vision
 
-*My car* présente mes véhicules dessinés pièce par pièce, en vue isométrique. Le premier véhicule est ma **Subaru Impreza 2013 2.0i berline** : son châssis roulant comprend le moteur boxer FB20, la boîte CVT Lineartronic et la transmission intégrale symétrique. Le dessin compte 93 pièces, nommées en français et en anglais.
+*My car* vise à devenir une encyclopédie automobile personnalisée : on entre le NIV de son véhicule, on obtient son
+identification, on explore son anatomie et on consulte les renseignements nécessaires pour le comprendre, l'entretenir
+et le réparer. Les priorités sont la précision mécanique, la qualité du dessin et la fiabilité des données.
 
-- **Cliquer une pièce :** elle reste seule à l'écran avec sa fiche. La fiche explique son rôle dans la voiture et donne ses caractéristiques, puis les prix chez NAPA, PA Super et Canadian Tire.
-- **Cliquer une catégorie dans la légende** (Freins, Suspension et direction, Échappement…) : toutes les pièces de ce système restent seules à l'écran.
-- **Zoomer** avec la molette ou le pincement, **se déplacer** en glissant. Le bouton ⟲ revient à la vue de départ.
-- **Thème clair ou sombre**, et un lien pour revenir à la galerie *Mes véhicules*.
+Aujourd'hui, le projet est un site statique qui présente un seul véhicule, ma **Subaru Impreza 2013 2.0i berline**.
 
-### Sources et exactitude
+| Fonctionnalité | État |
+|---|---|
+| Anatomie isométrique de l'Impreza 2013 | ✅ Disponible |
+| Fiches de pièces et sources | ✅ Disponible |
+| Galerie et gabarit pour un autre véhicule | ✅ Disponible |
+| Masquer des pièces, vue éclatée, composants internes | 🔜 Prévu |
+| Identification par NIV | 🔜 Prévu |
+| Spécifications sourcées valeur par valeur | 🔜 Prévu |
+| Comptes et véhicules enregistrés | 🔜 Prévu |
+| Serveur MCP pour les agents IA | 🔜 Prévu |
 
-- **Capacités des fluides** (huile, liquide de refroidissement, CVT, différentiels, climatisation, réservoir de 54,88 L) : Mitchell 1 ProDemand, *Fluid Capacities*, 2013 Subaru Impreza Base 2.0L.
+## Fonctionnalités actuelles
+
+Le dessin montre le châssis roulant : moteur boxer FB20, boîte CVT Lineartronic et transmission intégrale symétrique,
+soit **93 pièces** réparties en 11 systèmes et nommées en français et en anglais.
+
+- **Cliquer une pièce :** elle reste seule à l'écran avec sa fiche (rôle, caractéristiques, magasins).
+- **Cliquer une catégorie dans la légende :** toutes les pièces de ce système restent seules à l'écran.
+- **Zoomer** à la molette ou au pincement, **se déplacer** en glissant. Le bouton ⟲ revient à la vue de départ.
+- **Accélérateur :** les pistons, les roues et l'affichage (régime, vitesse, rapport) réagissent.
+- **Thème clair ou sombre** et galerie *Mes véhicules*.
+
+## Fonctionnalités prévues
+
+Rien de cette section n'est encore développé.
+
+### Anatomie
+
+L'anatomie reste en **dessin isométrique** ; il n'y aura pas de 3D ni de rotation libre de la caméra. Prévu :
+masquer et afficher des pièces, vue éclatée, puis composants internes (vilebrequin, soupapes, intérieur de la CVT et
+des différentiels), présentés comme des schémas.
+
+### Identification par NIV
+
+Saisie des 17 caractères, décodage avec l'API [NHTSA vPIC](https://vpic.nhtsa.dot.gov/api/), puis association à une
+configuration exacte. Le numéro de série ne sera pas envoyé à l'API. vPIC ne donne ni le code moteur, ni la traction,
+ni les fluides : ces renseignements viendront des configurations enregistrées. Un véhicule identifié mais pas encore
+dessiné sera annoncé comme tel.
+
+### Spécifications techniques
+
+Huile, filtre, fluides et capacités, réservoir et intervalles d'entretien. Chaque valeur portera son unité, sa source,
+son URL, sa date de vérification, son niveau de confiance et la variante concernée. **Une valeur introuvable sera
+affichée comme indisponible, jamais devinée.**
+
+## Sources et exactitude
+
+- **Capacités des fluides** (huile, liquide de refroidissement, CVT, différentiels, climatisation, réservoir de 54,88 L) :
+  Mitchell 1 ProDemand, *Fluid Capacities*, 2013 Subaru Impreza Base 2.0L.
 - **Motorisation et consommation :** EPA, fueleconomy.gov (véhicule 32532).
 - **Rappels :** base de données des rappels de Transport Canada (2018606, 2019104, 2019191) et NHTSA.
-- **Prix :** relevés à la main le **2026-12-07**, sur la page du produit et seulement pour un produit compatible. Aucun prix n'est inventé. Si un prix n'a pas pu être lu, la fiche affiche « Prix non relevé » et un lien de recherche vers le magasin. Le site de NAPA bloque la lecture automatique, donc ses boutons mènent à la page d'accueil du magasin.
-- **Vérification :** chaque système a été vérifié par un relecteur distinct (existence, position, proportion, nom). Le résultat est consigné dans [docs/verification.md](docs/verification.md).
+- **Prix :** relevés à la main le 2026-12-07 chez NAPA, PA Super et Canadian Tire. La plupart des prix n'ont pas pu être
+  lus : la fiche affiche alors « Prix non relevé » et un lien vers le magasin.
+- **Vérification :** les constats et les points encore à confirmer sont dans [docs/verification.md](docs/verification.md).
 
-### Commandes
+Le dessin est une représentation schématique, pas un modèle du constructeur. Pour réparer ou entretenir un véhicule,
+vérifiez dans son manuel.
 
-Il faut Node 20 ou plus récent. Les tests utilisent Chrome.
+## Architecture
 
-| Commande | Rôle |
-|---|---|
-| `npm run build` | Construit la galerie et chaque véhicule publié dans `docs/` (thèmes clair et sombre). |
-| `npm run audit` | Prouve la géométrie : aucune pièce ne traverse une autre, chaque tuyau aboutit sur une vraie fixation, et l'ordre de dessin est correct. |
-| `npm run lines` | Vérifie que chaque trait se termine sur un contour. |
-| `npm run check` | Vérifie les fiches : une fiche par pièce dessinée, rôle rédigé, prix datés, liens valides. |
-| `npm test` | Teste la fiche de pièce, le zoom et la galerie dans un navigateur sans fenêtre. |
-| `npm run preview` | Refait l'image d'aperçu de la galerie. |
-| `npm run new-vehicle -- <slug> "<Titre>"` | Crée le gabarit d'un prochain véhicule (voir [vehicles/README.md](vehicles/README.md)). |
-
-### Arborescence
+Actuellement, un script Node génère des pages HTML autonomes à partir de la géométrie et des fiches.
 
 ```
 vehicles/
   vehicles.json          liste des véhicules (publié / en préparation)
   impreza-2013/
-    model.mjs            données réelles du véhicule, avec leurs sources
-    geometry/*.mjs       un module de géométrie par système (moteur, freins…)
-    parts/*.json         fiches de pièces par système (rôle, caractéristiques, prix)
+    model.mjs            données du véhicule, avec leurs sources
+    geometry/*.mjs       un module de géométrie par système
+    parts/*.json         fiches de pièces par système
 src/
   ctx.mjs                outils de dessin partagés et chargement des fiches
   gallery.mjs            page « Mes véhicules »
   page/                  code de la page : fiche, zoom, légende, styles
-kit/                     moteur isométrique et audit (licence MIT, voir kit/LICENSE)
+kit/                     moteur isométrique et audit
 scripts/                 vérifications, tests, captures, gabarit de véhicule
-docs/                    site publié sur GitHub Pages
+docs/                    site publié sur GitHub Pages et documentation
+build.mjs                génération du site
 ```
 
-## English
+L'architecture cible ajoute un backend sur Vercel, une base Prisma Postgres et des comptes. Elle est décrite dans le
+[document d'architecture](docs/superpowers/specs/2026-12-08-my-car-architecture-design.md).
 
-*My car* shows my vehicles drawn part by part in isometric view. The first one is my **2013 Subaru Impreza 2.0i sedan**: a rolling chassis with the FB20 boxer engine, the Lineartronic CVT and symmetrical all-wheel drive. The drawing has 93 parts, named in French and English.
+## Technologies
 
-- Click a part to isolate it and open its sheet. The sheet explains the part's role and gives its specs, then dated prices at NAPA, PA Super and Canadian Tire.
-- Click a category in the legend to isolate a whole system: brakes, suspension, exhaust, and so on.
-- Zoom with the wheel or a pinch, and drag to pan.
-- Fluid capacities come from Mitchell 1 ProDemand, powertrain data from the EPA, and recalls from Transport Canada and NHTSA.
-- Prices were read by hand on 2026-12-07 from product pages, and none are made up.
+| Utilisées | Prévues |
+|---|---|
+| Node.js (modules ES, aucune dépendance npm) | Prisma ORM et Prisma Postgres |
+| SVG, HTML, CSS et JavaScript sans framework | Better Auth |
+| GitHub Pages | Fonctions Vercel |
+| Chrome pour les tests | API NHTSA vPIC, serveur MCP |
 
-Build with `npm run build`, then check with `npm run audit`, `npm run lines`, `npm run check` and `npm test`.
+## Installation
 
-## Crédits
+Il faut Git et Node 20 ou plus récent. Il n'y a rien à installer avec `npm install`.
 
-L'outil de dessin isométrique (`kit/`) vient du projet [anatomy](https://github.com/wheresryan22/anatomy) de Ryan, sous licence MIT. Le dessin, les données et les fiches ont été réalisés par Alex avec l'aide de Claude.
+```
+git clone https://github.com/X0vaH/My-car.git
+cd My-car
+npm run build
+```
+
+Ouvrir ensuite `docs/index.html` dans un navigateur.
+
+## Commandes de développement et de tests
+
+| Commande | Rôle |
+|---|---|
+| `npm run build` | Construit la galerie et chaque véhicule publié dans `docs/` (thèmes clair et sombre). |
+| `npm run audit` | Vérifie la géométrie : collisions, fixations des tuyaux, ordre de dessin. |
+| `npm run lines` | Vérifie que chaque trait se termine sur un contour. |
+| `npm run check` | Vérifie les fiches : une par pièce dessinée, rôle rédigé, prix datés, liens valides. |
+| `npm test` | Teste la fiche de pièce, le zoom et la galerie dans Chrome sans fenêtre. |
+| `npm run preview` | Refait l'image d'aperçu de la galerie. |
+| `npm run new-vehicle -- <slug> "<Titre>"` | Crée le gabarit d'un véhicule ([mode d'emploi](vehicles/README.md)). |
+
+## Crédits et licence
+
+L'outil de dessin isométrique (`kit/`) vient du projet [anatomy](https://github.com/wheresryan22/anatomy) de Ryan, sous
+licence MIT ([kit/LICENSE](kit/LICENSE)). Le dessin, les données et les fiches ont été réalisés par Alex avec l'aide de
+Claude.
