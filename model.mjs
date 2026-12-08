@@ -11,7 +11,7 @@ export const CAR = {
   overhangFront: 92.5,
   clearance: 15, // garde au sol ~150 mm
   curbKg: 1375,
-  fuelL: 55,
+  fuelL: 54.88, // 54,88 L (14,5 gal US), Mitchell 1 ; le réservoir dessiné fait environ 54 L
 };
 
 export const ENGINE = {
@@ -38,6 +38,23 @@ export const DRIVE = {
 };
 
 export const TIRE = { size: "205/55 R16", radius: 31.6, rim: 20.3, width: 20.5 }; // rayon 316 mm
+
+// Capacités : seule source des quantités de fluides. Les fiches (src/parts/*.json) les reprennent mot pour mot.
+// Source : Mitchell 1 ProDemand (capacités), « Fluid Capacities, 2013 Subaru Impreza Base 2.0L », printout du propriétaire.
+export const CAPACITIES = {
+  oilWithFilter: "4,82 L (5,1 pte US)", // 0W-20 synthétique, API SN/SM, ILSAC GF-4/GF-5
+  oilTotal: "5,67 L",
+  oilWithoutFilter: "4,63 L",
+  coolantCvt: "8,23 L", // Subaru Super Coolant
+  coolantManual: "7,76 L",
+  cvtFluid: "12,16 L", // Subaru CVT oil for Lineartronic (CVTF), seulement le fluide prescrit ou un équivalent
+  manualTransmission: "3,5 L", // 75W-90 GL-5
+  frontDiff: "1,37 L", // 75W-90 GL-5
+  rearDiff: "0,75 L", // 75W-90 GL-5
+  refrigerant: "0,47 kg", // HFC-134a ; huile de compresseur PAG 100
+  brakeFluid: "DOT 3 ou DOT 4 (FMVSS 116)", // même liquide pour l'embrayage
+  fuel: "54,88 L (14,5 gal US)",
+};
 
 // Plan de conduite : un accélérateur t ∈ [0, 1] donne un régime et une vitesse,
 // la CVT choisit le rapport qui les relie.

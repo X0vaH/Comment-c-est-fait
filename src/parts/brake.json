@@ -43,7 +43,9 @@
     "specs": [
       "Étrier flottant à piston",
       "Fixé à la fusée",
-      "Remplacer par paire par essieu est recommandé"
+      "Remplacer par paire par essieu est recommandé",
+      "Liquide : DOT 3 ou DOT 4 (FMVSS 116) ; même liquide pour l'embrayage",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {
@@ -113,7 +115,8 @@
     "specs": [
       "Maître-cylindre à deux circuits",
       "Réservoir de liquide de frein intégré",
-      "Liquide de frein DOT 3 ou DOT 4"
+      "Liquide : DOT 3 ou DOT 4 (FMVSS 116) ; même liquide pour l'embrayage",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {
@@ -183,7 +186,9 @@
     "specs": [
       "Conduites rigides en acier",
       "Flexibles en caoutchouc vers chaque roue",
-      "Circuit hydraulique à deux circuits"
+      "Circuit hydraulique à deux circuits",
+      "Liquide : DOT 3 ou DOT 4 (FMVSS 116) ; même liquide pour l'embrayage",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {

@@ -66,7 +66,7 @@ Statuts : **corrigé**, **corrigé (réduit)** quand la correction proposée a �
 | swayF | Paliers à peine en contact avec le berceau | Paliers y 41..45 : appuyés contre la patte du berceau et sous le longeron. Barres toujours visibles | corrigé |
 | knuckle (nom) | « Porte-moyeu » → « Fusée » au Québec | Voir transmission et roues | corrigé |
 | strut (nom) | « Jambe MacPherson » | « Jambe de force MacPherson et ressort » | corrigé |
-| fuelL | 55 L contre ~60 L annoncés par une fiche | Il faut la fiche officielle | à confirmer |
+| fuelL | 55 L contre ~60 L annoncés par une fiche | Fiche Mitchell 1 ProDemand : 54,88 L (14,5 gal US) ; le réservoir dessiné (~54 L) est cohérent, géométrie inchangée | confirmé : 54,88 L, Mitchell 1 |
 | swayF / swayR (Ø) | 19 / 15 mm, pas de fiche Subaru | Inchangé | à confirmer |
 
 ## Résultat

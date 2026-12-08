@@ -76,8 +76,9 @@
     "role_fr": "Le réservoir stocke l'essence et se loge en selle autour de l'arbre de transmission arrière de la traction intégrale. Sa forme en selle permet d'utiliser l'espace sous la banquette arrière.",
     "role_en": "The tank stores the gasoline and is saddle-shaped to fit around the rear driveshaft of the all-wheel-drive system.",
     "specs": [
-      "Capacité : environ 60 L (15,9 gal US)",
-      "Forme en selle autour de l'arbre arrière"
+      "Capacité : 54,88 L (14,5 gal US)",
+      "Forme en selle autour de l'arbre arrière",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {

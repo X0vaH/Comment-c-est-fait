@@ -226,7 +226,10 @@
     "specs": [
       "Réservoir d'huile sous le moteur",
       "Bouchon de vidange pour les changements d'huile",
-      "Huile recommandée : 0W-20"
+      "Huile : 0W-20 synthétique, API SN/SM, ILSAC GF-4/GF-5",
+      "Vidange avec filtre : 4,82 L (5,1 pte US)",
+      "Sans filtre : 4,63 L ; capacité totale : 5,67 L",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {
@@ -260,8 +263,11 @@
     "role_en": "The oil filter traps metal particles and dirt so the oil stays clean as it circulates. It is replaced at every oil change.",
     "specs": [
       "Filtre à huile à visser (cartouche)",
-      "Huile recommandée : 0W-20",
-      "À remplacer à chaque vidange"
+      "À remplacer à chaque vidange",
+      "Huile : 0W-20 synthétique, API SN/SM, ILSAC GF-4/GF-5",
+      "Vidange avec filtre : 4,82 L (5,1 pte US)",
+      "Sans filtre : 4,63 L ; capacité totale : 5,67 L",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {
@@ -296,7 +302,10 @@
     "specs": [
       "Tige métallique avec repères min. et max.",
       "Se vérifie moteur arrêté, sur terrain plat",
-      "Huile recommandée : 0W-20"
+      "Huile : 0W-20 synthétique, API SN/SM, ILSAC GF-4/GF-5",
+      "Vidange avec filtre : 4,82 L (5,1 pte US)",
+      "Sans filtre : 4,63 L ; capacité totale : 5,67 L",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {

@@ -21,8 +21,10 @@
     "specs": [
       "Type : CVT Lineartronic (TR580)",
       "Rapports : variation continue (pas de rapports fixes)",
-      "Utilise un fluide CVT Subaru spécifique",
-      "Mode manuel à palettes seulement sur certaines versions"
+      "Fluide : Subaru CVT oil for Lineartronic (CVTF) ; n'utiliser que le fluide prescrit ou un équivalent",
+      "Capacité : 12,16 L",
+      "Mode manuel à palettes seulement sur certaines versions",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": null
   },
@@ -48,7 +50,9 @@
     "specs": [
       "Intégré au carter de la boîte",
       "Type : engrenages hypoïdes à pignon conique",
-      "Huile de différentiel avant distincte du fluide CVT"
+      "Huile distincte du fluide CVT : 75W-90 GL-5",
+      "Capacité : 1,37 L",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": null
   },
@@ -121,8 +125,10 @@
     "role_en": "The rear differential sends power to the rear wheels and lets them spin at different speeds in turns. It completes the Impreza's symmetrical AWD.",
     "specs": [
       "Type : engrenages hypoïdes",
-      "Huile de différentiel arrière à changer périodiquement",
-      "Boulonné à la sous-structure arrière"
+      "Boulonné à la sous-structure arrière",
+      "Huile : 75W-90 GL-5, à changer périodiquement",
+      "Capacité : 0,75 L",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": null
   },

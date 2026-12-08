@@ -7,7 +7,9 @@
     "role_en": "The compressor pressurizes the refrigerant so the A/C can cool the cabin. It is driven by a belt from the engine.",
     "specs": [
       "Entraîné par courroie d'accessoires",
-      "Réfrigérant R-134a (type courant à cette époque)"
+      "Réfrigérant : HFC-134a, 0,47 kg",
+      "Huile de compresseur : PAG 100",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {
@@ -41,7 +43,9 @@
     "role_en": "The radiator releases heat from the engine coolant into the air passing through the front of the car. It prevents overheating.",
     "specs": [
       "Aluminium avec réservoirs en plastique",
-      "Utiliser le liquide de refroidissement recommandé par Subaru"
+      "Liquide : Subaru Super Coolant",
+      "Capacité du circuit : 8,23 L (CVT) ; 7,76 L (boîte manuelle)",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {
@@ -75,7 +79,10 @@
     "role_en": "Placed in front of the radiator, the condenser cools the hot A/C refrigerant back into a liquid.",
     "specs": [
       "Échangeur en aluminium",
-      "Devant le radiateur"
+      "Devant le radiateur",
+      "Réfrigérant : HFC-134a, 0,47 kg",
+      "Huile de compresseur : PAG 100",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {
@@ -143,7 +150,10 @@
     "role_en": "These hoses carry coolant between the engine, radiator and heater. Rubber ages and can crack or leak.",
     "specs": [
       "Caoutchouc renforcé",
-      "À inspecter à chaque entretien"
+      "À inspecter à chaque entretien",
+      "Liquide : Subaru Super Coolant",
+      "Capacité du circuit : 8,23 L (CVT) ; 7,76 L (boîte manuelle)",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {
@@ -177,7 +187,10 @@
     "role_en": "This reservoir takes extra coolant as the engine warms and returns it as it cools. It also lets you check the level at a glance.",
     "specs": [
       "Plastique translucide avec repères min/max",
-      "Bouchon sous pression"
+      "Bouchon sous pression",
+      "Liquide : Subaru Super Coolant",
+      "Capacité du circuit : 8,23 L (CVT) ; 7,76 L (boîte manuelle)",
+      "Source : Mitchell 1 ProDemand (capacités)"
     ],
     "shops": {
       "napa": {

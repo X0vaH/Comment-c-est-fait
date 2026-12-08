@@ -33,6 +33,11 @@ for (const f of readdirSync(dir).filter((n) => n.endsWith(".json") && !n.startsW
   }
 }
 
+// Capacités (model.mjs, Mitchell 1) : chaque valeur portée par une fiche y figure mot pour mot.
+const { CAPACITIES } = await import(new URL("model.mjs", root));
+const specText = readdirSync(dir).filter((n) => n.endsWith(".json") && !n.startsWith("_")).flatMap((f) => Object.values(JSON.parse(readFileSync(new URL(f, dir), "utf8"))).flatMap((p) => p.specs ?? [])).join("\n");
+for (const [key, value] of Object.entries(CAPACITIES)) if (key !== "manualTransmission" && !specText.includes(value)) flag("(capacités)", `${key}: « ${value} » absent des fiches`);
+
 const html = readFileSync(new URL("docs/index.html", root), "utf8");
 const drawn = new Set([...html.matchAll(/data-part="([^"]+)"/g)].map((m) => m[1]));
 for (const id of drawn) if (!sheets.has(id)) flag("(dessin)", `${id}: dessiné mais sans fiche`);
