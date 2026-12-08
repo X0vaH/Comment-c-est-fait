@@ -1,4 +1,4 @@
-// Comparaison d'une réponse vPIC avec les configurations. Sans import : build.mjs insère aussi ce fichier dans la page.
+// Comparaison d'une réponse vPIC avec les configurations. Sans import : src/gallery.mjs insère aussi ce fichier dans la page.
 const BODY = { "Sedan/Saloon": "sedan", "Hatchback/Liftback/Notchback": "hatchback", Wagon: "wagon" };
 const TRANSMISSION = [[/CVT/, "CVT"], [/^Manual/, "manual"], [/^Automatic/, "automatic"]];
 const DRIVE = [[/^AWD/, "AWD"], [/^FWD/, "FWD"], [/^RWD/, "RWD"]];

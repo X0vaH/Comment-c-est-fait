@@ -12,7 +12,6 @@ const pistons = D.pistons.map((p, i) => ({ ...p, el: svg.querySelector(`[data-pi
 const spins = [...svg.querySelectorAll("[data-spin]")].map((g) => ({ frames: [...g.querySelectorAll("[data-frame]")], shown: 0 }));
 
 // ---------- Sélection d'une pièce ----------
-let hover = null;
 function select(part) {
   for (const el of car.querySelectorAll(".it[data-on]")) el.removeAttribute("data-on");
   if (part) {
@@ -27,10 +26,9 @@ function select(part) {
 car.addEventListener("pointerover", (e) => {
   const it = e.target.closest(".it");
   if (!it) return;
-  hover = it.dataset.p;
-  select(hover);
+  select(it.dataset.p);
 });
-car.addEventListener("pointerleave", () => { hover = null; select(null); });
+car.addEventListener("pointerleave", () => select(null));
 // Le clic ouvre la fiche (sheet.js) ; un clic sur le fond la referme.
 car.addEventListener("click", (e) => {
   const it = e.target.closest(".it");

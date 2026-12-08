@@ -18,7 +18,6 @@ function paint() {
   for (const el of ORDER) el.toggleAttribute("data-off", hidden.has(el.dataset.p));
   document.querySelectorAll("[data-hide], [data-hide-sys]").forEach(mark);
   showAll.disabled = !hidden.size;
-  hover = null;
   select(null);
 }
 // Bouton de la fiche (sheet.js)

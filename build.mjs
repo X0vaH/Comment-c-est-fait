@@ -32,7 +32,7 @@ async function buildVehicle(vehicle) {
   const { ENGINE = {}, DRIVE = {}, TIRE, pinOf, drive, GEOMETRY, FIGURE } = model;
   const systems = await Promise.all(GEOMETRY.map((name) => import(url(`geometry/${name}.mjs`))));
   const ctx = makeCtx({ theme: THEME, dir, model });
-  const { W, H, P, R, Ln, used, SYSTEMS, SYSINFO, PARTS, SHEETS, PISTONS, NEAR, SPIN } = ctx;
+  const { W, H, P, R, Ln, used, SYSTEMS, SYSINFO, PARTS, SHEETS, PISTONS, SPIN } = ctx;
   // L'ordre d'appel (GEOMETRY, model.mjs) fixe les noms (R.nameFor) et l'ordre des éléments : ne pas le changer.
   for (const system of systems) system.build(ctx);
 
@@ -54,7 +54,7 @@ async function buildVehicle(vehicle) {
   };
 
   const one = nearestInstance(R.items);
-  const groups = R.items.map((item, i) => `<g class="it" data-p="${item.piece}" data-n="${item.name}"${one.has(item) ? " data-one" : ""}${item.tag ? " " + item.tag : ""}>${item.svg}</g>`);
+  const groups = R.items.map((item) => `<g class="it" data-p="${item.piece}" data-n="${item.name}"${one.has(item) ? " data-one" : ""}${item.tag ? " " + item.tag : ""}>${item.svg}</g>`);
 
   // ---------- Fiche : une seule instance des pièces en plusieurs exemplaires ----------
   // Une pièce a plusieurs instances quand ses éléments sont tous hors de l'axe et que chaque élément du côté le moins
@@ -95,12 +95,11 @@ async function buildVehicle(vehicle) {
   const eye = (attr, name) => `<button type="button" class="sb-eye" ${attr} aria-pressed="false" aria-label="Masquer ${name.replace(/"/g, "&quot;")}" title="Masquer ou afficher"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8z"/><circle cx="8" cy="8" r="2"/><path class="sb-slash" d="M3 14 13 2"/></svg></button>`;
 
   // Panneau latéral : toutes les pièces dessinées, groupées par système (listes repliées au chargement), en français et en anglais
-  let n = 0;
   const legend = Object.entries(SYSTEMS)
     .map(([sys, [fr, en]]) => {
       const list = Object.entries(PARTS).filter(([id, p]) => p[2] === sys && used.has(id));
       if (!list.length) return "";
-      return `<section class="sb-sys"><div class="sb-row sb-head"><h3><button type="button" class="sb-cat" data-sys="${sys}" title="Isoler toute la catégorie">${fr} <span>${en}</span></button></h3><button type="button" class="sb-fold" data-fold="${sys}" aria-expanded="false" aria-controls="sb-list-${sys}" aria-label="Pièces du système ${fr.replace(/"/g, "&quot;")} (${list.length})"><span>${list.length}</span></button>${eye(`data-hide-sys="${sys}"`, `le système ${fr}`)}</div><ol id="sb-list-${sys}" hidden>${list.map(([id, p]) => `<li class="sb-row"><button type="button" data-part="${id}"><span class="sb-n">${String(++n).padStart(2, "0")}</span><span class="sb-fr">${p[0]}</span><span class="sb-en">${p[1]}</span></button>${eye(`data-hide="${id}"`, p[0])}</li>`).join("")}</ol></section>`;
+      return `<section class="sb-sys"><div class="sb-row sb-head"><h3><button type="button" class="sb-cat" data-sys="${sys}" title="Isoler toute la catégorie">${fr} <span>${en}</span></button></h3><button type="button" class="sb-fold" data-fold="${sys}" aria-expanded="false" aria-controls="sb-list-${sys}" aria-label="Pièces du système ${fr.replace(/"/g, "&quot;")} (${list.length})"><span>${list.length}</span></button>${eye(`data-hide-sys="${sys}"`, `le système ${fr}`)}</div><ol id="sb-list-${sys}" hidden>${list.map(([id, p]) => `<li class="sb-row"><button type="button" data-part="${id}"><span class="sb-fr">${p[0]}</span><span class="sb-en">${p[1]}</span></button>${eye(`data-hide="${id}"`, p[0])}</li>`).join("")}</ol></section>`;
     })
     .join("");
 
@@ -123,11 +122,10 @@ async function buildVehicle(vehicle) {
     drive: DRIVE,
     tire: TIRE,
     spin: SPIN,
-    near: NEAR.length,
   };
 
   const CSS = readFileSync(join(HERE, "src/page/nav.css"), "utf8") + readFileSync(join(HERE, "src/page/page.css"), "utf8");
-  const LIVE = (readFileSync(join(HERE, "src/page/live.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/sheet.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/zoom.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/visibility.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/panel.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/search.js"), "utf8")).replace("__DATA__", JSON.stringify(DATA)).replace("__PIN__", pinOf.toString()).replace("__DRIVE__", drive.toString());
+  const LIVE = (readFileSync(join(HERE, "src/page/live.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/sheet.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/zoom.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/visibility.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/panel.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/search.js"), "utf8")).replace("__DATA__", () => JSON.stringify(DATA).replace(/</g, "\\u003c")).replace("__PIN__", pinOf.toString()).replace("__DRIVE__", drive.toString());
   const corners = `<div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="title">${FIGURE.corner}</span></div>`;
   const tools = `<div class="sb-tools"><button type="button" data-show-all disabled>Tout afficher</button></div>`;
   const zoom = `<div class="sb-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="in" aria-label="Zoom avant">+</button><button type="button" data-zoom="out" aria-label="Zoom arrière">−</button><button type="button" data-zoom="reset" aria-label="Réinitialiser le zoom">⟲</button></div>`;

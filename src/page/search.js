@@ -43,7 +43,7 @@ legendPanel.addEventListener("keydown", (e) => {
 
 // « / » amène au champ, sauf pendant la saisie.
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input:not([type=range]), textarea, select")) return;
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input, textarea, select")) return;
   e.preventDefault();
   if (narrow.matches) setDrawer(true);
   search.focus();

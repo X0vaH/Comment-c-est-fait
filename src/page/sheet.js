@@ -229,7 +229,6 @@ function isolate(els, tag) {
   stage.tabIndex = -1; // la scène isolée sort de l'ordre de tabulation (les pièces cachées sont en display:none)
   car.setAttribute("data-iso", tag);
   const box = boxOf(els); // après data-iso : une pièce masquée est affichée dans sa fiche
-  hover = null;
   select(null); // un survol resté sur une pièce maintenant cachée
   panel.hidden = false;
   view.setAttribute("data-open", "");

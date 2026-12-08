@@ -42,7 +42,7 @@ export const ENGINE = { code: "", idle: 750 };
 export const DRIVE = {};
 export const TIRE = { size: "", radius: 32, rim: 20, width: 21 }; // rayon, jante et largeur en unités du dessin
 
-// Plan de conduite : accélérateur t ∈ [0, 1] → régime, vitesse, rapport (affiché sous la figure). À écrire.
+// Plan de conduite : accélérateur t ∈ [0, 1] → régime, vitesse, rapport (anime pistons et jantes). À écrire.
 export function drive(t) {
   return { kmh: 0, rpm: 750 + 0 * t, ratio: 1, wheelRpm: 0, slip: false };
 }

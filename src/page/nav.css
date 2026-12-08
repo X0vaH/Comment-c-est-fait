@@ -12,7 +12,7 @@
 .nv .nv-theme svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
 .nv .nv-theme .nv-theme-fill{fill:currentColor;stroke:none}
 @media (max-width:560px){.nv{gap:0 12px;font-size:13px}.nv a{min-height:40px}.nv .nv-brand{flex-basis:100%;min-height:36px}.nv .nv-brand:hover{border-color:transparent}}
-[id=anatomie],[id=specifications]{scroll-margin-top:12px}
+[id=anatomie]{scroll-margin-top:12px}
 .ft{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--anatomy-faint);font:15px/1.2 var(--mc-display);color:var(--anatomy-muted)}
 .ft ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .ft a{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:5px;background:var(--mc-accent);color:var(--mc-on-accent);font-size:13px;text-decoration:none}

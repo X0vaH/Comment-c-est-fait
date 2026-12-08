@@ -23,14 +23,15 @@ try {
   if (result.candidates.length > 1) console.log("Plusieurs configurations possibles : à confirmer.");
 
   for (const c of loadConfigurations().filter((c) => result.candidates.includes(c.id))) {
-    console.log(`\n${c.id}\n  ${c.engine} ${c.displacement_l} L, ${c.transmission}, ${c.drive}, ${c.body}, marché ${c.market}`);
+    const traits = [c.engine, c.displacement_l && `${c.displacement_l} L`, c.transmission, c.drive, c.body, c.market && `marché ${c.market}`];
+    console.log(`\n${c.id}\n  ${traits.filter(Boolean).join(", ")}`);
     for (const s of getSpecs(c.id)) {
       const value = s.value === null ? "indisponible" : [s.value, s.unit].filter((v) => v !== null).join(" ");
       const source = s.source ? ` [${s.confidence} ; ${s.source.publisher} ; vérifié le ${s.verified_on}]` : "";
       console.log(`  ${s.key} : ${value}${source}`);
     }
     for (const r of getRecalls(c.id)) {
-      console.log(`  rappel ${r.number} (${r.date}) : ${r.fr} [${r.source.publisher} ; vérifié le ${r.verified_on}]`);
+      console.log(`  rappel ${r.number} (${r.date}) : ${r.fr} [${r.source?.publisher} ; vérifié le ${r.verified_on}]`);
     }
   }
 } catch (e) {
