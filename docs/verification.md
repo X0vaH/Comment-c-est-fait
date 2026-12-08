@@ -107,3 +107,25 @@ Statuts : **corrigé**, **corrigé (réduit)** quand la correction proposée a �
 ### Pièces existantes touchées
 
 Reprises sous leur propre identifiant : la rotule extérieure de `tie` (`tieend`), les biellettes de `swayF` et `swayR` (`swlink`), leurs paliers (`bush`) et les soufflets de crémaillère, jusque-là classés avec les joints homocinétiques de `boot` (`rboot`). Retouchées pour laisser voir les nouvelles pièces : `airbox` (deux moitiés), `cam` (aminci pour le joint), `hub` (raccourci pour le roulement), tiges et ressorts avant de `strut` et `shock` (butées), `brake3` (raccord du flexible).
+
+## Liens de magasin des 55 pièces ajoutées (2026-12-08)
+
+Liens de recherche seulement : aucun prix, numéro de pièce ni page produit. Vérifiés dans le navigateur le 2026-12-08.
+Un résultat « pertinent » est la pièce elle-même ; un résultat « voisin » est un joint, un liquide ou une pièce adjacente.
+
+### Canadian Tire (55 recherches lues)
+
+- Pertinent (15) : `airf`, `pad`, `bhose`, `wss`, `cabinf`, `wpump`, `tstat`, `radcap`, `washp`, `plug`, `vcg`, `dplug`, `balljt`, `bush`, `wbear`.
+- Voisin seulement (9) : `plenum`, `runner`, `radsup`, `head`, `tieend`, `swlink`, `cvt`, `bumpstop`, `washer`.
+- Rien de pertinent (31) : `airbox`, `snorkel`, `crossF`, `crossR`, `bumperF`, `bumperR`, `crash`, `handb`, `hbcable`, `wheelS`, `seat`, `bench`, `beam`, `pedal`, `belt3`, `bell`, `transfer`, `diffF`, `shaft`, `ujoint`, `diffR`, `drainC`, `drainF`, `drainR`, `ecu`, `harness`, `block`, `piston`, `pcv`, `column`, `rboot`.
+- Requêtes raccourcies (la requête complète ne donnait aucun résultat) : `cvt` → « transmission CVT » (liquides), `washer` → « réservoir de lave-glace » (liquides).
+- Pour les autres, la requête sans le véhicule a été essayée au besoin et ne donnait rien de mieux ; la requête avec le véhicule est conservée.
+
+### PA Super
+
+La recherche en ligne de PA Super donne surtout des accessoires, des produits d'entretien, des connecteurs électriques et des pièces de modèles réduits : aucune recherche lue n'a montré la pièce voulue. Les requêtes avec le véhicule sont conservées.
+Le site a ensuite répondu « 503 Service Temporarily Unavailable » et la vérification s'est arrêtée là. Non vérifiés : `bumperR`, `handb`, `wss`, `beam`, `ujoint`, `drainC`, `plug`.
+
+### NAPA
+
+Page d'accueil seulement (voir `vehicles/impreza-2013/parts/README.md`), non vérifiée.

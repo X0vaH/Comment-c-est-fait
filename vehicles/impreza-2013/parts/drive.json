@@ -10,7 +10,29 @@
       "Boulonné à l'arrière du bloc FB20",
       "Boîtier en aluminium moulé"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "convertisseur de couple Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=convertisseur%20de%20couple%20Subaru%20Impreza%202013",
+        "product": "convertisseur de couple Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=convertisseur%20de%20couple%20Subaru%20Impreza%202013",
+        "product": "convertisseur de couple Subaru Impreza 2013"
+      }
+    }
   },
   "cvt": {
     "fr": "Transmission CVT Lineartronic",
@@ -26,7 +48,29 @@
       "Mode manuel à palettes seulement sur certaines versions",
       "Source : Mitchell 1 ProDemand (capacités)"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "transmission CVT Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=transmission%20CVT%20Subaru%20Impreza%202013",
+        "product": "transmission CVT Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=transmission%20CVT",
+        "product": "transmission CVT"
+      }
+    }
   },
   "transfer": {
     "fr": "Embrayage de transfert (MP-T)",
@@ -39,7 +83,29 @@
       "Répartition de base : environ 60 % avant / 40 % arrière",
       "Commandé électroniquement"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "embrayage de transfert Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=embrayage%20de%20transfert%20Subaru%20Impreza%202013",
+        "product": "embrayage de transfert Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=embrayage%20de%20transfert%20Subaru%20Impreza%202013",
+        "product": "embrayage de transfert Subaru Impreza 2013"
+      }
+    }
   },
   "diffF": {
     "fr": "Différentiel avant",
@@ -54,7 +120,29 @@
       "Capacité : 1,37 L",
       "Source : Mitchell 1 ProDemand (capacités)"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "différentiel avant Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=diff%C3%A9rentiel%20avant%20Subaru%20Impreza%202013",
+        "product": "différentiel avant Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=diff%C3%A9rentiel%20avant%20Subaru%20Impreza%202013",
+        "product": "différentiel avant Subaru Impreza 2013"
+      }
+    }
   },
   "shaft": {
     "fr": "Arbre de transmission",
@@ -67,7 +155,29 @@
       "Tube en acier avec joints universels",
       "Tourne à la vitesse de sortie de la boîte CVT et du boîtier de transfert, pas à celle du moteur"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "arbre de transmission Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=arbre%20de%20transmission%20Subaru%20Impreza%202013",
+        "product": "arbre de transmission Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=arbre%20de%20transmission%20Subaru%20Impreza%202013",
+        "product": "arbre de transmission Subaru Impreza 2013"
+      }
+    }
   },
   "bearing": {
     "fr": "Palier central",
@@ -115,7 +225,29 @@
       "Situé aux extrémités de l'arbre de transmission",
       "Usure typique : claquement en changeant de sens"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "joint universel Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=joint%20universel%20Subaru%20Impreza%202013",
+        "product": "joint universel Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=joint%20universel%20Subaru%20Impreza%202013",
+        "product": "joint universel Subaru Impreza 2013"
+      }
+    }
   },
   "diffR": {
     "fr": "Différentiel arrière",
@@ -130,7 +262,29 @@
       "Capacité : 0,75 L",
       "Source : Mitchell 1 ProDemand (capacités)"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "différentiel arrière Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=diff%C3%A9rentiel%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "différentiel arrière Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=diff%C3%A9rentiel%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "différentiel arrière Subaru Impreza 2013"
+      }
+    }
   },
   "axleF": {
     "fr": "Demi-arbre avant",
@@ -249,7 +403,29 @@
       "Source : Mitchell 1 ProDemand (capacités)",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "bouchon de vidange transmission CVT Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=bouchon%20de%20vidange%20transmission%20CVT%20Subaru%20Impreza%202013",
+        "product": "bouchon de vidange transmission CVT Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=bouchon%20de%20vidange%20transmission%20CVT%20Subaru%20Impreza%202013",
+        "product": "bouchon de vidange transmission CVT Subaru Impreza 2013"
+      }
+    }
   },
   "drainF": {
     "fr": "Bouchon de vidange du différentiel avant",
@@ -263,7 +439,29 @@
       "Source : Mitchell 1 ProDemand (capacités)",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "bouchon de vidange différentiel avant Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=bouchon%20de%20vidange%20diff%C3%A9rentiel%20avant%20Subaru%20Impreza%202013",
+        "product": "bouchon de vidange différentiel avant Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=bouchon%20de%20vidange%20diff%C3%A9rentiel%20avant%20Subaru%20Impreza%202013",
+        "product": "bouchon de vidange différentiel avant Subaru Impreza 2013"
+      }
+    }
   },
   "drainR": {
     "fr": "Bouchon de vidange du différentiel arrière",
@@ -277,6 +475,28 @@
       "Source : Mitchell 1 ProDemand (capacités)",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "bouchon de vidange différentiel arrière Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=bouchon%20de%20vidange%20diff%C3%A9rentiel%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "bouchon de vidange différentiel arrière Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=bouchon%20de%20vidange%20diff%C3%A9rentiel%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "bouchon de vidange différentiel arrière Subaru Impreza 2013"
+      }
+    }
   }
 }

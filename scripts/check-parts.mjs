@@ -30,6 +30,7 @@ async function checkVehicle(slug) {
     if (typeof s.role_en !== "string" || !s.role_en.trim()) flag("_systems.json", `${key}: role_en vide`);
   }
 
+  const { CAPACITIES = {}, UNSOLD = [] } = await import(new URL("model.mjs", vdir)); // UNSOLD : pièces non vendues en magasin
   const sheets = new Map(); // id -> fichier
   for (const f of files) {
     const data = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
@@ -41,7 +42,10 @@ async function checkVehicle(slug) {
       if (typeof p.role_fr !== "string" || p.role_fr.length < 60) flag(f, `${id}: role_fr trop court (${(p.role_fr ?? "").length}/60)`);
       if (typeof p.role_en !== "string" || !p.role_en.trim()) flag(f, `${id}: role_en vide`);
       if (!Array.isArray(p.specs) || !p.specs.length) flag(f, `${id}: specs vide`);
-      if (p.shops === null) continue; // pièce non vendue en magasin (spec)
+      if (p.shops === null) {
+        if (!UNSOLD.includes(id)) flag(f, `${id}: aucun magasin (absent de UNSOLD)`);
+        continue;
+      }
       if (typeof p.shops !== "object" || p.shops === undefined) { flag(f, `${id}: shops invalide`); continue; }
       for (const [shop, host] of Object.entries(HOSTS)) {
         const s = p.shops[shop];
@@ -58,7 +62,6 @@ async function checkVehicle(slug) {
   }
 
   // Capacités (model.mjs, Mitchell 1) : chaque valeur portée par une fiche y figure mot pour mot.
-  const { CAPACITIES = {} } = await import(new URL("model.mjs", vdir));
   const specText = files.flatMap((f) => Object.values(JSON.parse(readFileSync(new URL(f, dir), "utf8"))).flatMap((p) => p.specs ?? [])).join("\n");
   for (const [key, value] of Object.entries(CAPACITIES)) if (key !== "manualTransmission" && !specText.includes(value)) flag("(capacités)", `${key}: « ${value} » absent des fiches`);
 

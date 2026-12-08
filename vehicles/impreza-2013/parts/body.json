@@ -23,7 +23,29 @@
       "Reçoit radiateur, condenseur et serrure de capot",
       "Pièce de carrosserie, remplacée après une collision"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "support de radiateur Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=support%20de%20radiateur%20Subaru%20Impreza%202013",
+        "product": "support de radiateur Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=support%20de%20radiateur%20Subaru%20Impreza%202013",
+        "product": "support de radiateur Subaru Impreza 2013"
+      }
+    }
   },
   "sill": {
     "fr": "Bas de caisse",
@@ -101,7 +123,29 @@
       "Porte les bras inférieurs et la crémaillère",
       "Les caoutchoucs de fixation s'usent avec les années"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "berceau avant Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=berceau%20avant%20Subaru%20Impreza%202013",
+        "product": "berceau avant Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=berceau%20avant%20Subaru%20Impreza%202013",
+        "product": "berceau avant Subaru Impreza 2013"
+      }
+    }
   },
   "crossR": {
     "fr": "Berceau arrière",
@@ -114,7 +158,29 @@
       "Porte le différentiel arrière de la traction intégrale",
       "Cadre d'acier fixé par des coussinets de caoutchouc"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "berceau arrière Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=berceau%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "berceau arrière Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=berceau%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "berceau arrière Subaru Impreza 2013"
+      }
+    }
   },
   "bumperF": {
     "fr": "Poutre de pare-chocs avant",
@@ -127,7 +193,29 @@
       "Cachée sous le revêtement de pare-chocs en plastique",
       "Pièce de structure, remplacée après un impact"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "renfort de pare-chocs avant Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=renfort%20de%20pare-chocs%20avant%20Subaru%20Impreza%202013",
+        "product": "renfort de pare-chocs avant Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=renfort%20de%20pare-chocs%20avant%20Subaru%20Impreza%202013",
+        "product": "renfort de pare-chocs avant Subaru Impreza 2013"
+      }
+    }
   },
   "bumperR": {
     "fr": "Poutre de pare-chocs arrière",
@@ -140,7 +228,29 @@
       "Cachée sous le revêtement de pare-chocs en plastique",
       "Pièce de structure, remplacée après un impact"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "renfort de pare-chocs arrière Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=renfort%20de%20pare-chocs%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "renfort de pare-chocs arrière Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=renfort%20de%20pare-chocs%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "renfort de pare-chocs arrière Subaru Impreza 2013"
+      }
+    }
   },
   "crash": {
     "fr": "Absorbeur de choc",
@@ -153,7 +263,29 @@
       "Entre la poutre de pare-chocs et le longeron",
       "Une pièce à chaque coin du pare-chocs"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "absorbeur de pare-chocs Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=absorbeur%20de%20pare-chocs%20Subaru%20Impreza%202013",
+        "product": "absorbeur de pare-chocs Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=absorbeur%20de%20pare-chocs%20Subaru%20Impreza%202013",
+        "product": "absorbeur de pare-chocs Subaru Impreza 2013"
+      }
+    }
   },
   "trunk": {
     "fr": "Plancher de coffre",

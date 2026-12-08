@@ -38,7 +38,6 @@
 .sb-sheet-fr{margin:0;font-size:18px;line-height:1.25;font-weight:550;color:var(--anatomy-strong)}
 .sb-sheet-en{margin:2px 0 12px;color:var(--anatomy-muted)}
 .sb-sheet-role{margin:0 0 4px}
-.sb-sheet-role-en{margin:0;font-size:11.5px;color:var(--anatomy-muted)}
 .sb-sheet h3{margin:16px 0 6px;font:500 11px/1.3 var(--anatomy-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--anatomy-text)}
 .sb-sheet-specs{margin:0;padding-left:16px}
 .sb-sheet-specs li+li{margin-top:2px}

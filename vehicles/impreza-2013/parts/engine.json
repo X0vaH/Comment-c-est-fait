@@ -11,7 +11,29 @@
       "Alésage × course : 84 × 90 mm",
       "Bloc en alliage d'aluminium"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "bloc moteur Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=bloc%20moteur%20Subaru%20Impreza%202013",
+        "product": "bloc moteur Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=bloc%20moteur%20Subaru%20Impreza%202013",
+        "product": "bloc moteur Subaru Impreza 2013"
+      }
+    }
   },
   "engmount": {
     "fr": "Support de moteur",
@@ -60,7 +82,29 @@
       "Rapport volumétrique : 10,5:1",
       "Ordre d'allumage : 1-3-2-4"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "pistons Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=pistons%20Subaru%20Impreza%202013",
+        "product": "pistons Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=pistons%20Subaru%20Impreza%202013",
+        "product": "pistons Subaru Impreza 2013"
+      }
+    }
   },
   "head": {
     "fr": "Culasse",
@@ -75,7 +119,29 @@
       "Alliage d'aluminium",
       "Rappel Transport Canada 2018606 : ressorts de soupape pouvant casser (remplacement gratuit chez le concessionnaire)"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "culasse Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=culasse%20Subaru%20Impreza%202013",
+        "product": "culasse Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=culasse%20Subaru%20Impreza%202013",
+        "product": "culasse Subaru Impreza 2013"
+      }
+    }
   },
   "cam": {
     "fr": "Couvre-culasse",
@@ -378,7 +444,29 @@
       "Intervalle, type et écartement : voir le manuel du propriétaire (indisponible ici)",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "bougies d'allumage Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=bougies%20d%27allumage%20Subaru%20Impreza%202013",
+        "product": "bougies d'allumage Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=bougies%20d%27allumage%20Subaru%20Impreza%202013",
+        "product": "bougies d'allumage Subaru Impreza 2013"
+      }
+    }
   },
   "vcg": {
     "fr": "Joint de couvre-culasse",
@@ -390,7 +478,29 @@
       "Un joint par culasse ; un seul est dessiné, l'autre culasse étant coupée",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "joint de couvercle de soupapes Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=joint%20de%20couvercle%20de%20soupapes%20Subaru%20Impreza%202013",
+        "product": "joint de couvercle de soupapes Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=joint%20de%20couvercle%20de%20soupapes%20Subaru%20Impreza%202013",
+        "product": "joint de couvercle de soupapes Subaru Impreza 2013"
+      }
+    }
   },
   "dplug": {
     "fr": "Bouchon de vidange d'huile",
@@ -404,7 +514,29 @@
       "Source : Mitchell 1 ProDemand (capacités)",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "bouchon de vidange d'huile Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=bouchon%20de%20vidange%20d%27huile%20Subaru%20Impreza%202013",
+        "product": "bouchon de vidange d'huile Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=bouchon%20de%20vidange%20d%27huile%20Subaru%20Impreza%202013",
+        "product": "bouchon de vidange d'huile Subaru Impreza 2013"
+      }
+    }
   },
   "pcv": {
     "fr": "Soupape RGC (PCV) et boyau",
@@ -416,6 +548,28 @@
       "Reliée au collecteur d'admission",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "valve PCV Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=valve%20PCV%20Subaru%20Impreza%202013",
+        "product": "valve PCV Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=valve%20PCV%20Subaru%20Impreza%202013",
+        "product": "valve PCV Subaru Impreza 2013"
+      }
+    }
   }
 }

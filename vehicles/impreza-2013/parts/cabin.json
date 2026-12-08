@@ -10,7 +10,29 @@
       "Coussin gonflable du conducteur intégré",
       "Commandes audio et régulateur de vitesse sur les branches"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "volant Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=volant%20Subaru%20Impreza%202013",
+        "product": "volant Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=volant%20Subaru%20Impreza%202013",
+        "product": "volant Subaru Impreza 2013"
+      }
+    }
   },
   "seat": {
     "fr": "Siège avant",
@@ -23,7 +45,29 @@
       "Appui-tête réglable",
       "Ceinture de sécurité à trois points"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "siège avant Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=si%C3%A8ge%20avant%20Subaru%20Impreza%202013",
+        "product": "siège avant Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=si%C3%A8ge%20avant%20Subaru%20Impreza%202013",
+        "product": "siège avant Subaru Impreza 2013"
+      }
+    }
   },
   "bench": {
     "fr": "Banquette arrière",
@@ -36,7 +80,29 @@
       "Dossier rabattable en deux sections",
       "Ancrages pour sièges d'enfant (système LATCH)"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "banquette arrière Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=banquette%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "banquette arrière Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=banquette%20arri%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "banquette arrière Subaru Impreza 2013"
+      }
+    }
   },
   "beam": {
     "fr": "Traverse de tableau de bord",
@@ -49,7 +115,29 @@
       "Supporte la colonne de direction",
       "Porte les conduits de chauffage et de climatisation"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "traverse de tableau de bord Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=traverse%20de%20tableau%20de%20bord%20Subaru%20Impreza%202013",
+        "product": "traverse de tableau de bord Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=traverse%20de%20tableau%20de%20bord%20Subaru%20Impreza%202013",
+        "product": "traverse de tableau de bord Subaru Impreza 2013"
+      }
+    }
   },
   "pedal": {
     "fr": "Ensemble de pédales",
@@ -63,7 +151,29 @@
       "Pédale de frein reliée au servofrein",
       "Rappel Transport Canada 2019104 : commutateur des feux de freinage pouvant faillir, et empêcher de quitter la position P avec la CVT (remplacement gratuit chez le concessionnaire)"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "pédalier Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=p%C3%A9dalier%20Subaru%20Impreza%202013",
+        "product": "pédalier Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=p%C3%A9dalier%20Subaru%20Impreza%202013",
+        "product": "pédalier Subaru Impreza 2013"
+      }
+    }
   },
   "belt3": {
     "fr": "Enrouleur de ceinture",
@@ -76,7 +186,29 @@
       "Prétensionneur pyrotechnique à l'avant",
       "À remplacer après un accident où il s'est déclenché"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "ceinture de sécurité Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=ceinture%20de%20s%C3%A9curit%C3%A9%20Subaru%20Impreza%202013",
+        "product": "ceinture de sécurité Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=ceinture%20de%20s%C3%A9curit%C3%A9%20Subaru%20Impreza%202013",
+        "product": "ceinture de sécurité Subaru Impreza 2013"
+      }
+    }
   },
   "cabinf": {
     "fr": "Filtre d'habitacle",
@@ -89,6 +221,28 @@
       "Boîtier de ventilation non dessiné",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "filtre d'habitacle Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=filtre%20d%27habitacle%20Subaru%20Impreza%202013",
+        "product": "filtre d'habitacle Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=filtre%20d%27habitacle%20Subaru%20Impreza%202013",
+        "product": "filtre d'habitacle Subaru Impreza 2013"
+      }
+    }
   }
 }

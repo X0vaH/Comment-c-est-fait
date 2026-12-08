@@ -111,6 +111,9 @@ export const SWAY = { front: 0.95, rear: 0.75 }; // Ø 19 mm / Ø 15 mm
 
 // ---------- Assemblage et page (lus par build.mjs) ----------
 // Modules de geometry/ dans l'ordre d'appel : cet ordre fixe les noms (R.nameFor) et l'ordre des éléments, ne pas le changer.
+// Pièces de structure soudées : non vendues en magasin, leurs fiches gardent shops: null.
+export const UNSOLD = ["floor", "sill", "rail", "tower", "apron", "firewall", "trunk"];
+
 export const GEOMETRY = ["caisse", "moteur", "admission", "refroidissement", "transmission", "roues", "suspension", "freins", "electricite", "habitacle"];
 
 export const FIGURE = {

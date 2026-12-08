@@ -431,7 +431,29 @@
       "Reliée à la crémaillère par un joint à cardan",
       "Rappel Transport Canada 2019191 : commutateur d’allumage de remplacement pouvant laisser la clé quitter la position ON en roulant"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "colonne de direction Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=colonne%20de%20direction%20Subaru%20Impreza%202013",
+        "product": "colonne de direction Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=colonne%20de%20direction%20Subaru%20Impreza%202013",
+        "product": "colonne de direction Subaru Impreza 2013"
+      }
+    }
   },
   "balljt": {
     "fr": "Rotules inférieures",
@@ -443,7 +465,29 @@
       "Une par roue avant",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "joint à rotule inférieur Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=joint%20%C3%A0%20rotule%20inf%C3%A9rieur%20Subaru%20Impreza%202013",
+        "product": "joint à rotule inférieur Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=joint%20%C3%A0%20rotule%20inf%C3%A9rieur%20Subaru%20Impreza%202013",
+        "product": "joint à rotule inférieur Subaru Impreza 2013"
+      }
+    }
   },
   "tieend": {
     "fr": "Embouts de biellette de direction",
@@ -456,7 +500,29 @@
       "Alignement requis après remplacement",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "embout de direction Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=embout%20de%20direction%20Subaru%20Impreza%202013",
+        "product": "embout de direction Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=embout%20de%20direction%20Subaru%20Impreza%202013",
+        "product": "embout de direction Subaru Impreza 2013"
+      }
+    }
   },
   "swlink": {
     "fr": "Biellettes de barre stabilisatrice",
@@ -468,7 +534,29 @@
       "Deux à l'avant, deux à l'arrière",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "biellette de barre stabilisatrice Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=biellette%20de%20barre%20stabilisatrice%20Subaru%20Impreza%202013",
+        "product": "biellette de barre stabilisatrice Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=biellette%20de%20barre%20stabilisatrice%20Subaru%20Impreza%202013",
+        "product": "biellette de barre stabilisatrice Subaru Impreza 2013"
+      }
+    }
   },
   "bush": {
     "fr": "Bagues de suspension",
@@ -481,7 +569,29 @@
       "Les autres bagues ne sont pas détaillées",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "bague de suspension Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=bague%20de%20suspension%20Subaru%20Impreza%202013",
+        "product": "bague de suspension Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=bague%20de%20suspension%20Subaru%20Impreza%202013",
+        "product": "bague de suspension Subaru Impreza 2013"
+      }
+    }
   },
   "wbear": {
     "fr": "Roulements de roue",
@@ -493,7 +603,29 @@
       "Un par roue",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "roulement de roue Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=roulement%20de%20roue%20Subaru%20Impreza%202013",
+        "product": "roulement de roue Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=roulement%20de%20roue%20Subaru%20Impreza%202013",
+        "product": "roulement de roue Subaru Impreza 2013"
+      }
+    }
   },
   "rboot": {
     "fr": "Soufflets de crémaillère",
@@ -505,7 +637,29 @@
       "Un de chaque côté de la crémaillère",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "soufflet de crémaillère Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=soufflet%20de%20cr%C3%A9maill%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "soufflet de crémaillère Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=soufflet%20de%20cr%C3%A9maill%C3%A8re%20Subaru%20Impreza%202013",
+        "product": "soufflet de crémaillère Subaru Impreza 2013"
+      }
+    }
   },
   "bumpstop": {
     "fr": "Butées d'amortisseur",
@@ -518,6 +672,28 @@
       "Souvent remplacées avec les amortisseurs",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "butée d'amortisseur Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=but%C3%A9e%20d%27amortisseur%20Subaru%20Impreza%202013",
+        "product": "butée d'amortisseur Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=but%C3%A9e%20d%27amortisseur%20Subaru%20Impreza%202013",
+        "product": "butée d'amortisseur Subaru Impreza 2013"
+      }
+    }
   }
 }

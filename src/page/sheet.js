@@ -41,7 +41,7 @@ function fill(id) {
   const back = backButton(from ? `Retour à la catégorie ${D.systems[from][0]}` : "Retour à la voiture entière", from ? () => openCategory(from, null, id) : closeSheet);
   const head = make("header", "sb-sheet-head");
   head.append(make("p", "sb-sheet-sys", `${sysFr} · ${sysEn}`), Object.assign(make("h2", "sb-sheet-fr", p.fr), { id: "sb-sheet-title" }), make("p", "sb-sheet-en", p.en));
-  const nodes = [back, head, hideButton(id), make("p", "sb-sheet-role", p.role_fr), make("p", "sb-sheet-role-en", p.role_en)];
+  const nodes = [back, head, hideButton(id), make("p", "sb-sheet-role", p.role_fr)];
   if (p.specs?.length) {
     const list = make("ul", "sb-sheet-specs");
     for (const s of p.specs) list.append(make("li", null, s));
@@ -49,7 +49,7 @@ function fill(id) {
   }
   nodes.push(make("h3", null, "En magasin"));
   if (!p.shops) {
-    nodes.push(make("p", "sb-shop-none", p.sys === "body" ? "Pièce de carrosserie, non vendue en magasin" : "Aucun magasin répertorié pour cette pièce"));
+    nodes.push(make("p", "sb-shop-none", p.sys === "body" ? "Pièce de structure, non vendue en magasin" : "Aucun magasin répertorié pour cette pièce"));
   } else {
     const list = make("ul", "sb-shops");
     for (const [key, name, host] of STORES) {
@@ -63,7 +63,7 @@ function fill(id) {
       if (priced) row.append(make("span", "sb-shop-date", `relevé le ${s.date}`));
       const href = safeUrl(s.url, host);
       if (href) {
-        const link = make("a", "sb-shop-link", `${priced ? "Voir" : "Chercher"} chez ${name}`);
+        const link = make("a", "sb-shop-link", priced ? `Voir chez ${name}` : key === "napa" ? "Ouvrir NAPA" : `Chercher chez ${name}`);
         link.href = href;
         link.target = "_blank";
         link.rel = "noopener";
@@ -94,7 +94,6 @@ function fillCategory(sys, ids) {
   head.append(make("p", "sb-sheet-sys", "Catégorie · Category"), Object.assign(make("h2", "sb-sheet-fr", fr), { id: "sb-sheet-title" }), make("p", "sb-sheet-en", en));
   const nodes = [back, head];
   if (role.role_fr) nodes.push(make("p", "sb-sheet-role", role.role_fr));
-  if (role.role_en) nodes.push(make("p", "sb-sheet-role-en", role.role_en));
   const list = make("ul", "sb-sheet-parts");
   for (const id of ids) {
     const b = make("button", "sb-sheet-part");

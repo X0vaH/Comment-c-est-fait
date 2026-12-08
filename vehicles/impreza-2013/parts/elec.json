@@ -290,7 +290,29 @@
       "Mémorise les codes d'erreur (OBD-II)",
       "Remplacé rarement, souvent reprogrammé"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "ordinateur moteur Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=ordinateur%20moteur%20Subaru%20Impreza%202013",
+        "product": "ordinateur moteur Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=ordinateur%20moteur%20Subaru%20Impreza%202013",
+        "product": "ordinateur moteur Subaru Impreza 2013"
+      }
+    }
   },
   "harness": {
     "fr": "Faisceau électrique",
@@ -303,6 +325,28 @@
       "Connecteurs étanches",
       "Parcours le long de la caisse"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "faisceau électrique Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=faisceau%20%C3%A9lectrique%20Subaru%20Impreza%202013",
+        "product": "faisceau électrique Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=faisceau%20%C3%A9lectrique%20Subaru%20Impreza%202013",
+        "product": "faisceau électrique Subaru Impreza 2013"
+      }
+    }
   }
 }

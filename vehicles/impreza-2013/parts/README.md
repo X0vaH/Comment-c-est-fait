@@ -7,9 +7,10 @@ Chaque entrée : `"<id>": { fr, en, sys, role_fr, role_en, specs: [..], shops }`
 Ne touchez pas à `fr`, `en`, `sys`, ni aux ids. `_order.json` fixe l'ordre historique : ne pas y toucher.
 
 - `role_fr` : au moins 60 caractères ; `role_en` non vide ; `specs` : liste non vide de chaînes.
-- `shops` : `null` ou les trois magasins `napa`, `pasuper`, `canadiantire`, chacun :
+- `shops` : `null` seulement pour les ids de `UNSOLD` (`model.mjs`, pièces non vendues en magasin), sinon les trois magasins `napa`, `pasuper`, `canadiantire`, chacun :
   `{ "price": nombre|null, "currency": "CAD", "date": "AAAA-MM-JJ", "url": "https://…", "product": "…" }`
 - URL en https sur `napacanada.com`, `pasuper.com` ou `canadiantire.ca`.
+- La page n'affiche pas `role_en` ; le champ reste dans les fiches.
 - Les liens NAPA pointent tous vers la page d'accueil `https://www.napacanada.com/fr/` : la recherche du site redirige vers l'accueil et le site est protégé par une vérification anti-robot que nous ne contournons pas. Tous les prix NAPA sont donc `null`.
 - Chaque id dessiné doit avoir une fiche, et chaque fiche doit être dessinée.
 

@@ -229,7 +229,29 @@
       "Source : Mitchell 1 ProDemand (capacités)",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "pompe à eau Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=pompe%20%C3%A0%20eau%20Subaru%20Impreza%202013",
+        "product": "pompe à eau Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=pompe%20%C3%A0%20eau%20Subaru%20Impreza%202013",
+        "product": "pompe à eau Subaru Impreza 2013"
+      }
+    }
   },
   "tstat": {
     "fr": "Thermostat",
@@ -241,7 +263,29 @@
       "Liquide : Subaru Super Coolant",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "thermostat Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=thermostat%20Subaru%20Impreza%202013",
+        "product": "thermostat Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=thermostat%20Subaru%20Impreza%202013",
+        "product": "thermostat Subaru Impreza 2013"
+      }
+    }
   },
   "radcap": {
     "fr": "Bouchon de radiateur",
@@ -254,7 +298,29 @@
       "Liquide : Subaru Super Coolant",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "bouchon de radiateur Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=bouchon%20de%20radiateur%20Subaru%20Impreza%202013",
+        "product": "bouchon de radiateur Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=bouchon%20de%20radiateur%20Subaru%20Impreza%202013",
+        "product": "bouchon de radiateur Subaru Impreza 2013"
+      }
+    }
   },
   "washer": {
     "fr": "Réservoir de lave-glace",
@@ -266,7 +332,29 @@
       "Capacité : indisponible",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "réservoir de lave-glace Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=r%C3%A9servoir%20de%20lave-glace%20Subaru%20Impreza%202013",
+        "product": "réservoir de lave-glace Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=r%C3%A9servoir%20de%20lave-glace",
+        "product": "réservoir de lave-glace"
+      }
+    }
   },
   "washp": {
     "fr": "Pompe de lave-glace",
@@ -278,6 +366,28 @@
       "Pompe électrique montée sur le réservoir",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "pompe de lave-glace Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=pompe%20de%20lave-glace%20Subaru%20Impreza%202013",
+        "product": "pompe de lave-glace Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=pompe%20de%20lave-glace%20Subaru%20Impreza%202013",
+        "product": "pompe de lave-glace Subaru Impreza 2013"
+      }
+    }
   }
 }

@@ -128,15 +128,15 @@ async function buildVehicle(vehicle) {
   const DATA = {
     P,
     systems: SYSTEMS,
-    roles: Object.fromEntries(Object.entries(SYSINFO).map(([key, s]) => [key, { role_fr: s.role_fr, role_en: s.role_en }])),
+    roles: Object.fromEntries(Object.entries(SYSINFO).map(([key, s]) => [key, { role_fr: s.role_fr }])),
     // Fiches des pièces dessinées, avec le nom de produit ; la devise n'est gardée que si elle n'est pas le dollar canadien.
     parts: Object.fromEntries(
       Object.keys(PARTS)
         .filter((id) => used.has(id))
         .map((id) => {
-          const { fr, en, sys, role_fr, role_en, specs, shops } = SHEETS[id];
+          const { fr, en, sys, role_fr, specs, shops } = SHEETS[id];
           const shop = (s) => ({ price: s.price, date: s.date, url: s.url, product: s.product, ...(s.currency && s.currency !== "CAD" ? { currency: s.currency } : {}) });
-          return [id, { fr, en, sys, role_fr, role_en, specs, shops: shops ? Object.fromEntries(Object.entries(shops).map(([k, v]) => [k, shop(v)])) : null }];
+          return [id, { fr, en, sys, role_fr, specs, shops: shops ? Object.fromEntries(Object.entries(shops).map(([k, v]) => [k, shop(v)])) : null }];
         }),
     ),
     pistons: PISTONS,

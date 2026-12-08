@@ -226,7 +226,29 @@
       "Plaquettes arrière ou mâchoires : non dessinées, à vérifier sur la voiture",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "plaquettes de frein avant Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=plaquettes%20de%20frein%20avant%20Subaru%20Impreza%202013",
+        "product": "plaquettes de frein avant Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=plaquettes%20de%20frein%20avant%20Subaru%20Impreza%202013",
+        "product": "plaquettes de frein avant Subaru Impreza 2013"
+      }
+    }
   },
   "bhose": {
     "fr": "Flexibles de frein",
@@ -240,7 +262,29 @@
       "Source : Mitchell 1 ProDemand (capacités)",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "flexible de frein Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=flexible%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "flexible de frein Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=flexible%20de%20frein%20Subaru%20Impreza%202013",
+        "product": "flexible de frein Subaru Impreza 2013"
+      }
+    }
   },
   "handb": {
     "fr": "Levier de frein à main",
@@ -252,7 +296,29 @@
       "Commande mécanique des freins arrière",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "levier de frein à main Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=levier%20de%20frein%20%C3%A0%20main%20Subaru%20Impreza%202013",
+        "product": "levier de frein à main Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=levier%20de%20frein%20%C3%A0%20main%20Subaru%20Impreza%202013",
+        "product": "levier de frein à main Subaru Impreza 2013"
+      }
+    }
   },
   "hbcable": {
     "fr": "Câbles de frein à main",
@@ -265,7 +331,29 @@
       "Passent sous le plancher",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "câble de frein à main Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=c%C3%A2ble%20de%20frein%20%C3%A0%20main%20Subaru%20Impreza%202013",
+        "product": "câble de frein à main Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=c%C3%A2ble%20de%20frein%20%C3%A0%20main%20Subaru%20Impreza%202013",
+        "product": "câble de frein à main Subaru Impreza 2013"
+      }
+    }
   },
   "wss": {
     "fr": "Capteurs de vitesse de roue",
@@ -278,6 +366,28 @@
       "Servent à l'ABS et au contrôle de stabilité (VDC)",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "capteur ABS Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=capteur%20ABS%20Subaru%20Impreza%202013",
+        "product": "capteur ABS Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=capteur%20ABS%20Subaru%20Impreza%202013",
+        "product": "capteur ABS Subaru Impreza 2013"
+      }
+    }
   }
 }

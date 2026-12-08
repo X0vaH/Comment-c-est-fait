@@ -9,7 +9,29 @@
       "Moteur FB20 2,0 L, 4 cylindres à plat",
       "Pièce moulée, non vendue seule en magasin"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "collecteur d'admission Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=collecteur%20d%27admission%20Subaru%20Impreza%202013",
+        "product": "collecteur d'admission Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=collecteur%20d%27admission%20Subaru%20Impreza%202013",
+        "product": "collecteur d'admission Subaru Impreza 2013"
+      }
+    }
   },
   "runner": {
     "fr": "Tubulures d'admission",
@@ -21,7 +43,29 @@
       "Un conduit par cylindre (4)",
       "Intégrés au collecteur d'admission"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "tubulure d'admission Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=tubulure%20d%27admission%20Subaru%20Impreza%202013",
+        "product": "tubulure d'admission Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=tubulure%20d%27admission%20Subaru%20Impreza%202013",
+        "product": "tubulure d'admission Subaru Impreza 2013"
+      }
+    }
   },
   "throttle": {
     "fr": "Corps de papillon",
@@ -67,7 +111,29 @@
       "Contient un filtre à air de remplacement standard",
       "Remplacer le filtre selon l'entretien du manuel"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "boîtier de filtre à air Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=bo%C3%AEtier%20de%20filtre%20%C3%A0%20air%20Subaru%20Impreza%202013",
+        "product": "boîtier de filtre à air Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=bo%C3%AEtier%20de%20filtre%20%C3%A0%20air%20Subaru%20Impreza%202013",
+        "product": "boîtier de filtre à air Subaru Impreza 2013"
+      }
+    }
   },
   "snorkel": {
     "fr": "Conduit d'admission d'air",
@@ -79,7 +145,29 @@
       "Conduit en plastique moulé",
       "Relie la prise d'air au boîtier de filtre"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "conduit d'admission d'air Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=conduit%20d%27admission%20d%27air%20Subaru%20Impreza%202013",
+        "product": "conduit d'admission d'air Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=conduit%20d%27admission%20d%27air%20Subaru%20Impreza%202013",
+        "product": "conduit d'admission d'air Subaru Impreza 2013"
+      }
+    }
   },
   "airf": {
     "fr": "Élément de filtre à air",
@@ -92,6 +180,28 @@
       "Remplacer selon l'entretien du manuel",
       "Représentation schématique : forme et emplacement non confirmés pour cette variante"
     ],
-    "shops": null
+    "shops": {
+      "napa": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.napacanada.com/fr/",
+        "product": "filtre à air Subaru Impreza 2013"
+      },
+      "pasuper": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://pasuper.com/fr/search?q=filtre%20%C3%A0%20air%20Subaru%20Impreza%202013",
+        "product": "filtre à air Subaru Impreza 2013"
+      },
+      "canadiantire": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=filtre%20%C3%A0%20air%20Subaru%20Impreza%202013",
+        "product": "filtre à air Subaru Impreza 2013"
+      }
+    }
   }
 }

@@ -37,7 +37,7 @@ if (!floorHit) {
 }
 const at = (hit) => `.it[data-n="${hit.n}"]`;
 
-const STATE = `(()=>{const svg=document.querySelector('.sb-stage svg');const its=[...svg.querySelectorAll('.car .it')];const shown=its.filter(e=>getComputedStyle(e).display!=='none');const sheet=document.querySelector('.sb-sheet');const links=[...document.querySelectorAll('.sb-sheet a')];return {vb:svg.getAttribute('viewBox'),iso:svg.querySelector('.car').getAttribute('data-iso'),shown:shown.length,total:its.length,shownIds:[...new Set(shown.map(e=>e.dataset.p))],open:!!sheet&&!sheet.hidden&&getComputedStyle(sheet).display!=='none',shops:document.querySelectorAll('.sb-sheet .sb-shop').length,text:sheet?sheet.textContent:'',links:links.map(a=>[a.target,a.rel,a.textContent]),dialog:sheet?[sheet.getAttribute('role'),(document.getElementById(sheet.getAttribute('aria-labelledby')||'')||{}).tagName]:null,stageTab:document.querySelector('.sb-stage').tabIndex,focus:document.activeElement?(document.activeElement.dataset.part||document.activeElement.className):null}})()`;
+const STATE = `(()=>{const svg=document.querySelector('.sb-stage svg');const its=[...svg.querySelectorAll('.car .it')];const shown=its.filter(e=>getComputedStyle(e).display!=='none');const sheet=document.querySelector('.sb-sheet');const links=[...document.querySelectorAll('.sb-sheet a')];return {vb:svg.getAttribute('viewBox'),iso:svg.querySelector('.car').getAttribute('data-iso'),shown:shown.length,total:its.length,shownIds:[...new Set(shown.map(e=>e.dataset.p))],open:!!sheet&&!sheet.hidden&&getComputedStyle(sheet).display!=='none',shops:document.querySelectorAll('.sb-sheet .sb-shop').length,roleEn:document.querySelectorAll('.sb-sheet-role-en').length,en:!!document.querySelector('.sb-sheet .sb-sheet-en'),text:sheet?sheet.textContent:'',links:links.map(a=>[a.target,a.rel,a.textContent]),dialog:sheet?[sheet.getAttribute('role'),(document.getElementById(sheet.getAttribute('aria-labelledby')||'')||{}).tagName]:null,stageTab:document.querySelector('.sb-stage').tabIndex,focus:document.activeElement?(document.activeElement.dataset.part||document.activeElement.className):null}})()`;
 const WIDTH = (id) => `(()=>{const svg=document.querySelector('.sb-stage svg');const s=svg.getBoundingClientRect();let x0=1e9,x1=-1e9;for(const e of svg.querySelectorAll('.car .it[data-p="${id}"]')){if(getComputedStyle(e).display==='none')continue;const r=e.getBoundingClientRect();x0=Math.min(x0,r.left);x1=Math.max(x1,r.right)}return (x1-x0)/s.width})()`;
 const ZOOM = `(()=>{const svg=document.querySelector('.sb-stage svg');const s=svg.getBoundingClientRect();let x0=1e9,x1=-1e9;for(const e of svg.querySelectorAll('.car .it[data-p="piston"]')){const r=e.getBoundingClientRect();x0=Math.min(x0,r.left);x1=Math.max(x1,r.right)}const t=()=>[...svg.querySelectorAll('.car .it[data-p="piston"]')].map(e=>e.getAttribute('transform')).join('|');const a=t();return new Promise(done=>setTimeout(()=>done({ratio:(x1-x0)/s.width,a,b:t()}),300))})()`;
 
@@ -87,7 +87,8 @@ check(sCal.open && sCal.shops === 3, "panneau ouvert avec 3 lignes de magasin", 
 check(sCal.links.length === 3 && sCal.links.every(([t, r]) => t === "_blank" && r.includes("noopener")), "liens target=_blank rel=noopener", JSON.stringify(sCal.links));
 check(sEsc.shown === sEsc.total && !sEsc.iso && !sEsc.open, "Échap : tout visible, panneau fermé", `${sEsc.shown}/${sEsc.total}`);
 check(sEsc.vb === s0.vb, "Échap : viewBox initial", sEsc.vb);
-check(sFloor.iso === "floor" && /non vendue en magasin/.test(sFloor.text), "plancher : « non vendue en magasin »", sFloor.iso);
+check(sFloor.iso === "floor" && sFloor.text.includes("Pièce de structure, non vendue en magasin"), "plancher : « Pièce de structure, non vendue en magasin »", sFloor.iso);
+check(sCal.roleEn === 0 && sCal.en, "fiche pièce : nom anglais gardé, pas de rôle en anglais", `${sCal.roleEn} .sb-sheet-role-en`);
 check(sPiston.iso === "piston" && sPiston.open, "Entrée sur le bouton de légende piston : fiche ouverte", sPiston.iso);
 check(!sBack.iso && sBack.focus === "piston", "Échap : focus rendu au bouton piston", sBack.focus);
 check(sPiston2.iso === "piston", "clic sur le bouton piston : isolé", sPiston2.iso);
@@ -99,8 +100,8 @@ check(/console: clean/.test(main.out), "console propre", main.out.split(/\r?\n/)
 const ROWS = `[...document.querySelectorAll('.sb-sheet .sb-shop')].map(r=>({name:r.querySelector('.sb-shop-name').textContent,price:r.querySelector('.sb-shop-price').textContent.replace(/\\s/g,' '),date:(r.querySelector('.sb-shop-date')||{}).textContent||null,link:r.querySelector('a')?[r.querySelector('a').textContent,r.querySelector('a').href]:null}))`;
 const open = (id) => [["scroll", `.sb-legend button[data-part="${id}"]`], ["click", `.sb-legend button[data-part="${id}"]`], ["wait", 500], ["eval", ROWS], ["key", "Escape", ".sb-sheet-back"], ["wait", 400]];
 const PROD = `[...document.querySelectorAll('.sb-sheet .sb-shop')].map(r=>({name:r.querySelector('.sb-shop-name').textContent,product:(r.querySelector('.sb-shop-product')||{}).textContent||null}))`;
-const prices = drive([...open("oilf"), ...open("hub"), ["scroll", `.sb-legend button[data-part="swayF"]`], ["click", `.sb-legend button[data-part="swayF"]`], ["wait", 500], ["eval", PROD], ["key", "Escape", ".sb-sheet-back"], ["wait", 400]]);
-const [oilf = [], hub = [], sway = []] = prices.evals;
+const prices = drive([...open("oilf"), ...open("hub"), ["scroll", `.sb-legend button[data-part="swayF"]`], ["click", `.sb-legend button[data-part="swayF"]`], ["wait", 500], ["eval", PROD], ["key", "Escape", ".sb-sheet-back"], ["wait", 400], ...open("pad")]);
+const [oilf = [], hub = [], sway = [], pad = []] = prices.evals;
 const row = (rows, name) => rows.find((r) => r.name === name) ?? {};
 for (const [name, price, url] of [
   ["PA Super", "10,81 $", "https://pasuper.com/fr/catalogue/product/30bbf52d-8c7f-4461-82b5-106bace08aa9"],
@@ -116,9 +117,12 @@ check(ct.price === "Prix non relevé" && !ct.date && ct.link && ct.link[0] === "
 const swayCt = sway.find((r) => r.name === "Canadian Tire") ?? {};
 check(/biellette/i.test(swayCt.product ?? ""), "barre stabilisatrice avant, Canadian Tire : le produit (biellette) est affiché sous le prix", swayCt.product);
 
+const padLinks = pad.map((r) => r.link?.[0]);
+check(pad.length === 3 && ["Ouvrir NAPA", "Chercher chez PA Super", "Chercher chez Canadian Tire"].every((l) => padLinks.includes(l)), "plaquettes : 3 magasins, « Ouvrir NAPA » et « Chercher chez … »", JSON.stringify(padLinks));
+
 // ---------- Catégorie entière : bouton de titre de système dans la légende ----------
 // Ids attendus : boutons de pièce de la section de légende du système ; toutes les instances de ces pièces doivent rester affichées.
-const CAT = (sys) => `(()=>{const svg=document.querySelector('.sb-stage svg');const head=document.querySelector('.sb-cat[data-sys="${sys}"]');const ids=[...head.closest('.sb-sys').querySelectorAll('button[data-part]')].map(b=>b.dataset.part);const its=[...svg.querySelectorAll('.car .it')];const vis=e=>getComputedStyle(e).display!=='none';const shown=its.filter(vis);const mine=its.filter(e=>ids.includes(e.dataset.p));const sheet=document.querySelector('.sb-sheet');const a=document.activeElement;return {ids,vb:svg.getAttribute('viewBox'),iso:svg.querySelector('.car').getAttribute('data-iso'),shownIds:[...new Set(shown.map(e=>e.dataset.p))],mine:mine.length,mineShown:mine.filter(vis).length,shown:shown.length,total:its.length,open:!sheet.hidden&&getComputedStyle(sheet).display!=='none',title:(document.getElementById('sb-sheet-title')||{}).textContent||null,listed:[...sheet.querySelectorAll('[data-sheet-part]')].map(b=>b.dataset.sheetPart),text:sheet.textContent,focus:a?(a.dataset.sys?'sys:'+a.dataset.sys:a.dataset.sheetPart?'part:'+a.dataset.sheetPart:a.className):null}})()`;
+const CAT = (sys) => `(()=>{const svg=document.querySelector('.sb-stage svg');const head=document.querySelector('.sb-cat[data-sys="${sys}"]');const ids=[...head.closest('.sb-sys').querySelectorAll('button[data-part]')].map(b=>b.dataset.part);const its=[...svg.querySelectorAll('.car .it')];const vis=e=>getComputedStyle(e).display!=='none';const shown=its.filter(vis);const mine=its.filter(e=>ids.includes(e.dataset.p));const sheet=document.querySelector('.sb-sheet');const a=document.activeElement;return {ids,vb:svg.getAttribute('viewBox'),iso:svg.querySelector('.car').getAttribute('data-iso'),shownIds:[...new Set(shown.map(e=>e.dataset.p))],mine:mine.length,mineShown:mine.filter(vis).length,shown:shown.length,total:its.length,open:!sheet.hidden&&getComputedStyle(sheet).display!=='none',title:(document.getElementById('sb-sheet-title')||{}).textContent||null,roleEn:sheet.querySelectorAll('.sb-sheet-role-en').length,en:!!sheet.querySelector('.sb-sheet-en'),listed:[...sheet.querySelectorAll('[data-sheet-part]')].map(b=>b.dataset.sheetPart),text:sheet.textContent,focus:a?(a.dataset.sys?'sys:'+a.dataset.sys:a.dataset.sheetPart?'part:'+a.dataset.sheetPart:a.className):null}})()`;
 const cat = drive([
   ["scroll", ".sb-stage"],
   ["eval", CAT("brake")],
@@ -161,6 +165,7 @@ check(cBrake.mineShown === cBrake.mine && cBrake.shown === cBrake.mine, "Freins 
 check(cBrake.vb !== c0.vb, "Freins : viewBox changé", `${c0.vb} → ${cBrake.vb}`);
 check(cBrake.open && cBrake.title === "Freins" && /Brakes/.test(cBrake.text) && same(cBrake.listed, cBrake.ids), "Freins : panneau catégorie (FR, EN, liste des pièces)", `${cBrake.title} · ${cBrake.listed.length} pièces`);
 check(!cEsc.iso && cEsc.shown === cEsc.total && !cEsc.open && cEsc.vb === c0.vb, "Échap : tout visible, viewBox initial, panneau fermé", `${cEsc.shown}/${cEsc.total} · ${cEsc.vb}`);
+check(cBrake.roleEn === 0 && cBrake.en, "fiche catégorie : nom anglais gardé, pas de rôle en anglais", `${cBrake.roleEn} .sb-sheet-role-en`);
 check(cEsc.focus === "sys:brake", "Échap : focus rendu au titre « Freins »", cEsc.focus);
 check(cExh.iso === "cat:exh" && same(cExh.shownIds, cExh.ids) && cExh.mineShown === cExh.mine, "Échappement : seules les pièces d'échappement visibles, toutes instances", cExh.shownIds.join(","));
 check(same(cExh.ids, ["header", "cat", "pipe", "reso", "muffler", "tip", "o2"]), "Échappement : header, cat, pipe, reso, muffler, tip, o2", cExh.ids.join(","));

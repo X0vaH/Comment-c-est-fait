@@ -56,6 +56,9 @@ export function pinOf(theta) {
 // Modules de geometry/ dans l'ordre d'appel : cet ordre fixe les noms des éléments, ne plus le changer une fois publié.
 export const GEOMETRY = ["caisse"];
 
+// Pièces non vendues en magasin (fiches avec shops: null).
+export const UNSOLD = ["floor"];
+
 export const FIGURE = {
   title: ${JSON.stringify(`${titre} · anatomie`)},
   corner: ${JSON.stringify(titre)},
