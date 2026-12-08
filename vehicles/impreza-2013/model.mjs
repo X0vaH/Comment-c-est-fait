@@ -56,6 +56,26 @@ export const CAPACITIES = {
   fuel: "54,88 L (14,5 gal US)",
 };
 
+// Rappels Transport Canada, Impreza 2013.
+// Source : Base de données sur les rappels de véhicules de Transport Canada (data.tc.gc.ca), vérifié le 2026-12-07.
+export const RECALLS_TC = [
+  { number: "2013063", date: "2013-02-25", system: "Accessories", fr: "Démarreur à distance installé par le concessionnaire (télécommande) ; aucune pièce dessinée ne correspond." },
+  { number: "2018606", date: "2018-11-02", system: "Engine", fr: "Ressorts de soupape pouvant casser, avec risque de panne moteur ou de calage (NHTSA 18V772, Subaru WTY-84) ; remplacement gratuit chez le concessionnaire." },
+  { number: "2019104", date: "2019-03-01", system: "Brakes", fr: "Commutateur des feux de freinage pouvant faillir ; avec la CVT, peut empêcher de quitter la position P (NHTSA 19V149, Subaru WUE-90) ; remplacement gratuit chez le concessionnaire." },
+  { number: "2019191", date: "2019-04-18", system: "Electrical", fr: "Certains commutateurs d’allumage de remplacement peuvent laisser la clé quitter la position ON en roulant." },
+];
+
+// Données EPA : 2013 Subaru Impreza AWD.
+// Source : fueleconomy.gov (EPA), véhicule id 32532, vérifié le 2026-12-07.
+export const EPA = {
+  id: 32532,
+  engine: "2,0 L, 4 cylindres",
+  transmission: "CVT (automatique, rapports variables)",
+  drive: "AWD",
+  fuel: "essence ordinaire",
+  mpg: { city: 27, highway: 35, combined: 30 }, // mpg US
+};
+
 // Plan de conduite : un accélérateur t ∈ [0, 1] donne un régime et une vitesse,
 // la CVT choisit le rapport qui les relie.
 export function drive(t) {

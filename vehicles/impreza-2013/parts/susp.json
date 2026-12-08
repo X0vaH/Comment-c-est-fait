@@ -428,7 +428,8 @@
     "specs": [
       "Colonne télescopique et inclinable",
       "Conçue pour se replier en cas de collision",
-      "Reliée à la crémaillère par un joint à cardan"
+      "Reliée à la crémaillère par un joint à cardan",
+      "Rappel Transport Canada 2019191 : commutateur d’allumage de remplacement pouvant laisser la clé quitter la position ON en roulant"
     ],
     "shops": null
   }

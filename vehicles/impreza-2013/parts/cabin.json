@@ -60,7 +60,8 @@
     "specs": [
       "Pédale d'accélérateur et pédale de frein",
       "Pédale d'embrayage seulement avec la boîte manuelle à 5 rapports",
-      "Pédale de frein reliée au servofrein"
+      "Pédale de frein reliée au servofrein",
+      "Rappel Transport Canada 2019104 : commutateur des feux de freinage pouvant faillir, et empêcher de quitter la position P avec la CVT (remplacement gratuit chez le concessionnaire)"
     ],
     "shops": null
   },
