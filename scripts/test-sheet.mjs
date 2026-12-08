@@ -98,8 +98,9 @@ check(/console: clean/.test(main.out), "console propre", main.out.split(/\r?\n/)
 // Lignes de magasin rendues : nom, prix, date, lien (texte normalisé : espaces insécables → espace)
 const ROWS = `[...document.querySelectorAll('.sb-sheet .sb-shop')].map(r=>({name:r.querySelector('.sb-shop-name').textContent,price:r.querySelector('.sb-shop-price').textContent.replace(/\\s/g,' '),date:(r.querySelector('.sb-shop-date')||{}).textContent||null,link:r.querySelector('a')?[r.querySelector('a').textContent,r.querySelector('a').href]:null}))`;
 const open = (id) => [["scroll", `.sb-legend button[data-part="${id}"]`], ["click", `.sb-legend button[data-part="${id}"]`], ["wait", 500], ["eval", ROWS], ["key", "Escape", ".sb-sheet-back"], ["wait", 400]];
-const prices = drive([...open("oilf"), ...open("hub")]);
-const [oilf = [], hub = []] = prices.evals;
+const PROD = `[...document.querySelectorAll('.sb-sheet .sb-shop')].map(r=>({name:r.querySelector('.sb-shop-name').textContent,product:(r.querySelector('.sb-shop-product')||{}).textContent||null}))`;
+const prices = drive([...open("oilf"), ...open("hub"), ["scroll", `.sb-legend button[data-part="swayF"]`], ["click", `.sb-legend button[data-part="swayF"]`], ["wait", 500], ["eval", PROD], ["key", "Escape", ".sb-sheet-back"], ["wait", 400]]);
+const [oilf = [], hub = [], sway = []] = prices.evals;
 const row = (rows, name) => rows.find((r) => r.name === name) ?? {};
 for (const [name, price, url] of [
   ["PA Super", "10,81 $", "https://pasuper.com/fr/catalogue/product/30bbf52d-8c7f-4461-82b5-106bace08aa9"],
@@ -111,6 +112,9 @@ for (const [name, price, url] of [
 }
 const ct = row(hub, "Canadian Tire");
 check(ct.price === "Prix non relevé" && !ct.date && ct.link && ct.link[0] === "Chercher chez Canadian Tire", "moyeu, Canadian Tire (prix null) : « Prix non relevé », « Chercher chez Canadian Tire »", JSON.stringify(ct));
+
+const swayCt = sway.find((r) => r.name === "Canadian Tire") ?? {};
+check(/biellette/i.test(swayCt.product ?? ""), "barre stabilisatrice avant, Canadian Tire : le produit (biellette) est affiché sous le prix", swayCt.product);
 
 // ---------- Catégorie entière : bouton de titre de système dans la légende ----------
 // Ids attendus : boutons de pièce de la section de légende du système ; toutes les instances de ces pièces doivent rester affichées.

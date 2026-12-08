@@ -10,6 +10,7 @@ Ne touchez pas à `fr`, `en`, `sys`, ni aux ids. `_order.json` fixe l'ordre hist
 - `shops` : `null` ou les trois magasins `napa`, `pasuper`, `canadiantire`, chacun :
   `{ "price": nombre|null, "currency": "CAD", "date": "AAAA-MM-JJ", "url": "https://…", "product": "…" }`
 - URL en https sur `napacanada.com`, `pasuper.com` ou `canadiantire.ca`.
+- Les liens NAPA pointent tous vers la page d'accueil `https://www.napacanada.com/fr/` : la recherche du site redirige vers l'accueil et le site est protégé par une vérification anti-robot que nous ne contournons pas. Tous les prix NAPA sont donc `null`.
 - Chaque id dessiné doit avoir une fiche, et chaque fiche doit être dessinée.
 
 **Ne jamais inventer un prix.** Si un site bloque la lecture ou n'a aucun produit correspondant :

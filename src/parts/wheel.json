@@ -15,7 +15,7 @@
         "price": null,
         "currency": "CAD",
         "date": "2026-12-07",
-        "url": "https://www.napacanada.com/en/search?q=Pneu%20205%2F55R16%20Subaru%20Impreza%202013",
+        "url": "https://www.napacanada.com/fr/",
         "product": "Pneu 205/55R16"
       },
       "pasuper": {
@@ -50,7 +50,7 @@
         "price": null,
         "currency": "CAD",
         "date": "2026-12-07",
-        "url": "https://www.napacanada.com/en/search?q=Jante%2016%20pouces%205x100%20Subaru%20Impreza%202013",
+        "url": "https://www.napacanada.com/fr/",
         "product": "Jante 16 pouces 5x100"
       },
       "pasuper": {
@@ -85,7 +85,7 @@
         "price": null,
         "currency": "CAD",
         "date": "2026-12-07",
-        "url": "https://www.napacanada.com/en/search?q=%C3%89crous%20de%20roue%20Subaru%20Impreza%202013",
+        "url": "https://www.napacanada.com/fr/",
         "product": "Écrous de roue"
       },
       "pasuper": {
@@ -99,7 +99,7 @@
         "price": null,
         "currency": "CAD",
         "date": "2026-12-07",
-        "url": "https://www.canadiantire.ca/fr/pdp/ecrou-de-roue-hexagonal-21-12mm-x-1-25-white-knight-2415478p.2415478.html",
+        "url": "https://www.canadiantire.ca/fr/search-results.html?q=%C3%A9crou%20de%20roue%20M12x1.25",
         "product": "Écrou de roue M12x1,25 — à vérifier"
       }
     }

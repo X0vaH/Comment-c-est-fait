@@ -54,6 +54,7 @@ function fill(id) {
       // Un prix sans date de relevé valide n'est pas affiché.
       const priced = Number.isFinite(s.price) && /^\d{4}-\d{2}-\d{2}$/.test(s.date ?? "");
       row.append(make("span", "sb-shop-name", name), make("span", priced ? "sb-shop-price" : "sb-shop-price sb-shop-missing", priced ? money(s.price, s.currency) : "Prix non relevé"));
+      row.append(make("span", "sb-shop-product", s.product || "Prix non relevé"));
       if (priced) row.append(make("span", "sb-shop-date", `relevé le ${s.date}`));
       const href = safeUrl(s.url, host);
       if (href) {

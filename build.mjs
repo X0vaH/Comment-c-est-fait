@@ -95,13 +95,13 @@ const DATA = {
   P,
   systems: SYSTEMS,
   roles: Object.fromEntries(Object.entries(SYSINFO).map(([key, s]) => [key, { role_fr: s.role_fr, role_en: s.role_en }])),
-  // Fiches des pièces dessinées, sans le nom de produit ; la devise n'est gardée que si elle n'est pas le dollar canadien.
+  // Fiches des pièces dessinées, avec le nom de produit ; la devise n'est gardée que si elle n'est pas le dollar canadien.
   parts: Object.fromEntries(
     Object.keys(PARTS)
       .filter((id) => used.has(id))
       .map((id) => {
         const { fr, en, sys, role_fr, role_en, specs, shops } = SHEETS[id];
-        const shop = (s) => ({ price: s.price, date: s.date, url: s.url, ...(s.currency && s.currency !== "CAD" ? { currency: s.currency } : {}) });
+        const shop = (s) => ({ price: s.price, date: s.date, url: s.url, product: s.product, ...(s.currency && s.currency !== "CAD" ? { currency: s.currency } : {}) });
         return [id, { fr, en, sys, role_fr, role_en, specs, shops: shops ? Object.fromEntries(Object.entries(shops).map(([k, v]) => [k, shop(v)])) : null }];
       }),
   ),
@@ -119,8 +119,9 @@ const corners = `<div class="iso-plate-corners" aria-hidden="true"><span class="
 const controls = `<div class="sb-controls"><label class="sb-throttle"><span>Accélérateur · Throttle</span><input type="range" min="0" max="100" value="0" data-throttle aria-label="Accélérateur"></label><div class="sb-part" data-name aria-live="polite"><span class="sb-part-fr">Survolez une pièce</span><span class="sb-part-en">Hover a part</span></div></div>`;
 const stage = `<div class="sb-view"><div class="sb-stage" tabindex="0" aria-label="${LABEL}">${svg}</div><aside class="sb-sheet" role="dialog" aria-labelledby="sb-sheet-title" hidden></aside></div>`;
 const caption = `Subaru Impreza 2013 2.0i berline (${CAR.length * 10} mm, empattement ${CAR.wheelbase * 10} mm, voies ${CAR.trackFront * 10}/${CAR.trackRear * 10} mm, environ ${CAR.curbKg.toLocaleString("fr-CA")} kg). Le moteur ${ENGINE.code} est un 4 cylindres à plat de ${ENGINE.cc} cm³ (alésage 84 × course 90 mm, ${ENGINE.hp} ch à ${ENGINE.hpRpm} tr/min, ${ENGINE.torqueNm} N·m à ${ENGINE.torqueRpm} tr/min) monté en long, derrière lui la CVT Lineartronic (${DRIVE.cvtLow}–${DRIVE.cvtHigh}, pont ${DRIVE.finalDrive}) et l'embrayage de transfert qui envoie le couple vers l'arbre et le pont arrière, environ ${DRIVE.split} à vitesse stabilisée. Les pistons opposés se déplacent en miroir, au ralenti 40× ; la vitesse affichée vient du régime, du rapport CVT et du pneu ${TIRE.size}. Caisse, vitres et panneaux retirés ; le tablier est coupé à mi-hauteur.`;
-const body = `<figure class="iso-figure sb"><div class="iso-plate">${corners}${stage}${controls}</div><figcaption class="iso-legend"><div class="sb-legend">${legend}</div><span class="iso-caption">${caption}</span></figcaption></figure>`;
-const page = k.pageHtml({ title: "Subaru Impreza 2013 · anatomie", theme: THEME, body: `<style>${CSS}</style>${body}`, script: kitScript() + LIVE, width: 1240 });
+const themeLink = THEME === "light" ? `<a href="dark.html">Thème sombre</a>` : `<a href="index.html">Thème clair</a>`;
+const body = `<figure class="iso-figure sb"><div class="iso-plate">${corners}${stage}${controls}</div><p class="sb-theme">${themeLink}</p><figcaption class="iso-legend"><div class="sb-legend">${legend}</div><span class="iso-caption">${caption}</span></figcaption></figure>`;
+const page = k.pageHtml({ title: "Subaru Impreza 2013 · anatomie", theme: THEME, body: `<style>${CSS}</style>${body}`, script: kitScript() + LIVE, width: 1240 }).replace('<html lang="en">', '<html lang="fr-CA">');
 const name = THEME === "light" ? "docs/index.html" : "docs/dark.html";
 mkdirSync(join(HERE, "docs"), { recursive: true });
 writeFileSync(join(HERE, name), page);
