@@ -1,0 +1,14 @@
+{
+  "id": "subaru-impreza-2013-sedan-fb20-cvt-ca",
+  "make": "Subaru",
+  "model": "Impreza",
+  "year": 2013,
+  "trim": null,
+  "body": "sedan",
+  "market": "CA",
+  "engine": "FB20",
+  "displacement_l": 2,
+  "transmission": "CVT",
+  "drive": "AWD",
+  "drawing": "impreza-2013"
+}

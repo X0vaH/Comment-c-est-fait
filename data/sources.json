@@ -1,0 +1,30 @@
+{
+  "mitchell1-capacities": {
+    "title": "Fluid Capacities, 2013 Subaru Impreza Base 2.0L (impression du propriétaire)",
+    "publisher": "Mitchell 1 ProDemand",
+    "url": null,
+    "type": "tierce",
+    "consulted_on": "2026-12-07"
+  },
+  "epa-32532": {
+    "title": "2013 Subaru Impreza AWD, véhicule id 32532",
+    "publisher": "EPA, fueleconomy.gov",
+    "url": "https://www.fueleconomy.gov",
+    "type": "gouvernement",
+    "consulted_on": "2026-12-07"
+  },
+  "tc-recalls": {
+    "title": "Base de données sur les rappels de véhicules",
+    "publisher": "Transport Canada",
+    "url": "https://data.tc.gc.ca",
+    "type": "gouvernement",
+    "consulted_on": "2026-12-07"
+  },
+  "my-car-model": {
+    "title": "vehicles/impreza-2013/model.mjs (origine de la valeur non documentée)",
+    "publisher": "My car",
+    "url": null,
+    "type": "tierce",
+    "consulted_on": "2026-12-08"
+  }
+}

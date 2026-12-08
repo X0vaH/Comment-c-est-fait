@@ -11,6 +11,7 @@ import * as A from "./kit/audit.mjs";
 import { kitScript } from "./scripts/inline-kit.mjs";
 import { makeCtx } from "./src/ctx.mjs";
 import { buildGallery } from "./src/gallery.mjs";
+import { specsTables } from "./src/specs-table.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
@@ -156,7 +157,7 @@ async function buildVehicle(vehicle) {
   const caption = FIGURE.caption;
   // Liens relatifs : retour à la galerie du même thème, puis l'autre thème de cette page.
   const themeLink = THEME === "light" ? `<a href="../index.html">← Mes véhicules</a> · <a href="dark.html">Thème sombre</a>` : `<a href="../dark.html">← Mes véhicules</a> · <a href="index.html">Thème clair</a>`;
-  const body = `<figure class="iso-figure sb"><div class="iso-plate">${corners}${stage}${controls}${tools}</div><p class="sb-theme">${themeLink}</p><figcaption class="iso-legend"><div class="sb-legend">${legend}</div><span class="iso-caption">${caption}</span></figcaption></figure>`;
+  const body = `<figure class="iso-figure sb"><div class="iso-plate">${corners}${stage}${controls}${tools}</div><p class="sb-theme">${themeLink}</p><figcaption class="iso-legend"><div class="sb-legend">${legend}</div>${specsTables(vehicle.slug)}<span class="iso-caption">${caption}</span></figcaption></figure>`;
   const page = k.pageHtml({ title: FIGURE.title, theme: THEME, body: `<style>${CSS}</style>${body}`, script: kitScript() + LIVE, width: 1240 }).replace('<html lang="en">', '<html lang="fr-CA">');
   const name = `docs/${vehicle.slug}/${THEME === "light" ? "index" : "dark"}.html`;
   mkdirSync(join(HERE, "docs", vehicle.slug), { recursive: true });

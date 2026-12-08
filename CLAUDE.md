@@ -12,9 +12,8 @@ multi-véhicules et, plus tard, multi-utilisateurs. Véhicule de référence : S
 - **Présent :** site statique généré par Node (modules ES, aucune dépendance npm), SVG isométrique, HTML, CSS et
   JavaScript sans framework, publié sur GitHub Pages. 93 pièces, 11 systèmes, fiches, isolation d'une pièce ou d'un
   système, masquage, vue éclatée (décalages par système : `FIGURE.explode`), zoom, accélérateur animé, deux thèmes,
-  galerie.
-- **Prévu, rien n'existe encore :** composants internes (suite de la Phase 4), NIV, données
-  sourcées dans `data/`, backend, base de données, comptes, serveur MCP.
+  galerie, tableaux des spécifications (`data/`), identification par NIV en ligne de commande (`services/`).
+- **Prévu, rien n'existe encore :** composants internes (reportés), saisie du NIV dans le site, backend, base de données, comptes, serveur MCP.
 
 ### Décisions
 
@@ -37,6 +36,9 @@ multi-véhicules et, plus tard, multi-utilisateurs. Véhicule de référence : S
 | `src/ctx.mjs` | outils de dessin et chargement des fiches |
 | `src/page/` | code exécuté dans le navigateur (concaténé dans la page par `build.mjs`) |
 | `src/gallery.mjs` | galerie |
+| `contracts/` | formats communs des données |
+| `data/` | configurations, spécifications, sources, rappels |
+| `services/` | NIV, vPIC, cache (`.cache/`, ignoré), lecture de `data/`, tests |
 | `kit/` | moteur isométrique et audit, code tiers (MIT) : à modifier le moins possible |
 | `scripts/` | vérifications, tests, captures, gabarit |
 | `docs/` | **site généré et committé** (ne pas éditer les `.html` à la main), plus la documentation |
@@ -49,13 +51,13 @@ Le navigateur ne parle jamais à la base. Les spécifications sont saisies dans 
 
 ## Sous-agents
 
-| | [`anatomy`](.claude/agents/anatomy.md) | `vehicle-data` (à créer en Phase 5) |
+| | [`anatomy`](.claude/agents/anatomy.md) | `vehicle-data` (`.claude/agents/vehicle-data.md`) |
 |---|---|---|
 | Rôle | dessin, fiches, interactions | NIV, spécifications, sources, backend, MCP |
 | Écrit dans | `vehicles/*/geometry/`, `vehicles/*/parts/` (noms, rôles), `src/`, `kit/` | `data/`, `prisma/`, `api/`, `services/`, `mcp/` |
 | Ne touche pas | données techniques | moteur graphique |
 
-- L'agent principal possède `contracts/` (formats communs, à créer), `build.mjs`, `scripts/`, `package.json`,
+- L'agent principal possède `contracts/` (formats communs), `build.mjs`, `scripts/`, `package.json`,
   `model.mjs`, `README.md`, `CLAUDE.md`. Il peut déléguer l'un de ces fichiers pour une tâche précise, en le disant.
 - Les sous-agents ne se parlent pas directement : ils passent par les formats communs et leur rapport à l'agent principal.
 - Sonnet par défaut, Opus pour les décisions d'architecture complexes. Deux sous-agents au maximum, jamais sur les mêmes
@@ -94,6 +96,7 @@ ouvrir `docs/index.html`.
 
 | Quand | Commande |
 |---|---|
+| Décoder un NIV | `npm run vin -- <NIV>` |
 | Construire | `npm run build` (un seul véhicule : `node build.mjs --light --vehicle <slug>`) |
 | Avant toute intégration | `npm run build`, puis `npm run check` et `npm test` |
 | Si la géométrie change | `npm run audit` et `npm run lines` (le calcul de l'ordre prend environ une minute par thème) |

@@ -1,5 +1,6 @@
 node_modules/
 shots/
+.cache/
 *.log
 impreza-2013*.html
 .superpowers/

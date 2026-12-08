@@ -89,3 +89,12 @@
 .sb-tools button:disabled{cursor:default;opacity:.4;background:none}
 .sb-sheet-hide{margin:0 0 12px}
 .sb-sheet-hide[aria-pressed=true]::after{content:"· au retour";color:var(--anatomy-muted)}
+.sb-data{min-width:0;max-width:100%;contain:inline-size;margin:28px 0 0;font-size:12.5px;line-height:1.45;color:var(--anatomy-text)}
+.sb-data h3{margin:0 0 8px;font:11px/1.4 var(--anatomy-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--anatomy-strong)}
+.sb-data-scroll{overflow-x:auto}
+.sb-data table{width:100%;min-width:560px;border-collapse:collapse;text-align:left}
+.sb-data th,.sb-data td{padding:5px 10px 5px 0;border-bottom:1px solid var(--anatomy-mid);vertical-align:top;font-weight:400;text-align:left}
+.sb-data thead th{font-family:var(--anatomy-mono);font-size:11px;color:var(--anatomy-muted)}
+.sb-data .sb-data-group{padding-top:14px;font-weight:600;color:var(--anatomy-strong)}
+.sb-data [data-missing] td{color:var(--anatomy-muted)}
+.sb-data a{color:inherit}

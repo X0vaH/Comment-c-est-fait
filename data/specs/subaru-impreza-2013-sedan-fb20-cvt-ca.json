@@ -1,0 +1,401 @@
+[
+  {
+    "key": "engine_oil.capacity_with_filter",
+    "value": 4.82,
+    "unit": "L",
+    "applies_to": {
+      "engine": "FB20"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "engine_oil.capacity_without_filter",
+    "value": 4.63,
+    "unit": "L",
+    "applies_to": {
+      "engine": "FB20"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "engine_oil.capacity_total",
+    "value": 5.67,
+    "unit": "L",
+    "applies_to": {
+      "engine": "FB20"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "engine_oil.type",
+    "value": "0W-20 synthétique, API SN/SM, ILSAC GF-4/GF-5",
+    "unit": null,
+    "applies_to": {
+      "engine": "FB20"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "à confirmer"
+  },
+  {
+    "key": "engine_oil.filter_part_number",
+    "value": null,
+    "unit": null,
+    "applies_to": {
+      "engine": "FB20"
+    },
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "coolant.capacity",
+    "value": 8.23,
+    "unit": "L",
+    "applies_to": {
+      "engine": "FB20",
+      "transmission": "CVT"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "coolant.type",
+    "value": "Subaru Super Coolant",
+    "unit": null,
+    "applies_to": {
+      "engine": "FB20"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "à confirmer"
+  },
+  {
+    "key": "cvt_fluid.capacity",
+    "value": 12.16,
+    "unit": "L",
+    "applies_to": {
+      "transmission": "CVT"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "cvt_fluid.type",
+    "value": "Subaru CVT oil for Lineartronic (CVTF), seulement le fluide prescrit ou un équivalent",
+    "unit": null,
+    "applies_to": {
+      "transmission": "CVT"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "à confirmer"
+  },
+  {
+    "key": "front_differential.capacity",
+    "value": 1.37,
+    "unit": "L",
+    "applies_to": {
+      "transmission": "CVT"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "front_differential.type",
+    "value": "75W-90 GL-5",
+    "unit": null,
+    "applies_to": {
+      "transmission": "CVT"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "à confirmer"
+  },
+  {
+    "key": "rear_differential.capacity",
+    "value": 0.75,
+    "unit": "L",
+    "applies_to": {
+      "drive": "AWD"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "rear_differential.type",
+    "value": "75W-90 GL-5",
+    "unit": null,
+    "applies_to": {
+      "drive": "AWD"
+    },
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "à confirmer"
+  },
+  {
+    "key": "ac.refrigerant_charge",
+    "value": 0.47,
+    "unit": "kg",
+    "applies_to": {},
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "ac.refrigerant_type",
+    "value": "HFC-134a ; huile de compresseur PAG 100",
+    "unit": null,
+    "applies_to": {},
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "à confirmer"
+  },
+  {
+    "key": "brake_fluid.type",
+    "value": "DOT 3 ou DOT 4 (FMVSS 116)",
+    "unit": null,
+    "applies_to": {},
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "fuel_tank.capacity",
+    "value": 54.88,
+    "unit": "L",
+    "applies_to": {},
+    "source_id": "mitchell1-capacities",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "tire.size",
+    "value": "205/55 R16",
+    "unit": null,
+    "applies_to": {},
+    "source_id": "my-car-model",
+    "page": null,
+    "verified_on": "2026-12-08",
+    "confidence": "à confirmer"
+  },
+  {
+    "key": "fuel.type",
+    "value": "essence ordinaire",
+    "unit": null,
+    "applies_to": {
+      "engine": "FB20",
+      "transmission": "CVT"
+    },
+    "source_id": "epa-32532",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "fuel_economy.city",
+    "value": 27,
+    "unit": "mpg US",
+    "applies_to": {
+      "engine": "FB20",
+      "transmission": "CVT"
+    },
+    "source_id": "epa-32532",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "fuel_economy.highway",
+    "value": 35,
+    "unit": "mpg US",
+    "applies_to": {
+      "engine": "FB20",
+      "transmission": "CVT"
+    },
+    "source_id": "epa-32532",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "fuel_economy.combined",
+    "value": 30,
+    "unit": "mpg US",
+    "applies_to": {
+      "engine": "FB20",
+      "transmission": "CVT"
+    },
+    "source_id": "epa-32532",
+    "page": null,
+    "verified_on": "2026-12-07",
+    "confidence": "source tierce"
+  },
+  {
+    "key": "maintenance.engine_oil.interval_distance",
+    "value": null,
+    "unit": "km",
+    "applies_to": {
+      "engine": "FB20"
+    },
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "maintenance.engine_oil.interval_time",
+    "value": null,
+    "unit": "mois",
+    "applies_to": {
+      "engine": "FB20"
+    },
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "maintenance.coolant.interval_distance",
+    "value": null,
+    "unit": "km",
+    "applies_to": {
+      "engine": "FB20"
+    },
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "maintenance.coolant.interval_time",
+    "value": null,
+    "unit": "mois",
+    "applies_to": {
+      "engine": "FB20"
+    },
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "maintenance.cvt_fluid.interval_distance",
+    "value": null,
+    "unit": "km",
+    "applies_to": {
+      "transmission": "CVT"
+    },
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "maintenance.cvt_fluid.interval_time",
+    "value": null,
+    "unit": "mois",
+    "applies_to": {
+      "transmission": "CVT"
+    },
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "maintenance.front_differential.interval_distance",
+    "value": null,
+    "unit": "km",
+    "applies_to": {
+      "transmission": "CVT"
+    },
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "maintenance.front_differential.interval_time",
+    "value": null,
+    "unit": "mois",
+    "applies_to": {
+      "transmission": "CVT"
+    },
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "maintenance.rear_differential.interval_distance",
+    "value": null,
+    "unit": "km",
+    "applies_to": {
+      "drive": "AWD"
+    },
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "maintenance.rear_differential.interval_time",
+    "value": null,
+    "unit": "mois",
+    "applies_to": {
+      "drive": "AWD"
+    },
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "maintenance.brake_fluid.interval_distance",
+    "value": null,
+    "unit": "km",
+    "applies_to": {},
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  },
+  {
+    "key": "maintenance.brake_fluid.interval_time",
+    "value": null,
+    "unit": "mois",
+    "applies_to": {},
+    "source_id": null,
+    "page": null,
+    "verified_on": null,
+    "confidence": "indisponible"
+  }
+]

@@ -21,8 +21,9 @@ Aujourd'hui, le projet est un site statique qui présente un seul véhicule, ma 
 | Galerie et gabarit pour un autre véhicule | ✅ Disponible |
 | Masquer des pièces, vue éclatée | ✅ Disponible |
 | Composants internes | 🔜 Prévu |
-| Identification par NIV | 🔜 Prévu |
-| Spécifications sourcées valeur par valeur | 🔜 Prévu |
+| Identification par NIV en ligne de commande | ✅ Disponible |
+| Identification par NIV dans le site | 🔜 Prévu |
+| Tableau des spécifications sourcées (Impreza) | ✅ Disponible |
 | Comptes et véhicules enregistrés | 🔜 Prévu |
 | Serveur MCP pour les agents IA | 🔜 Prévu |
 
@@ -36,6 +37,8 @@ soit **93 pièces** réparties en 11 systèmes et nommées en français et en an
 - **Zoomer** à la molette ou au pincement, **se déplacer** en glissant. Le bouton ⟲ revient à la vue de départ.
 - **Masquer** une pièce ou un système (icône d'œil dans la légende, ou bouton de la fiche), puis **Tout afficher**.
 - **Vue éclatée :** les systèmes s'écartent. C'est une présentation pédagogique, pas un ordre de démontage.
+- **Tableaux sous la légende :** spécifications avec source, date et confiance, puis rappels.
+- **NIV (ligne de commande) :** `npm run vin -- <NIV>`. Le numéro de série n'est pas envoyé à l'API.
 - **Accélérateur :** les pistons, les roues et l'affichage (régime, vitesse, rapport) réagissent.
 - **Thème clair ou sombre** et galerie *Mes véhicules*.
 
@@ -48,7 +51,7 @@ Rien de cette section n'est encore développé.
 L'anatomie reste en **dessin isométrique** ; il n'y aura pas de 3D ni de rotation libre de la caméra. Prévu :
 composants internes (vilebrequin, soupapes, intérieur de la CVT et des différentiels), présentés comme des schémas.
 
-### Identification par NIV
+### Identification par NIV dans le site
 
 Saisie des 17 caractères, décodage avec l'API [NHTSA vPIC](https://vpic.nhtsa.dot.gov/api/), puis association à une
 configuration exacte. Le numéro de série ne sera pas envoyé à l'API. vPIC ne donne ni le code moteur, ni la traction,

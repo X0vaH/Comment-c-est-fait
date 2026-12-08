@@ -1,0 +1,40 @@
+// NIV -> motif -> vPIC -> configurations possibles, au format du contrat.
+import { vinPattern } from "./vin.mjs";
+import { decodePattern } from "./vpic.mjs";
+import { getSpecs, loadConfigurations } from "./specs.mjs";
+
+const BODY = { "Sedan/Saloon": "sedan", "Hatchback/Liftback/Notchback": "hatchback", Wagon: "wagon" };
+const TRANSMISSION = [[/CVT/, "CVT"], [/^Manual/, "manual"], [/^Automatic/, "automatic"]];
+const DRIVE = [[/^AWD/, "AWD"], [/^FWD/, "FWD"], [/^RWD/, "RWD"]];
+const lookup = (table, text) => table.find(([re]) => re.test(text ?? ""))?.[1];
+const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+
+// Un champ absent de vPIC n'exclut rien ; un champ contradictoire exclut la configuration.
+export function matchConfigurations(raw, configurations) {
+  const found = {
+    body: BODY[raw.BodyClass] ?? (raw.BodyClass || undefined),
+    displacement_l: raw.DisplacementL ? Math.round(raw.DisplacementL * 10) / 10 : undefined,
+    transmission: lookup(TRANSMISSION, raw.TransmissionStyle),
+    drive: lookup(DRIVE, raw.DriveType),
+  };
+  return configurations.filter(
+    (c) =>
+      same(c.make, raw.Make) &&
+      same(c.model, raw.Model) &&
+      c.year === Number(raw.ModelYear) &&
+      Object.entries(found).every(([key, value]) => value === undefined || c[key] == null || same(c[key], value)),
+  );
+}
+
+export async function identify(vin, options = {}) {
+  const { configurations = loadConfigurations(), ...decodeOptions } = options;
+  const pattern = vinPattern(vin);
+  const raw = await decodePattern(pattern, decodeOptions);
+  const decoded = { make: raw.Make ?? "", model: raw.Model ?? "", year: Number(raw.ModelYear) || 0 };
+  if (!decoded.make || !decoded.model || !decoded.year) return { pattern, decoded, status: "unknown", candidates: [] };
+
+  const matches = matchConfigurations(raw, configurations);
+  const documented = matches.filter((c) => getSpecs(c.id).some((s) => s.value !== null));
+  const status = !documented.length ? "no_specs" : documented.some((c) => c.drawing) ? "complete" : "no_drawing";
+  return { pattern, decoded, status, candidates: matches.map((c) => c.id) };
+}
