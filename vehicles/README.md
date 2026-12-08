@@ -7,9 +7,10 @@ Le code commun reste partagé : `kit/`, `src/ctx.mjs`, `src/page/`, `scripts/`, 
 vehicles/
   vehicles.json            { slug, titre, title, annee, marque, modele, moteur, statut, resume_fr, resume_en }
   <slug>/
+    SOURCES.md             sources des données du véhicule
     model.mjs              vraies valeurs (CAR, ENGINE, DRIVE, TIRE, drive(), pinOf()), GEOMETRY (ordre des modules), FIGURE (textes de la page)
     geometry/<module>.mjs  dessin : export function build(ctx)
-    parts/                 _systems.json, _order.json, une fiche JSON par système (voir impreza-2013/parts/README.md)
+    parts/                 _systems.json, _order.json, une fiche JSON par système (voir `parts/README.md` d'un véhicule existant)
 ```
 
 ## Construire un véhicule de la file
@@ -39,11 +40,11 @@ vehicles/
    simple qui se construit déjà) et ajoute le véhicule à `vehicles.json` avec le statut « en préparation » :
    la galerie montre une carte grisée, sans lien.
 2. **Géométrie** : remplir `model.mjs` avec les vraies valeurs, puis dessiner dans `geometry/` (un module par système,
-   listé dans `GEOMETRY`, dans l'ordre d'appel). `vehicles/impreza-2013/geometry/` sert d'exemple.
+   listé dans `GEOMETRY`, dans l'ordre d'appel). La `geometry/` d'un véhicule publié sert d'exemple.
    Construire et regarder : `node build.mjs --light --vehicle <slug>` → `docs/<slug>/index.html`
    (et sans `--light` pour `docs/<slug>/dark.html`).
 3. **Pièces** : une fiche par pièce dessinée dans `parts/<système>.json`, les systèmes dans `_systems.json`,
-   l'ordre de la légende dans `_order.json`. Ne jamais inventer un prix (voir `impreza-2013/parts/README.md`).
+   l'ordre de la légende dans `_order.json`. Ne jamais inventer un prix (voir son `parts/README.md`).
 4. **Vérifier** :
    - `node scripts/check-parts.mjs <slug>` : chaque pièce dessinée a sa fiche, et l'inverse ;
    - `node build.mjs --vehicle <slug> --audit` et `node build.mjs --light --vehicle <slug> --audit` : 0 problème ;

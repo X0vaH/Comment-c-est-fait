@@ -5,7 +5,7 @@ Référence des sessions Claude Code. Présentation, commandes et sources : [REA
 ## Projet
 
 Encyclopédie automobile personnelle (NIV → identification → anatomie → spécifications sourcées), pour l'usage du
-propriétaire seulement. Véhicule de référence : Subaru Impreza 2013 2.0i berline. Site statique publié sur GitHub Pages,
+propriétaire seulement. Plusieurs véhicules, un dossier chacun. Site statique publié sur GitHub Pages,
 généré par Node (modules ES), sans framework ni dépendance.
 
 **Décisions :** anatomie isométrique (pas de 3D) ; ni comptes ni backend ; site gratuit, qui fonctionne sans IA ; le NIV
@@ -24,7 +24,7 @@ n'est jamais conservé. **À prendre :** remplacer Mitchell 1 (manuel du propri�
 | `services/` | NIV, vPIC, cache (`.cache/`, ignoré), file d'attente (`vin.mjs` et `match.mjs` vont aussi dans la page) |
 | `mcp/` | serveur MCP local en lecture seule |
 | `kit/` | moteur isométrique et audit, code tiers (MIT) : à modifier le moins possible |
-| `docs/` | **site généré et committé** (ne pas éditer les `.html`), plus l'inventaire et les vérifications |
+| `docs/` | **site généré et committé** (ne pas éditer les `.html`) |
 
 Seule la galerie appelle des services (vPIC, rappels NHTSA, EPA), et seulement quand on identifie un NIV.
 

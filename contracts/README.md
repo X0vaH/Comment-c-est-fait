@@ -5,9 +5,9 @@ Possédés par l'agent principal. Les deux sous-agents les respectent.
 ## Configuration (`data/configurations/<id>.json`)
 
 ```json
-{ "id": "subaru-impreza-2013-sedan-fb20-cvt-ca", "make": "Subaru", "model": "Impreza", "year": 2013,
-  "trim": null, "body": "sedan", "market": "CA", "engine": "FB20", "displacement_l": 2.0,
-  "transmission": "CVT", "drive": "AWD", "drawing": "impreza-2013" }
+{ "id": "marque-modele-2020-sedan-moteur-cvt-ca", "make": "Marque", "model": "Modèle", "year": 2020,
+  "trim": null, "body": "sedan", "market": "CA", "engine": "CODE", "displacement_l": 2.0,
+  "transmission": "CVT", "drive": "AWD", "drawing": "<slug>" }
 ```
 
 `drawing` : slug de `vehicles/`, ou `null` si le véhicule n'est pas dessiné. Un champ inconnu vaut `null` (véhicule de
@@ -26,7 +26,7 @@ Aucun NIV, motif ni numéro de série dans ces fichiers.
 
 ```json
 { "key": "engine_oil.capacity_with_filter", "value": null, "unit": "L",
-  "applies_to": { "engine": "FB20" }, "source_id": null, "page": null,
+  "applies_to": { "engine": "CODE" }, "source_id": null, "page": null,
   "verified_on": null, "confidence": "indisponible" }
 ```
 
