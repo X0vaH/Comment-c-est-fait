@@ -77,5 +77,18 @@
       "À remplacer après un accident où il s'est déclenché"
     ],
     "shops": null
+  },
+  "cabinf": {
+    "fr": "Filtre d'habitacle",
+    "en": "Cabin air filter",
+    "sys": "cabin",
+    "role_fr": "Le filtre d'habitacle retient la poussière, le pollen et les feuilles avant que l'air de ventilation entre dans la voiture. Encrassé, il réduit le débit du chauffage et favorise la buée.",
+    "role_en": "The cabin filter traps dust, pollen and leaves before ventilation air enters the car. A clogged one weakens airflow and fogs the windows.",
+    "specs": [
+      "Côté passager, derrière la boîte à gants (à confirmer)",
+      "Boîtier de ventilation non dessiné",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
   }
 }

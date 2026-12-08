@@ -5,7 +5,7 @@ import * as A from "../../../kit/audit.mjs";
 import { TIRE } from "../model.mjs";
 
 export function build(ctx) {
-  const { TAU, FA, RA, TF, TRR, WZ, HALF, P, at, S, Ln, Dots, put, box, discAt, prism, tireHalves, FLOOR_TOP, NEAR, SPIN } = ctx;
+  const { TAU, FA, RA, TF, TRR, WZ, HALF, P, at, S, Ln, Dots, put, box, discAt, prism, ball, cylV, ringAt, route, tireHalves, FLOOR_TOP, NEAR, SPIN } = ctx;
   const RIM_FACE = 9.05;
   function tireProfile() {
     return [[-HALF, TIRE.rim], [-HALF, TIRE.radius - 3, 1], [-HALF + 2, TIRE.radius - 0.6, 1], [-HALF + 5, TIRE.radius, 1], [HALF - 5, TIRE.radius, 1], [HALF - 2, TIRE.radius - 0.6, 1], [HALF, TIRE.radius - 3, 1], [HALF, TIRE.rim]];
@@ -55,10 +55,26 @@ export function build(ctx) {
     const dr = rear ? 13.3 : 13.85; // disques 266 / 277 mm
     const d0 = rear ? 1 : -0.4;
     put("disc", G.pointOf(F, (d0 + 2) / 2, 0, 0), S(G.disc(d0, 2, dr, F, P), { tone: "hi", inner: Ln(G.circleOf(F, d0, dr - 3.6, P), { tone: "lo" }) }) + (rear ? "" : Ln(G.spokesOf(F, d0, dr - 3.2, dr - 0.6, 36, P), { tone: "faint" })), [A.disc(F, d0, 2, dr)], { owner: own });
-    discAt("hub", F, -4, d0, 4.5, { tone: "mid", owner: own, extra: Dots(G.dotsOf(F, d0, 3.2, 5, P, { all: true }), { size: 0.45, tone: "hi" }) });
+    discAt("hub", F, -2, d0, 4.5, { tone: "mid", owner: own, extra: Dots(G.dotsOf(F, d0, 3.2, 5, P, { all: true }), { size: 0.45, tone: "hi" }) });
     const a = Math.PI * (125 / 180);
     const half = 4.5 / 15;
     prism("caliper", F, arcPoly(dr + 0.08, dr + 2.8, a - half, a + half), -1.8, 3.4, { tone: "hi", bias: 0.5 });
+    // Plaquettes avant : une de chaque côté du disque, sous le pont de l'étrier (formes schématiques).
+    // Aucune plaquette ni mâchoire arrière : disques ou tambours à confirmer sur la voiture.
+    if (!rear) for (const [s0, s1] of [[d0 - 1.2, d0], [2, 3.2]]) prism("pad", F, arcPoly(dr - 3.4, dr - 0.2, a - half + 0.02, a + half - 0.02), s0, s1, { tone: "mid", owner: own });
+    // Roulement de roue autour du moyeu, contre la fusée
+    ringAt("wbear", F, -4, -2, 4.55, 6.2, { tone: "hi", owner: own });
+    // Capteur de vitesse de roue sur la face intérieure de la fusée, et son fil jusqu'au passage de roue
+    if (rear) {
+      box("wss", [RA - 2, s * 52, 37], [RA + 0.4, s * 54, 40], { tone: "hi", r: 0.4, steps: 2 });
+      route("wss", `wssR${s}`, [[RA - 0.8, s * 53, 40], [RA - 0.8, s * 53, 49], [RA - 0.8, s * 46, 49]], 0.35, { tone: "lo", limp: true, bend: 3 });
+    } else {
+      box("wss", [FA - 3.9, s * 52, 36], [FA - 1.7, s * 54, 39], { tone: "hi", r: 0.4, steps: 2 });
+      route("wss", `wssF${s}`, [[FA - 3, s * 52, 37.5], [FA - 3, s * 50.7, 37.5], [FA - 3, s * 50.7, 58], [FA - 3, s * 47, 58]], 0.35, { tone: "lo", limp: true, bend: 3 });
+      // Rotule inférieure sous la fusée avant
+      cylV("balljt", FA - 1, s * 57, 2.2, 15.4, 17, { tone: "hi", seg: 16, owner: `balljt${s}` });
+      ball("balljt", [FA - 1, s * 57, 14], 1.7, { tone: "mid", owner: `balljt${s}` });
+    }
     // Fusée (porte-moyeu) : de la rotule basse (~170 mm) au pied de jambe ou d'amortisseur
     if (rear) box("knuckleR", [RA - 6, s * 54, 17], [RA + 6, s * (T - 4), 41.6], { tone: "mid", r: 1.5 });
     else box("knuckle", [FA - 4, s * 54, 17], [FA + 6, s * (T - 4), 41.6], { tone: "mid", r: 1.5 });

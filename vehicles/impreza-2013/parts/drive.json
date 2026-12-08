@@ -236,5 +236,47 @@
         "product": "Soufflet de joint homocinétique"
       }
     }
+  },
+  "drainC": {
+    "fr": "Bouchon de vidange de la CVT",
+    "en": "CVT drain plug",
+    "sys": "drive",
+    "role_fr": "Le bouchon permet de vider le liquide de la transmission CVT. L'intervention demande le liquide exact et une procédure de remplissage à température contrôlée, mieux confiée à un atelier.",
+    "role_en": "The plug lets the CVT fluid drain. Servicing needs the exact fluid and a temperature-controlled refill, best left to a shop.",
+    "specs": [
+      "Fluide : Subaru CVT oil for Lineartronic (CVTF) ; n'utiliser que le fluide prescrit ou un équivalent",
+      "Capacité : 12,16 L",
+      "Source : Mitchell 1 ProDemand (capacités)",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "drainF": {
+    "fr": "Bouchon de vidange du différentiel avant",
+    "en": "Front differential drain plug",
+    "sys": "drive",
+    "role_fr": "Le bouchon permet de vider l'huile du différentiel avant, séparée du liquide de la CVT. Il ne faut pas confondre les deux bouchons : une erreur peut endommager la transmission.",
+    "role_en": "The plug drains the front differential oil, separate from the CVT fluid. Confusing the two plugs can damage the transmission.",
+    "specs": [
+      "Huile : 75W-90 GL-5",
+      "Capacité : 1,37 L",
+      "Source : Mitchell 1 ProDemand (capacités)",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "drainR": {
+    "fr": "Bouchon de vidange du différentiel arrière",
+    "en": "Rear differential drain plug",
+    "sys": "drive",
+    "role_fr": "Le bouchon au bas du différentiel arrière sert à vider son huile lors de l'entretien. On vérifie d'abord que le bouchon de remplissage se desserre, avant de vider.",
+    "role_en": "The plug at the rear differential drains its oil during service. Check that the fill plug comes loose before draining.",
+    "specs": [
+      "Huile : 75W-90 GL-5",
+      "Capacité : 0,75 L",
+      "Source : Mitchell 1 ProDemand (capacités)",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
   }
 }

@@ -215,5 +215,69 @@
         "product": "réservoir d'expansion"
       }
     }
+  },
+  "wpump": {
+    "fr": "Pompe à eau",
+    "en": "Water pump",
+    "sys": "cool",
+    "role_fr": "La pompe à eau fait circuler le liquide de refroidissement entre le moteur et le radiateur. Une fuite à l'avant du moteur, un bruit de roulement ou une surchauffe signalent son usure.",
+    "role_en": "The water pump circulates coolant between the engine and radiator. A leak at the front of the engine, bearing noise or overheating signal wear.",
+    "specs": [
+      "Entraînement non dessiné (à confirmer)",
+      "Liquide : Subaru Super Coolant",
+      "Capacité du circuit : 8,23 L (CVT)",
+      "Source : Mitchell 1 ProDemand (capacités)",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "tstat": {
+    "fr": "Thermostat",
+    "en": "Thermostat",
+    "sys": "cool",
+    "role_fr": "Le thermostat reste fermé à froid pour que le moteur se réchauffe vite, puis s'ouvre vers le radiateur. Bloqué, il cause une surchauffe ou un chauffage qui reste tiède l'hiver.",
+    "role_en": "The thermostat stays closed when cold so the engine warms quickly, then opens to the radiator. If stuck, the engine overheats or the heater stays lukewarm.",
+    "specs": [
+      "Liquide : Subaru Super Coolant",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "radcap": {
+    "fr": "Bouchon de radiateur",
+    "en": "Radiator cap",
+    "sys": "cool",
+    "role_fr": "Le bouchon garde le circuit de refroidissement sous pression pour élever le point d'ébullition. Ne jamais l'ouvrir quand le moteur est chaud : le liquide bouillant peut jaillir.",
+    "role_en": "The cap keeps the cooling system pressurized to raise the boiling point. Never open it when the engine is hot.",
+    "specs": [
+      "Ne jamais ouvrir à chaud",
+      "Liquide : Subaru Super Coolant",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "washer": {
+    "fr": "Réservoir de lave-glace",
+    "en": "Washer fluid reservoir",
+    "sys": "cool",
+    "role_fr": "Le réservoir garde le liquide lave-glace envoyé sur le pare-brise. Au Québec, un liquide antigel d'hiver évite qu'il fige dans le réservoir et les gicleurs.",
+    "role_en": "The reservoir holds the washer fluid sprayed onto the windshield. In Quebec winters, use de-icing fluid so it does not freeze.",
+    "specs": [
+      "Capacité : indisponible",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "washp": {
+    "fr": "Pompe de lave-glace",
+    "en": "Washer pump",
+    "sys": "cool",
+    "role_fr": "La petite pompe électrique, fixée au réservoir, pousse le liquide jusqu'aux gicleurs. Si on l'entend sans voir de jet, le problème est plutôt un gicleur bouché ou un boyau débranché.",
+    "role_en": "The small electric pump on the reservoir pushes fluid to the nozzles. If it hums without spraying, suspect a clogged nozzle or loose hose.",
+    "specs": [
+      "Pompe électrique montée sur le réservoir",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
   }
 }

@@ -4,9 +4,11 @@ import * as G from "../../../kit/lathe.mjs";
 import * as A from "../../../kit/audit.mjs";
 
 export function build(ctx) {
-  const { at, Ln, put, box, turned, prism, YF, outline, FLOOR_TOP } = ctx;
+  const { P, at, Ln, put, box, turned, prism, YF, outline, FLOOR_TOP } = ctx;
   turned("beam", G.frameOf([86, -62, 72], [0, 1, 0], [1, 0, 0], [0, 0, 1]), [[0, 2.2], [124, 2.2]], { tone: "mid" });
   for (const s of [-1, 1]) box("beam", [83, s * 62, 32], [89, s * 66, 76], { tone: "mid", r: 1, steps: 2 });
+  // Filtre d'habitacle côté passager, sous la traverse (le boîtier de ventilation n'est pas dessiné)
+  box("cabinf", [81, -46, 67], [91, -24, 69.8], { tone: "hi", r: 0.6, steps: 2, bevel: 0, extra: Ln(Array.from({ length: 9 }, (_, i) => k.lineOnTop([81, -44 + i * 2.25], [91, -44 + i * 2.25], 69.8, P)).join(""), { tone: "faint" }) });
   box("pedal", [97, 26, 50], [100, 44, 60], { tone: "mid", r: 1, steps: 2 });
   for (const py of [38, 30]) {
     box("pedal", [88, py - 1.2, 50], [97, py + 1.2, 52], { tone: "mid", r: 0.4, steps: 2 });

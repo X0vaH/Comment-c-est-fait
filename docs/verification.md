@@ -72,3 +72,38 @@ Statuts : **corrigé**, **corrigé (réduit)** quand la correction proposée a �
 ## Résultat
 
 `npm run audit` : `audit passed` en sombre et en clair (30 tubes, 261 solides, 421 éléments). `npm run lines` : `line ends: 0 of 986 ends on 172 lines float`, console propre, dans les deux thèmes.
+
+## Lot 1 — Entretien et usure (2026-12-08)
+
+26 pièces ajoutées (93 → 119), toutes **schématiques** : aucune référence propre à la 2.0i canadienne n'est dans le dépôt, ni pour la forme ni pour l'emplacement. Aucune fiche ne porte de prix (`shops: null`) ; la page affiche pour elles « Aucun magasin répertorié pour cette pièce ».
+
+### Absentes du lot 1
+
+| pièce | raison |
+|---|---|
+| plaquettes arrière, mâchoires et tambours | disques ou tambours à vérifier sur la voiture ; le dessin des disques et étriers arrière existants reste à confirmer lui aussi |
+| tendeur de courroie | aucune source ; la seule mention est la ligne « Tendeur automatique » de la fiche `belt`, elle-même non sourcée |
+| filtre ou crépine à essence | aucune source dans le dépôt |
+
+### À confirmer
+
+| pièce | point à confirmer |
+|---|---|
+| plug | Position sur le côté extérieur des culasses, alors que les bobines déjà dessinées sont sur le dessus de la culasse éloignée ; type, écartement et intervalle (manuel). L'isolation montre les deux bougies d'un côté |
+| pad | Forme des plaquettes avant et référence selon la version |
+| bhose, line | Points d'attache des flexibles ; tracé de la conduite arrière gauche ajoutée ; l'avant n'a pas de conduite rigide dessinée jusqu'au flexible |
+| handb, hbcable | Côté du levier, tracé des câbles, type de frein à main (lié à la question disques ou tambours) |
+| wss | Emplacement des capteurs et des fils |
+| pcv | Emplacement de la soupape et trajet du boyau |
+| wpump, tstat | Emplacement et entraînement de la pompe ; le thermostat n'est pas relié au boyau inférieur dessiné |
+| vcg | Un seul joint dessiné (l'autre culasse est coupée) |
+| dplug, drainC, drainF, drainR | Emplacement et orientation de chaque bouchon |
+| airf, cabinf | Forme et emplacement des filtres ; le boîtier de ventilation n'est pas dessiné |
+| radcap | Présence d'un bouchon sur le radiateur et son côté ; la fiche `tank` mentionne aussi un bouchon sous pression |
+| washer, washp | Côté et emplacement du réservoir ; capacité indisponible |
+| balljt, bush, wbear, bumpstop | Formes et emplacements ; seules les bagues des barres stabilisatrices et des bras inférieurs avant sont dessinées |
+| swlink | Les biellettes avant vont au bras inférieur dans le dessin, alors que la fiche `swayF` dit « aux jambes de force » |
+
+### Pièces existantes touchées
+
+Reprises sous leur propre identifiant : la rotule extérieure de `tie` (`tieend`), les biellettes de `swayF` et `swayR` (`swlink`), leurs paliers (`bush`) et les soufflets de crémaillère, jusque-là classés avec les joints homocinétiques de `boot` (`rboot`). Retouchées pour laisser voir les nouvelles pièces : `airbox` (deux moitiés), `cam` (aminci pour le joint), `hub` (raccourci pour le roulement), tiges et ressorts avant de `strut` et `shock` (butées), `brake3` (raccord du flexible).

@@ -3,13 +3,15 @@ import * as k from "../../../kit/iso-kit.mjs";
 import * as G from "../../../kit/lathe.mjs";
 
 export function build(ctx) {
-  const { CYL, P, box, cylV, turned, ringAt, route, seam, outline, screws } = ctx;
+  const { CYL, P, Ln, box, cylV, turned, ringAt, route, seam, outline, screws } = ctx;
   box("plenum", [156, -31, 66.6], [180, -20.5, 74], { tone: "mid", r: 3, steps: 5, bevel: 0.6, extra: (plan) => outline(k.insetPlan(plan, 2), 74, 5) });
   // Une tubulure par cylindre de la culasse éloignée (n° 1 et 3), à côté des bobines
   for (const c of CYL.filter((c) => c.side < 0)) cylV("runner", c.x, -22.7, 1.6, 61, 66.6, { tone: "mid", seg: 16 });
   const THR = G.frameOf([172, -31, 70.3], [0, -1, 0], [1, 0, 0], [0, 0, 1]);
   turned("throttle", THR, [[0, 3], [5, 3], [5, 2.6], [7, 2.6]], { tone: "hi", inner: G.arcOf(THR, 2.5, 3, P) });
-  box("airbox", [160, -54, 52], [182, -41, 76], { tone: "mid", r: 3, steps: 4, bevel: 0.6, inner: (plan) => seam(plan, 64, 4), extra: screws([[163, -51], [179, -51], [163, -44], [179, -44]].map(([x, y]) => [x, y, 76])) });
+  box("airbox", [160, -54, 52], [182, -41, 62.6], { tone: "mid", r: 3, steps: 4, bevel: 0.6 });
+  box("airf", [159.6, -54.4, 62.6], [182.4, -40.6, 65.4], { tone: "hi", r: 1, steps: 2, bevel: 0, extra: Ln(Array.from({ length: 12 }, (_, i) => k.segment([161 + i * 1.8, -40.6, 62.6], [161 + i * 1.8, -40.6, 65.4], P)).join(""), { tone: "faint" }) });
+  box("airbox", [160, -54, 65.4], [182, -41, 76], { tone: "mid", r: 3, steps: 4, bevel: 0.6, extra: screws([[163, -51], [179, -51], [163, -44], [179, -44]].map(([x, y]) => [x, y, 76])) });
   route("snorkel", "snorkel", [[172, -38, 70.3], [172, -41, 70.3]], 2.4, { tone: "mid", limp: true, rings: { pitch: 1.6, fade: [0.1, 0.55] } });
   // Collecteurs d'échappement : chaque culasse descend vers le collecteur sous le moteur (relevé : bas à ~120 mm du sol)
   box("header", [144, -18, 12.3], [156, -6, 20.5], { tone: "hi", r: 2, steps: 3, bevel: 0.5 });

@@ -10,6 +10,11 @@ export function build(ctx) {
   turned("bell", CVTF, [[63, 13.5], [64.5, 16], [70, 17.5, 1], [70, 18.2]], { tone: "hi", extra: Dots(G.dotsOf(CVTF, 70, 17, 14, P, { fade: [0.04, 0.42] }), { size: 0.45 }) });
   const DFF = G.frameOf([FA, -10, WZ], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
   turned("diffF", DFF, [[0, 3], [2, 4.4, 1], [18, 4.4, 1], [20, 3]], { tone: "hi", inner: G.arcOf(DFF, 10, 4.4, P) });
+  // Bouchons de vidange de la CVT et des différentiels (positions schématiques)
+  const plug = (id, o, dir = [0, 1, 0]) => turned(id, G.frameOf(o, dir, dir[0] ? [0, 1, 0] : [1, 0, 0], [0, 0, 1]), [[0, 1.6], [0.6, 1.6], [0.6, 1.1], [1.8, 1.1]], { tone: "hi" });
+  plug("drainC", [113, 13.6, 46]);
+  plug("drainF", [FA + 4.4, 5, WZ], [1, 0, 0]);
+  plug("drainR", [-142, 7, WZ - 1]);
   // Arbre de transmission : sortie de transfert → palier central → différentiel arrière
   const UJ0 = [75, 0, 50];
   const UJ1 = [-104, 0, WZ];

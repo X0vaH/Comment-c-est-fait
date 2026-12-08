@@ -49,7 +49,7 @@ function fill(id) {
   }
   nodes.push(make("h3", null, "En magasin"));
   if (!p.shops) {
-    nodes.push(make("p", "sb-shop-none", p.sys === "body" ? "Pièce de carrosserie, non vendue en magasin" : "Pièce non vendue en magasin"));
+    nodes.push(make("p", "sb-shop-none", p.sys === "body" ? "Pièce de carrosserie, non vendue en magasin" : "Aucun magasin répertorié pour cette pièce"));
   } else {
     const list = make("ul", "sb-shops");
     for (const [key, name, host] of STORES) {

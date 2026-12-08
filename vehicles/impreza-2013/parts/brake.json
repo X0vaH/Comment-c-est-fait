@@ -213,5 +213,71 @@
         "product": "conduite de frein Subaru Impreza 2013"
       }
     }
+  },
+  "pad": {
+    "fr": "Plaquettes de frein avant",
+    "en": "Front brake pads",
+    "sys": "brake",
+    "role_fr": "Les plaquettes sont les garnitures d'usure que l'étrier serre contre le disque avant pour freiner. Un grincement ou une pédale qui vibre est un signe qu'il faut les faire inspecter.",
+    "role_en": "The pads are the wearing linings the caliper squeezes against the front disc to slow the car. Squealing or pedal vibration means they should be inspected.",
+    "specs": [
+      "Une plaquette de chaque côté du disque, à chaque roue avant",
+      "Se remplacent par essieu (les deux roues avant)",
+      "Plaquettes arrière ou mâchoires : non dessinées, à vérifier sur la voiture",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "bhose": {
+    "fr": "Flexibles de frein",
+    "en": "Brake hoses",
+    "sys": "brake",
+    "role_fr": "Les flexibles amènent le liquide des conduites rigides jusqu'aux freins en suivant les mouvements de la suspension et de la direction. Une fissure ou un renflement impose leur remplacement.",
+    "role_en": "The hoses carry fluid from the rigid lines to the brakes while following suspension and steering movement. A crack or bulge means they must be replaced.",
+    "specs": [
+      "Un flexible à chaque roue",
+      "Liquide : DOT 3 ou DOT 4 (FMVSS 116) ; même liquide pour l'embrayage",
+      "Source : Mitchell 1 ProDemand (capacités)",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "handb": {
+    "fr": "Levier de frein à main",
+    "en": "Parking brake lever",
+    "sys": "brake",
+    "role_fr": "Le levier du frein à main, entre les sièges avant, tire les câbles qui bloquent les roues arrière à l'arrêt. S'il monte de plus en plus haut, un réglage est à prévoir.",
+    "role_en": "The parking brake lever between the front seats pulls the cables that hold the rear wheels when parked. If it travels higher and higher, it needs adjustment.",
+    "specs": [
+      "Commande mécanique des freins arrière",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "hbcable": {
+    "fr": "Câbles de frein à main",
+    "en": "Parking brake cables",
+    "sys": "brake",
+    "role_fr": "Les deux câbles transmettent la traction du levier jusqu'aux roues arrière. L'eau et le sel d'hiver peuvent les faire gripper; un frein qui reste collé est un signe à surveiller.",
+    "role_en": "The two cables carry the pull of the lever to the rear wheels. Water and winter salt can seize them; a brake that stays on is a warning sign.",
+    "specs": [
+      "Un câble par roue arrière",
+      "Passent sous le plancher",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "wss": {
+    "fr": "Capteurs de vitesse de roue",
+    "en": "Wheel speed sensors",
+    "sys": "brake",
+    "role_fr": "Chaque capteur mesure la rotation de sa roue et l'envoie au module ABS/VDC. Un capteur sale ou brisé allume les témoins ABS et antidérapage au tableau de bord.",
+    "role_en": "Each sensor measures its wheel's rotation and reports it to the ABS/VDC module. A dirty or broken sensor lights the ABS and stability warnings.",
+    "specs": [
+      "Un capteur par roue",
+      "Servent à l'ABS et au contrôle de stabilité (VDC)",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
   }
 }

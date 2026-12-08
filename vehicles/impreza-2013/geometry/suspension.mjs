@@ -5,14 +5,25 @@ import * as A from "../../../kit/audit.mjs";
 import { SWAY } from "../model.mjs";
 
 export function build(ctx) {
-  const { TAU, FA, P, at, S, Ln, put, box, cylV, turned, slabRing, ball, rod, route, coilV, FLOOR_TOP } = ctx;
+  const { TAU, FA, P, at, S, Ln, TOWARD, put, box, cylV, turned, ringAt, discAt, slabRing, ball, rod, route, coilV, FLOOR_TOP } = ctx;
+  const upright = (x, y) => G.frameOf([x, y, 0], [0, 0, 1], [1, 0, 0], [0, 1, 0]);
+  // Forme enregistrée des brins avant d'un ressort : la demi-coquille tournée vers le regard, pour que la butée reste dedans.
+  function frontShell(x, y, r, z0, z1) {
+    const mid = Math.atan2(TOWARD[1], TOWARD[0]);
+    const arc = (radius) => Array.from({ length: 13 }, (_, i) => [radius * Math.cos(mid + (i / 12 - 0.5) * Math.PI), radius * Math.sin(mid + (i / 12 - 0.5) * Math.PI)]);
+    return A.prism(upright(x, y), [...arc(r + 0.3), ...arc(r - 0.3).reverse()], z0, z1);
+  }
   for (const s of [-1, 1]) {
     // Avant : jambe MacPherson (corps, coupelle basse, ressort, tige) sur le porte-moyeu
     const sx = FA;
     const sy = s * 58;
     // Coupelle basse à z 50, ressort de 256 mm autour du corps d'amortisseur
     const c = coilV(sx, sy, 6.2, 52.2, 77.8, 6.5);
-    put("strut", [sx, sy, 60], S(k.cylinder(sx, sy, 3, 41.6, 8.4, P, 20), { tone: "hi" }) + S(k.cylinder(sx, sy, 7, 50, 2, P, 28), { tone: "mid" }) + Ln(c.back, { tone: "lo" }) + S(k.cylinder(sx, sy, 3, 52, 8, P, 20), { tone: "hi" }) + S(k.cylinder(sx, sy, 1.2, 60, 18, P, 12), { tone: "hi" }) + Ln(c.front, { tone: "hi" }), [A.cylinder(sx, sy, 3, 41.6, 18.4), A.cylinder(sx, sy, 7, 50, 2), A.cylinder(sx, sy, 6.4, 52, 26)], { owner: `strut${s}` });
+    put("strut", [sx, sy, 60], S(k.cylinder(sx, sy, 3, 41.6, 8.4, P, 20), { tone: "hi" }) + S(k.cylinder(sx, sy, 7, 50, 2, P, 28), { tone: "mid" }) + Ln(c.back, { tone: "lo" }) + S(k.cylinder(sx, sy, 3, 52, 8, P, 20), { tone: "hi" }) + S(k.cylinder(sx, sy, 1.2, 60, 10, P, 12), { tone: "hi" }), [A.cylinder(sx, sy, 3, 41.6, 18.4), A.cylinder(sx, sy, 7, 50, 2), A.cylinder(sx, sy, 1.2, 60, 10)], { owner: `strut${s}` });
+    // Butée d'amortisseur autour de la tige, sous la coupelle
+    ringAt("bumpstop", G.frameOf([sx, sy, 70], [0, 0, 1], [1, 0, 0], [0, 1, 0]), 0, 6, 1.25, 3, { tone: "mid", owner: `strut${s}` });
+    discAt("strut", upright(sx, sy), 76, 78, 1.2, { owner: `strut${s}` });
+    put("strut", [sx, sy, 65], Ln(c.front, { tone: "hi" }), [frontShell(sx, sy, 6.2, 52, 78)], { bias: 8, owner: `strut${s}` });
     put("mount", [sx, sy, 80], S(k.cylinder(sx, sy, 7, 78, 2, P, 28), { tone: "mid" }) + S(k.cylinder(sx, sy, 5, 80, 2, P, 24), { tone: "mid" }), [A.cylinder(sx, sy, 7, 78, 2), A.cylinder(sx, sy, 5, 80, 2)], { owner: `strut${s}` });
     // Bras inférieur triangulé du berceau au porte-moyeu
     const arm = [[106.5, 16], [113.5, 16], [138.06, 54], [131.06, 54]].map(([px, py]) => [px, s * py]);
@@ -22,7 +33,13 @@ export function build(ctx) {
     const ry = s * 58;
     // Ressort arrière de 180 mm entre coupelle basse (z 52) et coupelle haute
     const rc = coilV(rx, ry, 6, 54, 72, 6);
-    put("shock", [rx, ry, 56], S(k.cylinder(rx, ry, 2.4, 41.6, 10.4, P, 18), { tone: "hi" }) + S(k.cylinder(rx, ry, 6, 52, 2, P, 24), { tone: "mid" }) + Ln(rc.back, { tone: "lo" }) + S(k.cylinder(rx, ry, 1, 54, 18, P, 10), { tone: "hi" }) + Ln(rc.front, { tone: "hi" }) + S(k.cylinder(rx, ry, 6, 72, 2, P, 24), { tone: "mid" }), [A.cylinder(rx, ry, 2.4, 41.6, 10.4), A.cylinder(rx, ry, 6, 52, 2), A.cylinder(rx, ry, 6, 54, 18), A.cylinder(rx, ry, 6, 72, 2)], { owner: `shock${s}` });
+    put("shock", [rx, ry, 56], S(k.cylinder(rx, ry, 2.4, 41.6, 10.4, P, 18), { tone: "hi" }) + S(k.cylinder(rx, ry, 6, 52, 2, P, 24), { tone: "mid" }) + Ln(rc.back, { tone: "lo" }) + S(k.cylinder(rx, ry, 1, 54, 12, P, 10), { tone: "hi" }), [A.cylinder(rx, ry, 2.4, 41.6, 10.4), A.cylinder(rx, ry, 6, 52, 2), A.cylinder(rx, ry, 1, 54, 12)], { owner: `shock${s}` });
+    ringAt("bumpstop", G.frameOf([rx, ry, 66], [0, 0, 1], [1, 0, 0], [0, 1, 0]), 0, 5, 1.05, 2.8, { tone: "mid", owner: `shock${s}` });
+    discAt("shock", upright(rx, ry), 71, 72, 1, { owner: `shock${s}` });
+    put("shock", [rx, ry, 63], Ln(rc.front, { tone: "hi" }), [frontShell(rx, ry, 6, 54, 72)], { bias: 8, owner: `shock${s}` });
+    put("shock", [rx, ry, 73], S(k.cylinder(rx, ry, 6, 72, 2, P, 24), { tone: "mid" }), [A.cylinder(rx, ry, 6, 72, 2)], { owner: `shock${s}` });
+    // Bague du bras inférieur avant, au berceau (schématique)
+    cylV("bush", 110, s * 19, 2.4, FLOOR_TOP, 26, { tone: "hi", seg: 18 });
     for (const [x0, x1] of [[-134, -131.6], [-124.4, -122]]) box("lower", [x0, s * 42, 30], [x1, s * 54, 35], { tone: "mid", r: 0.6, steps: 2 });
     box("upper", [-126, s * 52, 41.6], [-122, s * 58.5, 44], { tone: "mid", r: 0.6, steps: 2 });
   }
@@ -46,12 +63,12 @@ export function build(ctx) {
       throw new Error("palier hors tracé");
     };
     const gaps = [[-bush[1], -bush[0]], [bush[0], bush[1]]].map(([y0, y1]) => [cross(y0), cross(y1)]);
-    for (const s of [-1, 1]) box(id, [bushX[0], s * bush[0], bushZ[0]], [bushX[1], s * bush[1], bushZ[1]], { tone: "mid", r: 0.4, steps: 2, owner: id });
-    route(id, id, line, r, { tone: "hi", raw: true, gaps, maxLength: 8 });
+    for (const s of [-1, 1]) box("bush", [bushX[0], s * bush[0], bushZ[0]], [bushX[1], s * bush[1], bushZ[1]], { tone: "hi", r: 0.4, steps: 2, owner: `${id}Bar` });
+    route(id, `${id}Bar`, line, r, { tone: "hi", raw: true, gaps, maxLength: 8 });
     for (const s of [-1, 1]) {
       box(id, [eye.x[0], s * (yEnd - eye.h), eye.z[0]], [eye.x[1], s * (yEnd + eye.h), eye.z[1]], { tone: "mid", r: 0.4, steps: 2, owner: `${id}Eye${s}` });
       const lx = (eye.x[0] + eye.x[1]) / 2;
-      route(id, `${id}Link${s}`, [[lx, s * yEnd, eye.z[0]], [lx, s * yEnd, link]], 0.5, { tone: "mid" });
+      route("swlink", `${id}Link${s}`, [[lx, s * yEnd, eye.z[0]], [lx, s * yEnd, link]], 0.5, { tone: "mid" });
     }
   }
   // Avant : derrière la crémaillère, paliers suspendus sous les longerons contre les pattes du berceau, bras du U vers l'avant ; biellettes de 80 mm sur les bras inférieurs
@@ -65,10 +82,10 @@ export function build(ctx) {
     cylV("rack", 119, 28, 1.6, 32, 36, { tone: "mid", seg: 14 });
     ball("rack", [119, 28, 37.6], 1.6, { tone: "mid" });
     for (const s of [-1, 1]) {
-      turned("boot", G.frameOf([119, s * 40, 28], [0, s, 0], [1, 0, 0], [0, 0, 1]), [[0, 2.2], [1, 3, 1], [3, 2.4, 1], [5, 3, 1], [6, 2.2]], { tone: "mid" });
+      turned("rboot", G.frameOf([119, s * 40, 28], [0, s, 0], [1, 0, 0], [0, 0, 1]), [[0, 2.2], [1, 3, 1], [3, 2.4, 1], [5, 3, 1], [6, 2.2]], { tone: "mid" });
       const end = [130.9, s * 58, 30];
       rod("tie", [119, s * 46, 28], end, 0.9, { from: 0.9, to: 1.6 });
-      ball("tie", end, 1.6);
+      ball("tieend", end, 1.6);
     }
     // Colonne : volant → cardan au tablier (passe-cloison) → arbre intermédiaire → pignon
     const GA = [98.4, 34, 44];

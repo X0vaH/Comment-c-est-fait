@@ -366,5 +366,56 @@
         "product": "Bobine d'allumage Subaru Impreza 2013"
       }
     }
+  },
+  "plug": {
+    "fr": "Bougies d'allumage",
+    "en": "Spark plugs",
+    "sys": "engine",
+    "role_fr": "Chaque bougie produit l'étincelle qui enflamme le mélange d'air et d'essence dans son cylindre. Des bougies usées causent des ratés, un démarrage difficile et une consommation plus élevée.",
+    "role_en": "Each spark plug makes the spark that ignites the air-fuel mixture in its cylinder. Worn plugs cause misfires, hard starting and higher fuel use.",
+    "specs": [
+      "4 bougies, une par cylindre",
+      "Intervalle, type et écartement : voir le manuel du propriétaire (indisponible ici)",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "vcg": {
+    "fr": "Joint de couvre-culasse",
+    "en": "Valve cover gasket",
+    "sys": "engine",
+    "role_fr": "Le joint rend étanche la jonction entre la culasse et son couvre-culasse. En durcissant avec l'âge, il laisse suinter de l'huile sur le moteur, parfois jusque sur l'échappement.",
+    "role_en": "The gasket seals the joint between the cylinder head and its valve cover. As it hardens with age, oil seeps onto the engine and sometimes the exhaust.",
+    "specs": [
+      "Un joint par culasse ; un seul est dessiné, l'autre culasse étant coupée",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "dplug": {
+    "fr": "Bouchon de vidange d'huile",
+    "en": "Engine oil drain plug",
+    "sys": "engine",
+    "role_fr": "Le bouchon ferme le bas du carter et se retire pour vider l'huile à chaque vidange. Sa rondelle d'étanchéité est habituellement remplacée en même temps pour éviter les fuites.",
+    "role_en": "The plug closes the bottom of the oil pan and is removed to drain the oil. Its sealing washer is usually replaced at the same time to prevent leaks.",
+    "specs": [
+      "Vidange avec filtre : 4,82 L (5,1 pte US)",
+      "Sans filtre : 4,63 L ; capacité totale : 5,67 L",
+      "Source : Mitchell 1 ProDemand (capacités)",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "pcv": {
+    "fr": "Soupape RGC (PCV) et boyau",
+    "en": "PCV valve and hose",
+    "sys": "engine",
+    "role_fr": "La soupape de recirculation des gaz du carter renvoie les vapeurs d'huile et les gaz vers l'admission pour qu'ils soient brûlés. Bloquée, elle peut causer des fuites d'huile ou un ralenti instable.",
+    "role_en": "The positive crankcase ventilation valve sends crankcase vapours back to the intake to be burned. When stuck it can cause oil leaks or a rough idle.",
+    "specs": [
+      "Reliée au collecteur d'admission",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
   }
 }

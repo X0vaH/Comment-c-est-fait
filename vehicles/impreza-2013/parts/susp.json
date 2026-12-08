@@ -432,5 +432,92 @@
       "Rappel Transport Canada 2019191 : commutateur d’allumage de remplacement pouvant laisser la clé quitter la position ON en roulant"
     ],
     "shops": null
+  },
+  "balljt": {
+    "fr": "Rotules inférieures",
+    "en": "Lower ball joints",
+    "sys": "susp",
+    "role_fr": "La rotule relie le bras inférieur à la fusée et lui permet de pivoter avec la suspension et la direction. Du jeu ou un claquement sur les bosses demande une inspection rapide.",
+    "role_en": "The ball joint links the lower arm to the knuckle and lets it pivot with suspension and steering. Play or clunking calls for prompt inspection.",
+    "specs": [
+      "Une par roue avant",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "tieend": {
+    "fr": "Embouts de biellette de direction",
+    "en": "Tie rod ends",
+    "sys": "susp",
+    "role_fr": "L'embout est la rotule extérieure de la biellette, vissée au bras de la fusée. Usé, il donne du jeu au volant et use les pneus; un alignement suit son remplacement.",
+    "role_en": "The tie rod end is the outer ball joint on the steering knuckle. When worn it adds steering play and tire wear; align after replacing it.",
+    "specs": [
+      "Un par roue avant",
+      "Alignement requis après remplacement",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "swlink": {
+    "fr": "Biellettes de barre stabilisatrice",
+    "en": "Stabilizer bar links",
+    "sys": "susp",
+    "role_fr": "Les courtes biellettes relient les bouts des barres stabilisatrices à la suspension. Un cognement sur les petites bosses vient souvent de leurs joints usés.",
+    "role_en": "The short links connect the stabilizer bar ends to the suspension. Knocking over small bumps often comes from their worn joints.",
+    "specs": [
+      "Deux à l'avant, deux à l'arrière",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "bush": {
+    "fr": "Bagues de suspension",
+    "en": "Suspension bushings",
+    "sys": "susp",
+    "role_fr": "Les bagues en caoutchouc isolent les barres stabilisatrices et les bras de la caisse tout en leur permettant de bouger. Fendues ou écrasées, elles causent des grincements et du flottement.",
+    "role_en": "Rubber bushings isolate the stabilizer bars and arms from the body while letting them move. Cracked ones cause squeaks and vague handling.",
+    "specs": [
+      "Dessinées : paliers des barres stabilisatrices et bague des bras inférieurs avant",
+      "Les autres bagues ne sont pas détaillées",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "wbear": {
+    "fr": "Roulements de roue",
+    "en": "Wheel bearings",
+    "sys": "susp",
+    "role_fr": "Le roulement permet au moyeu de tourner librement en portant le poids de la voiture. Un grondement qui augmente avec la vitesse ou change en virage annonce son usure.",
+    "role_en": "The bearing lets the hub spin freely while carrying the car's weight. A growl that rises with speed or changes in turns means wear.",
+    "specs": [
+      "Un par roue",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "rboot": {
+    "fr": "Soufflets de crémaillère",
+    "en": "Steering rack boots",
+    "sys": "susp",
+    "role_fr": "Les soufflets protègent les extrémités de la crémaillère de l'eau, du sel et du gravier. Un soufflet déchiré doit être remplacé avant que la saleté abîme la direction.",
+    "role_en": "The boots shield the ends of the steering rack from water, salt and grit. Replace a torn boot before dirt damages the steering.",
+    "specs": [
+      "Un de chaque côté de la crémaillère",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
+  },
+  "bumpstop": {
+    "fr": "Butées d'amortisseur",
+    "en": "Bump stops",
+    "sys": "susp",
+    "role_fr": "La butée en matière souple, autour de la tige de l'amortisseur, adoucit le choc quand la suspension arrive en fin de course. Elle se vérifie quand on remplace les amortisseurs.",
+    "role_en": "The soft bump stop around the damper rod cushions the hit when the suspension bottoms out. Check it when replacing dampers.",
+    "specs": [
+      "Une par roue",
+      "Souvent remplacées avec les amortisseurs",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
   }
 }

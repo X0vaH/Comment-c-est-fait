@@ -30,7 +30,7 @@ aujourd'hui un seul véhicule construit, ma **Subaru Impreza 2013 2.0i berline**
 ## Fonctionnalités actuelles
 
 Le dessin montre le châssis roulant : moteur boxer FB20, boîte CVT Lineartronic et transmission intégrale symétrique,
-soit **93 pièces** réparties en 11 systèmes et nommées en français et en anglais.
+soit **119 pièces** réparties en 11 systèmes et nommées en français et en anglais.
 
 - **Cliquer une pièce :** elle reste seule à l'écran avec sa fiche (rôle, caractéristiques, magasins).
 - **Cliquer une catégorie dans la légende :** toutes les pièces de ce système restent seules à l'écran.

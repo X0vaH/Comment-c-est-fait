@@ -80,5 +80,18 @@
       "Relie la prise d'air au boîtier de filtre"
     ],
     "shops": null
+  },
+  "airf": {
+    "fr": "Élément de filtre à air",
+    "en": "Engine air filter element",
+    "sys": "air",
+    "role_fr": "L'élément plissé retient la poussière et le sable avant que l'air entre dans le moteur. Encrassé, il réduit la puissance et augmente la consommation; il se remplace sans outils spéciaux.",
+    "role_en": "The pleated element traps dust and grit before air enters the engine. A clogged filter cuts power and raises fuel use.",
+    "specs": [
+      "Logé dans le boîtier de filtre à air",
+      "Remplacer selon l'entretien du manuel",
+      "Représentation schématique : forme et emplacement non confirmés pour cette variante"
+    ],
+    "shops": null
   }
 }
