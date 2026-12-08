@@ -19,6 +19,9 @@ function drive(actions, extra = []) {
   return { out, evals, code: run.status };
 }
 
+// Les listes du panneau sont repliées au chargement : tout déplier avant de cliquer une pièce.
+const UNFOLD = ["until", "(document.querySelectorAll('.sb-fold[aria-expanded=false]').forEach(b=>b.click()),true)"];
+
 let failures = 0;
 const check = (ok, label, detail = "") => {
   console.log(`${ok ? "ok  " : "FAIL"}  ${label}${detail ? `  (${detail})` : ""}`);
@@ -82,6 +85,7 @@ const main = drive([
   // Fiche de l'étrier : sa boîte devient la vue de repos ; on y zoome, ⟲ y revient, Échap rend la voiture entière.
   ["click", '.sb-zoom [data-zoom="in"]'],
   ["wait", 800],
+  UNFOLD,
   ["scroll", '.sb-legend button[data-part="caliper"]'],
   ["click", '.sb-legend button[data-part="caliper"]'],
   ["wait", 700],
@@ -151,6 +155,8 @@ const phone = drive(
     ["click", '.sb-zoom [data-zoom="in"]'],
     ["wait", 800],
     ["eval", PHONE],
+    UNFOLD,
+    ["scroll", ".sb-drawer"], ["click", ".sb-drawer"],
     ["scroll", '.sb-legend button[data-part="caliper"]'],
     ["click", '.sb-legend button[data-part="caliper"]'],
     ["wait", 700],

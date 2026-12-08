@@ -12,6 +12,7 @@ import { kitScript } from "./scripts/inline-kit.mjs";
 import { makeCtx } from "./src/ctx.mjs";
 import { buildGallery } from "./src/gallery.mjs";
 import { specsTables } from "./src/specs-table.mjs";
+import { navHtml } from "./src/nav.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
@@ -115,13 +116,13 @@ async function buildVehicle(vehicle) {
   // Bouton œil : masque une pièce ou un système (aria-pressed = masqué).
   const eye = (attr, name) => `<button type="button" class="sb-eye" ${attr} aria-pressed="false" aria-label="Masquer ${name.replace(/"/g, "&quot;")}" title="Masquer ou afficher"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8z"/><circle cx="8" cy="8" r="2"/><path class="sb-slash" d="M3 14 13 2"/></svg></button>`;
 
-  // Légende : toutes les pièces dessinées, groupées par système, en français et en anglais
+  // Panneau latéral : toutes les pièces dessinées, groupées par système (listes repliées au chargement), en français et en anglais
   let n = 0;
   const legend = Object.entries(SYSTEMS)
     .map(([sys, [fr, en]]) => {
       const list = Object.entries(PARTS).filter(([id, p]) => p[2] === sys && used.has(id));
       if (!list.length) return "";
-      return `<section class="sb-sys"><div class="sb-row sb-head"><h3><button type="button" class="sb-cat" data-sys="${sys}" title="Isoler toute la catégorie">${fr} <span>· ${en}</span></button></h3>${eye(`data-hide-sys="${sys}"`, `le système ${fr}`)}</div><ol>${list.map(([id, p]) => `<li class="sb-row"><button type="button" data-part="${id}"><span class="sb-n">${String(++n).padStart(2, "0")}</span><span class="sb-fr">${p[0]}</span><span class="sb-en">${p[1]}</span></button>${eye(`data-hide="${id}"`, p[0])}</li>`).join("")}</ol></section>`;
+      return `<section class="sb-sys"><div class="sb-row sb-head"><h3><button type="button" class="sb-cat" data-sys="${sys}" title="Isoler toute la catégorie">${fr} <span>· ${en}</span></button></h3><button type="button" class="sb-fold" data-fold="${sys}" aria-expanded="false" aria-controls="sb-list-${sys}" aria-label="Pièces du système ${fr.replace(/"/g, "&quot;")} (${list.length})"><span>${list.length}</span></button>${eye(`data-hide-sys="${sys}"`, `le système ${fr}`)}</div><ol id="sb-list-${sys}" hidden>${list.map(([id, p]) => `<li class="sb-row"><button type="button" data-part="${id}"><span class="sb-n">${String(++n).padStart(2, "0")}</span><span class="sb-fr">${p[0]}</span><span class="sb-en">${p[1]}</span></button>${eye(`data-hide="${id}"`, p[0])}</li>`).join("")}</ol></section>`;
     })
     .join("");
 
@@ -147,18 +148,18 @@ async function buildVehicle(vehicle) {
     near: NEAR.length,
   };
 
-  const CSS = readFileSync(join(HERE, "src/page/page.css"), "utf8");
-  const LIVE = (readFileSync(join(HERE, "src/page/live.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/sheet.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/zoom.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/visibility.js"), "utf8")).replace("__DATA__", JSON.stringify(DATA)).replace("__PIN__", pinOf.toString()).replace("__DRIVE__", drive.toString());
+  const CSS = readFileSync(join(HERE, "src/page/nav.css"), "utf8") + readFileSync(join(HERE, "src/page/page.css"), "utf8");
+  const LIVE = (readFileSync(join(HERE, "src/page/live.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/sheet.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/zoom.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/visibility.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/panel.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/search.js"), "utf8")).replace("__DATA__", JSON.stringify(DATA)).replace("__PIN__", pinOf.toString()).replace("__DRIVE__", drive.toString());
   const corners = `<div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="fig">Fig 1</span><span class="iso-plate-corner" data-corner="title">${FIGURE.corner}</span><span class="iso-plate-corner" data-corner="hint">Cliquez une pièce · ←/→ accélérateur</span><span class="iso-plate-corner" data-corner="readout" data-readout>750 tr/min · 0 km/h</span></div>`;
   const controls = `<div class="sb-controls"><label class="sb-throttle"><span>Accélérateur · Throttle</span><input type="range" min="0" max="100" value="0" data-throttle aria-label="Accélérateur"></label><div class="sb-part" data-name aria-live="polite"><span class="sb-part-fr">Survolez une pièce</span><span class="sb-part-en">Hover a part</span></div></div>`;
   const tools = `<div class="sb-tools"><button type="button" data-explode aria-pressed="false">Vue éclatée</button><button type="button" data-show-all disabled>Tout afficher</button><span class="sb-note" data-note hidden>Présentation pédagogique, pas un ordre de démontage.</span></div>`;
   const zoom = `<div class="sb-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="in" aria-label="Zoom avant">+</button><button type="button" data-zoom="out" aria-label="Zoom arrière">−</button><button type="button" data-zoom="reset" aria-label="Réinitialiser le zoom">⟲</button></div>`;
   const stage = `<div class="sb-view"><div class="sb-stage" tabindex="0" aria-label="${LABEL}">${svg}</div>${zoom}<aside class="sb-sheet" role="dialog" aria-labelledby="sb-sheet-title" hidden></aside></div>`;
+  const drawer = `<button type="button" class="sb-drawer" aria-expanded="false" aria-controls="sb-panel">Pièces</button>`;
+  const aside = `<aside class="sb-legend" id="sb-panel" aria-label="Liste des pièces"><button type="button" class="sb-drawer-close">Fermer</button><input type="search" class="sb-search" placeholder="Chercher une pièce  /" aria-label="Chercher une pièce" autocomplete="off" spellcheck="false"><p class="sb-search-none" role="status"></p>${legend}</aside>`;
   const caption = FIGURE.caption;
-  // Liens relatifs : retour à la galerie du même thème, puis l'autre thème de cette page.
-  const themeLink = THEME === "light" ? `<a href="../index.html">← Mes véhicules</a> · <a href="dark.html">Thème sombre</a>` : `<a href="../dark.html">← Mes véhicules</a> · <a href="index.html">Thème clair</a>`;
-  const body = `<figure class="iso-figure sb"><div class="iso-plate">${corners}${stage}${controls}${tools}</div><p class="sb-theme">${themeLink}</p><figcaption class="iso-legend"><div class="sb-legend">${legend}</div>${specsTables(vehicle.slug)}<span class="iso-caption">${caption}</span></figcaption></figure>`;
-  const page = k.pageHtml({ title: FIGURE.title, theme: THEME, body: `<style>${CSS}</style>${body}`, script: kitScript() + LIVE, width: 1240 }).replace('<html lang="en">', '<html lang="fr-CA">');
+  const body = `${navHtml({ theme: THEME, vehicle: true })}<figure class="iso-figure sb" id="anatomie"><div class="sb-work">${drawer}${aside}<div class="iso-plate">${corners}${stage}${controls}${tools}</div></div><figcaption class="iso-legend">${specsTables(vehicle.slug)}<span class="iso-caption">${caption}</span></figcaption></figure>`;
+  const page = k.pageHtml({ title: FIGURE.title, theme: THEME, body: `<style>${CSS}</style>${body}`, script: kitScript() + LIVE, width: 1440 }).replace('<html lang="en">', '<html lang="fr-CA">');
   const name = `docs/${vehicle.slug}/${THEME === "light" ? "index" : "dark"}.html`;
   mkdirSync(join(HERE, "docs", vehicle.slug), { recursive: true });
   writeFileSync(join(HERE, name), page);

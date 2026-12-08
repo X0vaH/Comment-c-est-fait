@@ -60,12 +60,31 @@ const card = t.cards?.find((c) => c.prep && /Auto d'essai/.test(c.text)) ?? {};
 check(card.prep && /En préparation/.test(card.text) && !card.links.length && /Auto d'essai 2030/.test(card.text), "véhicule « en préparation » : carte grisée « En préparation », sans lien", card.text);
 check(t.cards?.length === vehicles.length + 2 && t.cards.at(-1).next, "« Prochain véhicule » reste la dernière carte");
 
-// ---------- Pages des véhicules : retour à la galerie, même thème ----------
-const BACK = `[...document.querySelectorAll('.sb-theme a')].map(a=>[a.getAttribute('href'),a.textContent])`;
-const [backL = []] = drive(join(ROOT, "docs/impreza-2013/index.html"), [["eval", BACK]]).evals;
-const [backD = []] = drive(join(ROOT, "docs/impreza-2013/dark.html"), [["eval", BACK]]).evals;
-check(JSON.stringify(backL) === JSON.stringify([["../index.html", "← Mes véhicules"], ["dark.html", "Thème sombre"]]), "page claire : « ← Mes véhicules » vers ../index.html, à côté du thème", JSON.stringify(backL));
-check(JSON.stringify(backD) === JSON.stringify([["../dark.html", "← Mes véhicules"], ["index.html", "Thème clair"]]), "page sombre : « ← Mes véhicules » vers ../dark.html", JSON.stringify(backD));
+// ---------- Barre de navigation : galerie et pages des véhicules, même thème ----------
+const NAV = `(()=>{const n=document.querySelector('nav.nv');const d=document.documentElement;return {label:n&&n.getAttribute('aria-label'),links:[...document.querySelectorAll('.nv a')].map(a=>[a.getAttribute('href'),a.textContent]),theme:(document.querySelector('.nv a.nv-theme')||{getAttribute:()=>null}).getAttribute('href'),anchors:[...document.querySelectorAll('.nv a[href^="#"]')].map(a=>!!document.querySelector(a.getAttribute('href'))),old:document.querySelectorAll('.sb-theme,.mv-theme').length,sw:d.scrollWidth,cw:d.clientWidth}})()`;
+const navOf = (page, extra) => drive(join(ROOT, page), [["eval", NAV]], extra).evals[0] ?? {};
+const PHONE = ["--width", "390", "--height", "844"];
+for (const [page, theme, gallery, other, label] of [
+  ["docs/impreza-2013/index.html", "Thème sombre", "../index.html", "dark.html", "page claire"],
+  ["docs/impreza-2013/dark.html", "Thème clair", "../dark.html", "index.html", "page sombre"],
+]) {
+  const n = navOf(page);
+  const want = [[gallery, "My car"], [gallery, "Mes véhicules"], ["#anatomie", "Anatomie"], ["#specifications", "Spécifications"], [other, theme]];
+  check(n.label === "Principale" && JSON.stringify(n.links) === JSON.stringify(want), `${label} : barre avec retour à la galerie du même thème`, JSON.stringify(n.links));
+  check(n.theme === other && n.old === 0, `${label} : a.nv-theme vers l'autre thème, anciens liens retirés`, `${n.theme} · ${n.old}`);
+  check(n.anchors?.length === 2 && n.anchors.every(Boolean), `${label} : les ancres existent`, JSON.stringify(n.anchors));
+  const p = navOf(page, PHONE);
+  check(p.label && p.sw <= p.cw, `${label}, 390 px : pas de défilement horizontal`, `${p.sw}/${p.cw}`);
+}
+for (const [page, theme, gallery, other, label] of [
+  ["docs/index.html", "Thème sombre", "index.html", "dark.html", "galerie claire"],
+  ["docs/dark.html", "Thème clair", "dark.html", "index.html", "galerie sombre"],
+]) {
+  const n = navOf(page);
+  check(JSON.stringify(n.links) === JSON.stringify([[gallery, "My car"], [gallery, "Mes véhicules"], [other, theme]]) && n.theme === other && n.old === 0, `${label} : barre sans ancres de véhicule`, JSON.stringify(n.links));
+  const p = navOf(page, PHONE);
+  check(p.label && p.sw <= p.cw, `${label}, 390 px : pas de défilement horizontal`, `${p.sw}/${p.cw}`);
+}
 
 rmSync(dir, { recursive: true, force: true });
 console.log(failures ? `\n${failures} échec(s)` : "\nPASS");

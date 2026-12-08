@@ -19,6 +19,9 @@ function drive(actions, extra = []) {
   return { out, evals, code: run.status };
 }
 
+// Les listes du panneau sont repliées au chargement : tout déplier avant de cliquer une pièce.
+const UNFOLD = ["until", "(document.querySelectorAll('.sb-fold[aria-expanded=false]').forEach(b=>b.click()),true)"];
+
 let failures = 0;
 const check = (ok, label, detail = "") => {
   console.log(`${ok ? "ok  " : "FAIL"}  ${label}${detail ? `  (${detail})` : ""}`);
@@ -41,6 +44,7 @@ const EYE = `.sb-legend [data-hide="${id}"]`;
 const press = (sel) => [["scroll", sel], ["click", sel], ["wait", 500]];
 
 const main = drive([
+  UNFOLD,
   ["eval", STATE],
   // système : masquer au clavier
   ["key", "Enter", SYS, "Enter"], ["wait", 400], ["eval", STATE],
@@ -101,6 +105,31 @@ check(c && c === d, "mouvement réduit : instantané", `${c} → ${d}`);
 const phone = drive([...press("[data-explode]"), ["wait", 400], ["eval", STATE]], ["--width", "390", "--height", "844"]);
 const [p = {}] = phone.evals;
 check(p.sw <= 390 && p.out === 0, "390 px, éclaté : pas de défilement horizontal, tout dans le cadre", `${p.sw} · ${p.out}`);
+
+// ---------- Panneau latéral : listes repliées ; tiroir sous 900 px ----------
+const PANEL = `(()=>{const q=(s)=>document.querySelector(s);const shown=(e)=>!!e&&e.getClientRects().length>0;const folds=[...document.querySelectorAll('.sb-fold')];const lists=[...document.querySelectorAll('.sb-sys ol')];const aside=q('.sb-legend');const b=q('.sb-drawer');const brake=q('.sb-fold[data-fold="brake"]');return {systems:document.querySelectorAll('.sb-sys').length,folds:folds.length,lists:lists.length,hidden:lists.filter(l=>!shown(l)).length,closed:folds.filter(f=>f.getAttribute('aria-expanded')==='false').length,counts:[...document.querySelectorAll('.sb-sys')].every(s=>s.querySelector('.sb-fold').textContent.includes(String(s.querySelectorAll('li').length))),brake:brake&&brake.getAttribute('aria-expanded'),tag:aside.tagName,left:shown(aside)&&aside.getBoundingClientRect().right<=q('.sb-view').getBoundingClientRect().left,panel:shown(aside),button:shown(b),expanded:b&&b.getAttribute('aria-expanded'),label:b&&b.textContent,iso:q('.car').getAttribute('data-iso'),overflow:getComputedStyle(document.body).overflowY,focus:document.activeElement&&document.activeElement.className,sw:document.documentElement.scrollWidth,sy:scrollY}})()`;
+const wide = drive([["eval", PANEL], ["click", '.sb-fold[data-fold="brake"]'], ["eval", PANEL], ["click", '.sb-fold[data-fold="brake"]'], ["eval", PANEL]]);
+const [w0 = {}, w1 = {}, w2 = {}] = wide.evals;
+check(w0.systems > 0 && w0.folds === w0.systems && w0.lists === w0.systems && w0.hidden === w0.lists && w0.closed === w0.folds, "au chargement : toutes les listes de systèmes sont cachées", `${w0.hidden}/${w0.lists} · ${w0.systems} systèmes`);
+check(w0.counts, "chaque bouton de repli porte le nombre de pièces");
+check(w0.tag === "ASIDE" && w0.left && !w0.button, "1440 px : panneau à gauche de la figure, pas de bouton « Pièces »");
+check(w1.brake === "true" && w1.hidden === w1.lists - 1, "sb-fold ouvre une seule liste", `${w1.hidden}/${w1.lists}`);
+check(w2.brake === "false" && w2.hidden === w2.lists, "second clic : liste refermée");
+const OPEN = [["scroll", ".sb-drawer"], ["click", ".sb-drawer"], ["wait", 200]];
+const narrow = drive(
+  [["eval", PANEL], ...OPEN, ["eval", PANEL], UNFOLD, ...press('.sb-legend button[data-part="caliper"]'), ["eval", PANEL], ["key", "Escape", ".sb-sheet-back"], ["wait", 500], ["eval", PANEL],
+    ...OPEN, ["key", "Escape", ".sb-drawer-close"], ["wait", 200], ["eval", PANEL],
+    ...OPEN, ["size", 1200, 800], ["wait", 400], ["eval", "(scrollTo(0,0),0)"], ["eval", PANEL], ["wheel", "nav.nv", 0.5, 0.5, 600], ["wait", 600], ["eval", PANEL]],
+  ["--width", "390", "--height", "844"],
+);
+const [n0 = {}, n1 = {}, n2 = {}, n3 = {}, n4 = {}, , n5 = {}, n6 = {}] = narrow.evals;
+check(!n0.panel && n0.button && n0.expanded === "false" && n0.label === "Pièces" && n0.sw <= 390, "390 px : panneau fermé, bouton « Pièces »", `${n0.panel} · ${n0.label} · ${n0.sw}`);
+check(n1.panel && n1.expanded === "true" && n1.sw <= 390, "« Pièces » ouvre le tiroir", `${n1.panel} · ${n1.sw}`);
+check(!n2.panel && n2.expanded === "false" && n2.iso === "caliper", "choisir une pièce ferme le tiroir et ouvre la fiche", `${n2.panel} · ${n2.iso}`);
+check(!n3.iso && n3.focus === "sb-drawer", "fermer la fiche : focus rendu au bouton « Pièces »", n3.focus);
+check(!n4.panel && n4.expanded === "false" && n4.focus === "sb-drawer", "Échap ferme le tiroir, focus au bouton", `${n4.panel} · ${n4.focus}`);
+check(n5.panel && !n5.button && n5.overflow !== "hidden" && n6.sy > n5.sy, "après élargissement : panneau visible, la page défile", `${n5.overflow} · ${n5.sy} → ${n6.sy}`);
+check(/console: clean/.test(wide.out) && /console: clean/.test(narrow.out), "panneau : console propre");
 
 rmSync(dir, { recursive: true, force: true });
 console.log(failures ? `\n${failures} échec(s)` : "\nPASS");

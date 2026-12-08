@@ -19,6 +19,9 @@ function drive(actions, extra = []) {
   return { out, evals, code: run.status };
 }
 
+// Les listes du panneau sont repliées au chargement : tout déplier avant de cliquer une pièce.
+const UNFOLD = ["until", "(document.querySelectorAll('.sb-fold[aria-expanded=false]').forEach(b=>b.click()),true)"];
+
 let failures = 0;
 const check = (ok, label, detail = "") => {
   console.log(`${ok ? "ok  " : "FAIL"}  ${label}${detail ? `  (${detail})` : ""}`);
@@ -42,6 +45,7 @@ const WIDTH = (id) => `(()=>{const svg=document.querySelector('.sb-stage svg');c
 const ZOOM = `(()=>{const svg=document.querySelector('.sb-stage svg');const s=svg.getBoundingClientRect();let x0=1e9,x1=-1e9;for(const e of svg.querySelectorAll('.car .it[data-p="piston"]')){const r=e.getBoundingClientRect();x0=Math.min(x0,r.left);x1=Math.max(x1,r.right)}const t=()=>[...svg.querySelectorAll('.car .it[data-p="piston"]')].map(e=>e.getAttribute('transform')).join('|');const a=t();return new Promise(done=>setTimeout(()=>done({ratio:(x1-x0)/s.width,a,b:t()}),300))})()`;
 
 const main = drive([
+  UNFOLD,
   ["scroll", ".sb-stage"],
   ["eval", STATE],
   ["scroll", '.sb-legend button[data-part="caliper"]'],
@@ -100,7 +104,7 @@ check(/console: clean/.test(main.out), "console propre", main.out.split(/\r?\n/)
 const ROWS = `[...document.querySelectorAll('.sb-sheet .sb-shop')].map(r=>({name:r.querySelector('.sb-shop-name').textContent,price:r.querySelector('.sb-shop-price').textContent.replace(/\\s/g,' '),date:(r.querySelector('.sb-shop-date')||{}).textContent||null,link:r.querySelector('a')?[r.querySelector('a').textContent,r.querySelector('a').href]:null}))`;
 const open = (id) => [["scroll", `.sb-legend button[data-part="${id}"]`], ["click", `.sb-legend button[data-part="${id}"]`], ["wait", 500], ["eval", ROWS], ["key", "Escape", ".sb-sheet-back"], ["wait", 400]];
 const PROD = `[...document.querySelectorAll('.sb-sheet .sb-shop')].map(r=>({name:r.querySelector('.sb-shop-name').textContent,product:(r.querySelector('.sb-shop-product')||{}).textContent||null}))`;
-const prices = drive([...open("oilf"), ...open("hub"), ["scroll", `.sb-legend button[data-part="swlink"]`], ["click", `.sb-legend button[data-part="swlink"]`], ["wait", 500], ["eval", PROD], ["key", "Escape", ".sb-sheet-back"], ["wait", 400], ...open("pad")]);
+const prices = drive([UNFOLD, ...open("oilf"), ...open("hub"), ["scroll", `.sb-legend button[data-part="swlink"]`], ["click", `.sb-legend button[data-part="swlink"]`], ["wait", 500], ["eval", PROD], ["key", "Escape", ".sb-sheet-back"], ["wait", 400], ...open("pad")]);
 const [oilf = [], hub = [], sway = [], pad = []] = prices.evals;
 const row = (rows, name) => rows.find((r) => r.name === name) ?? {};
 for (const [name, price, url, date] of [
@@ -124,6 +128,7 @@ check(pad.length === 3 && ["Ouvrir NAPA", "Chercher chez PA Super", "Voir chez C
 // Ids attendus : boutons de pièce de la section de légende du système ; toutes les instances de ces pièces doivent rester affichées.
 const CAT = (sys) => `(()=>{const svg=document.querySelector('.sb-stage svg');const head=document.querySelector('.sb-cat[data-sys="${sys}"]');const ids=[...head.closest('.sb-sys').querySelectorAll('button[data-part]')].map(b=>b.dataset.part);const its=[...svg.querySelectorAll('.car .it')];const vis=e=>getComputedStyle(e).display!=='none';const shown=its.filter(vis);const mine=its.filter(e=>ids.includes(e.dataset.p));const sheet=document.querySelector('.sb-sheet');const a=document.activeElement;return {ids,vb:svg.getAttribute('viewBox'),iso:svg.querySelector('.car').getAttribute('data-iso'),shownIds:[...new Set(shown.map(e=>e.dataset.p))],mine:mine.length,mineShown:mine.filter(vis).length,shown:shown.length,total:its.length,open:!sheet.hidden&&getComputedStyle(sheet).display!=='none',title:(document.getElementById('sb-sheet-title')||{}).textContent||null,roleEn:sheet.querySelectorAll('.sb-sheet-role-en').length,en:!!sheet.querySelector('.sb-sheet-en'),listed:[...sheet.querySelectorAll('[data-sheet-part]')].map(b=>b.dataset.sheetPart),text:sheet.textContent,focus:a?(a.dataset.sys?'sys:'+a.dataset.sys:a.dataset.sheetPart?'part:'+a.dataset.sheetPart:a.className):null}})()`;
 const cat = drive([
+  UNFOLD,
   ["scroll", ".sb-stage"],
   ["eval", CAT("brake")],
   ["scroll", '.sb-cat[data-sys="brake"]'],
@@ -179,18 +184,22 @@ check(/console: clean/.test(cat.out), "catégories : console propre", cat.out.sp
 
 const phone = drive(
   [
+    UNFOLD,
+    ["scroll", ".sb-drawer"], ["click", ".sb-drawer"],
     ["scroll", '.sb-legend button[data-part="caliper"]'],
     ["click", '.sb-legend button[data-part="caliper"]'],
     ["wait", 600],
     ["eval", `({sw:document.documentElement.scrollWidth,w:390,iso:document.querySelector('.car').getAttribute('data-iso')})`],
     ["key", "Escape", ".sb-sheet-back"],
     ["wait", 400],
+    ["scroll", ".sb-drawer"], ["click", ".sb-drawer"],
     ["scroll", '.sb-cat[data-sys="brake"]'],
     ["click", '.sb-cat[data-sys="brake"]'],
     ["wait", 600],
     ["eval", `({sw:document.documentElement.scrollWidth,w:390,iso:document.querySelector('.car').getAttribute('data-iso')})`],
     ["key", "Escape", ".sb-sheet-back"],
     ["wait", 400],
+    ["scroll", ".sb-drawer"], ["click", ".sb-drawer"],
     ["scroll", '.sb-cat[data-sys="exh"]'],
     ["click", '.sb-cat[data-sys="exh"]'],
     ["wait", 600],

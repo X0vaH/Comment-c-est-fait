@@ -256,6 +256,7 @@ function reveal() {
 // from : bouton de légende d'origine (le focus y revient à la fermeture). Sans from, depuis la voiture ou la liste d'une catégorie.
 function openSheet(id, from) {
   if (!D.parts[id]) return;
+  closeDrawer();
   if (from) { opener = from; category = null; }
   else if (!current && !category) opener = null;
   if (category && D.parts[id].sys !== category) category = null;
@@ -271,6 +272,7 @@ function openSheet(id, from) {
 function openCategory(sys, from, focusPart) {
   const ids = idsOf(sys);
   if (!ids.length) return;
+  closeDrawer();
   if (from) opener = from;
   else if (!current && !category) opener = null;
   category = sys;
@@ -295,7 +297,9 @@ function closeSheet() {
   animate(overview());
   const to = opener;
   opener = null;
-  if (to) to.focus();
+  if (to?.getClientRects().length) to.focus();
+  // Bouton d'origine dans le tiroir refermé : le focus va au bouton « Pièces ».
+  else if (to && drawerButton.getClientRects().length) drawerButton.focus({ preventScroll: true });
   else stage.focus({ preventScroll: true });
 }
 

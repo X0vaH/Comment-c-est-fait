@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as k from "../kit/iso-kit.mjs";
+import { navHtml } from "./nav.mjs";
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -20,9 +21,9 @@ export function buildGallery({ root, vehicles, theme }) {
     return `<li class="mv-card"><a class="mv-link" href="${esc(v.slug)}/${page}"><div class="mv-shot">${img}</div>${meta}${text}<span class="mv-go">Voir l'anatomie →</span></a></li>`;
   };
   const next = `<li class="mv-card mv-next"><span class="mv-plus" aria-hidden="true">+</span><h2 class="mv-title">Prochain véhicule</h2><p class="mv-sum">Bientôt : mon prochain véhicule</p><p class="mv-sum-en" lang="en">Coming soon: my next vehicle</p></li>`;
-  const themeLink = light ? `<a href="dark.html">Thème sombre</a>` : `<a href="index.html">Thème clair</a>`;
-  const css = readFileSync(join(root, "src/page/gallery.css"), "utf8");
-  const body = `<style>${css}</style><header class="mv-head"><p class="mv-kicker"><span>Anatomies isométriques</span><span class="mv-theme">${themeLink}</span></p><h1>Mes véhicules <span lang="en">· My vehicles</span></h1><p class="mv-lede">Mes véhicules démontés en isométrique : pièces nommées en français et en anglais, fiches et prix en magasin.</p></header><ul class="mv-grid">${vehicles.map(card).join("")}${next}</ul>`;
+  // nav.css est lu à côté du module : root peut ne contenir que les données de la galerie (tests).
+  const css = readFileSync(new URL("./page/nav.css", import.meta.url), "utf8") + readFileSync(join(root, "src/page/gallery.css"), "utf8");
+  const body = `<style>${css}</style>${navHtml({ theme, vehicle: false })}<header class="mv-head"><p class="mv-kicker"><span>Anatomies isométriques</span></p><h1>Mes véhicules <span lang="en">· My vehicles</span></h1><p class="mv-lede">Mes véhicules démontés en isométrique : pièces nommées en français et en anglais, fiches et prix en magasin.</p></header><ul class="mv-grid">${vehicles.map(card).join("")}${next}</ul>`;
   const html = k.pageHtml({ title: "Mes véhicules · My vehicles", theme, body, width: 1240 }).replace('<html lang="en">', '<html lang="fr-CA">');
   const name = `docs/${page}`;
   mkdirSync(join(root, "docs"), { recursive: true });

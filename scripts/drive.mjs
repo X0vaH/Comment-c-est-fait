@@ -30,6 +30,7 @@ Actions run in order. A missing or null selector means the first .iso-plate (the
 Fractions are 0..1 across the element.
   ["scroll", sel]                         scroll an element into the middle of the viewport
   ["wait", ms]                            wait
+  ["size", width, height?]                resize the viewport while the page stays loaded
   ["move", sel, fx, fy]                   glide the mouse to a point of the element (fires pointermove)
   ["click", sel, fx?, fy?]                click a point of the element (centre by default)
   ["drag", sel, fx0, fy0, fx1, fy1, steps?]
@@ -113,7 +114,7 @@ async function main() {
   }
   const [target, script] = rest;
   const actions = options.actions ?? JSON.parse(script ?? "[]");
-  const kinds = new Set(["scroll", "wait", "move", "click", "drag", "wheel", "key", "slow", "until", "eval", "shot", "lines", "turn", "orbit", "sheet"]);
+  const kinds = new Set(["size", "scroll", "wait", "move", "click", "drag", "wheel", "key", "slow", "until", "eval", "shot", "lines", "turn", "orbit", "sheet"]);
   if (!Array.isArray(actions)) throw new Error("actions must be an array");
   for (const action of actions) {
     if (!Array.isArray(action) || !kinds.has(action[0])) throw new Error(`unknown action ${Array.isArray(action) ? action[0] : action}`);
@@ -224,6 +225,7 @@ async function main() {
     for (const action of actions) {
       const [kind, ...args] = action;
       if (kind === "wait") await sleep(args[0]);
+      else if (kind === "size") await send("Emulation.setDeviceMetricsOverride", { width: args[0], height: args[1] ?? options.height, deviceScaleFactor: options.scale, mobile: args[0] < 600 });
       else if (kind === "scroll") await evaluate(`(()=>{const el=${targetOf(args[0])};if(el)el.scrollIntoView({block:"center"})})()`);
       else if (kind === "move") {
         const box = await boxOf(args[0]);

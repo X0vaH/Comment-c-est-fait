@@ -16,7 +16,20 @@
 .sb-part{display:grid;justify-items:end;gap:3px;min-height:34px}
 .sb-part-fr{color:var(--anatomy-strong);font-size:13px;letter-spacing:.02em}
 .sb-part-en{color:var(--anatomy-muted)}
-.sb-legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px 24px;margin:6px 0 10px}
+.sb-work{display:grid;grid-template-columns:290px minmax(0,1fr);gap:16px;align-items:start}
+.sb-legend{position:sticky;top:12px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 24px);overflow:auto;box-sizing:border-box;padding:12px 10px;background:var(--anatomy-card);box-shadow:0 0 0 1px var(--anatomy-mid);font-size:13px;line-height:1.5;color:var(--anatomy-muted)}
+.sb-legend>*{flex:none}
+.sb-search{width:100%;box-sizing:border-box;min-height:34px;margin:0 0 4px;padding:6px 8px;border:0;border-radius:3px;font:inherit;background:var(--anatomy-face);color:var(--anatomy-strong);box-shadow:0 0 0 1px var(--anatomy-mid)}
+.sb-search:focus-visible{outline:2px solid var(--anatomy-hi)}
+.sb-search-none{margin:0;padding:0 6px}
+.sb-search-none:empty{display:none}
+.sb-drawer,.sb-drawer-close{display:none;cursor:pointer;min-height:36px;padding:6px 14px;border:0;border-radius:3px;font:11px/1.2 var(--anatomy-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--anatomy-card);color:var(--anatomy-strong);box-shadow:0 0 0 1px var(--anatomy-mid)}
+.sb-drawer:focus-visible,.sb-drawer-close:focus-visible{outline:2px solid var(--anatomy-hi)}
+.sb-sys .sb-fold{display:flex;grid-template-columns:none;flex:none;align-items:center;justify-content:flex-end;gap:5px;width:auto;min-width:42px;height:28px;padding:0 6px;font:11px/1 var(--anatomy-mono);color:var(--anatomy-muted)}
+.sb-sys .sb-fold::after{content:"▸"/""}
+.sb-sys .sb-fold[aria-expanded=true]::after{content:"▾"/""}
+.sb-sys .sb-fold:focus-visible{box-shadow:0 0 0 2px var(--anatomy-hi)}
+.sb-sys ol[hidden],.sb-sys[hidden],.sb-row[hidden]{display:none}
 .sb-sys h3{margin:0 0 6px;font:500 11px/1.3 var(--anatomy-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--anatomy-text)}
 .sb-sys h3 span{color:var(--anatomy-muted)}
 .sb-sys ol{list-style:none;margin:0;padding:0;display:grid;gap:1px}
@@ -47,13 +60,19 @@
 .sb-shop-price{font:13px/1.3 var(--anatomy-mono);color:var(--anatomy-strong);text-align:right}
 .sb-shop-missing{font-size:11.5px;color:var(--anatomy-muted)}
 .sb-shop-product{grid-column:1/-1;font-size:11px;color:var(--anatomy-muted)}
-.sb-theme{margin:10px 0 0;text-align:right;font:11px/1.3 var(--anatomy-mono)}
-.sb-theme a{color:var(--anatomy-muted)}
 .sb-shop-date{grid-column:1/-1;font-size:11px;color:var(--anatomy-muted)}
 .sb-shop-link{grid-column:1/-1;justify-self:start;margin-top:4px;padding:4px 9px;border-radius:3px;font-size:11.5px;color:var(--anatomy-strong);text-decoration:none;box-shadow:0 0 0 1px var(--anatomy-mid)}
 .sb-shop-link:hover,.sb-shop-link:focus-visible{background:var(--anatomy-face);box-shadow:0 0 0 1px var(--anatomy-hi)}
 .sb-shop-none{margin:0;color:var(--anatomy-muted)}
-@media (max-width:760px){.sb-sheet{position:static;width:auto;margin-top:16px;overflow:visible}}
+@media (max-width:1100px){.sb-sheet{position:static;width:auto;margin-top:16px;overflow:visible}}
+@media (max-width:899px){
+.sb-work{display:block}
+.sb-drawer{display:inline-block;position:sticky;top:8px;z-index:2;margin:0 0 10px}
+.sb-legend{display:none;position:fixed;z-index:10;top:0;bottom:0;left:0;width:min(330px,88vw);max-height:none;overscroll-behavior:contain;box-shadow:0 0 0 1px var(--anatomy-mid),0 0 0 100vmax #0006}
+.sb-legend[data-open]{display:flex}
+.sb-drawer-close{display:block;align-self:flex-end}
+body[data-drawer]{overflow:hidden}
+}
 .sb-sys h3 .sb-cat{display:block;width:auto;margin:0 0 0 -6px;padding:3px 6px}
 .sb-sys h3 .sb-cat::after{content:" →"/"";color:var(--anatomy-muted)}
 .sb-sheet-parts{list-style:none;margin:0;padding:0;display:grid;gap:1px}
@@ -70,7 +89,7 @@
 .sb-zoom button:hover,.sb-zoom button:focus-visible{background:var(--anatomy-face);color:var(--anatomy-strong)}
 .sb-row{display:flex;align-items:center;gap:4px}
 .sb-row>button:first-child,.sb-row>h3{flex:1;min-width:0}
-.sb-head{margin:0 0 6px}
+.sb-head{margin:0}
 .sb-sys .sb-head h3{margin:0}
 .sb-sys .sb-eye{display:grid;grid-template-columns:none;place-items:center;flex:none;width:28px;height:28px;padding:0;color:var(--anatomy-muted)}
 .sb-eye svg,.sb-sheet-hide svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.2}

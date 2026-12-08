@@ -1,4 +1,5 @@
-// Tableaux des spécifications et des rappels (data/), affichés sous la légende. Sans configuration dessinée : rien.
+// Tableaux des spécifications et des rappels (data/), sous la figure, dans #specifications (ancre de la barre).
+// Sans configuration dessinée : « indisponible ».
 import { loadConfigurations, getSpecs, getRecalls } from "../services/specs.mjs";
 
 const GROUPS = {
@@ -49,7 +50,7 @@ const table = (title, head, body) =>
   `<section class="sb-data"><h3>${title}</h3><div class="sb-data-scroll" tabindex="0" role="region" aria-label="${title}"><table><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead>${body}</table></div></section>`;
 
 export function specsTables(slug) {
-  return loadConfigurations()
+  const tables = loadConfigurations()
     .filter((c) => c.drawing === slug)
     .map((c) => {
       const groups = Map.groupBy(getSpecs(c.id), (s) => s.key.split(".")[0]);
@@ -71,4 +72,5 @@ export function specsTables(slug) {
       );
     })
     .join("");
+  return `<div id="specifications">${tables || "<p>Spécifications : indisponible.</p>"}</div>`;
 }
