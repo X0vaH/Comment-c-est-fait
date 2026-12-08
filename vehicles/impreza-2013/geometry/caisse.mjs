@@ -1,6 +1,6 @@
 // Caisse : plancher, bas de caisse, longerons, tablier, passages de roue, berceaux, coffre.
-import * as k from "../../kit/iso-kit.mjs";
-import * as G from "../../kit/lathe.mjs";
+import * as k from "../../../kit/iso-kit.mjs";
+import * as G from "../../../kit/lathe.mjs";
 
 export function build(ctx) {
   const { FA, P, Ln, Dots, box, discAt, seam, outline, screws, FLOOR_TOP } = ctx;

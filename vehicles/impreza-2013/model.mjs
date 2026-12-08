@@ -39,7 +39,7 @@ export const DRIVE = {
 
 export const TIRE = { size: "205/55 R16", radius: 31.6, rim: 20.3, width: 20.5 }; // rayon 316 mm
 
-// Capacités : seule source des quantités de fluides. Les fiches (src/parts/*.json) les reprennent mot pour mot.
+// Capacités : seule source des quantités de fluides. Les fiches (parts/*.json) les reprennent mot pour mot.
 // Source : Mitchell 1 ProDemand (capacités), « Fluid Capacities, 2013 Subaru Impreza Base 2.0L », printout du propriétaire.
 export const CAPACITIES = {
   oilWithFilter: "4,82 L (5,1 pte US)", // 0W-20 synthétique, API SN/SM, ILSAC GF-4/GF-5
@@ -88,3 +88,16 @@ export function pinOf(theta) {
 // de paliers Whiteline « 2008-2014 GE/GH/GP/GJ » indiquent 21 mm à l'avant selon finition, à confirmer
 // au catalogue Subaru ou au pied à coulisse).
 export const SWAY = { front: 0.95, rear: 0.75 }; // Ø 19 mm / Ø 15 mm
+
+// ---------- Assemblage et page (lus par build.mjs) ----------
+// Modules de geometry/ dans l'ordre d'appel : cet ordre fixe les noms (R.nameFor) et l'ordre des éléments, ne pas le changer.
+export const GEOMETRY = ["caisse", "moteur", "admission", "refroidissement", "transmission", "roues", "suspension", "freins", "electricite", "habitacle"];
+
+export const FIGURE = {
+  title: "Subaru Impreza 2013 · anatomie", // onglet du navigateur
+  corner: "Subaru Impreza 2013 · 2.0i berline", // coin haut droit de la planche
+  footprint: { x: -200, y: -80, w: 410, d: 160, r: 30 }, // halo et contour au sol
+  label:
+    "Châssis roulant d'une Subaru Impreza 2013 2.0i berline vu de trois quarts avant gauche : moteur boxer FB20 avec les pistons visibles en coupe, boîte CVT Lineartronic, transmission intégrale symétrique, suspensions MacPherson et double triangulation, freins à disque, échappement, réservoir en selle, sièges et tableau de bord.",
+  caption: `Subaru Impreza 2013 2.0i berline (${CAR.length * 10} mm, empattement ${CAR.wheelbase * 10} mm, voies ${CAR.trackFront * 10}/${CAR.trackRear * 10} mm, environ ${CAR.curbKg.toLocaleString("fr-CA")} kg). Le moteur ${ENGINE.code} est un 4 cylindres à plat de ${ENGINE.cc} cm³ (alésage 84 × course 90 mm, ${ENGINE.hp} ch à ${ENGINE.hpRpm} tr/min, ${ENGINE.torqueNm} N·m à ${ENGINE.torqueRpm} tr/min) monté en long, derrière lui la CVT Lineartronic (${DRIVE.cvtLow}–${DRIVE.cvtHigh}, pont ${DRIVE.finalDrive}) et l'embrayage de transfert qui envoie le couple vers l'arbre et le pont arrière, environ ${DRIVE.split} à vitesse stabilisée. Les pistons opposés se déplacent en miroir, au ralenti 40× ; la vitesse affichée vient du régime, du rapport CVT et du pneu ${TIRE.size}. Caisse, vitres et panneaux retirés ; le tablier est coupé à mi-hauteur.`,
+};

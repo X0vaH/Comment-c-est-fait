@@ -1,6 +1,6 @@
 // Admission et échappement.
-import * as k from "../../kit/iso-kit.mjs";
-import * as G from "../../kit/lathe.mjs";
+import * as k from "../../../kit/iso-kit.mjs";
+import * as G from "../../../kit/lathe.mjs";
 
 export function build(ctx) {
   const { CYL, P, box, cylV, turned, ringAt, route, seam, outline, screws } = ctx;

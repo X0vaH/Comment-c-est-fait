@@ -1,8 +1,8 @@
 // Moteur boxer FB20 : bloc, culasses, accessoires, courroie, pistons.
-import * as k from "../../kit/iso-kit.mjs";
-import * as G from "../../kit/lathe.mjs";
-import * as A from "../../kit/audit.mjs";
-import { pinOf } from "../../model.mjs";
+import * as k from "../../../kit/iso-kit.mjs";
+import * as G from "../../../kit/lathe.mjs";
+import * as A from "../../../kit/audit.mjs";
+import { pinOf } from "../model.mjs";
 
 export function build(ctx) {
   const { TAU, BORE_R, CYL, P, S, Ln, Dots, R, used, rec, put, box, cylV, turned, route, seam, screws, fx, PISTONS } = ctx;

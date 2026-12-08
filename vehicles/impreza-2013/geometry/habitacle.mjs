@@ -1,7 +1,7 @@
 // Habitacle : tableau de bord, pédales, sièges, banquette, ceintures.
-import * as k from "../../kit/iso-kit.mjs";
-import * as G from "../../kit/lathe.mjs";
-import * as A from "../../kit/audit.mjs";
+import * as k from "../../../kit/iso-kit.mjs";
+import * as G from "../../../kit/lathe.mjs";
+import * as A from "../../../kit/audit.mjs";
 
 export function build(ctx) {
   const { at, Ln, put, box, turned, prism, YF, outline, FLOOR_TOP } = ctx;

@@ -1,8 +1,8 @@
 // Roues, freins, porte-moyeux.
-import * as k from "../../kit/iso-kit.mjs";
-import * as G from "../../kit/lathe.mjs";
-import * as A from "../../kit/audit.mjs";
-import { TIRE } from "../../model.mjs";
+import * as k from "../../../kit/iso-kit.mjs";
+import * as G from "../../../kit/lathe.mjs";
+import * as A from "../../../kit/audit.mjs";
+import { TIRE } from "../model.mjs";
 
 export function build(ctx) {
   const { TAU, FA, RA, TF, TRR, WZ, HALF, P, at, S, Ln, Dots, put, box, discAt, prism, tireHalves, FLOOR_TOP, NEAR, SPIN } = ctx;

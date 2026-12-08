@@ -1,10 +1,11 @@
 // Contexte de dessin partagé par les modules de géométrie : projection, enregistreur, outils de forme, registre des pièces.
+// makeCtx({ theme, dir, model }) : dir = dossier du véhicule (vehicles/<slug>), model = son model.mjs importé.
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import * as k from "../kit/iso-kit.mjs";
 import * as G from "../kit/lathe.mjs";
 import * as A from "../kit/audit.mjs";
 import { tubePieces, tubeSvg } from "../kit/tube.mjs";
-import { CAR, ENGINE, TIRE } from "../model.mjs";
 
 const TAU = Math.PI * 2;
 
@@ -13,46 +14,47 @@ const H = 610;
 const AZIMUTH = 58;
 const ELEVATION = 38;
 
-// ---------- Implantation (1 unité = 10 mm, x vers l'avant, y vers la gauche, z vers le haut) ----------
-const FA = CAR.length / 2 - CAR.overhangFront; // essieu avant
-const RA = FA - CAR.wheelbase; // essieu arrière
-const TF = CAR.trackFront / 2;
-const TRR = CAR.trackRear / 2;
-const WZ = TIRE.radius;
-const HALF = TIRE.width / 2;
-const CRANK_Z = 50;
-const BORE_R = ENGINE.bore / 2;
-const CYL = [
-  { n: 1, x: 172, side: -1 },
-  { n: 2, x: 167, side: 1 },
-  { n: 3, x: 162.2, side: -1 },
-  { n: 4, x: 157.2, side: 1 },
-];
-const PISTON_LEN = 5;
-
 // ---------- Pièces : nom français, nom anglais, système ----------
-// Systèmes : src/parts/_systems.json ({ clé: { fr, en, role_fr, role_en } }), dans l'ordre de la légende.
-const SYSINFO = JSON.parse(readFileSync(new URL("./parts/_systems.json", import.meta.url), "utf8"));
-const SYSTEMS = Object.fromEntries(Object.entries(SYSINFO).map(([key, s]) => [key, [s.fr, s.en]]));
-// Fiches : src/parts/<système>.json ; _order.json garde l'ordre historique des pièces (les ids absents suivent).
-const PARTS = {};
-const SHEETS = {}; // fiche complète par id (rôle, caractéristiques, magasins), pour la page
-for (const sys of Object.keys(SYSTEMS)) {
-  const file = new URL(`./parts/${sys}.json`, import.meta.url);
-  for (const [id, p] of Object.entries(JSON.parse(readFileSync(file, "utf8")))) {
-    PARTS[id] = [p.fr, p.en, p.sys];
-    SHEETS[id] = p;
+// Systèmes : <dir>/parts/_systems.json ({ clé: { fr, en, role_fr, role_en } }), dans l'ordre de la légende.
+// Fiches : <dir>/parts/<système>.json ; _order.json garde l'ordre historique des pièces (les ids absents suivent).
+function loadParts(dir) {
+  const read = (name) => JSON.parse(readFileSync(join(dir, "parts", name), "utf8"));
+  const SYSINFO = read("_systems.json");
+  const SYSTEMS = Object.fromEntries(Object.entries(SYSINFO).map(([key, s]) => [key, [s.fr, s.en]]));
+  const PARTS = {};
+  const SHEETS = {}; // fiche complète par id (rôle, caractéristiques, magasins), pour la page
+  for (const sys of Object.keys(SYSTEMS)) {
+    for (const [id, p] of Object.entries(read(`${sys}.json`))) {
+      PARTS[id] = [p.fr, p.en, p.sys];
+      SHEETS[id] = p;
+    }
   }
-}
-{
-  const order = JSON.parse(readFileSync(new URL("./parts/_order.json", import.meta.url), "utf8"));
+  const order = read("_order.json");
   const rank = (id) => (order.includes(id) ? order.indexOf(id) : order.length);
-  const sorted = Object.entries(PARTS).sort((a, b) => rank(a[0]) - rank(b[0]));
-  for (const id of Object.keys(PARTS)) delete PARTS[id];
-  for (const [id, v] of sorted) PARTS[id] = v;
+  const sorted = Object.fromEntries(Object.entries(PARTS).sort((a, b) => rank(a[0]) - rank(b[0])));
+  return { SYSINFO, SYSTEMS, PARTS: sorted, SHEETS };
 }
 
-export function makeCtx({ theme = "dark" } = {}) {
+export function makeCtx({ theme = "dark", dir, model }) {
+  const { CAR, ENGINE = {}, TIRE } = model;
+  const { SYSINFO, SYSTEMS, PARTS, SHEETS } = loadParts(dir);
+
+  // ---------- Implantation (1 unité = 10 mm, x vers l'avant, y vers la gauche, z vers le haut) ----------
+  const FA = CAR.length / 2 - CAR.overhangFront; // essieu avant
+  const RA = FA - CAR.wheelbase; // essieu arrière
+  const TF = CAR.trackFront / 2;
+  const TRR = CAR.trackRear / 2;
+  const WZ = TIRE.radius;
+  const HALF = TIRE.width / 2;
+  const CRANK_Z = 50;
+  const BORE_R = (ENGINE.bore ?? 0) / 2;
+  const CYL = [
+    { n: 1, x: 172, side: -1 },
+    { n: 2, x: 167, side: 1 },
+    { n: 3, x: 162.2, side: -1 },
+    { n: 4, x: 157.2, side: 1 },
+  ];
+  const PISTON_LEN = 5;
   const P = k.fitProjection(
     [
       [CAR.length / 2, -CAR.width / 2, 0],

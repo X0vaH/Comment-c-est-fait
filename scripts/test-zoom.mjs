@@ -1,5 +1,5 @@
 // Zoom et déplacement dans la figure : pilote la page construite dans Chrome sans tête (scripts/drive.mjs).
-// node scripts/test-zoom.mjs [docs/index.html]
+// node scripts/test-zoom.mjs [docs/impreza-2013/index.html]
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const PAGE = process.argv[2] ?? join(HERE, "../docs/index.html");
+const PAGE = process.argv[2] ?? join(HERE, "../docs/impreza-2013/index.html");
 const dir = mkdtempSync(join(tmpdir(), "test-zoom-"));
 
 function drive(actions, extra = []) {

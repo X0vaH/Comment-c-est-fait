@@ -1,0 +1,35 @@
+# Mes véhicules
+
+Un dossier par véhicule (`vehicles/<slug>/`) et une liste, `vehicles.json`, qui alimente la galerie (`docs/index.html`).
+Le code commun reste partagé : `kit/`, `src/ctx.mjs`, `src/page/`, `scripts/`, `build.mjs`.
+
+```
+vehicles/
+  vehicles.json            { slug, titre, title, annee, marque, modele, moteur, statut, resume_fr, resume_en }
+  <slug>/
+    model.mjs              vraies valeurs (CAR, ENGINE, DRIVE, TIRE, drive(), pinOf()), GEOMETRY (ordre des modules), FIGURE (textes de la page)
+    geometry/<module>.mjs  dessin : export function build(ctx)
+    parts/                 _systems.json, _order.json, une fiche JSON par système (voir impreza-2013/parts/README.md)
+```
+
+## Ajouter un véhicule
+
+1. **Gabarit** : `npm run new-vehicle -- <slug> "<Titre>"` (ex. : `npm run new-vehicle -- civic-2019 "Honda Civic 2019"`).
+   Le slug ne prend que des minuscules, des chiffres et des tirets. Le script crée `vehicles/<slug>/` (un plancher
+   simple qui se construit déjà) et ajoute le véhicule à `vehicles.json` avec le statut « en préparation » :
+   la galerie montre une carte grisée, sans lien.
+2. **Géométrie** : remplir `model.mjs` avec les vraies valeurs, puis dessiner dans `geometry/` (un module par système,
+   listé dans `GEOMETRY`, dans l'ordre d'appel). `vehicles/impreza-2013/geometry/` sert d'exemple.
+   Construire et regarder : `node build.mjs --light --vehicle <slug>` → `docs/<slug>/index.html`
+   (et sans `--light` pour `docs/<slug>/dark.html`).
+3. **Pièces** : une fiche par pièce dessinée dans `parts/<système>.json`, les systèmes dans `_systems.json`,
+   l'ordre de la légende dans `_order.json`. Ne jamais inventer un prix (voir `impreza-2013/parts/README.md`).
+4. **Vérifier** :
+   - `node scripts/check-parts.mjs <slug>` : chaque pièce dessinée a sa fiche, et l'inverse ;
+   - `node build.mjs --vehicle <slug> --audit` et `node build.mjs --light --vehicle <slug> --audit` : 0 problème ;
+   - `node scripts/lines.mjs docs/<slug>/index.html` et `docs/<slug>/dark.html` : 0 extrémité flottante.
+5. **Publier** : passer `"statut": "publié"` dans `vehicles.json`. À partir de là, `npm run build`, `npm run audit`,
+   `npm run lines` et `npm run check` couvrent aussi ce véhicule. Puis `npm run preview` capture l'aperçu de la galerie
+   (`docs/<slug>/preview.png` et `preview-dark.png`, à committer avec les pages).
+
+Tant qu'un véhicule est « en préparation », ne committez pas `docs/<slug>/` : la galerie n'y mène pas encore.

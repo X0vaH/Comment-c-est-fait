@@ -1,6 +1,6 @@
 // Transmission intégrale : CVT, transfert, arbre, différentiels, demi-arbres.
-import * as k from "../../kit/iso-kit.mjs";
-import * as G from "../../kit/lathe.mjs";
+import * as k from "../../../kit/iso-kit.mjs";
+import * as G from "../../../kit/lathe.mjs";
 
 export function build(ctx) {
   const { FA, RA, WZ, P, Dots, turned, discAt, ball, fx } = ctx;

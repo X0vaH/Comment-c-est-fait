@@ -1,7 +1,7 @@
 // Refroidissement : radiateur, condenseur, ventilateurs, durites, vase.
-import * as k from "../../kit/iso-kit.mjs";
-import * as G from "../../kit/lathe.mjs";
-import * as A from "../../kit/audit.mjs";
+import * as k from "../../../kit/iso-kit.mjs";
+import * as G from "../../../kit/lathe.mjs";
+import * as A from "../../../kit/audit.mjs";
 
 export function build(ctx) {
   const { P, S, Ln, put, box, cylV, route, seam, fx } = ctx;

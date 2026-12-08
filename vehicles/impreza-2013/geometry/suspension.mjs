@@ -1,8 +1,8 @@
 // Suspension et direction.
-import * as k from "../../kit/iso-kit.mjs";
-import * as G from "../../kit/lathe.mjs";
-import * as A from "../../kit/audit.mjs";
-import { SWAY } from "../../model.mjs";
+import * as k from "../../../kit/iso-kit.mjs";
+import * as G from "../../../kit/lathe.mjs";
+import * as A from "../../../kit/audit.mjs";
+import { SWAY } from "../model.mjs";
 
 export function build(ctx) {
   const { TAU, FA, P, at, S, Ln, put, box, cylV, turned, slabRing, ball, rod, route, coilV, FLOOR_TOP } = ctx;
