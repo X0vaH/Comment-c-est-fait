@@ -115,6 +115,19 @@ async function consumption(raw) {
   return tableOf("Consommation", `${note}Source : EPA fueleconomy.gov, convertie des mi/gal US`, rows.length ? rows : [["Consommation", ""]]);
 }
 
+// Le navigateur fait le PDF (« Enregistrer au format PDF ») ; le titre de la page devient le nom du fichier.
+function pdfButton(vehicle) {
+  const button = el("button", "Exporter en PDF", { type: "button", class: "niv-pdf" });
+  button.addEventListener("click", () => {
+    const title = document.title;
+    document.title = `My car - ${vehicle}`;
+    out.dataset.date = new Date().toLocaleDateString("fr-CA");
+    print();
+    document.title = title;
+  });
+  return button;
+}
+
 reveal.addEventListener("change", () => input.toggleAttribute("data-shown", reveal.checked));
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -154,6 +167,7 @@ form.addEventListener("submit", async (e) => {
     return load(raw).then((node) => slot.append(node), () => slot.append(el("p", failed)));
   });
   await Promise.all(slots);
+  if (mine === run) out.append(pdfButton(statusLine.textContent));
 });
 // Retour arrière du navigateur : rien ne doit réapparaître dans le champ.
 addEventListener("pagehide", () => { input.value = ""; });

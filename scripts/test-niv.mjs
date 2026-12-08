@@ -30,7 +30,7 @@ const check = (ok, label, detail = "") => {
   if (!ok) failures++;
 };
 
-const STATE = `(()=>({value:document.querySelector('.niv-input').value,status:document.querySelector('.niv-status').textContent,text:document.querySelector('.niv-result').textContent,html:document.documentElement.outerHTML,url:location.href,stored:JSON.stringify(localStorage)+JSON.stringify(sessionStorage)+document.cookie,calls:window.__calls,go:(document.querySelector('.niv-go')||{getAttribute:()=>null}).getAttribute('href'),injected:document.querySelectorAll('.niv-result b').length,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth}))()`;
+const STATE = `(()=>({value:document.querySelector('.niv-input').value,status:document.querySelector('.niv-status').textContent,text:document.querySelector('.niv-result').textContent,html:document.documentElement.outerHTML,url:location.href,stored:JSON.stringify(localStorage)+JSON.stringify(sessionStorage)+document.cookie,calls:window.__calls,pdf:!!document.querySelector('.niv-pdf'),go:(document.querySelector('.niv-go')||{getAttribute:()=>null}).getAttribute('href'),injected:document.querySelectorAll('.niv-result b').length,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth}))()`;
 const submit = (value) => [["eval", `document.querySelector('.niv-input').value=${JSON.stringify(value)};document.querySelector('.niv-form').requestSubmit();1`], ["wait", 600], ["eval", STATE]];
 
 const main = drive([["eval", STATE], ...submit("ABC"), ...submit(vin), ["eval", "window.__down=true"], ...submit(vin)]);
@@ -43,6 +43,7 @@ check(![ok.html, ok.url, ok.stored].some((s) => s?.includes(vin) || s?.includes(
 check(/Impreza/.test(ok.text) && /Base/.test(ok.text) && /indisponible/.test(ok.text), "identité affichée, champ absent « indisponible »");
 check(/19V149000/.test(ok.text) && ok.injected === 0, "rappels affichés comme texte");
 check(/8,7 L\/100 km/.test(ok.text) && !/Plusieurs versions/.test(ok.text), "consommation de la bonne version (CVT, berline)");
+check(ok.pdf && !down.pdf && !empty.pdf, "bouton « Exporter en PDF » seulement avec un résultat");
 check(ok.go === "impreza-2013/index.html", "lien vers l'anatomie", ok.go);
 check(/ne répond pas/.test(down.status) && down.text === "", "NHTSA injoignable : message, ancien résultat effacé", down.status);
 

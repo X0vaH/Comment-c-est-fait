@@ -1,9 +1,8 @@
-// ---------- Masquer / afficher, et vue éclatée ----------
+// ---------- Masquer / afficher ----------
 // Ajouté après zoom.js. Un seul état : les ids masqués ; « système masqué » = toutes ses pièces le sont.
 const hidden = new Set();
 const showAll = document.querySelector("[data-show-all]");
-const explodeButton = document.querySelector("[data-explode]");
-const ORDER = [...car.querySelectorAll(".it")]; // ordre de peinture de la vue assemblée
+const ORDER = [...car.querySelectorAll(".it")];
 
 const pressed = (ids) => {
   const n = ids.filter((id) => hidden.has(id)).length;
@@ -42,16 +41,5 @@ document.addEventListener("click", (e) => {
 showAll.addEventListener("click", () => {
   hidden.clear();
   paint();
-  explodeButton.focus({ preventScroll: true }); // le bouton désactivé perdrait le focus
-});
-
-explodeButton.addEventListener("click", () => {
-  exploded = !exploded;
-  explodeButton.setAttribute("aria-pressed", exploded);
-  view.toggleAttribute("data-exploded", exploded);
-  document.querySelector("[data-note]").hidden = !exploded;
-  car.append(...(exploded ? [...ORDER].sort((a, b) => a.dataset.z - b.dataset.z) : ORDER));
-  car.getBoundingClientRect(); // recalcul du style avant de déplacer : sinon la réinsertion annule la transition
-  for (const el of ORDER) el.style.translate = exploded ? shiftOf(el).map((v) => `${v}px`).join(" ") : "";
-  animate(refit(), 600);
+  stage.focus({ preventScroll: true }); // le bouton désactivé perdrait le focus
 });

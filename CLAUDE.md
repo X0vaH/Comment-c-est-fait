@@ -11,9 +11,8 @@ multi-véhicules, **pour l'usage du propriétaire seulement**. Véhicule de réf
 
 - **Présent :** site statique généré par Node (modules ES), SVG isométrique, HTML, CSS et
   JavaScript sans framework, publié sur GitHub Pages. 119 pièces, 11 systèmes, fiches avec liens de magasin, panneau
-  latéral avec recherche, isolation d'une pièce ou d'un système, masquage, vue éclatée (décalages par système :
-  `FIGURE.explode`), zoom, accélérateur animé, deux thèmes, galerie, identification par NIV sur la galerie et en ligne
-  de commande, file d'attente (`services/`), serveur MCP local en lecture seule (`mcp/`, `npm run mcp`).
+  latéral avec recherche, isolation d'une pièce ou d'un système, masquage, zoom, animation des pistons et des roues, deux thèmes, galerie, identification par NIV sur la galerie et en ligne
+  de commande (résultats exportables en PDF par l'impression), file d'attente (`services/`), serveur MCP local en lecture seule (`mcp/`, `npm run mcp`).
 - **Page :** barre de navigation et boutons des fournisseurs (`src/nav.mjs`). Les prix Canadian Tire ne sont inscrits
   que pour un produit que le site confirme pour la voiture (2013 Impreza Base). `UNSOLD` (`model.mjs`) liste les pièces
   sans magasin. Les tableaux des spécifications ont été retirés de la page (`data/` sert au MCP et au terminal).

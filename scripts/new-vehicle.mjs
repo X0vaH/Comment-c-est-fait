@@ -64,7 +64,6 @@ export const FIGURE = {
   corner: ${JSON.stringify(titre)},
   footprint: { x: -CAR.length / 2, y: -CAR.width / 2, w: CAR.length, d: CAR.width, r: 30 },
   label: ${JSON.stringify(`${titre} en isométrique : figure en préparation.`)},
-  caption: ${JSON.stringify(`${titre} : figure en préparation.`)},
 };
 `,
   "geometry/caisse.mjs": `// Caisse : pour commencer, un simple plancher posé au sol. Remplacer par le vrai dessin.

@@ -20,7 +20,7 @@ aujourd'hui un seul véhicule construit, ma **Subaru Impreza 2013 2.0i berline**
 | Anatomie isométrique de l'Impreza 2013 | ✅ Disponible |
 | Fiches de pièces et sources | ✅ Disponible |
 | Galerie et gabarit pour un autre véhicule | ✅ Disponible |
-| Masquer des pièces, vue éclatée | ✅ Disponible |
+| Masquer des pièces | ✅ Disponible |
 | Composants internes | 🔜 Prévu |
 | Identification par NIV (galerie et ligne de commande) | ✅ Disponible |
 | Spécifications sourcées (Impreza, serveur MCP) | ✅ Disponible |
@@ -36,12 +36,11 @@ soit **119 pièces** réparties en 11 systèmes et nommées en français et en a
 - **Cliquer une catégorie dans la légende :** toutes les pièces de ce système restent seules à l'écran.
 - **Zoomer** à la molette ou au pincement, **se déplacer** en glissant. Le bouton ⟲ revient à la vue de départ.
 - **Masquer** une pièce ou un système (icône d'œil dans la légende, ou bouton de la fiche), puis **Tout afficher**.
-- **Vue éclatée :** les systèmes s'écartent. C'est une présentation pédagogique, pas un ordre de démontage.
 - **NIV (galerie) :** identité du véhicule (NHTSA vPIC), rappels du modèle (NHTSA, États-Unis) et consommation (EPA).
   Le NIV n'est ni conservé ni affiché, et son numéro de série ne quitte pas l'appareil.
 - **Boutons au bas de la page :** Canadian Tire, PA Super, NAPA et ProDemand.
 - **NIV (ligne de commande) :** `npm run vin` décode, `npm run add` ajoute à la file. Le NIV est demandé au clavier.
-- **Accélérateur :** les pistons, les roues et l'affichage (régime, vitesse, rapport) réagissent.
+- **Export PDF :** après un NIV, le bouton **Exporter en PDF** ouvre l'impression du navigateur (« Enregistrer au format PDF »).
 - **Thème clair ou sombre** et galerie *Mes véhicules*.
 
 ## Ajouter un véhicule
@@ -152,7 +151,7 @@ Ouvrir ensuite `docs/index.html` dans un navigateur.
 | `npm run audit` | Vérifie la géométrie : collisions, fixations des tuyaux, ordre de dessin. |
 | `npm run lines` | Vérifie que chaque trait se termine sur un contour. |
 | `npm run check` | Vérifie les fiches : une par pièce dessinée, rôle rédigé, prix datés, liens valides. |
-| `npm test` | Teste la fiche de pièce, le zoom, la galerie, le masquage et la vue éclatée dans Chrome sans fenêtre. |
+| `npm test` | Teste la fiche de pièce, le zoom, la galerie, le masquage dans Chrome sans fenêtre. |
 | `npm run vin` | Décode un NIV et affiche les spécifications connues. |
 | `npm run add` | Ajoute un véhicule par son NIV à la file « en préparation ». |
 | `npm run preview` | Refait l'image d'aperçu de la galerie. |
