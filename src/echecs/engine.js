@@ -3,9 +3,17 @@ const READY_MS = 10000;
 
 export function createEngine(url) {
   let worker;
-  let listener = null; // reçoit chaque ligne du moteur
+  let started = false;
   const searches = []; // une entrée par « go » envoyé : { resolve, live }
   const send = (line) => worker.postMessage(line);
+  // Annule la recherche en cours ; sa promesse résout null tout de suite. Le « bestmove » qui suit sera jeté.
+  const cancel = () => {
+    const search = searches.at(-1);
+    if (!search?.live) return;
+    search.live = false;
+    search.resolve(null);
+    send("stop");
+  };
 
   const ready = new Promise((resolve, reject) => {
     const fail = (why) => reject(new Error(why));
@@ -20,7 +28,7 @@ export function createEngine(url) {
     worker.onmessage = (event) => {
       const line = String(event.data);
       if (line === "uciok") send("isready");
-      else if (line === "readyok" && listener === null) { clearTimeout(timer); listener = line; resolve(); }
+      else if (line === "readyok" && !started) { clearTimeout(timer); started = true; resolve(); }
       else if (line.startsWith("bestmove")) {
         const search = searches.shift();
         const move = line.split(" ")[1];
@@ -41,20 +49,14 @@ export function createEngine(url) {
     },
     // go : « depth 3 », « movetime 500 »… Résout avec un coup « e2e4 », ou null si annulée ou sans coup.
     bestMove(fen, go) {
+      cancel(); // jamais deux « go » à la fois : chaque « bestmove » doit retrouver sa recherche
       return new Promise((resolve) => {
         searches.push({ resolve, live: true });
         send(`position fen ${fen}`);
         send(`go ${go}`);
       });
     },
-    // Annule la recherche en cours ; sa promesse résout null tout de suite.
-    cancel() {
-      const search = searches.at(-1);
-      if (!search?.live) return;
-      search.live = false;
-      search.resolve(null);
-      send("stop");
-    },
+    cancel,
     dispose() {
       worker?.terminate();
     },

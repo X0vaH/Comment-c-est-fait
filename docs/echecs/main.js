@@ -22,6 +22,7 @@ const engine = createEngine("stockfish-19-lite-single.js");
 let game = null;
 let ticket = 0; // une réponse du moteur qui ne correspond plus au ticket est ignorée
 let ended = false;
+let starting = false; // « Commencer » en attente du moteur : les clics suivants sont ignorés
 
 // ---------- Interface ----------
 const select = (id, label, options) => {
@@ -83,7 +84,10 @@ const fmt = (ms) => {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 };
 function resultText(r) {
-  if (!r) return game.turn() === game.color ? "À toi de jouer." : "L'ordinateur réfléchit…";
+  if (!r) {
+    const last = game.history().at(-1);
+    return game.turn() === game.color ? `${last ? `Dernier coup : ${toFrench(last)}. ` : ""}À toi de jouer.` : "L'ordinateur réfléchit…";
+  }
   if (r.winner === null) return `Nulle : ${r.reason}.`;
   return `${r.winner === game.color ? "Tu as gagné" : "Tu as perdu"} : ${r.reason}.`;
 }
@@ -131,9 +135,11 @@ async function engineMove() {
 
 // ---------- Parties ----------
 async function begin({ level, control, color, start }) {
+  if (starting) return;
+  starting = true;
   ticket++;
   engine.cancel();
-  await engine.ready;
+  try { await engine.ready; } finally { starting = false; }
   const chosen = LEVELS.find((l) => l.elo === Number(level));
   engine.setLevel(chosen);
   game = createGame({ level: chosen, control: CONTROLS.find((c) => c.id === control), color: color === "random" ? (Math.random() < 0.5 ? "w" : "b") : color, start });

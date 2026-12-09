@@ -20,6 +20,11 @@ export function createGame(options) {
   const control = typeof options.control === "object" ? options.control : CONTROLS.find((c) => c.id === options.control);
   const now = options.now ?? Date.now;
   const color = options.color;
+  // Une sauvegarde abîmée (localStorage) doit échouer ici, pas plus tard dans la page.
+  if (!level || !control || (color !== "w" && color !== "b")) throw new Error("Partie invalide.");
+  const saved = options.clock;
+  if (saved && !["w", "b"].every((c) => Number.isFinite(saved.left?.[c]) && saved.left[c] >= 0)) throw new Error("Horloge invalide.");
+  if (options.moves != null && !Array.isArray(options.moves)) throw new Error("Coups invalides.");
   const start = options.start ?? null;
   const chess = start ? new Chess(start) : new Chess();
   const moves = [];
@@ -27,8 +32,9 @@ export function createGame(options) {
     chess.move(m);
     moves.push(m);
   }
-  const clock = createClock(control, now, options.clock ?? null);
+  const clock = createClock(control, now, saved ?? null);
   let over = options.over ?? null;
+  if (over && ![null, "w", "b"].includes(over.winner)) throw new Error("Résultat invalide.");
   if (!options.clock) clock.start(chess.turn());
 
   const game = {
