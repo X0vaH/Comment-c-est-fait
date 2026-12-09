@@ -2,16 +2,16 @@
 export const CELL = [220, 630];
 export const COLUMNS = 5;
 export const PANELS = {
-  front: { fr: "Muscles de face", en: "Muscles, front", place: { depth: 20 } },
-  back: { fr: "Muscles de dos", en: "Muscles, back", place: { depth: -20 } },
-  deep: { fr: "Muscles profonds", en: "Deep muscles", place: { depth: 7 } },
-  bones: { fr: "Squelette", en: "Skeleton", place: { depth: -3 } },
-  organs: { fr: "Organes", en: "Organs", place: { depth: 5 } },
-  blood: { fr: "Cœur et vaisseaux", en: "Heart and vessels", place: { depth: 2 } },
-  nerves: { fr: "Système nerveux", en: "Nervous system", place: { depth: -9 } },
-  glands: { fr: "Glandes, lymphe et sens", en: "Glands, lymph and senses", place: { depth: 6 } },
-  repro: { fr: "Reproduction (femme, homme)", en: "Reproduction (female, male)", silhouette: false, place: { side: 190 } },
-  skin: { fr: "Peau (en coupe)", en: "Skin (cross-section)", silhouette: false, place: { side: -210 } },
+  front: { fr: "Muscles de face", en: "Muscles, front" },
+  back: { fr: "Muscles de dos", en: "Muscles, back" },
+  deep: { fr: "Muscles profonds", en: "Deep muscles" },
+  bones: { fr: "Squelette", en: "Skeleton" },
+  organs: { fr: "Organes", en: "Organs" },
+  blood: { fr: "Cœur et vaisseaux", en: "Heart and vessels" },
+  nerves: { fr: "Système nerveux", en: "Nervous system" },
+  glands: { fr: "Glandes, lymphe et sens", en: "Glands, lymph and senses" },
+  repro: { fr: "Reproduction (femme, homme)", en: "Reproduction (female, male)", silhouette: false },
+  skin: { fr: "Peau (en coupe)", en: "Skin (cross-section)", silhouette: false },
 };
 
 // Silhouette : tronc et tête, puis un bras et une jambe de chaque côté.
@@ -29,6 +29,3 @@ export const FIGURE = {
   whole: "le corps entier",
   label: "Planches schématiques du corps humain : muscles de face, de dos et profonds, squelette, organes, cœur et vaisseaux, système nerveux, glandes et lymphe, organes reproducteurs et peau en coupe.",
 };
-
-// Couleurs de la vue 3D, les mêmes que les planches (src/page/body.css)
-export const COLORS = {"mus":"#c4574d","mus2":"#a8433f","tendon":"#e8ddc8","bone":"#eadfc4","cart":"#a9cfd0","lung":"#e39aa6","gut":"#e8a96f","liver":"#8d4a38","bile":"#6e9a4b","kidney":"#a75a63","brain":"#d9a6b8","gland":"#b58bd0","lymph":"#7fb98a","repro":"#d98b9f","art":"#d03b3b","vein":"#3f6fc9","nerve":"#d9a514"};

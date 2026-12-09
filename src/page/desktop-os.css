@@ -1,0 +1,30 @@
+/* Bureau : fenêtres, icônes et police selon body[data-os] */
+body[data-os],body[data-os] .dk,body[data-os] .xp-bar,body[data-os] .xp-menu,body[data-os] .xp-cal,body[data-os] .dk button,body[data-os] .dk input,body[data-os] .dk textarea{font-family:var(--os-font)}
+body[data-os] .xp-start{font-family:var(--os-font)}
+body[data-os] .dk-body h1,body[data-os] .dk-body h3{font-family:var(--os-title);font-weight:600}
+body[data-os] .dk-body h1{font-size:clamp(28px,4vw,40px)}
+body[data-os] .dk-win{background:var(--os-face);color:var(--os-ink);border:var(--os-bw) solid var(--os-frame);border-radius:var(--os-radius);box-shadow:var(--os-shadow);overflow:hidden}
+body[data-os] .dk-bar{background:var(--os-bar-bg);color:var(--os-bar-ink);border:0}
+body[data-os="xp"] .dk-win{border-top-width:0}
+body[data-os="xp"] .dk-bar h2{font:700 14px var(--os-title);text-shadow:1px 1px 1px #000a}
+body[data-os] .dk-close{width:30px;height:24px;border-radius:4px}
+body[data-os="xp"] .dk-close{border:1px solid #fff;background:linear-gradient(135deg,#f09a7d,#c23a14);color:#fff}
+body[data-os="7"] .dk-close{width:44px;border:1px solid #5c1f14;background:linear-gradient(#e5a69a,#c75442 48%,#b3301c 52%,#d66a55);color:#fff}
+body[data-os="10"] .dk-bar,body[data-os="11"] .dk-bar{padding-right:0;padding-top:0;padding-bottom:0;min-height:34px}
+body[data-os="10"] .dk-close,body[data-os="11"] .dk-close{width:46px;height:34px;border:0;border-radius:0;background:transparent;color:inherit;font-weight:400;font-size:18px}
+body[data-os="10"] .dk-close:hover,body[data-os="11"] .dk-close:hover{background:#e81123;color:#fff}
+body[data-os] .dk-btn{border:1px solid var(--os-btn-line);border-radius:var(--os-btn-radius);background:var(--os-btn);color:var(--os-ink);font-weight:400}
+body[data-os] .dk-btn:hover{box-shadow:inset 0 0 0 2px #ffb933}
+body[data-os="7"] .dk-btn:hover,body[data-os="10"] .dk-btn:hover,body[data-os="11"] .dk-btn:hover{box-shadow:inset 0 0 0 1px #0078d7}
+body[data-os] .mv-card,body[data-os] .dk input,body[data-os] .dk textarea,body[data-os] .dk fieldset,body[data-os] .dk-pick,body[data-os] #w-site iframe{border-width:1px;border-radius:var(--os-btn-radius)}
+body[data-os="11"] .mv-card{border-radius:10px}
+body[data-os] .mv-shot{border-bottom-width:1px}
+.i-10,.i-11{display:none}
+body[data-os="10"] .i-gloss,body[data-os="11"] .i-gloss{display:none}
+body[data-os="10"] .i-10,body[data-os="11"] .i-11{display:inline}
+body[data-os="7"] .i-gloss [stroke="#6d6a5c"],body[data-os="7"] .i-gloss [stroke="#9a6d0a"]{stroke:#ffffffb0}
+body[data-os="7"] #g-blue stop:first-child{stop-color:#e4f6ff}
+body[data-os="7"] #g-blue stop:last-child{stop-color:#0b4a8f}
+body[data-os="7"] #g-gold stop:first-child{stop-color:#fff6cf}
+body[data-os="7"] #g-gold stop:last-child{stop-color:#c9871a}
+body[data-os="7"] #g-grey stop:last-child{stop-color:#7f93aa}

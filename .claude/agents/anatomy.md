@@ -1,6 +1,6 @@
 ---
 name: anatomy
-description: Anatomies de « Comment c'est fait? » pour toute création (véhicule, corps humain, ordinateur…) : dessin isométrique ou en planches, vue 3D, fiches, interactions. Ne touche pas aux services.
+description: Anatomies de « Comment c'est fait? » pour toute création (véhicule, corps humain, ordinateur…) : dessin isométrique ou en planches, fiches, interactions. Ne touche pas aux services.
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill
 ---
@@ -21,12 +21,11 @@ des flèches, pas de grosses dalles vides.
 2. **Inventaire** des pièces par système, avant toute géométrie (au moins 40) : nom français, nom anglais, rôle en mots
    simples, ce qui la porte. Noter dans `inventaire.md` chaque pièce absente et pourquoi.
 3. **Choisir le rendu** : isométrique (`kit/`, `geometry/` avec les outils de `src/ctx.mjs`) pour le mécanique ;
-   planches par couches (`src/plan.mjs`) pour le vivant. La vue 3D (`src/page/view3d.js`) vient des mêmes formes :
-   elle doit rester juste vue de devant, de derrière, de côté et du dessus.
+   planches par couches (`src/plan.mjs`) pour le vivant.
 4. **Dessiner** de l'arrière vers l'avant, chaque pièce posée sur une autre. Enregistrer la forme vraie : jamais une
    forme de substitution pour faire taire l'audit.
 5. **Vérifier en critique** : capturer (`scripts/drive.mjs`) et **lire chaque image**, à 1× et en gros plan, clair et
-   sombre, 390 px de large, et chaque angle 3D.
+   sombre, 390 px de large.
 
 ## Règles de dessin
 

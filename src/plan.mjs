@@ -17,33 +17,6 @@ export function smooth(points, closed = true) {
   }
   return d + (closed ? "Z" : "");
 }
-const r1 = (v) => Math.round(v * 10) / 10;
-// Contour lisse échantillonné (mêmes courbes que smooth), pour la 3D
-function sample(points, closed, per = 4) {
-  const at = (i) => (closed ? points[(i + points.length) % points.length] : points[Math.max(0, Math.min(points.length - 1, i))]);
-  const out = [];
-  for (let i = 0; i < points.length - (closed ? 0 : 1); i++) {
-    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-    for (let j = 0; j < per; j++) {
-      const t = j / per;
-      out.push([0, 1].map((k) => 0.5 * (2 * p1[k] + (p2[k] - p0[k]) * t + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * t * t + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * t * t * t)));
-    }
-  }
-  if (!closed) out.push([points.at(-1)[0], points.at(-1)[1]]);
-  return out;
-}
-// Repère 3D : x vers l'avant (profondeur), y = x de la planche, z vers le haut. La profondeur suit la rondeur du corps.
-const round = (y) => 0.45 + 0.55 * Math.cos((Math.min(1, Math.abs(y) / 120) * Math.PI) / 2);
-const to3 = ([x, y], { depth = 0, side = 0 }) => [r1(depth * round(x)), r1(x + side), r1(280 - y)];
-// Surface → coussin : le contour rétréci vers son centre en s'éloignant du plan.
-function pillow(points, place, thick) {
-  const ring = sample(points, true).map((p) => to3(p, place));
-  const c = [0, 1, 2].map((k) => ring.reduce((a, p) => a + p[k] / ring.length, 0));
-  const span = Math.min(...[1, 2].map((k) => Math.max(...ring.map((p) => p[k])) - Math.min(...ring.map((p) => p[k]))));
-  const half = thick ?? Math.max(1.5, Math.min(9, span * 0.3));
-  const level = (k, s) => ring.map((p) => [r1(p[0] + k * half), r1(c[1] + (p[1] - c[1]) * s), r1(c[2] + (p[2] - c[2]) * s)]);
-  return [[-1, 0], [-0.7, 0.75], [0, 1], [0.7, 0.75], [1, 0]].map(([k, s]) => level(k, s));
-}
 const flip = (points) => points.map(([x, y, c]) => [-x, y, c]);
 const oval = (cx, cy, rx, ry, turn = 0) => {
   const a = (turn * Math.PI) / 180;
@@ -62,18 +35,7 @@ export function drawPlan({ dir, model, modules }) {
   let panel = null;
   let count = 0;
 
-  const solids = [];
-  const onBody = new Set();
-  const colors = {};
-  function add(id, tag, mirror, draw, points, width) {
-    const place = PANELS[panel].place ?? {};
-    if (!place.side) onBody.add(id);
-    colors[id] ??= model.COLORS[tag.split(" b-").at(-1)];
-    for (const side of mirror ? [false, true] : [false]) {
-      const p = side ? flip(points) : points;
-      // Schémas à côté du corps (reproduction, peau) : seulement pour les pièces absentes du corps.
-      if (!place.side || !onBody.has(id)) solids.push([id, width ? ["t", sample(p, false).map((q) => to3(q, place)), r1(width / 2)] : ["m", pillow(p, place)]]);
-    }
+  function add(id, tag, mirror, draw) {
     if (!PARTS[id]) throw new Error("pièce inconnue " + id);
     const first = !used.has(id);
     used.add(id);
@@ -88,14 +50,14 @@ export function drawPlan({ dir, model, modules }) {
     },
     // Surface fermée ; kind : couleur (page/body.css)
     shape(id, points, { kind = "mus", mirror = false } = {}) {
-      add(id, `b-fill b-${kind}`, mirror, (side) => `d="${smooth(side ? flip(points) : points)}"`, points);
+      add(id, `b-fill b-${kind}`, mirror, (side) => `d="${smooth(side ? flip(points) : points)}"`);
     },
     oval(id, cx, cy, rx, ry, { turn = 0, ...opts } = {}) {
       g.shape(id, oval(cx, cy, rx, ry, turn), opts);
     },
     // Trait épais : os longs, vaisseaux, nerfs, conduits
     line(id, points, width, { kind = "bone", mirror = false } = {}) {
-      add(id, `b-line b-${kind}`, mirror, (side) => `d="${smooth(side ? flip(points) : points, false)}" stroke-width="${width}"`, points, width);
+      add(id, `b-line b-${kind}`, mirror, (side) => `d="${smooth(side ? flip(points) : points, false)}" stroke-width="${width}"`);
     },
   };
   for (const module of modules) module.build(g);
@@ -113,7 +75,5 @@ export function drawPlan({ dir, model, modules }) {
     return `<g transform="translate(${x} ${y})"><text class="b-title" y="-16">${fr}</text><text class="b-sub" y="-4">${en}</text>${back}${layers[key].join("")}</g>`;
   });
   const svg = k.figureSvg({ width, height, label: FIGURE.label, body: [`<g class="car">${body.join("")}</g>`] });
-  // Peau translucide (id vide)
-  for (const points of SILHOUETTE) solids.push(["", ["m", pillow(points, {}, points.length > 20 ? 24 : 13)]]);
-  return { svg, SYSTEMS, SYSINFO, PARTS, SHEETS, used, solids, colors, aside: [...used].filter((id) => !onBody.has(id)) };
+  return { svg, SYSTEMS, SYSINFO, PARTS, SHEETS, used };
 }

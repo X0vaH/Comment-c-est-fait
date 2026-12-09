@@ -8,8 +8,8 @@ Encyclopédie illustrée personnelle de « comment les choses marchent » (véhi
 portable…), pour l'usage du propriétaire seulement. Une « création » par sujet. Site statique sur GitHub Pages, généré
 par Node (modules ES), sans framework ni dépendance.
 
-**Décisions :** isométrique pour le mécanique, planches par couches pour le vivant ; vue 3D en WebGL écrit à la main
-(pas de Three.js) ; ni comptes ni backend ; site gratuit, qui fonctionne sans IA ; le NIV n'est jamais conservé.
+**Décisions :** isométrique pour le mécanique, planches par couches pour le vivant ; pas de vue 3D (essayée et
+retirée) ; accueil en bureau d'ordinateur ([DESIGN.md](DESIGN.md)) ; ni comptes ni backend ; site gratuit, qui fonctionne sans IA ; le NIV n'est jamais conservé.
 **À prendre :** remplacer Mitchell 1 (manuel du propriétaire proposé) ; licence du code hors `kit/`.
 
 ## Architecture
@@ -19,20 +19,26 @@ par Node (modules ES), sans framework ni dépendance.
 | `build.mjs` | génère les créations « publié » et l'accueil ; porte le balisage de la page |
 | `creations/` | `creations.json`, puis un dossier par création ([mode d'emploi](creations/README.md)) |
 | `src/ctx.mjs`, `src/plan.mjs` | dessin isométrique ; planches |
-| `src/solids.mjs`, `src/page/view3d.js` | formes et rendu 3D |
 | `src/page/` | code du navigateur, concaténé dans la page |
-| `src/gallery.mjs`, `src/nav.mjs` | accueil ; navigation et boutons fournisseurs |
+| `src/gallery.mjs`, `src/page/desktop.js` | accueil : bureau, fenêtres, prompt d'un nouveau modèle |
+| `src/nav.mjs` | navigation des anatomies et boutons fournisseurs |
 | `src/niv-section.mjs`, `src/niv-data.mjs` | section NIV sous l'anatomie d'un véhicule |
 | `data/`, `contracts/`, `services/`, `mcp/` | données sourcées, NIV, serveur MCP (`vin.mjs` et `match.mjs` vont dans la page) |
 | `kit/` | moteur isométrique et audit, code tiers (MIT) : à modifier le moins possible |
 | `docs/` | **site généré et committé** (ne pas éditer les `.html`) |
 
-Le SVG est la référence de l'état (masqué, isolé, survolé) : la 3D le lit, elle n'en garde pas de copie.
-Seule la section NIV appelle des services (vPIC, rappels NHTSA, EPA), et seulement quand on identifie un NIV.
+Seule la section NIV appelle des services (vPIC, rappels NHTSA, EPA), et seulement quand on identifie un NIV. L'accueil ne charge le site
+personnel (`x0vah.github.io`) que si on ouvre sa fenêtre.
+
+## Nouveau modèle : mettre le calendrier à jour
+
+À chaque ajout d'un modèle, mettre sa date de création du jour (`"cree": "AAAA-MM-JJ"`) dans
+`creations/creations.json`, puis `npm run build` : le calendrier de l'accueil se génère à partir de ce champ. Ne jamais
+changer la date d'un modèle existant.
 
 ## Sous-agents
 
-`anatomy` (dessin, 3D, fiches, page), `data` (`data/`, `services/`, `mcp/`) et `code-review`, dans `.claude/agents/`.
+`anatomy` (dessin, fiches, page), `collect-data` (recherche web vérifiée avant chaque modèle ; `data/`, `services/`, `mcp/`) et `code-review`, dans `.claude/agents/`.
 Deux au maximum, jamais sur les mêmes fichiers ; ils ne committent pas et n'en lancent pas d'autres.
 
 ## Conventions

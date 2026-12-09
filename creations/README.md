@@ -4,7 +4,7 @@ Un dossier par création (`creations/<slug>/`) et une liste, `creations.json`, q
 
 ```
 creations/
-  creations.json     { slug, type, titre, title, annee, marque, modele, moteur, statut, resume_fr, resume_en, vedettes }
+  creations.json     { slug, type, titre, title, annee, marque, modele, moteur, statut, resume_fr, resume_en, cree }
   <slug>/
     SOURCES.md       sources et limites
     model.mjs        valeurs, GEOMETRY (ordre des modules), FIGURE (textes de la page)
@@ -12,13 +12,18 @@ creations/
     parts/           _systems.json, _order.json, une fiche JSON par système
 ```
 
+- `cree` : date de création (`AAAA-MM-JJ`), montrée dans le calendrier de l'accueil.
 - `type` : absent = véhicule (isométrique, accélérateur, NIV, magasins). Autre valeur (`corps`, `ordinateur`) : planches.
-- `vedettes` : pièces montrées dans la question de l'accueil, en `"système/id"`.
+
+## Avant de dessiner
+
+Pour tout nouveau modèle : le sous-agent `collect-data` écrit `data/research/<slug>.md` (sources officielles lues et
+vérifiées) ; ajouter ensuite sa date du jour dans `cree`.
 
 ## Créer une création en planches
 
-Prendre `corps-humain/` pour modèle : `model.mjs` exporte `PANELS` (avec `place` pour la 3D), `CELL`, `COLUMNS`,
-`SILHOUETTE`, `COLORS`, `GEOMETRY`, `FIGURE` ; les modules dessinent avec `g.on`, `g.shape`, `g.oval`, `g.line`
+Prendre `corps-humain/` pour modèle : `model.mjs` exporte `PANELS`, `CELL`, `COLUMNS`,
+`SILHOUETTE`, `GEOMETRY`, `FIGURE` ; les modules dessinent avec `g.on`, `g.shape`, `g.oval`, `g.line`
 (`src/plan.mjs`). Puis `npm run build`, `npm run check`, `npm run preview`.
 
 ## Construire un véhicule de la file
@@ -35,7 +40,7 @@ Prendre `corps-humain/` pour modèle : `model.mjs` exporte `PANELS` (avec `place
      les pièces de la variante exacte, système par système, dont les pièces d'entretien et d'usure (plaquettes, bougies,
      filtres, courroies, pompe à eau, thermostat, capteurs, roulements, rotules, bagues, ampoules, balais), la caisse,
      l'éclairage et l'habitacle ; comparer au dessin et nommer chaque pièce absente avec sa raison ;
-   - `data` : `data/specs/<id>.json`, `data/recalls/<id>.json`, `data/sources.json`, avec la source et la date de
+   - `collect-data` : d'abord `data/research/<slug>.md` (sources lues et vérifiées), puis `data/specs/<id>.json`, `data/recalls/<id>.json`, `data/sources.json`, avec la source et la date de
      chaque valeur ; une valeur introuvable reste `indisponible`.
 4. **Agent principal :** remplir `model.mjs` (valeurs sourcées), mettre `"drawing": "<slug>"` dans la configuration,
    puis construire et vérifier (étape 4 ci-dessous).

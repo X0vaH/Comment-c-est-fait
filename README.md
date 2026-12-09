@@ -6,8 +6,8 @@
 
 | Création | Contenu | Dessin |
 |---|---|---|
-| Subaru Impreza 2013 2.0i | 119 pièces, fiches et prix en magasin, accélérateur, NIV | isométrique + 3D |
-| Corps humain | 225 muscles, os, organes, vaisseaux, nerfs… et leur utilité | 3D + planches |
+| Subaru Impreza 2013 2.0i | 119 pièces, fiches et prix en magasin, accélérateur, NIV | isométrique |
+| Corps humain | 225 muscles, os, organes, vaisseaux, nerfs… et leur utilité | planches |
 
 Projet personnel : site statique, gratuit, sans compte, sans serveur et sans dépendance.
 
@@ -25,14 +25,27 @@ Ouvrir `docs/index.html`.
 
 ## Utiliser le site
 
+L'accueil est un bureau d'ordinateur ([DESIGN.md](DESIGN.md)).
+
+| Pour | Faire |
+|---|---|
+| Ouvrir une icône | cliquer ; on peut aussi la déplacer, et déplacer les fenêtres |
+| Voir les créations ou mon site | « Mes créations », « Mon site web » |
+| Créer un nouveau modèle | « Nouveau modèle » : écrire, copier le prompt, le coller dans Claude Code |
+| Changer le fond d'écran | « Fond d'écran » : MP4, WebM, GIF ou image ; les anciens restent dans la liste |
+| Changer de style (Windows XP, 7, 10, 11) et la couleur de la barre | « Paramètres » ; s'applique aussi aux pages des créations |
+| Voir les dates de création | cliquer la date dans la barre |
+
+Fonds d'écran, réglages et positions restent dans le navigateur ; rien n'est envoyé.
+
+Sur la page d'une création :
+
 | Pour | Faire |
 |---|---|
 | Voir une pièce | cliquer dessus, ou la chercher (touche `/`) |
 | Isoler un système | cliquer son nom dans la liste |
 | Cacher une couche (ex. les muscles) | l'icône d'œil |
-| Passer en 3D | bouton « Vue 3D » (le corps s'ouvre en 3D) |
-| Tourner | glisser, flèches du clavier, ou « Devant, Derrière, Gauche, Droite, Dessus » |
-| Zoomer | molette, boutons + et −, ou touches `+` `-` |
+| Zoomer | molette, boutons + et −, touches `+` `-`, ou pincement |
 | Identifier un véhicule | NIV sous l'anatomie de l'auto ; exportable en PDF |
 
 Le NIV n'est ni conservé ni affiché, et son numéro de série ne quitte pas l'appareil.
@@ -53,7 +66,8 @@ Le NIV n'est ni conservé ni affiché, et son numéro de série ne quitte pas l'
 
 ## Ajouter une création
 
-Voir [creations/README.md](creations/README.md). Pour travailler sur le code : [CLAUDE.md](CLAUDE.md).
+Icône « Nouveau modèle », ou voir [creations/README.md](creations/README.md). Les sous-agents de Claude Code sont dans
+`.claude/agents/` : `collect-data` (recherche vérifiée), `anatomy` (dessin), `code-review`. Pour travailler sur le code : [CLAUDE.md](CLAUDE.md).
 
 ## Fiabilité et sources
 

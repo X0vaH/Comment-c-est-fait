@@ -19,8 +19,6 @@ for (const { slug } of vehicles) {
     // Figure au repos (mouvement réduit), sans les boutons de zoom ni le cadre
     const actions = [
       ["eval", `document.querySelector('.sb-zoom')?.style.setProperty('display','none')`],
-      // Vue 3D (corps) : hauteur fixe pour que le corps entier tienne dans l'image
-      ["eval", `const s=document.querySelector('.sb-stage[data-3d]');if(s){s.style.height=s.style.minHeight='520px';s.querySelector('svg').style.display='none'}1`],
       ["scroll", ".sb-stage"],
       ["wait", 300],
       ["shot", join(ROOT, "docs", slug, out), ".sb-stage", 1],

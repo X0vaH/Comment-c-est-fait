@@ -10,10 +10,7 @@
     "statut": "publié",
     "resume_fr": "Châssis roulant en isométrique : boxer FB20, CVT, transmission intégrale, 119 pièces avec fiches et prix en magasin.",
     "resume_en": "Isometric rolling chassis: FB20 boxer, CVT, all-wheel drive, 119 parts with sheets and store prices.",
-    "vedettes": [
-      "brake/caliper",
-      "engine/oilf"
-    ]
+    "cree": "2026-12-07"
   },
   {
     "slug": "corps-humain",
@@ -23,10 +20,6 @@
     "statut": "publié",
     "resume_fr": "Muscles, os, organes, vaisseaux et nerfs : chaque élément nommé en français et en anglais, avec son utilité.",
     "resume_en": "Muscles, bones, organs, vessels and nerves, each named and explained.",
-    "vedettes": [
-      "cardio/heart",
-      "arm/biceps",
-      "nerv/sciaticNerve"
-    ]
+    "cree": "2026-12-08"
   }
 ]

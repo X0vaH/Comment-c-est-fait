@@ -1,4 +1,4 @@
-// Galerie « Mes créations » et liens entre pages : pilote les pages construites dans Chrome sans tête (scripts/drive.mjs).
+// Accueil (bureau) et liens entre pages : pilote les pages construites dans Chrome sans tête (scripts/drive.mjs).
 // node scripts/test-gallery.mjs
 import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
@@ -25,67 +25,67 @@ const check = (ok, label, detail = "") => {
   console.log(`${ok ? "ok  " : "FAIL"}  ${label}${detail ? `  (${detail})` : ""}`);
   if (!ok) failures++;
 };
-
-const STATE = `(async()=>{const cards=[...document.querySelectorAll('.mv-card')];const imgs=[...document.images];await Promise.all(imgs.map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));return {lang:document.documentElement.lang,theme:document.body.dataset.theme,h1:document.querySelector('h1').textContent,sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,cols:new Set(cards.map(c=>Math.round(c.getBoundingClientRect().left))).size,cards:cards.map(c=>({prep:c.dataset.statut==='prep',next:c.classList.contains('mv-next'),links:[...c.querySelectorAll('a')].map(a=>a.getAttribute('href')),buttons:c.querySelectorAll('button,input,form').length,text:c.textContent,img:(c.querySelector('img')||{}).naturalWidth||0})),hrefs:[...document.querySelectorAll('a:not(.ft a)')].map(a=>a.getAttribute('href'))}})()`;
-const abs = (hrefs) => hrefs.filter((h) => /^(\/|[a-z]+:)/i.test(h));
-
-// ---------- Galerie publiée ----------
-const light = drive(join(ROOT, "docs/index.html"), [["eval", STATE]]);
-const dark = drive(join(ROOT, "docs/dark.html"), [["eval", STATE]]);
-const phone = drive(join(ROOT, "docs/index.html"), [["eval", STATE]], ["--width", "390", "--height", "844"]);
-const [g = {}] = light.evals, [gd = {}] = dark.evals, [gp = {}] = phone.evals;
 const vehicles = JSON.parse(readFileSync(join(ROOT, "creations/creations.json"), "utf8"));
-check(g.lang === "fr-CA" && g.theme === "light" && /Comment c.est fait/.test(g.h1), "galerie claire : fr-CA, titre « Comment c'est fait? »", `${g.lang} · ${g.theme} · ${g.h1}`);
-check(g.cards?.length === vehicles.length + 1, "une carte par véhicule, plus « Prochain véhicule »", `${g.cards?.length} cartes`);
-const imp = g.cards?.find((c) => /Impreza/.test(c.text)) ?? {};
-check(JSON.stringify(imp.links) === JSON.stringify(["impreza-2013/index.html"]) && /2013/.test(imp.text) && /FB20/.test(imp.text), "Impreza : titre, année, moteur, lien relatif vers impreza-2013/index.html", JSON.stringify(imp.links));
-check(imp.img > 0, "Impreza : aperçu chargé", `${imp.img} px`);
-const next = g.cards?.at(-1) ?? {};
-check(next.next && /Bientôt : ma prochaine création/.test(next.text) && !next.links.length && !next.buttons, "dernière carte « + Prochain véhicule » : texte, sans lien ni formulaire", next.text);
-check(g.hrefs?.includes("dark.html") && !abs(g.hrefs).length, "lien vers la galerie sombre, liens relatifs seulement", JSON.stringify(g.hrefs));
-check(g.cols >= 2 && g.sw <= g.cw, "1440 px : 2 ou 3 colonnes, pas de défilement horizontal", `${g.cols} colonnes · ${g.sw}/${g.cw}`);
-check(gd.theme === "dark" && gd.lang === "fr-CA" && gd.hrefs?.includes("index.html") && gd.cards?.find((c) => /Impreza/.test(c.text))?.links[0] === "impreza-2013/dark.html", "galerie sombre : vers impreza-2013/dark.html et vers la galerie claire", JSON.stringify(gd.hrefs));
-check(gd.cards?.find((c) => /Impreza/.test(c.text))?.img > 0, "galerie sombre : aperçu chargé");
-check(gp.cols === 1 && gp.sw <= 390, "390 px : une colonne, pas de défilement horizontal", `${gp.cols} colonne(s) · ${gp.sw}`);
-for (const r of [light, dark, phone]) check(/console: clean/.test(r.out), "galerie : console propre", r.out.split(/\r?\n/).filter((l) => /console|exception/.test(l)).join(" "));
+const PHONE = ["--width", "390", "--height", "844"];
+const clean = (r, label) => check(/console: clean/.test(r.out), `${label} : console propre`, r.out.split(/[\r\n]+/).filter((l) => /console|exception/.test(l)).join(" "));
 
-// ---------- Carte « en préparation » : galerie construite dans un dossier temporaire ----------
+// ---------- Bureau ----------
+const STATE = `(()=>{const d=document.documentElement;return {lang:d.lang,h1:document.querySelector('h1').textContent,icons:[...document.querySelectorAll('.dk-icon span')].map(s=>s.textContent),open:[...document.querySelectorAll('.dk-win')].filter(w=>!w.hidden).map(w=>w.dataset.app),links:[...document.querySelectorAll('.mv-card a')].map(a=>a.getAttribute('href')),imgs:[...document.querySelectorAll('.mv-card img')].map(i=>i.naturalWidth),frame:document.querySelector('#w-site iframe').getAttribute('src'),sw:d.scrollWidth,cw:d.clientWidth}})()`;
+const wait = ["wait", 600];
+const light = drive(join(ROOT, "docs/index.html"), [wait, ["eval", STATE], ["click", ".dk-icon[data-open=creations]"], wait, ["eval", STATE], ["click", "#w-creations .dk-close"], ["eval", STATE]]);
+const [a = {}, b = {}, c = {}] = light.evals;
+check(a.lang === "fr-CA" && a.h1 === "Comment c'est fait?", "titre et langue", a.h1);
+check(JSON.stringify(a.icons) === JSON.stringify(["Bienvenue", "Mes créations", "Mon site web", "Nouveau modèle", "Fond d'écran", "Paramètres"]), "six icônes", JSON.stringify(a.icons));
+check(JSON.stringify(a.open) === '["bienvenue"]' && !a.frame, "au départ : Bienvenue seulement, site non chargé", JSON.stringify(a.open));
+check(b.open?.includes("creations") && !c.open?.includes("creations"), "l'icône ouvre la fenêtre, × la ferme", JSON.stringify([b.open, c.open]));
+check(b.links?.length === vehicles.filter((v) => v.statut === "publié").length && b.links.includes("impreza-2013/index.html") && b.imgs.every((w) => w > 0), "une carte liée par création publiée, aperçus chargés", JSON.stringify(b.links));
+clean(light, "bureau clair");
+const dark = drive(join(ROOT, "docs/dark.html"), [wait, ["eval", STATE]]);
+check(dark.evals[0]?.links.includes("impreza-2013/dark.html"), "bureau sombre : liens du même thème");
+const phone = drive(join(ROOT, "docs/index.html"), [wait, ["click", ".dk-icon[data-open=creations]"], wait, ["eval", STATE]], PHONE);
+check(phone.evals[0]?.sw <= phone.evals[0]?.cw, "390 px : pas de défilement horizontal", `${phone.evals[0]?.sw}/${phone.evals[0]?.cw}`);
+clean(phone, "téléphone");
+
+// ---------- Nouveau modèle : le texte devient un prompt ----------
+const FILL = `document.querySelector('#dk-name').value='Une tour';document.querySelector('#dk-wish').value='<b>les ventilateurs</b>';document.querySelector('.dk-form').requestSubmit();document.querySelector('#dk-prompt').value`;
+const p = drive(join(ROOT, "docs/index.html"), [wait, ["click", ".dk-icon[data-open=nouveau]"], ["eval", FILL]]);
+const prompt = p.evals[0] ?? "";
+check(/Une tour/.test(prompt) && prompt.includes("<b>les ventilateurs</b>") && /sous-agents/.test(prompt) && /anatomy/.test(prompt), "le prompt reprend le texte et nomme les sous-agents");
+
+// ---------- Barre des tâches, calendrier et fonds d'écran ----------
+const SET = `document.querySelector('input[value="11"]').click();const c=document.querySelector('input[type=color]');c.value='#102030';c.dispatchEvent(new Event('input'));const d=new DataTransfer();d.items.add(new File(['<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>'],'a.svg',{type:'image/svg+xml'}));const i=document.querySelector('[data-wall]');i.files=d.files;i.dispatchEvent(new Event('change'));1`;
+const AGAIN = `const d2=new DataTransfer();d2.items.add(new File(['<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>'],'b.svg',{type:'image/svg+xml'}));const j=document.querySelector('[data-wall]');j.files=d2.files;j.dispatchEvent(new Event('change'));1`;
+const AFTER = `[document.querySelector('.xp-bar').dataset.style,document.querySelector('.xp-bar').style.getPropertyValue('--bar'),document.querySelectorAll('.dk-walls li').length,!!document.querySelector('.dk-wall'),document.querySelector('.xp-clock').textContent,document.querySelectorAll('.xp-cal li').length]`;
+const s = drive(join(ROOT, "docs/index.html"), [wait, ["eval", SET], wait, ["eval", AGAIN], wait, ["eval", "location.reload();1"], ["wait", 1200], ["eval", AFTER]]);
+const [style, color, walls, shown, time, events] = s.evals.at(-1) ?? [];
+check(style === "11" && color === "#102030", "paramètres gardés après rechargement", `${style} ${color}`);
+check(walls === 2 && shown, "anciens fonds d'écran gardés, le dernier affiché", String(walls));
+check(/ · /.test(time), "date et heure dans la barre", time);
+check(events === vehicles.filter((v) => v.cree).length && events === vehicles.length, "chaque création a sa date au calendrier", String(events));
+
+// ---------- Création « en préparation » : bureau construit dans un dossier temporaire ----------
 mkdirSync(join(dir, "src/page"), { recursive: true });
 copyFileSync(join(ROOT, "src/page/gallery.css"), join(dir, "src/page/gallery.css"));
-const prep = { slug: "test-auto", titre: "Auto d'essai 2030", title: "Test car 2030", annee: 2030, marque: "", modele: "", moteur: "à compléter", statut: "en préparation", resume_fr: "Figure en préparation.", resume_en: "Drawing in progress." };
+const prep = { slug: "test-auto", titre: "Auto d'essai 2030", annee: 2030, moteur: "à compléter", statut: "en préparation", resume_fr: "Figure en préparation." };
 buildGallery({ root: dir, vehicles: [...vehicles, prep], theme: "light" });
-const tp = drive(join(dir, "docs/index.html"), [["eval", STATE]]);
-const [t = {}] = tp.evals;
-const card = t.cards?.find((c) => c.prep && /Auto d'essai/.test(c.text)) ?? {};
-check(card.prep && /En préparation/.test(card.text) && !card.links.length && /Auto d'essai 2030/.test(card.text), "véhicule « en préparation » : carte grisée « En préparation », sans lien", card.text);
-check(t.cards?.length === vehicles.length + 2 && t.cards.at(-1).next, "« Prochain véhicule » reste la dernière carte");
+const tp = drive(join(dir, "docs/index.html"), [["eval", `(()=>{const c=document.querySelector('.mv-card[data-statut=prep]');return {text:c.textContent,links:c.querySelectorAll('a').length}})()`]]);
+check(/En préparation/.test(tp.evals[0]?.text) && tp.evals[0].links === 0, "création en préparation : sans lien", tp.evals[0]?.text);
 
 // ---------- Barre de navigation : galerie et pages des véhicules, même thème ----------
 const NAV = `(()=>{const n=document.querySelector('nav.nv');const d=document.documentElement;return {label:n&&n.getAttribute('aria-label'),links:[...document.querySelectorAll('.nv a')].map(a=>[a.getAttribute('href'),a.getAttribute('aria-label')||a.textContent]),theme:(document.querySelector('.nv a.nv-theme')||{getAttribute:()=>null}).getAttribute('href'),anchors:[...document.querySelectorAll('.nv a[href^="#"]')].map(a=>!!document.querySelector(a.getAttribute('href'))),old:document.querySelectorAll('.sb-theme,.mv-theme').length,sw:d.scrollWidth,cw:d.clientWidth}})()`;
 const navOf = (page, extra) => drive(join(ROOT, page), [["eval", NAV]], extra).evals[0] ?? {};
-const PHONE = ["--width", "390", "--height", "844"];
 for (const [page, theme, gallery, other, label] of [
   ["docs/impreza-2013/index.html", "Passer au thème sombre", "../index.html", "dark.html", "page claire"],
   ["docs/impreza-2013/dark.html", "Passer au thème clair", "../dark.html", "index.html", "page sombre"],
 ]) {
   const n = navOf(page);
-  const want = [[gallery, "Comment c'est fait?"], [gallery, "Mes créations"], ["#anatomie", "Anatomie"], [other, theme]];
+  const want = [[gallery, "Comment c'est fait?"], [`${gallery}#creations`, "Mes créations"], ["#anatomie", "Anatomie"], [other, theme]];
   check(n.label === "Principale" && JSON.stringify(n.links) === JSON.stringify(want), `${label} : barre avec retour à la galerie du même thème`, JSON.stringify(n.links));
   check(n.theme === other && n.old === 0, `${label} : a.nv-theme vers l'autre thème, anciens liens retirés`, `${n.theme} · ${n.old}`);
   check(n.anchors?.length === 1 && n.anchors.every(Boolean), `${label} : les ancres existent`, JSON.stringify(n.anchors));
   const p = navOf(page, PHONE);
   check(p.label && p.sw <= p.cw, `${label}, 390 px : pas de défilement horizontal`, `${p.sw}/${p.cw}`);
 }
-for (const [page, theme, gallery, other, label] of [
-  ["docs/index.html", "Passer au thème sombre", "index.html", "dark.html", "galerie claire"],
-  ["docs/dark.html", "Passer au thème clair", "dark.html", "index.html", "galerie sombre"],
-]) {
-  const n = navOf(page);
-  check(JSON.stringify(n.links) === JSON.stringify([[gallery, "Comment c'est fait?"], [gallery, "Mes créations"], [other, theme]]) && n.theme === other && n.old === 0, `${label} : barre sans ancres de véhicule`, JSON.stringify(n.links));
-  const p = navOf(page, PHONE);
-  check(p.label && p.sw <= p.cw, `${label}, 390 px : pas de défilement horizontal`, `${p.sw}/${p.cw}`);
-}
-
 rmSync(dir, { recursive: true, force: true });
-console.log(failures ? `\n${failures} échec(s)` : "\nPASS");
+console.log(failures ? `${failures} échec(s)` : "PASS");
 process.exit(failures ? 1 : 0);

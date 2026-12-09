@@ -305,6 +305,4 @@ addEventListener("resize", () => {
   rest(to);
   setBox(to);
 });
-// Lien direct vers une fiche (accueil) : page.html#p-<id>. Différé : panel.js n'est pas encore initialisé.
-if (location.hash.startsWith("#p-")) setTimeout(() => openSheet(location.hash.slice(3)));
 for (const b of document.querySelectorAll(".sb-legend button[data-sys]")) b.addEventListener("click", () => openCategory(b.dataset.sys, b));
