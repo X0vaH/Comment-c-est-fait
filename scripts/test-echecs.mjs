@@ -10,8 +10,10 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DOCS = join(HERE, "../docs");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".wasm": "application/wasm", ".png": "image/png" };
+let blockEngine = false;
 const server = createServer((req, res) => {
   try {
+    if (blockEngine && /stockfish/.test(req.url)) return res.writeHead(404).end();
     const path = new URL(req.url, "http://x").pathname.replace(/\.\./g, "");
     const body = readFileSync(join(DOCS, path.endsWith("/") ? `${path}index.html` : path));
     res.writeHead(200, { "content-type": TYPES[extname(path)] ?? "application/octet-stream" }).end(body);
@@ -55,6 +57,32 @@ check(first.evals[0] === JSON.stringify(["Échecs", "oui", "fr-CA"]), "page des 
 clean(first, "page des échecs");
 const dark = await drive("echecs/dark.html", [wait(300), ["eval", "document.body.dataset.theme"]]);
 check(dark.evals[0] === "dark", "page sombre", dark.evals[0]);
+
+// ---------- Moteur ----------
+const MOVE = "^[a-h][1-8][a-h][1-8][qrbn]?$";
+const LEVEL = "{ options: { UCI_LimitStrength: true, UCI_Elo: 1500 } }";
+const engine = await drive("echecs/index.html", [wait(300), ["eval", `(async () => {
+  const { engine } = globalThis.echecs;
+  await engine.ready;
+  engine.setLevel(${LEVEL});
+  const start = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+  const first = await engine.bestMove(start, "depth 2");
+  const slow = engine.bestMove(start, "movetime 5000");
+  engine.cancel();
+  const cancelled = await slow;
+  const t0 = performance.now();
+  const next = await engine.bestMove(start, "depth 2");
+  return JSON.stringify({ first, cancelled, next, quick: performance.now() - t0 < 3000 });
+})()`]]);
+const e = JSON.parse(engine.evals[0] ?? "{}");
+check(new RegExp(MOVE).test(e.first), "le moteur joue un coup légal au format UCI", e.first);
+check(e.cancelled === null, "recherche annulée : null", String(e.cancelled));
+check(new RegExp(MOVE).test(e.next) && e.quick, "après une annulation, la recherche suivante répond vite avec son propre coup", JSON.stringify(e));
+
+blockEngine = true;
+const broken = await drive("echecs/index.html", [wait(1500), ["eval", `document.getElementById("ch-app").textContent`]]);
+blockEngine = false;
+check(/^Le moteur n'a pas pu démarrer/.test(broken.evals[0] ?? ""), "moteur introuvable : message clair", broken.evals[0]);
 
 server.close();
 rmSync(dir, { recursive: true, force: true });
