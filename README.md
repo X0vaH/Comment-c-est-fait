@@ -1,87 +1,52 @@
 # Comment c'est fait?
 
-**Comprendre comment les choses marchent, pièce par pièce.** Une « création » par sujet, nommée en français et en anglais.
+Une encyclopédie illustrée pour comprendre comment les choses marchent, pièce par pièce.
 
 **Site : https://x0vah.github.io/Comment-c-est-fait/**
 
-| Création | Contenu | Dessin |
-|---|---|---|
-| Subaru Impreza 2013 2.0i | 119 pièces, fiches et prix en magasin, accélérateur, NIV | isométrique |
-| Corps humain | 225 muscles, os, organes, vaisseaux, nerfs… et leur utilité | planches |
+## Les créations
 
-Projet personnel : site statique, gratuit, sans compte, sans serveur et sans dépendance.
-
-## Démarrer
-
-Node 22 ou plus récent.
-
-```
-git clone https://github.com/X0vaH/Comment-c-est-fait.git
-cd Comment-c-est-fait
-npm run build
-```
-
-Ouvrir `docs/index.html`.
-
-## Utiliser le site
-
-L'accueil est un bureau d'ordinateur ([DESIGN.md](DESIGN.md)).
-
-| Pour | Faire |
+| Création | Ce qu'on y trouve |
 |---|---|
-| Ouvrir une icône | cliquer ; on peut aussi la déplacer, et déplacer les fenêtres |
-| Voir les créations ou mon site | « Mes créations », « Mon site web » |
-| Créer un nouveau modèle | « Nouveau modèle » : écrire, copier le prompt, le coller dans Claude Code |
-| Changer le fond d'écran | « Fond d'écran » : MP4, WebM, GIF ou image ; les anciens restent dans la liste |
-| Changer de style (Windows XP, 7, 10, 11) et la couleur de la barre | « Paramètres » ; s'applique aussi aux pages des créations |
-| Voir les dates de création | cliquer la date dans la barre |
+| Subaru Impreza 2013 2.0i | 119 pièces avec leur fiche, prix en magasin, accélérateur qui anime la mécanique, identification par NIV |
+| Corps humain | 225 muscles, os, organes, vaisseaux et nerfs, avec leur utilité, en planches |
+| Tour d'ordinateur de jeu | 73 éléments avec leur fiche, 5 parcours de fonctionnement, prix des 8 pièces à acheter |
 
-Fonds d'écran, réglages et positions restent dans le navigateur ; rien n'est envoyé.
+## Le bureau
 
-Sur la page d'une création :
+L'accueil fonctionne comme un bureau d'ordinateur.
 
-| Pour | Faire |
-|---|---|
-| Voir une pièce | cliquer dessus, ou la chercher (touche `/`) |
-| Isoler un système | cliquer son nom dans la liste |
-| Cacher une couche (ex. les muscles) | l'icône d'œil |
-| Zoomer | molette, boutons + et −, touches `+` `-`, ou pincement |
-| Identifier un véhicule | NIV sous l'anatomie de l'auto ; exportable en PDF |
+- Icônes à déplacer et à ouvrir ; menu démarrer, date, heure et calendrier des créations.
+- Fenêtres à déplacer, à redimensionner et à fermer.
+- Chaque création s'ouvre en trois fenêtres : « Légende », « Anatomie » et « Informations ». Plusieurs créations peuvent
+  rester ouvertes en même temps.
+- Clic droit sur le fond : nouvelle note, fond d'écran, rangement des icônes, thème et paramètres.
+- Fond d'écran personnel : vidéo, GIF ou image.
+- Style Windows XP ou 7, couleur de la barre des tâches au choix.
+- Thème clair ou sombre, sans recharger la page.
+- « Nouveau modèle » : on décrit un sujet et le site écrit la demande à donner à Claude Code.
 
-Le NIV n'est ni conservé ni affiché, et son numéro de série ne quitte pas l'appareil.
+Notes, fonds d'écran, réglages et positions des icônes restent dans le navigateur.
 
-## Commandes
+## Explorer une création
 
-| Commande | Rôle |
-|---|---|
-| `npm run build` | construit le site dans `docs/` |
-| `npm run check` | vérifie les fiches |
-| `npm test` | tests (Chrome requis) |
-| `npm run audit`, `npm run lines` | vérifient la géométrie isométrique |
-| `npm run preview` | refait les images de l'accueil (puis `npm run build`) |
-| `npm run vin` | décode un NIV au terminal (demandé au clavier, jamais en argument) |
-| `npm run add` | met un véhicule « en préparation » |
-| `npm run new-vehicle -- <slug> "<Titre>"` | gabarit d'un véhicule |
-| `npm run mcp` | serveur MCP en lecture seule (`claude mcp add comment-cest-fait -- node mcp/server.mjs`) |
+- Cliquer une pièce pour voir sa fiche : nom, rôle et caractéristiques.
+- Chercher une pièce, isoler un système ou cacher des pièces.
+- Zoomer et se déplacer dans le dessin.
+- **Tour d'ordinateur :** suivre le démarrage, les données en jeu, le courant, l'air et la chaleur, et les branchements.
+- **Prix :** chaque prix relevé porte sa date. Un prix absent est indiqué, jamais inventé.
+- **Impreza :** le NIV donne l'identification du véhicule, les huiles et capacités, les rappels et la consommation, avec
+  export en PDF. Le NIV n'est jamais conservé.
 
-## Ajouter une création
+## Fiabilité
 
-Icône « Nouveau modèle », ou voir [creations/README.md](creations/README.md). Les sous-agents de Claude Code sont dans
-`.claude/agents/` : `collect-data` (recherche vérifiée), `anatomy` (dessin), `code-review`. Pour travailler sur le code : [CLAUDE.md](CLAUDE.md).
+Les dessins sont schématiques. Avant une réparation, consulter le manuel ; pour la santé, un professionnel.
+Les sources et leurs limites sont données pour chaque création :
+[Impreza](creations/impreza-2013/SOURCES.md), [corps humain](creations/corps-humain/SOURCES.md),
+[tour d'ordinateur](creations/tour-gaming/SOURCES.md).
 
-## Fiabilité et sources
+## Technique
 
-Les dessins sont **schématiques**. Avant d'entretenir ou de réparer, consulter le manuel ; pour la santé, un professionnel.
-
-| Information | Source |
-|---|---|
-| Identification par NIV | [NHTSA vPIC](https://vpic.nhtsa.dot.gov/api/) |
-| Rappels (véhicule enregistré / autres) | [Transport Canada](https://data.tc.gc.ca) / [NHTSA](https://www.nhtsa.gov/recalls) |
-| Consommation | [EPA](https://www.fueleconomy.gov/) |
-| Auto : huiles, capacités, prix | [SOURCES.md](creations/impreza-2013/SOURCES.md) |
-| Corps humain (textes non vérifiés un à un) | [SOURCES.md](creations/corps-humain/SOURCES.md) |
-
-## Crédits
-
-Le moteur isométrique (`kit/`) vient de [anatomy](https://github.com/wheresryan22/anatomy) de Ryan, licence MIT
-([kit/LICENSE](kit/LICENSE)). Dessin, données et fiches : Alex, avec l'aide de Claude.
+Site statique généré avec Node, sans compte, sans serveur et sans dépendance. Le moteur isométrique vient de
+[anatomy](https://github.com/wheresryan22/anatomy) de Ryan, sous licence MIT ([kit/LICENSE](kit/LICENSE)).
+Réalisé par Alex, avec l'aide de Claude.

@@ -1,6 +1,6 @@
 # Comment c'est fait?
 
-Référence des sessions Claude Code. Présentation, commandes et sources : [README.md](README.md).
+Référence des sessions Claude Code. Présentation : [README.md](README.md) ; commandes : `package.json`.
 
 ## Projet
 
