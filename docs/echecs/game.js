@@ -1,0 +1,84 @@
+// Une partie : règles (chess.js), horloge et résultat. Aucun accès à la page ni au moteur.
+import { Chess } from "./chess.js";
+import { CONTROLS, createClock } from "./clock.js";
+import { LEVELS } from "./levels.js";
+
+const FRENCH = { K: "R", Q: "D", R: "T", B: "F", N: "C" }; // notation française des pièces
+export const toFrench = (san) => san.replace(/[KQRBN]/g, (c) => FRENCH[c]);
+const OPPONENT = { w: "b", b: "w" };
+
+// Peut-on encore mater avec ces pièces ? Faux pour un roi seul, ou un roi et un seul fou ou cavalier.
+function canMate(chess, color) {
+  const pieces = chess.board().flat().filter((p) => p && p.color === color && p.type !== "k");
+  return !(pieces.length === 0 || (pieces.length === 1 && "bn".includes(pieces[0].type)));
+}
+
+// options : level (niveau ou Elo), control (cadence ou id), color (celle du joueur), start (FEN), now,
+// ou un résultat de toJSON() (moves, clock, over). La partie reprise est mise en pause : appeler resume().
+export function createGame(options) {
+  const level = typeof options.level === "object" ? options.level : LEVELS.find((l) => l.elo === options.level);
+  const control = typeof options.control === "object" ? options.control : CONTROLS.find((c) => c.id === options.control);
+  const now = options.now ?? Date.now;
+  const color = options.color;
+  const start = options.start ?? null;
+  const chess = start ? new Chess(start) : new Chess();
+  const moves = [];
+  for (const m of options.moves ?? []) {
+    chess.move(m);
+    moves.push(m);
+  }
+  const clock = createClock(control, now, options.clock ?? null);
+  let over = options.over ?? null;
+  if (!options.clock) clock.start(chess.turn());
+
+  const game = {
+    level,
+    control,
+    color,
+    clock,
+    fen: () => chess.fen(),
+    turn: () => chess.turn(),
+    history: () => chess.history(),
+    lastMove: () => chess.history({ verbose: true }).at(-1) ?? null,
+    inCheck: () => chess.inCheck(),
+    pieceAt: (square) => chess.get(square) ?? null,
+    legalFrom: (square) => chess.moves({ square, verbose: true }).map((m) => m.to),
+    legalUci: () => chess.moves({ verbose: true }).map((m) => m.from + m.to + (m.promotion ?? "")),
+    // Vrai si le coup est légal et joué. Faux après la fin de la partie.
+    move(from, to, promotion) {
+      if (game.result()) return false;
+      let played;
+      try {
+        played = chess.move({ from, to, promotion });
+      } catch {
+        return false;
+      }
+      moves.push({ from, to, ...(played.promotion ? { promotion: played.promotion } : {}) });
+      clock.press();
+      if (game.result()) clock.pause();
+      return true;
+    },
+    resign() {
+      over = { winner: OPPONENT[color], reason: "abandon" };
+      clock.pause();
+    },
+    // null tant que la partie continue ; sinon { winner: "w"|"b"|null, reason }
+    result() {
+      if (over) return over;
+      if (chess.isCheckmate()) return { winner: OPPONENT[chess.turn()], reason: "échec et mat" };
+      if (chess.isStalemate()) return { winner: null, reason: "pat" };
+      if (chess.isInsufficientMaterial()) return { winner: null, reason: "matériel insuffisant" };
+      if (chess.isThreefoldRepetition()) return { winner: null, reason: "triple répétition" };
+      if (chess.isDraw()) return { winner: null, reason: "règle des 50 coups" };
+      const flagged = clock.flagged();
+      if (flagged) return canMate(chess, OPPONENT[flagged]) ? { winner: OPPONENT[flagged], reason: "temps écoulé" } : { winner: null, reason: "temps écoulé, l'adversaire ne peut pas mater" };
+      return null;
+    },
+    // Reprend l'horloge d'une partie restaurée.
+    resume() {
+      if (!game.result()) clock.start(chess.turn());
+    },
+    toJSON: () => ({ level: level.elo, control: control.id, color, start, moves: [...moves], clock: clock.toJSON(), over }),
+  };
+  return game;
+}
