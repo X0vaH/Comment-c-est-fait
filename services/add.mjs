@@ -52,8 +52,8 @@ try {
     console.log(result.status === "queued" ? `Ajouté à la file (en préparation) : ${names}.` : `Déjà dans la file : ${names}.`);
     console.log(`Configuration : data/configurations/${result.configurations[0].id}.json`);
     if (existsSync(join(root, "src/page/gallery.css"))) {
-      const vehicles = JSON.parse(readFileSync(join(root, "creations/creations.json"), "utf8"));
-      for (const theme of ["light", "dark"]) buildGallery({ root, vehicles, theme });
+      const creations = JSON.parse(readFileSync(join(root, "creations/creations.json"), "utf8"));
+      for (const theme of ["light", "dark"]) buildGallery({ root, creations, theme });
       console.log("Galerie mise à jour : docs/index.html");
     }
   }

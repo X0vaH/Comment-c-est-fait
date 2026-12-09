@@ -3,17 +3,17 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
-const VEHICLES = JSON.parse(readFileSync(new URL("creations/creations.json", root), "utf8"));
+const CREATIONS = JSON.parse(readFileSync(new URL("creations/creations.json", root), "utf8"));
 const wanted = process.argv[2];
-if (wanted && !VEHICLES.some((v) => v.slug === wanted)) {
+if (wanted && !CREATIONS.some((v) => v.slug === wanted)) {
   console.log(`véhicule inconnu : ${wanted}`);
   process.exit(1);
 }
 let total = 0;
-for (const v of VEHICLES.filter((v) => (wanted ? v.slug === wanted : v.statut === "publié"))) total += await checkVehicle(v.slug, (v.type ?? "vehicule") === "vehicule");
+for (const v of CREATIONS.filter((v) => (wanted ? v.slug === wanted : v.statut === "publié"))) total += await checkCreation(v.slug, (v.type ?? "vehicule") === "vehicule");
 process.exit(total ? 1 : 0);
 
-async function checkVehicle(slug, isCar) {
+async function checkCreation(slug, isCar) {
   const vdir = new URL(`creations/${slug}/`, root);
   const dir = new URL("parts/", vdir);
   const bad = new Map(); // fichier -> [messages]
@@ -72,7 +72,7 @@ async function checkVehicle(slug, isCar) {
   for (const [key, value] of Object.entries(CAPACITIES)) if (key !== "manualTransmission" && !specText.includes(value)) flag("(capacités)", `${key}: « ${value} » absent des fiches`);
 
   const built = new URL(`docs/${slug}/index.html`, root);
-  if (!existsSync(built)) flag("(dessin)", `docs/${slug}/index.html absent : node build.mjs --light --vehicle ${slug}`);
+  if (!existsSync(built)) flag("(dessin)", `docs/${slug}/index.html absent : node build.mjs --light --creation ${slug}`);
   const html = existsSync(built) ? readFileSync(built, "utf8") : "";
   const drawn = new Set([...html.matchAll(/data-part="([^"]+)"/g)].map((m) => m[1]));
   for (const id of drawn) if (!sheets.has(id)) flag("(dessin)", `${id}: dessiné mais sans fiche`);

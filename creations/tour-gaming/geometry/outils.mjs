@@ -12,7 +12,7 @@ export const range = (a, b, step) => Array.from({ length: Math.floor((b - a) / s
 
 // Ventilateur carré : cadre, anneau, moyeu et pales. a = coin minimal [x, y, z], t = épaisseur le long de axis.
 export function fan(ctx, id, axis, a, size, t, owner) {
-  const { P, S, Ln, Dots, at, put, box } = ctx;
+  const { P, S, Ln, put, box } = ctx;
   const i = { x: 0, y: 1, z: 2 }[axis];
   const [j, m] = [0, 1, 2].filter((n) => n !== i);
   const pt = (s, u, v) => { const p = [0, 0, 0]; p[i] = a[i] + s; p[j] = a[j] + u; p[m] = a[m] + v; return p; };

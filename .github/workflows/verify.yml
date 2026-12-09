@@ -1,0 +1,27 @@
+name: Vérifier
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run check
+      # docs/ est committé : si le build change quelque chose, la page du site est périmée.
+      - name: docs/ à jour
+        run: git diff --exit-code --stat docs
+      - run: npm run audit
+      - run: npm run lines
+      - name: Tests (Chrome de l'exécuteur)
+        run: npm test

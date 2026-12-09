@@ -25,7 +25,7 @@ const check = (ok, label, detail = "") => {
   console.log(`${ok ? "ok  " : "FAIL"}  ${label}${detail ? `  (${detail})` : ""}`);
   if (!ok) failures++;
 };
-const vehicles = JSON.parse(readFileSync(join(ROOT, "creations/creations.json"), "utf8"));
+const creations = JSON.parse(readFileSync(join(ROOT, "creations/creations.json"), "utf8"));
 const PHONE = ["--width", "390", "--height", "844"];
 const clean = (r, label) => check(/console: clean/.test(r.out), `${label} : console propre`, r.out.split(/[\r\n]+/).filter((l) => /console|exception/.test(l)).join(" "));
 
@@ -38,7 +38,7 @@ check(a.lang === "fr-CA" && a.h1 === "Comment c'est fait?", "titre et langue", a
 check(JSON.stringify(a.icons) === JSON.stringify(["Bienvenue", "Mes créations", "Mon site web", "Échecs", "Nouveau modèle", "Fond d'écran", "Paramètres"]), "sept icônes", JSON.stringify(a.icons));
 check(JSON.stringify(a.open) === '["bienvenue"]' && !a.frame, "au départ : Bienvenue seulement, site non chargé", JSON.stringify(a.open));
 check(b.open?.includes("creations") && !c.open?.includes("creations"), "l'icône ouvre la fenêtre, × la ferme", JSON.stringify([b.open, c.open]));
-check(b.links?.length === vehicles.filter((v) => v.statut === "publié").length && b.links.includes("impreza-2013/index.html") && b.imgs.every((w) => w > 0), "une carte liée par création publiée, aperçus chargés", JSON.stringify(b.links));
+check(b.links?.length === creations.filter((v) => v.statut === "publié").length && b.links.includes("impreza-2013/index.html") && b.imgs.every((w) => w > 0), "une carte liée par création publiée, aperçus chargés", JSON.stringify(b.links));
 clean(light, "bureau clair");
 const dark = drive(join(ROOT, "docs/dark.html"), [wait, ["eval", STATE]]);
 check(dark.evals[0]?.links.includes("impreza-2013/dark.html"), "bureau sombre : liens du même thème");
@@ -61,7 +61,7 @@ const [style, color, walls, shown, time, events] = s.evals.at(-1) ?? [];
 check(style === "7" && color === "#102030", "paramètres gardés après rechargement", `${style} ${color}`);
 check(walls === 2 && shown, "anciens fonds d'écran gardés, le dernier affiché", String(walls));
 check(/ · /.test(time), "date et heure dans la barre", time);
-check(events === vehicles.filter((v) => v.cree).length && events === vehicles.length, "chaque création a sa date au calendrier", String(events));
+check(events === creations.filter((v) => v.cree).length && events === creations.length, "chaque création a sa date au calendrier", String(events));
 
 // ---------- Une création s'ouvre en fenêtres, le thème change sans recharger ----------
 const OPEN = `window.marker=1;document.querySelector('.mv-card a').click();1`;
@@ -112,7 +112,7 @@ check(JSON.stringify(chess.evals[2]) === '[true,"echecs/index.html","dark"]', "�
 mkdirSync(join(dir, "src/page"), { recursive: true });
 copyFileSync(join(ROOT, "src/page/gallery.css"), join(dir, "src/page/gallery.css"));
 const prep = { slug: "test-auto", titre: "Auto d'essai 2030", annee: 2030, moteur: "à compléter", statut: "en préparation", resume_fr: "Figure en préparation." };
-buildGallery({ root: dir, vehicles: [...vehicles, prep], theme: "light" });
+buildGallery({ root: dir, creations: [...creations, prep], theme: "light" });
 const tp = drive(join(dir, "docs/index.html"), [["eval", `(()=>{const c=document.querySelector('.mv-card[data-statut=prep]');return {text:c.textContent,links:c.querySelectorAll('a').length}})()`]]);
 check(/En préparation/.test(tp.evals[0]?.text) && tp.evals[0].links === 0, "création en préparation : sans lien", tp.evals[0]?.text);
 

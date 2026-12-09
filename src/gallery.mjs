@@ -37,7 +37,7 @@ const THEME_LOGO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9
 
 const win = (id, title, body) => `<section class="dk-win" id="w-${id}" data-app="${id}" role="dialog" aria-labelledby="t-${id}" tabindex="-1"><div class="dk-bar">${ICONS[id]}<h2 id="t-${id}">${esc(title)}</h2><button type="button" class="dk-min" aria-label="Réduire ${esc(title)}" title="Réduire">–</button><button type="button" class="dk-max" aria-label="Agrandir ${esc(title)}" title="Agrandir">▢</button><button type="button" class="dk-close" aria-label="Fermer ${esc(title)}">×</button></div><div class="dk-body">${body}</div></section>`;
 
-export function buildGallery({ root, vehicles, theme }) {
+export function buildGallery({ root, creations, theme }) {
   const light = theme === "light";
   const page = light ? "index.html" : "dark.html";
   const card = (v) => {
@@ -53,7 +53,7 @@ export function buildGallery({ root, vehicles, theme }) {
   };
   const windows = [
     win("bienvenue", "Bienvenue", `<h1>Comment c'est fait?</h1><p>Mon bureau d'atelier : je démonte des choses pièce par pièce pour comprendre comment elles marchent.</p><p>Ouvre une icône pour commencer. Tu peux aussi les déplacer.</p><p class="dk-actions"><button type="button" class="dk-btn" data-open="creations">Voir mes créations</button><button type="button" class="dk-btn" data-open="nouveau">Créer un nouveau modèle</button></p>`),
-    win("creations", "Mes créations", `<ul class="mv-grid">${vehicles.map(card).join("")}</ul>`),
+    win("creations", "Mes créations", `<ul class="mv-grid">${creations.map(card).join("")}</ul>`),
     win("site", "Mon site web", `<p class="dk-actions"><a class="dk-btn" href="${SITE}" target="_blank" rel="noopener">Ouvrir mon site dans un onglet</a></p><iframe title="Mon site web" data-src="${SITE}" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>`),
     win("echecs", "Échecs", `<iframe class="dk-app" title="Échecs" data-src="echecs/${page}" sandbox="allow-scripts allow-same-origin"></iframe>`),
     win("nouveau", "Nouveau modèle", `<form class="dk-form"><label for="dk-name">Qu'est-ce qu'on démonte ?</label><input id="dk-name" required maxlength="80" placeholder="Une tour d'ordinateur"><label for="dk-wish">Décris ce que tu veux voir</label><textarea id="dk-wish" rows="4" maxlength="2000" placeholder="Toutes les pièces, leur rôle et comment elles sont branchées."></textarea><button class="dk-btn">Écrire le prompt</button></form><div class="dk-result" hidden><label for="dk-prompt">Colle ce prompt dans Claude Code, dans le dossier du projet</label><textarea id="dk-prompt" rows="5" readonly></textarea><p class="dk-actions"><button type="button" class="dk-btn" data-copy>Copier le prompt</button><span role="status"></span></p></div>`),
@@ -65,7 +65,7 @@ export function buildGallery({ root, vehicles, theme }) {
   const start = APPS.map(([id, name]) => `<li><button type="button" data-open="${id}">${ICONS[id]}<span>${esc(name)}</span></button></li>`).join("");
   const menu = `<header class="xp-bar" data-style="xp"><button type="button" class="xp-start" aria-expanded="false" aria-controls="xp-menu">${MARKS}<span>démarrer</span></button><div class="xp-tray"><a href="${light ? "dark.html" : "index.html"}" class="dk-theme" aria-label="Passer au thème ${other}" title="Passer au thème ${other}">${THEME_LOGO}</a><button type="button" class="xp-clock" aria-expanded="false" aria-controls="xp-cal"></button></div></header><nav class="xp-menu" id="xp-menu" aria-label="Menu démarrer" hidden><p>Comment c'est fait?</p><ul>${start}</ul></nav><div class="xp-cal" id="xp-cal" role="dialog" aria-label="Calendrier" hidden><div class="xp-cal-title">Date et heure</div><div class="xp-cal-head"><button type="button" data-month="-1" aria-label="Mois précédent">‹</button><strong></strong><button type="button" data-month="1" aria-label="Mois suivant">›</button></div><table><thead><tr>${["D", "L", "M", "M", "J", "V", "S"].map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody></tbody></table><p class="xp-cal-label">Créations</p><ul></ul></div>`;
   // Dates de création pour le calendrier
-  const events = vehicles.filter((v) => /^\d{4}-\d{2}-\d{2}$/.test(v.cree ?? "")).map((v) => ({ date: v.cree, titre: v.titre, href: v.statut === "publié" ? `${v.slug}/${page}` : null }));
+  const events = creations.filter((v) => /^\d{4}-\d{2}-\d{2}$/.test(v.cree ?? "")).map((v) => ({ date: v.cree, titre: v.titre, href: v.statut === "publié" ? `${v.slug}/${page}` : null }));
   // desktop.js est lu à côté du module : root peut ne contenir que les données de la galerie (tests).
   const script = (readFileSync(new URL("./page/desktop.js", import.meta.url), "utf8") + readFileSync(new URL("./page/theme.js", import.meta.url), "utf8")).replace("__EVENTS__", () => JSON.stringify(events).replace(/</g, "\u003c"));
   const css = readFileSync(join(root, "src/page/gallery.css"), "utf8") + readFileSync(new URL("./page/os.css", import.meta.url), "utf8") + readFileSync(new URL("./page/desktop-os.css", import.meta.url), "utf8");

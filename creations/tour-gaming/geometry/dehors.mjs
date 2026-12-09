@@ -1,6 +1,6 @@
 // Hors du boîtier : dissipateur M.2 retiré, antennes, prise, cordon, écran et clavier (ces trois derniers non compris).
 import * as A from "../../../kit/audit.mjs";
-import { lines, range } from "./outils.mjs";
+import { range } from "./outils.mjs";
 
 export function build(ctx) {
   const { box, cylV, route, screws, R } = ctx;

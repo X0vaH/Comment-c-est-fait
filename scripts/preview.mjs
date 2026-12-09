@@ -6,9 +6,9 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const vehicles = JSON.parse(readFileSync(join(ROOT, "creations/creations.json"), "utf8")).filter((v) => v.statut === "publié");
+const creations = JSON.parse(readFileSync(join(ROOT, "creations/creations.json"), "utf8")).filter((v) => v.statut === "publié");
 let failed = 0;
-for (const { slug } of vehicles) {
+for (const { slug } of creations) {
   for (const [page, out] of [["index.html", "preview.png"], ["dark.html", "preview-dark.png"]]) {
     const file = join(ROOT, "docs", slug, page);
     if (!existsSync(file)) {

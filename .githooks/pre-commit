@@ -1,0 +1,4 @@
+#!/bin/sh
+# Vérifications rapides avant chaque commit : création valide, lint, fiches. Le build complet et les tests sont dans « npm run verify » et la CI.
+# Activer : npm run hooks
+exec npm run --silent verify:fast

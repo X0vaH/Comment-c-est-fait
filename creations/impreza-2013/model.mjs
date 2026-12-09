@@ -116,6 +116,9 @@ export const UNSOLD = ["floor", "sill", "rail", "tower", "apron", "firewall", "t
 
 export const GEOMETRY = ["caisse", "moteur", "admission", "refroidissement", "transmission", "roues", "suspension", "freins", "electricite", "habitacle"];
 
+// Pièces à plusieurs exemplaires que la fiche garde entières (pas une seule instance).
+export const WHOLE = ["floor", "bench", "hose", "firewall", "beam"];
+
 export const FIGURE = {
   title: "Subaru Impreza 2013 · anatomie", // onglet du navigateur
   corner: "Subaru Impreza 2013 · 2.0i berline", // coin haut droit de la planche

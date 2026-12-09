@@ -1,4 +1,4 @@
-// Gabarit d'un nouveau véhicule : npm run new-vehicle -- <slug> "<Titre>"
+// Gabarit d'une nouvelle création : npm run new-creation -- <slug> "<Titre>"
 // Crée creations/<slug>/ (model.mjs, geometry/caisse.mjs, parts/) et ajoute l'entrée « en préparation » à creations/creations.json.
 // Pour un véhicule de la file (npm run add), le titre est facultatif et l'entrée existante est gardée.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -12,15 +12,15 @@ const fail = (msg) => {
   console.error(msg);
   process.exit(1);
 };
-if (!slug) fail('usage : npm run new-vehicle -- <slug> "<Titre>"   (ex. : npm run new-vehicle -- civic-2019 "Honda Civic 2019")');
+if (!slug) fail('usage : npm run new-creation -- <slug> "<Titre>"   (ex. : npm run new-creation -- civic-2019 "Honda Civic 2019")');
 if (!/^[a-z0-9-]+$/.test(slug)) fail(`slug invalide : « ${slug} » (minuscules, chiffres et tirets seulement)`);
-const vehicles = JSON.parse(readFileSync(LIST, "utf8"));
+const creations = JSON.parse(readFileSync(LIST, "utf8"));
 const dir = join(ROOT, "creations", slug);
 // Un véhicule de la file (npm run add) a déjà son entrée, mais pas encore son dossier.
-const queued = vehicles.find((v) => v.slug === slug);
+const queued = creations.find((v) => v.slug === slug);
 if (existsSync(dir) || (queued && queued.statut === "publié")) fail(`le véhicule « ${slug} » existe déjà`);
 const titre = givenTitle ?? queued?.titre;
-if (!titre) fail('titre manquant : npm run new-vehicle -- <slug> "<Titre>"');
+if (!titre) fail('titre manquant : npm run new-creation -- <slug> "<Titre>"');
 const year = Number((titre.match(/\b(19|20)\d{2}\b/) ?? slug.match(/\b(19|20)\d{2}\b/) ?? [])[0]) || null;
 const json = (v) => JSON.stringify(v, null, 2) + "\n";
 const files = {
@@ -106,7 +106,7 @@ for (const [name, text] of Object.entries(files)) {
   mkdirSync(dirname(join(dir, name)), { recursive: true });
   writeFileSync(join(dir, name), text);
 }
-if (!queued) vehicles.push({
+if (!queued) creations.push({
   slug,
   titre,
   title: titre,
@@ -118,6 +118,6 @@ if (!queued) vehicles.push({
   resume_fr: "Figure en préparation.",
   resume_en: "Drawing in progress.",
 });
-writeFileSync(LIST, json(vehicles));
+writeFileSync(LIST, json(creations));
 console.log(`créé creations/${slug}/ (${Object.keys(files).join(", ")}) ; ${queued ? "entrée de la file conservée" : "ajouté à creations/creations.json (en préparation)"}`);
-console.log(`ensuite : node build.mjs --light --vehicle ${slug}, puis creations/README.md`);
+console.log(`ensuite : node build.mjs --light --creation ${slug}, puis creations/README.md`);

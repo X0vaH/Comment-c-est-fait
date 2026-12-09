@@ -5,7 +5,7 @@ import * as A from "../../../kit/audit.mjs";
 import { TIRE } from "../model.mjs";
 
 export function build(ctx) {
-  const { TAU, FA, RA, TF, TRR, WZ, HALF, P, at, S, Ln, Dots, put, box, discAt, prism, ball, cylV, ringAt, route, tireHalves, FLOOR_TOP, NEAR, SPIN } = ctx;
+  const { TAU, FA, RA, TF, TRR, WZ, HALF, P, at, S, Ln, Dots, put, box, discAt, prism, ball, cylV, ringAt, route, tireHalves, NEAR, SPIN } = ctx;
   const RIM_FACE = 9.05;
   function tireProfile() {
     return [[-HALF, TIRE.rim], [-HALF, TIRE.radius - 3, 1], [-HALF + 2, TIRE.radius - 0.6, 1], [-HALF + 5, TIRE.radius, 1], [HALF - 5, TIRE.radius, 1], [HALF - 2, TIRE.radius - 0.6, 1], [HALF, TIRE.radius - 3, 1], [HALF, TIRE.rim]];

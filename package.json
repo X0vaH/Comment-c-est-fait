@@ -4,7 +4,7 @@
   "scripts": {
     "build": "node build.mjs && node build.mjs --light",
     "audit": "node build.mjs --audit && node build.mjs --light --audit",
-    "lines": "node scripts/each-vehicle.mjs node scripts/lines.mjs docs/{slug}/index.html && node scripts/each-vehicle.mjs node scripts/lines.mjs docs/{slug}/dark.html",
+    "lines": "node scripts/each-creation.mjs node scripts/lines.mjs docs/{slug}/index.html && node scripts/each-creation.mjs node scripts/lines.mjs docs/{slug}/dark.html",
     "check": "node scripts/check-parts.mjs",
     "mcp": "node mcp/server.mjs",
     "vin": "node services/cli.mjs",
@@ -12,9 +12,18 @@
     "test": "node --test services/test.mjs services/queue.test.mjs mcp/test.mjs scripts/echecs.test.mjs && node scripts/test-sheet.mjs && node scripts/test-zoom.mjs && node scripts/test-gallery.mjs && node scripts/test-visibility.mjs && node scripts/test-search.mjs && node scripts/test-niv.mjs && node scripts/test-echecs.mjs",
     "preview": "node scripts/preview.mjs",
     "serve": "node scripts/serve.mjs",
-    "new-vehicle": "node scripts/new-vehicle.mjs"
+    "new-creation": "node scripts/new-vehicle.mjs",
+    "validate": "node scripts/validate-creations.mjs",
+    "lint": "biome lint . --error-on-warnings",
+    "verify": "npm run validate && npm run lint && npm run build && npm run check && npm test",
+    "verify:geometry": "npm run verify && npm run audit && npm run lines",
+    "verify:fast": "npm run validate && npm run lint && npm run check",
+    "hooks": "git config core.hooksPath .githooks"
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10"
   }
 }

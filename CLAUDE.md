@@ -17,9 +17,11 @@ fonctionne sans IA.
 
 | Chemin | Rôle |
 |---|---|
-| `build.mjs` | génère les créations « publié » et l'accueil ; porte le balisage de la page |
+| `build.mjs` | valide, puis génère les créations « publié » et l'accueil ; porte le balisage de la page |
+| `scripts/validate-creations.mjs` | valide `creations.json` et chaque `model.mjs` (exports, fichiers, formats), avec le nom du fichier fautif |
 | `creations/` | `creations.json`, puis un dossier par création ([mode d'emploi](creations/README.md)) |
-| `src/ctx.mjs`, `src/plan.mjs` | dessin isométrique ; planches |
+| `src/ctx.mjs`, `src/draw-iso.mjs`, `src/plan.mjs` | contexte de dessin ; figure isométrique ; planches |
+| `src/page-assets.mjs`, `src/legend.mjs` | liste ordonnée des fichiers de `src/page/` (`PAGE_SCRIPTS`) ; panneau des pièces |
 | `src/page/` | code du navigateur, concaténé dans la page |
 | `src/gallery.mjs`, `src/page/desktop.js` | accueil : bureau, fenêtres, prompt d'un nouveau modèle |
 | `src/nav.mjs` | navigation des pages de création |
@@ -27,6 +29,7 @@ fonctionne sans IA.
 | `src/niv-*.mjs`, `contracts/`, `services/`, `mcp/` | véhicules seulement : NIV et serveur MCP (`vin.mjs` et `match.mjs` vont dans la page) |
 | `kit/` | moteur isométrique et audit, code tiers (MIT) : à modifier le moins possible |
 | `docs/` | **site généré et committé** (ne pas éditer les `.html`) |
+| `.github/workflows/verify.yml`, `.githooks/`, `biome.json` | CI, hook pre-commit (`npm run hooks` pour l'activer), règles de lint |
 
 L'accueil ne charge le site personnel (`x0vah.github.io`) que si on ouvre sa fenêtre.
 
@@ -80,5 +83,10 @@ Ces points ne s'appliquent qu'à une création de type véhicule.
 
 ## Vérifier
 
-Node 22 ou plus récent, Chrome pour les tests. Avant toute intégration : `npm run build`, `npm run check`, `npm test`.
-Si la géométrie change : aussi `npm run audit` et `npm run lines`.
+Node 22 ou plus récent, Chrome pour les tests. Avant toute intégration : `npm run verify` (validation, lint, build, check, tests).
+Si la géométrie change : `npm run verify:geometry` (ajoute `audit` et `lines`). `npm run verify:fast` (validation, lint, fiches)
+est ce que lance le hook pre-commit. La CI (GitHub Actions) refait tout et échoue si `docs/` n'est pas à jour : après un
+changement de source, relancer `npm run build` et committer `docs/`.
+
+Les fichiers de `src/page/` partagent une seule portée dans la page ; l'ordre est dans `PAGE_SCRIPTS` (`src/page-assets.mjs`).
+Le lint ignore donc les variables « inutilisées » de ces fichiers.

@@ -75,7 +75,7 @@ test("erreurs claires", async () => {
   const call = (fetch, timeoutMs) => decodePattern("JF1GJAA6*DH", { fetch, timeoutMs });
   await assert.rejects(call(async () => ({ ok: false, status: 503 })), /HTTP 503/);
   await assert.rejects(call(fakeFetch([], {})), /sans résultat/);
-  const hang = (url, { signal }) =>
+  const hang = (_url, { signal }) =>
     new Promise((resolve, reject) => {
       const keep = setTimeout(resolve, 1000);
       signal.addEventListener("abort", () => (clearTimeout(keep), reject(signal.reason)));
