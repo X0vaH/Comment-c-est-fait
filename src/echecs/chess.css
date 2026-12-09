@@ -1,0 +1,5 @@
+/* App Échecs : clair et sombre selon body[data-theme] */
+body{margin:0;--ink:#14140f;--face:#fff;--line:#8f8f80;--accent:#1d4fb8;--dark-sq:#b58863;--light-sq:#f0d9b5;background:var(--face);color:var(--ink);font:15px/1.5 Tahoma,"Segoe UI",system-ui,sans-serif}
+body[data-theme="dark"]{--ink:#f2f1e6;--face:#1d1e18;--line:#5a5b48;--accent:#9cc0ff;--dark-sq:#6b4f33;--light-sq:#a98c62}
+.ch{padding:12px 16px}
+.ch h1{margin:0 0 8px;font-size:20px}

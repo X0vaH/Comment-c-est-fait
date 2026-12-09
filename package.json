@@ -9,7 +9,7 @@
     "mcp": "node mcp/server.mjs",
     "vin": "node services/cli.mjs",
     "add": "node services/add.mjs",
-    "test": "node --test services/test.mjs services/queue.test.mjs mcp/test.mjs && node scripts/test-sheet.mjs && node scripts/test-zoom.mjs && node scripts/test-gallery.mjs && node scripts/test-visibility.mjs && node scripts/test-search.mjs && node scripts/test-niv.mjs",
+    "test": "node --test services/test.mjs services/queue.test.mjs mcp/test.mjs && node scripts/test-sheet.mjs && node scripts/test-zoom.mjs && node scripts/test-gallery.mjs && node scripts/test-visibility.mjs && node scripts/test-search.mjs && node scripts/test-niv.mjs && node scripts/test-echecs.mjs",
     "preview": "node scripts/preview.mjs",
     "new-vehicle": "node scripts/new-vehicle.mjs"
   },

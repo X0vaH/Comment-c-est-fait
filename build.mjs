@@ -10,6 +10,7 @@ import * as k from "./kit/iso-kit.mjs";
 import * as A from "./kit/audit.mjs";
 import { kitScript } from "./scripts/inline-kit.mjs";
 import { makeCtx } from "./src/ctx.mjs";
+import { buildChess } from "./src/chess-page.mjs";
 import { buildGallery } from "./src/gallery.mjs";
 import { footerHtml, navHtml } from "./src/nav.mjs";
 import { drawPlan } from "./src/plan.mjs";
@@ -26,7 +27,10 @@ if (at >= 0 && !VEHICLES.some((v) => v.slug === only)) {
   process.exit(1);
 }
 for (const vehicle of only ? VEHICLES.filter((v) => v.slug === only) : VEHICLES.filter((v) => v.statut === "publié")) await buildVehicle(vehicle);
-if (!only) console.log("wrote", buildGallery({ root: HERE, vehicles: VEHICLES, theme: THEME }));
+if (!only) {
+  console.log("wrote", buildChess({ root: HERE, theme: THEME }));
+  console.log("wrote", buildGallery({ root: HERE, vehicles: VEHICLES, theme: THEME }));
+}
 
 // Figure isométrique (tout sujet sans PANELS) : kit, ordre de peinture mesuré et audit.
 function drawIso(dir, model, systems) {
