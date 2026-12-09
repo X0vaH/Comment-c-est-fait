@@ -46,7 +46,8 @@ body[data-theme="dark"]{--d-desk:#2d2f16;--d-bar:#14150a;--d-win:#1d1e18;--d-ink
 .dk-bar{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:2px solid var(--d-line);cursor:grab;touch-action:none;user-select:none}
 .dk .dk-bar svg{width:18px;height:18px}
 .dk-bar h2{margin:0;font-size:13px}
-.dk-close{margin-left:auto;width:28px;height:24px;border:2px solid var(--d-line);border-radius:5px;background:var(--d-soft);color:inherit;font:700 15px/1 system-ui;cursor:pointer}
+.dk-bar h2{flex:1;min-width:0}
+.dk-close{margin-left:0;width:28px;height:24px;border:2px solid var(--d-line);border-radius:5px;background:var(--d-soft);color:inherit;font:700 15px/1 system-ui;cursor:pointer}
 .dk-body{overflow:auto;padding:18px 22px 22px}
 .dk-body p{margin:0 0 12px;max-width:60ch}
 .dk-body h1{margin:0 0 12px;font:400 clamp(34px,5vw,54px)/1.02 "Instrument Serif","Bodoni MT Condensed","Times New Roman",serif}
@@ -125,3 +126,16 @@ body[data-theme="dark"]{--d-desk:#2d2f16;--d-bar:#14150a;--d-win:#1d1e18;--d-ink
 .dk-note .dk-bar{padding:2px 4px 2px 8px;border-bottom:1px solid #c9b83a;background:#f5e46b;font:700 12px Tahoma,"Segoe UI",sans-serif}
 .dk .dk-note textarea{flex:1;min-height:0;padding:8px;border:0;border-radius:0;background:transparent;color:inherit;resize:none;font:14px/1.4 "Segoe Print","Segoe UI",sans-serif}
 @media (max-width:759px){.dk-note{position:static;width:auto}}
+
+/* Barre des tâches : une touche par fenêtre ouverte */
+.xp-tasks{display:flex;flex:1;min-width:0;align-items:stretch;gap:3px;margin:0 8px;padding:3px 0;list-style:none;overflow:hidden}
+.xp-tasks li{display:flex;min-width:0}
+.xp-tasks button{display:flex;align-items:center;gap:6px;min-width:0;max-width:176px;padding:0 10px;border:1px solid #ffffff59;border-radius:4px;background:#ffffff26;color:var(--bar-ink,#fff);font:inherit;cursor:pointer}
+.xp-tasks button:hover{background:#ffffff40}
+.xp-tasks button[aria-pressed="true"]{background:#00000045;box-shadow:inset 0 1px 3px #0008}
+.xp-tasks button svg{width:16px;height:16px;flex:none}
+.xp-tasks button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-win[data-min]{display:none}
+.dk-win[data-max]{left:0!important;top:0!important;width:100%!important;height:100%!important;max-height:none!important;border-radius:0;resize:none}
+.dk-win[data-max] .dk-bar{cursor:default}
+@media (max-width:759px){.xp-tasks,.dk-min,.dk-max{display:none}}

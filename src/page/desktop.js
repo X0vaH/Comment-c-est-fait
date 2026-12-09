@@ -6,8 +6,10 @@ const STORE = "ccf-icones";
 let top = 10;
 let opener = null;
 
+let active = null; // fenêtre au premier plan : un élément du bureau, ou « slug:clé » pour une fenêtre d'une création
 function front(w) {
   w.style.zIndex = ++top;
+  if (w.dataset?.app) { active = w.dataset.app; drawTasks(); }
 }
 function open(id, from) {
   const w = wins.get(id);
@@ -18,18 +20,21 @@ function open(id, from) {
   // Petit écran : une seule fenêtre à la fois.
   if (!wide.matches) for (const other of wins.values()) other.hidden = true;
   w.hidden = false;
+  w.removeAttribute("data-min");
   front(w);
   if (from) { opener = from; w.focus(); }
 }
 function close(w) {
   w.hidden = true;
+  w.removeAttribute("data-min");
+  drawTasks();
   if (opener?.offsetParent) opener.focus();
 }
 
 // Déplacement à la souris ou au doigt ; « done(true) » quand l'élément a vraiment bougé.
 function drag(handle, el, done) {
   handle.addEventListener("pointerdown", (e) => {
-    if (!wide.matches || e.button || e.target.closest(".dk-close")) return;
+    if (!wide.matches || e.button || e.target.closest("button") || el.hasAttribute("data-max")) return;
     const sx = e.clientX - el.offsetLeft, sy = e.clientY - el.offsetTop;
     let moved = false;
     const move = (m) => {
@@ -75,9 +80,63 @@ for (const w of wins.values()) {
   w.style.setProperty("--n", n++);
   w.addEventListener("pointerdown", () => front(w));
   w.querySelector(".dk-close").addEventListener("click", () => close(w));
+  w.querySelector(".dk-min").addEventListener("click", () => minimize(w));
+  w.querySelector(".dk-max").addEventListener("click", () => maximize(w));
+  w.querySelector(".dk-bar").addEventListener("dblclick", (e) => { if (!e.target.closest("button")) maximize(w); });
   w.addEventListener("keydown", (e) => { if (e.key === "Escape") close(w); });
   drag(w.querySelector(".dk-bar"), w);
 }
+// ---------- Barre des tâches : réduire, restaurer, agrandir ----------
+const bar = document.querySelector(".xp-bar");
+const tasks = document.createElement("ul");
+tasks.className = "xp-tasks";
+tasks.setAttribute("aria-label", "Fenêtres ouvertes");
+bar.insertBefore(tasks, bar.querySelector(".xp-tray"));
+const creationTasks = new Map(); // slug → [{ key, title, min }]
+function minimize(w) {
+  w.dataset.min = "";
+  if (active === w.dataset.app) active = null;
+  drawTasks();
+  opener?.offsetParent && opener.focus();
+}
+function maximize(w) {
+  const on = w.toggleAttribute("data-max");
+  const b = w.querySelector(".dk-max");
+  b.textContent = on ? "❐" : "▢";
+  b.title = on ? "Restaurer" : "Agrandir";
+  b.setAttribute("aria-label", `${on ? "Restaurer" : "Agrandir"} ${w.querySelector("h2").textContent}`);
+  front(w);
+}
+function task(label, icon, id, pressed, run) {
+  const li = tasks.appendChild(document.createElement("li"));
+  const b = li.appendChild(document.createElement("button"));
+  b.type = "button";
+  b.title = label;
+  b.setAttribute("aria-pressed", String(pressed));
+  if (icon) b.append(icon.cloneNode(true));
+  b.append(Object.assign(document.createElement("span"), { textContent: label }));
+  b.addEventListener("click", run);
+}
+function drawTasks() {
+  tasks.textContent = "";
+  for (const [id, w] of wins) {
+    if (w.hidden) continue;
+    const shown = !w.hasAttribute("data-min");
+    task(w.querySelector("h2").textContent, w.querySelector(".dk-bar svg"), id, shown && active === id, () => {
+      if (!shown) { w.removeAttribute("data-min"); front(w); }
+      else if (active === id) minimize(w);
+      else front(w);
+    });
+  }
+  for (const [slug, list] of creationTasks) {
+    const frame = creations.get(slug);
+    for (const t of list) {
+      const key = `${slug}:${t.key}`;
+      task(t.title, null, key, !t.min && active === key, () => { front(frame); active = key; frame.contentWindow.postMessage({ ccf: true, task: t.key }, "*"); });
+    }
+  }
+}
+
 // Chaque création s'ouvre sur le bureau, sans changer de page : son cadre est découpé selon ses fenêtres (frames.js).
 // Elle reste ouverte tant qu'on ne ferme pas ses fenêtres. Le cadre reste invisible jusqu'à ce qu'elles soient placées.
 const creations = new Map(); // slug → cadre
@@ -114,12 +173,15 @@ addEventListener("message", (e) => {
   if (e.data.closed) {
     frame.remove();
     creations.delete(slug);
+    creationTasks.delete(slug);
+    drawTasks();
     return;
   }
-  if (e.data.front) front(frame);
+  if (e.data.front) { front(frame); active = `${slug}:${e.data.key}`; drawTasks(); }
+  if (Array.isArray(e.data.tasks)) { creationTasks.set(slug, e.data.tasks); drawTasks(); }
   // Marge pour les ombres ; sans rectangles (petit écran), le cadre reste entier.
   if (Array.isArray(e.data.rects)) {
-    frame.style.clipPath = `path("${e.data.rects.map((r) => { const [x, y, w, h] = r.map(Number); return `M${x - 8} ${y - 8}h${w + 22}v${h + 22}h${-w - 22}z`; }).join("")}")`;
+    frame.style.clipPath = !e.data.rects.length ? "inset(0 100% 100% 0)" : `path("${e.data.rects.map((r) => { const [x, y, w, h] = r.map(Number); return `M${x - 8} ${y - 8}h${w + 22}v${h + 22}h${-w - 22}z`; }).join("")}")`;
     ready(frame);
   }
 });
@@ -270,7 +332,6 @@ wallWin.querySelector("[data-wall-reset]").addEventListener("click", () => {
 
 // ---------- Paramètres : couleur de la barre des tâches et bouton Windows ----------
 const PREFS = "ccf-barre";
-const bar = document.querySelector(".xp-bar");
 const settings = wins.get("parametres");
 const colorInput = settings.querySelector("input[type=color]");
 let prefs = {};

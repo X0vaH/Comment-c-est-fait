@@ -310,3 +310,18 @@ addEventListener("resize", () => {
   setBox(to);
 });
 for (const b of document.querySelectorAll(".sb-legend button[data-sys]")) b.addEventListener("click", () => openCategory(b.dataset.sys, b));
+
+// Fenêtre « Anatomie » du bureau : la voiture remplit tout le cadre (sans bandes), à chaque changement de taille.
+if (document.body.dataset.frames === "wide") {
+  const fitWindow = () => {
+    const r = svg.getBoundingClientRect();
+    if (!r.width || !r.height || current || category) return;
+    const [x, y, w, h] = boxOf([car]);
+    const ratio = r.width / r.height;
+    const vw = Math.max(w * 1.06, h * 1.06 * ratio);
+    const vh = vw / ratio;
+    HOME.splice(0, 4, x + w / 2 - vw / 2, y + h / 2 - vh / 2, vw, vh);
+    if (!stage.hasAttribute("data-zoomed")) { rest(HOME.slice()); setBox(HOME.slice()); }
+  };
+  new ResizeObserver(fitWindow).observe(svg);
+}

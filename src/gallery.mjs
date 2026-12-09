@@ -35,7 +35,7 @@ const APPS = [
 // Même logo que la barre des anatomies (src/nav.mjs)
 const THEME_LOGO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
 
-const win = (id, title, body) => `<section class="dk-win" id="w-${id}" data-app="${id}" role="dialog" aria-labelledby="t-${id}" tabindex="-1"><div class="dk-bar">${ICONS[id]}<h2 id="t-${id}">${esc(title)}</h2><button type="button" class="dk-close" aria-label="Fermer ${esc(title)}">×</button></div><div class="dk-body">${body}</div></section>`;
+const win = (id, title, body) => `<section class="dk-win" id="w-${id}" data-app="${id}" role="dialog" aria-labelledby="t-${id}" tabindex="-1"><div class="dk-bar">${ICONS[id]}<h2 id="t-${id}">${esc(title)}</h2><button type="button" class="dk-min" aria-label="Réduire ${esc(title)}" title="Réduire">–</button><button type="button" class="dk-max" aria-label="Agrandir ${esc(title)}" title="Agrandir">▢</button><button type="button" class="dk-close" aria-label="Fermer ${esc(title)}">×</button></div><div class="dk-body">${body}</div></section>`;
 
 export function buildGallery({ root, vehicles, theme }) {
   const light = theme === "light";

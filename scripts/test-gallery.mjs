@@ -70,6 +70,37 @@ const w = drive(join(ROOT, "docs/index.html"), [wait, ["eval", OPEN], ["wait", 5
 check(JSON.stringify(w.evals.at(-1)) === '[true,3,"dark",true]', "création en trois fenêtres, thème changé sans recharger", JSON.stringify(w.evals.at(-1)));
 clean(w, "fenêtres");
 
+// ---------- Barre des tâches : réduire, restaurer, agrandir ----------
+const TASKS = `[...document.querySelectorAll('.xp-tasks button')].map((b) => b.textContent + (b.getAttribute('aria-pressed') === 'true' ? '*' : ''))`;
+const W = `(() => { const w = document.querySelector('#w-creations'); const d = document.querySelector('.dk'); return JSON.stringify({ shown: getComputedStyle(w).display !== 'none', min: w.hasAttribute('data-min'), full: w.offsetWidth === d.clientWidth && w.offsetHeight === d.clientHeight }); })()`;
+const bar = drive(join(ROOT, "docs/index.html"), [
+  wait, ["click", ".dk-icon[data-open=creations]"], wait, ["eval", TASKS],
+  ["click", "#w-creations .dk-min"], ["eval", W], ["eval", TASKS],
+  ["eval", `[...document.querySelectorAll('.xp-tasks button')].find((b) => b.textContent === 'Mes créations').click(), 1`], ["eval", W],
+  ["click", "#w-creations .dk-max"], ["eval", W],
+  ["click", "#w-creations .dk-max"], ["eval", W],
+]);
+const [t0, w1, t1, , w2, w3, w4] = bar.evals.map((x) => (typeof x === "string" ? JSON.parse(x) : x));
+check(JSON.stringify(t0) === '["Bienvenue","Mes créations*"]', "barre des tâches : une touche par fenêtre ouverte", JSON.stringify(t0));
+check(w1?.min && !w1.shown && t1?.includes("Mes créations"), "réduire cache la fenêtre mais garde sa touche", JSON.stringify([w1, t1]));
+check(w2?.shown && !w2.min, "la touche restaure la fenêtre", JSON.stringify(w2));
+check(w3?.full && !w4?.full, "agrandir remplit le bureau, restaurer rend la taille", JSON.stringify([w3, w4]));
+clean(bar, "barre des tâches");
+
+// ---------- Fenêtres d'une création : touches dans la barre, réduire, agrandir, pas de texte de survol ----------
+const FR = `document.querySelector('iframe.dk-creation').contentDocument`;
+const crea = drive(join(ROOT, "docs/dark.html"), [
+  wait, ["click", ".dk-icon[data-open=creations]"], wait, ["eval", `document.querySelector('.mv-card a').click(), 1`], ["wait", 3500],
+  ["eval", `(() => { const d = ${FR}; d.querySelector('.fr-legend .fr-min').click(); d.querySelector('.fr-anatomy .fr-max').click(); const a = d.querySelector('.fr-anatomy'); const svg = a.querySelector('.sb-stage svg').getBoundingClientRect(); return JSON.stringify({ tasks: [...document.querySelectorAll('.xp-tasks button')].map((b) => b.textContent).slice(2), legendMin: d.querySelector('.fr-legend').hasAttribute('data-min'), full: a.offsetWidth === d.documentElement.clientWidth, partText: getComputedStyle(a.querySelector('.sb-part')).display, svgFills: svg.width >= a.clientWidth - 4 }); })()`],
+  ["eval", `[...document.querySelectorAll('.xp-tasks button')].find((b) => b.textContent === 'Légende').click(), 1`], ["eval", `${FR}.querySelector('.fr-legend').hasAttribute('data-min')`],
+]);
+const [, c1, , c2] = crea.evals.map((x) => (typeof x === "string" && x.startsWith("{") ? JSON.parse(x) : x));
+check(c1?.tasks?.length === 3 && c1.legendMin, "création : une touche par fenêtre, Légende réduite", JSON.stringify(c1?.tasks));
+check(c1?.full && c1.svgFills, "anatomie agrandie : le dessin remplit toute la fenêtre", JSON.stringify([c1?.full, c1?.svgFills]));
+check(c1?.partText === "none", "anatomie : plus de texte « survolez une pièce »", c1?.partText);
+check(c2 === false, "la touche restaure la Légende", String(c2));
+clean(crea, "fenêtres de création");
+
 // ---------- Échecs : cadre chargé à l'ouverture, gardé en vie, thème changé sans recharger ----------
 const CH = `(() => document.querySelector('#w-echecs iframe'))()`;
 const chess = drive(join(ROOT, "docs/index.html"), [wait, ["eval", `!${CH}.getAttribute('src')`], ["click", ".dk-icon[data-open=echecs]"], wait, ["eval", `window.f=${CH};${CH}.getAttribute('src')`], ["click", "#w-echecs .dk-close"], ["click", ".dk-icon[data-open=echecs]"], ["click", ".dk-theme"], wait, ["eval", `[window.f===${CH},${CH}.getAttribute('src'),document.body.dataset.theme]`]]);

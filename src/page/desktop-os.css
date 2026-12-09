@@ -21,3 +21,7 @@ body[data-os="7"] #g-blue stop:last-child{stop-color:#0b4a8f}
 body[data-os="7"] #g-gold stop:first-child{stop-color:#fff6cf}
 body[data-os="7"] #g-gold stop:last-child{stop-color:#c9871a}
 body[data-os="7"] #g-grey stop:last-child{stop-color:#7f93aa}
+
+body[data-os] .dk-min,body[data-os] .dk-max{width:30px;height:24px;border-radius:4px;color:#fff;font:700 13px/1 system-ui;cursor:pointer}
+body[data-os="xp"] .dk-min,body[data-os="xp"] .dk-max{border:1px solid #fff;background:linear-gradient(135deg,#7aa4f7,#2455c8)}
+body[data-os="7"] .dk-min,body[data-os="7"] .dk-max{width:30px;border:1px solid #2b3c52;background:linear-gradient(#d3e0ef,#9bb2cf 48%,#7a96b9 52%,#b3c8e0);color:#1b2a3d}

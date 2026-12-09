@@ -277,21 +277,26 @@ body[data-frames="wide"] .iso-page{margin:0;padding:0;max-width:none;width:auto}
 body[data-frames="wide"] .sb{margin:0}
 body[data-frames="wide"] .sb-work{display:none}
 .fr-win{position:fixed;display:flex;flex-direction:column;box-sizing:border-box;min-width:240px;min-height:120px;overflow:hidden;resize:both;background:var(--os-face);color:var(--os-ink);border:var(--os-bw) solid var(--os-frame);border-radius:var(--os-radius);box-shadow:var(--os-shadow);font-family:var(--os-font)}
-.fr-win[hidden]{display:none}
+.fr-win[hidden],.fr-win[data-min]{display:none}
+.fr-win[data-max]{left:0!important;top:0!important;width:100%!important;height:100%!important;margin:0!important;border-radius:0;resize:none}
+.fr-win[data-max] .fr-bar{cursor:default}
 .fr-legend{left:124px;top:12px;width:260px;height:calc(62% - 12px)}
 .fr-anatomy{left:396px;top:12px;width:calc(100% - 436px);height:calc(62% - 12px)}
 .fr-info{left:124px;top:calc(62% + 12px);width:calc(100% - 164px);height:calc(38% - 24px)}
 .fr-bar{display:flex;flex:none;align-items:center;gap:8px;min-height:32px;padding-left:10px;background:var(--os-bar-bg);color:var(--os-bar-ink);cursor:grab;touch-action:none;user-select:none}
-.fr-bar h2{margin:0;font:600 13px var(--os-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fr-close{flex:none;margin:0 4px 0 auto;width:30px;height:24px;border:1px solid #fff;border-radius:4px;background:linear-gradient(135deg,#f09a7d,#c23a14);color:#fff;font-size:15px;line-height:1;cursor:pointer}
+.fr-bar h2{flex:1;margin:0;font:600 13px var(--os-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-min,.fr-max{flex:none;width:30px;height:24px;border:1px solid #fff;border-radius:4px;background:linear-gradient(135deg,#7aa4f7,#2455c8);color:#fff;font:700 13px/1 system-ui;cursor:pointer}
+body[data-os="7"] .fr-min,body[data-os="7"] .fr-max{border-color:#2b3c52;background:linear-gradient(#d3e0ef,#9bb2cf 48%,#7a96b9 52%,#b3c8e0);color:#1b2a3d}
+.fr-close{flex:none;margin:0 4px 0 0;width:30px;height:24px;border:1px solid #fff;border-radius:4px;background:linear-gradient(135deg,#f09a7d,#c23a14);color:#fff;font-size:15px;line-height:1;cursor:pointer}
 body[data-os="7"] .fr-close{width:44px;border-color:#5c1f14;background:linear-gradient(#e5a69a,#c75442 48%,#b3301c 52%,#d66a55)}
 .fr-body{flex:1;min-height:0;overflow:auto}
 body[data-frames="wide"] .fr-body .sb-legend{position:static;max-height:none;min-height:100%;overflow:visible;border:0;border-radius:0;box-shadow:none}
-body[data-frames="wide"] .fr-anatomy .iso-plate{display:flex;flex-direction:column;box-sizing:border-box;height:100%;margin:0;padding:34px 12px 10px;border:0;border-radius:0;box-shadow:none}
+body[data-frames="wide"] .fr-anatomy .iso-plate{display:flex;flex-direction:column;box-sizing:border-box;height:100%;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
 body[data-frames="wide"] .fr-anatomy .iso-plate-corner[data-corner="title"]{display:none}
 .fr-anatomy .sb-view,.fr-anatomy .sb-stage{flex:1;min-height:0;display:flex;flex-direction:column}
 .fr-anatomy .sb-stage svg{flex:1;min-height:0;width:100%;height:100%}
-.fr-anatomy .sb-controls{margin-top:6px}
+.fr-anatomy .sb-controls{position:absolute;left:12px;bottom:10px;margin:0}
+.fr-anatomy .sb-part{display:none}
 .fr-info .fr-body{padding:12px 18px}
 .fr-hint{margin:0 0 12px;opacity:.75}
 .fr-info:has(.sb-sheet:not([hidden])) .fr-hint{display:none}
@@ -302,6 +307,7 @@ html.fr-root{color-scheme:light}
 body[data-frames="wide"] .iso-plate-corner[data-corner="hint"]{display:none}
 body[data-frames="wide"] .iso-plate-corner[data-corner="readout"]{top:12px;bottom:auto;right:12px;left:auto}
 .fr-back{display:block;margin:0 0 8px auto;min-height:36px;padding:6px 14px;border:1px solid var(--os-btn-line);border-radius:var(--os-btn-radius);background:var(--os-btn);color:var(--os-ink);font:14px var(--os-font);cursor:pointer}
+.fr-anatomy .sb-zoom{top:10px;left:10px}
 .niv{margin:44px 0 0;max-width:760px;scroll-margin-top:12px}
 .niv h2{margin:0 0 12px;font:600 28px/1.15 var(--mc-display);color:var(--anatomy-strong)}
 .niv-form>label{display:block;margin-bottom:6px;font:15px/1.2 var(--mc-display)}
@@ -1084,27 +1090,41 @@ if (window.parent !== window) {
 
   const report = () => {
     if (!wide) return;
-    tell({ rects: wins.filter((w) => !w.hidden).map((w) => [w.offsetLeft, w.offsetTop, w.offsetWidth, w.offsetHeight]) });
+    const shown = wins.filter((w) => !w.hidden && !w.hasAttribute("data-min"));
+    tell({ rects: shown.map((w) => [w.offsetLeft, w.offsetTop, w.offsetWidth, w.offsetHeight]), tasks: wins.filter((w) => !w.hidden).map((w) => ({ key: w.dataset.key, title: w.getAttribute("aria-label"), min: w.hasAttribute("data-min") })) });
+  };
+  const raise = (win) => { win.style.zIndex = ++top; tell({ front: true, key: win.dataset.key }); };
+  const toggleMax = (win, button) => {
+    const on = win.toggleAttribute("data-max");
+    button.textContent = on ? "❐" : "▢";
+    button.title = on ? "Restaurer" : "Agrandir";
+    raise(win);
+    report();
   };
   const frame = (key, title, content) => {
     const win = make("section", `fr-win fr-${key}`);
     const bar = make("div", "fr-bar");
     const close = make("button", "fr-close", "×");
-    close.type = "button";
-    close.setAttribute("aria-label", `Fermer ${title}`);
-    bar.append(make("h2", "", title), close);
+    const minimize = make("button", "fr-min", "–");
+    const maximize = make("button", "fr-max", "▢");
+    for (const [b, label] of [[close, "Fermer"], [minimize, "Réduire"], [maximize, "Agrandir"]]) { b.type = "button"; b.setAttribute("aria-label", `${label} ${title}`); b.title = label; }
+    bar.append(make("h2", "", title), minimize, maximize, close);
+    win.dataset.key = key;
+    minimize.addEventListener("click", () => { win.dataset.min = ""; report(); });
+    maximize.addEventListener("click", () => toggleMax(win, maximize));
+    bar.addEventListener("dblclick", (e) => { if (!e.target.closest("button")) toggleMax(win, maximize); });
     const body = make("div", "fr-body");
     body.append(...content);
     win.setAttribute("aria-label", title);
     win.append(bar, body);
-    win.addEventListener("pointerdown", () => { win.style.zIndex = ++top; tell({ front: true }); });
+    win.addEventListener("pointerdown", () => raise(win));
     close.addEventListener("click", () => {
       win.hidden = true;
       report();
       if (wins.every((w) => w.hidden)) tell({ closed: true });
     });
     bar.addEventListener("pointerdown", (e) => {
-      if (e.button || e.target.closest("button")) return;
+      if (e.button || e.target.closest("button") || win.hasAttribute("data-max")) return;
       const sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
       win.style.margin = "0";
       bar.setPointerCapture(e.pointerId);
@@ -1127,7 +1147,7 @@ if (window.parent !== window) {
     const infoWin = frame("info", "Informations", info);
     figure.append(frame("legend", "Légende", [legend]), frame("anatomy", `Anatomie : ${document.title}`, [plate]), infoWin);
     // Nouvelle fiche : elle est en haut de la fenêtre « Informations ».
-    new MutationObserver(() => { infoWin.hidden = false; infoWin.lastChild.scrollTop = 0; report(); }).observe(sheet, { childList: true });
+    new MutationObserver(() => { infoWin.hidden = false; infoWin.removeAttribute("data-min"); infoWin.lastChild.scrollTop = 0; report(); }).observe(sheet, { childList: true });
     for (const w of wins) w.style.translate = "none", w.style.marginLeft = `${shift}px`, w.style.marginTop = `${shift}px`;
     const sizes = new ResizeObserver(report);
     for (const w of wins) sizes.observe(w);
@@ -1136,7 +1156,16 @@ if (window.parent !== window) {
   addEventListener("message", (e) => {
     if (e.source !== window.parent || !e.data?.ccf) return;
     if (e.data.theme === "light" || e.data.theme === "dark") document.body.dataset.theme = e.data.theme;
-    if (e.data.show) { for (const w of wins) w.hidden = false; report(); }
+    if (e.data.show) { for (const w of wins) { w.hidden = false; w.removeAttribute("data-min"); } report(); }
+    // Touche de la barre des tâches : restaure, réduit ou met au premier plan.
+    if (e.data.task) {
+      const w = wins.find((x) => x.dataset.key === e.data.task);
+      if (!w) return;
+      if (w.hasAttribute("data-min")) { w.removeAttribute("data-min"); raise(w); }
+      else if (Number(w.style.zIndex || 0) === top) w.dataset.min = "";
+      else raise(w);
+      report();
+    }
   });
 }
 // Petit écran : une seule fenêtre, avec son bouton pour revenir au bureau.
@@ -1606,6 +1635,21 @@ addEventListener("resize", () => {
   setBox(to);
 });
 for (const b of document.querySelectorAll(".sb-legend button[data-sys]")) b.addEventListener("click", () => openCategory(b.dataset.sys, b));
+
+// Fenêtre « Anatomie » du bureau : la voiture remplit tout le cadre (sans bandes), à chaque changement de taille.
+if (document.body.dataset.frames === "wide") {
+  const fitWindow = () => {
+    const r = svg.getBoundingClientRect();
+    if (!r.width || !r.height || current || category) return;
+    const [x, y, w, h] = boxOf([car]);
+    const ratio = r.width / r.height;
+    const vw = Math.max(w * 1.06, h * 1.06 * ratio);
+    const vh = vw / ratio;
+    HOME.splice(0, 4, x + w / 2 - vw / 2, y + h / 2 - vh / 2, vw, vh);
+    if (!stage.hasAttribute("data-zoomed")) { rest(HOME.slice()); setBox(HOME.slice()); }
+  };
+  new ResizeObserver(fitWindow).observe(svg);
+}
 
 // ---------- Zoom et déplacement dans la figure ----------
 // Ajouté après sheet.js : tout passe par aim/zoomAt/zoomReset (sheet.js), seul propriétaire du viewBox.

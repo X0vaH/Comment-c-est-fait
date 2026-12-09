@@ -24,6 +24,8 @@ L'accueil fonctionne comme un bureau d'ordinateur.
 - Fond d'écran personnel : vidéo, GIF ou image.
 - Style Windows XP ou 7, couleur de la barre des tâches au choix.
 - Thème clair ou sombre, sans recharger la page.
+- **Barre des tâches** : chaque fenêtre ouverte a sa touche ; on peut la réduire, la restaurer ou l'agrandir (double-clic sur la barre
+  de titre). Les trois fenêtres d'une création se réduisent et s'agrandissent aussi.
 - **Échecs** : une partie contre l'ordinateur, avec cadence au choix (1, 3 + 2, 5, 10 ou 30 minutes, ou sans horloge) et
   niveau visé de 500, 1000, 1500, 2000 ou maximum. La partie se poursuit après un rechargement.
 - « Nouveau modèle » : on décrit un sujet et le site écrit la demande à donner à Claude Code.
@@ -49,7 +51,7 @@ Les sources et leurs limites sont données pour chaque création :
 
 ## Technique
 
-Site statique généré avec Node, sans compte, sans serveur et sans dépendance npm. Les échecs utilisent
+Site statique généré avec Node, sans compte, sans serveur et sans dépendance npm. Pour essayer le site en local : `npm run serve`, puis http://localhost:8080 (les échecs ne démarrent pas depuis un fichier ouvert directement). Les échecs utilisent
 [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause) pour les règles et
 [Stockfish](https://github.com/nmrugg/stockfish.js) (GPL-3.0) pour l'adversaire, copiés tels quels dans `vendor/echecs/`
 avec leur licence (voir `SOURCE.md`). Le moteur isométrique vient de

@@ -14,27 +14,41 @@ if (window.parent !== window) {
 
   const report = () => {
     if (!wide) return;
-    tell({ rects: wins.filter((w) => !w.hidden).map((w) => [w.offsetLeft, w.offsetTop, w.offsetWidth, w.offsetHeight]) });
+    const shown = wins.filter((w) => !w.hidden && !w.hasAttribute("data-min"));
+    tell({ rects: shown.map((w) => [w.offsetLeft, w.offsetTop, w.offsetWidth, w.offsetHeight]), tasks: wins.filter((w) => !w.hidden).map((w) => ({ key: w.dataset.key, title: w.getAttribute("aria-label"), min: w.hasAttribute("data-min") })) });
+  };
+  const raise = (win) => { win.style.zIndex = ++top; tell({ front: true, key: win.dataset.key }); };
+  const toggleMax = (win, button) => {
+    const on = win.toggleAttribute("data-max");
+    button.textContent = on ? "❐" : "▢";
+    button.title = on ? "Restaurer" : "Agrandir";
+    raise(win);
+    report();
   };
   const frame = (key, title, content) => {
     const win = make("section", `fr-win fr-${key}`);
     const bar = make("div", "fr-bar");
     const close = make("button", "fr-close", "×");
-    close.type = "button";
-    close.setAttribute("aria-label", `Fermer ${title}`);
-    bar.append(make("h2", "", title), close);
+    const minimize = make("button", "fr-min", "–");
+    const maximize = make("button", "fr-max", "▢");
+    for (const [b, label] of [[close, "Fermer"], [minimize, "Réduire"], [maximize, "Agrandir"]]) { b.type = "button"; b.setAttribute("aria-label", `${label} ${title}`); b.title = label; }
+    bar.append(make("h2", "", title), minimize, maximize, close);
+    win.dataset.key = key;
+    minimize.addEventListener("click", () => { win.dataset.min = ""; report(); });
+    maximize.addEventListener("click", () => toggleMax(win, maximize));
+    bar.addEventListener("dblclick", (e) => { if (!e.target.closest("button")) toggleMax(win, maximize); });
     const body = make("div", "fr-body");
     body.append(...content);
     win.setAttribute("aria-label", title);
     win.append(bar, body);
-    win.addEventListener("pointerdown", () => { win.style.zIndex = ++top; tell({ front: true }); });
+    win.addEventListener("pointerdown", () => raise(win));
     close.addEventListener("click", () => {
       win.hidden = true;
       report();
       if (wins.every((w) => w.hidden)) tell({ closed: true });
     });
     bar.addEventListener("pointerdown", (e) => {
-      if (e.button || e.target.closest("button")) return;
+      if (e.button || e.target.closest("button") || win.hasAttribute("data-max")) return;
       const sx = e.clientX - win.offsetLeft, sy = e.clientY - win.offsetTop;
       win.style.margin = "0";
       bar.setPointerCapture(e.pointerId);
@@ -57,7 +71,7 @@ if (window.parent !== window) {
     const infoWin = frame("info", "Informations", info);
     figure.append(frame("legend", "Légende", [legend]), frame("anatomy", `Anatomie : ${document.title}`, [plate]), infoWin);
     // Nouvelle fiche : elle est en haut de la fenêtre « Informations ».
-    new MutationObserver(() => { infoWin.hidden = false; infoWin.lastChild.scrollTop = 0; report(); }).observe(sheet, { childList: true });
+    new MutationObserver(() => { infoWin.hidden = false; infoWin.removeAttribute("data-min"); infoWin.lastChild.scrollTop = 0; report(); }).observe(sheet, { childList: true });
     for (const w of wins) w.style.translate = "none", w.style.marginLeft = `${shift}px`, w.style.marginTop = `${shift}px`;
     const sizes = new ResizeObserver(report);
     for (const w of wins) sizes.observe(w);
@@ -66,7 +80,16 @@ if (window.parent !== window) {
   addEventListener("message", (e) => {
     if (e.source !== window.parent || !e.data?.ccf) return;
     if (e.data.theme === "light" || e.data.theme === "dark") document.body.dataset.theme = e.data.theme;
-    if (e.data.show) { for (const w of wins) w.hidden = false; report(); }
+    if (e.data.show) { for (const w of wins) { w.hidden = false; w.removeAttribute("data-min"); } report(); }
+    // Touche de la barre des tâches : restaure, réduit ou met au premier plan.
+    if (e.data.task) {
+      const w = wins.find((x) => x.dataset.key === e.data.task);
+      if (!w) return;
+      if (w.hasAttribute("data-min")) { w.removeAttribute("data-min"); raise(w); }
+      else if (Number(w.style.zIndex || 0) === top) w.dataset.min = "";
+      else raise(w);
+      report();
+    }
   });
 }
 // Petit écran : une seule fenêtre, avec son bouton pour revenir au bureau.
