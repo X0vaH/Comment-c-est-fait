@@ -34,7 +34,9 @@ function close(w) {
 // Déplacement à la souris ou au doigt ; « done(true) » quand l'élément a vraiment bougé.
 function drag(handle, el, done) {
   handle.addEventListener("pointerdown", (e) => {
-    if (!wide.matches || e.button || e.target.closest("button") || el.hasAttribute("data-max")) return;
+    // Un bouton à l'intérieur de la poignée (fermer, réduire…) ne la déplace pas ; la poignée elle-même peut être un bouton (icône).
+    const inner = e.target.closest("button");
+    if (!wide.matches || e.button || (inner && inner !== handle) || el.hasAttribute("data-max")) return;
     const sx = e.clientX - el.offsetLeft, sy = e.clientY - el.offsetTop;
     let moved = false;
     const move = (m) => {

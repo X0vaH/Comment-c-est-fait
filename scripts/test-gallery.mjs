@@ -40,6 +40,12 @@ check(JSON.stringify(a.open) === '["bienvenue"]' && !a.frame, "au départ : Bien
 check(b.open?.includes("creations") && !c.open?.includes("creations"), "l'icône ouvre la fenêtre, × la ferme", JSON.stringify([b.open, c.open]));
 check(b.links?.length === creations.filter((v) => v.statut === "publié").length && b.links.includes("impreza-2013/index.html") && b.imgs.every((w) => w > 0), "une carte liée par création publiée, aperçus chargés", JSON.stringify(b.links));
 clean(light, "bureau clair");
+// Une icône se déplace à la souris, sans ouvrir sa fenêtre, et garde sa place après un rechargement.
+const SPOT = `(()=>{const li=document.querySelector('.dk-icon[data-open=echecs]').parentElement;return [li.offsetLeft,li.offsetTop,!document.getElementById('w-echecs').hidden]})()`;
+const moved = drive(join(ROOT, "docs/index.html"), [["eval", "localStorage.clear();1"], wait, ["eval", SPOT], ["drag", ".dk-icon[data-open=echecs]", 0.5, 0.5, 3.5, 0.5], wait, ["eval", SPOT], ["eval", "location.reload();1"], ["wait", 1200], ["eval", SPOT], ["eval", "localStorage.clear();1"]]);
+const [, before = [], after = [], , reloaded = []] = moved.evals;
+check(after[0] - before[0] > 100 && after[2] === false, "une icône se déplace sans ouvrir sa fenêtre", JSON.stringify([before, after]));
+check(reloaded[0] === after[0] && reloaded[1] === after[1], "l'icône garde sa place après rechargement", JSON.stringify(reloaded));
 const dark = drive(join(ROOT, "docs/dark.html"), [wait, ["eval", STATE]]);
 check(dark.evals[0]?.links.includes("impreza-2013/dark.html"), "bureau sombre : liens du même thème");
 const phone = drive(join(ROOT, "docs/index.html"), [wait, ["click", ".dk-icon[data-open=creations]"], wait, ["eval", STATE]], PHONE);
