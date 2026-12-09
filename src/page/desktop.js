@@ -78,6 +78,52 @@ for (const w of wins.values()) {
   w.addEventListener("keydown", (e) => { if (e.key === "Escape") close(w); });
   drag(w.querySelector(".dk-bar"), w);
 }
+// Chaque création s'ouvre sur le bureau, sans changer de page : son cadre est découpé selon ses fenêtres (frames.js).
+// Elle reste ouverte tant qu'on ne ferme pas ses fenêtres. Le cadre reste invisible jusqu'à ce qu'elles soient placées.
+const creations = new Map(); // slug → cadre
+let opened = 0;
+const slugOf = (href) => href.split("/")[0];
+function ready(frame) {
+  frame.setAttribute("data-ready", "");
+  desk.removeAttribute("data-loading");
+}
+function openCreation(href) {
+  let frame = creations.get(slugOf(href));
+  if (frame) {
+    frame.contentWindow.postMessage({ ccf: true, show: true }, "*");
+  } else {
+    // name : décalage en cascade des fenêtres de la création suivante
+    frame = Object.assign(document.createElement("iframe"), { className: "dk-creation", name: `ccf-${opened++ % 5}`, src: href, title: "Création ouverte" });
+    creations.set(slugOf(href), frame);
+    desk.setAttribute("data-loading", "");
+    // Filet : une page sans fenêtres (petit écran) s'affiche dès son chargement.
+    frame.addEventListener("load", () => setTimeout(() => ready(frame), 400));
+    desk.append(frame);
+  }
+  front(frame);
+}
+document.addEventListener("click", (e) => {
+  const a = e.target.closest(".mv-card a, .xp-cal a");
+  if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  openCreation(a.getAttribute("href"));
+});
+addEventListener("message", (e) => {
+  const [slug, frame] = [...creations].find(([, f]) => f.contentWindow === e.source) ?? [];
+  if (!frame || !e.data?.ccf) return;
+  if (e.data.closed) {
+    frame.remove();
+    creations.delete(slug);
+    return;
+  }
+  if (e.data.front) front(frame);
+  // Marge pour les ombres ; sans rectangles (petit écran), le cadre reste entier.
+  if (Array.isArray(e.data.rects)) {
+    frame.style.clipPath = `path("${e.data.rects.map((r) => { const [x, y, w, h] = r.map(Number); return `M${x - 8} ${y - 8}h${w + 22}v${h + 22}h${-w - 22}z`; }).join("")}")`;
+    ready(frame);
+  }
+});
+
 // « Mes créations » depuis une anatomie : index.html#creations
 const fromHash = () => open(location.hash.slice(1));
 addEventListener("hashchange", fromHash);
@@ -230,7 +276,7 @@ const colorInput = settings.querySelector("input[type=color]");
 let prefs = {};
 try { prefs = JSON.parse(localStorage.getItem(PREFS)) ?? {}; } catch {}
 function applyPrefs() {
-  const style = ["xp", "7", "10", "11"].includes(prefs.style) ? prefs.style : "xp";
+  const style = ["xp", "7"].includes(prefs.style) ? prefs.style : "xp";
   bar.dataset.style = style;
   document.body.dataset.os = style;
   settings.querySelector(`input[value="${style}"]`).checked = true;
@@ -243,7 +289,7 @@ function applyPrefs() {
     bar.style.removeProperty("--bar");
     bar.style.removeProperty("--bar-ink");
   }
-  colorInput.value = prefs.color ?? { xp: "#245edb", 7: "#2b4d73", 10: "#101010", 11: "#e8eef6" }[style];
+  colorInput.value = prefs.color ?? { xp: "#245edb", 7: "#2b4d73" }[style];
 }
 function savePrefs(change) {
   Object.assign(prefs, change);
@@ -280,3 +326,88 @@ result.querySelector("[data-copy]").addEventListener("click", async () => {
     status.textContent = "Texte sélectionné : fais Ctrl+C.";
   }
 });
+
+// ---------- Notes (gardées dans le navigateur) et menu du clic droit sur le fond du bureau ----------
+const NOTES = "ccf-notes";
+let notes = [];
+try { notes = JSON.parse(localStorage.getItem(NOTES)) ?? []; } catch {}
+const saveNotes = () => { try { localStorage.setItem(NOTES, JSON.stringify(notes)); } catch {} };
+function showNote(note) {
+  const box = el("section", "");
+  box.className = "dk-note";
+  box.setAttribute("aria-label", "Note");
+  const head = el("div", "");
+  head.className = "dk-bar";
+  const close = el("button", "×");
+  close.type = "button";
+  close.className = "dk-close";
+  close.setAttribute("aria-label", "Supprimer la note");
+  head.append(el("span", "Note"), close);
+  const text = el("textarea", "");
+  text.value = note.text;
+  text.maxLength = 4000;
+  text.setAttribute("aria-label", "Texte de la note");
+  box.append(head, text);
+  Object.assign(box.style, { left: `${note.x}px`, top: `${note.y}px` });
+  if (note.w) Object.assign(box.style, { width: `${note.w}px`, height: `${note.h}px` });
+  text.addEventListener("input", () => { note.text = text.value; saveNotes(); });
+  close.addEventListener("click", () => {
+    if (note.text.trim() && !confirm("Supprimer cette note ?")) return;
+    notes = notes.filter((n) => n !== note);
+    saveNotes();
+    box.remove();
+  });
+  box.addEventListener("pointerdown", () => front(box));
+  drag(head, box, (moved) => { if (moved) { note.x = box.offsetLeft; note.y = box.offsetTop; saveNotes(); } });
+  new ResizeObserver(() => {
+    if (!wide.matches || !box.style.width) return;
+    note.w = box.offsetWidth;
+    note.h = box.offsetHeight;
+    saveNotes();
+  }).observe(box);
+  desk.append(box);
+  front(box);
+  return text;
+}
+notes.forEach(showNote);
+
+const menu = el("ul", "");
+menu.className = "dk-menu";
+menu.hidden = true;
+let at = [0, 0];
+const ACTIONS = [
+  ["Nouvelle note", () => {
+    const note = { text: "", x: Math.max(0, Math.min(desk.clientWidth - 230, at[0])), y: Math.max(0, Math.min(desk.clientHeight - 190, at[1])) };
+    notes.push(note);
+    saveNotes();
+    showNote(note).focus();
+  }],
+  ["Changer le fond d'écran…", () => open("fond")],
+  ["Remettre le fond jaune", () => choose("")],
+  ["Ranger les icônes", () => {
+    saved = {};
+    try { localStorage.removeItem(STORE); } catch {}
+    desk.querySelectorAll(".dk-icons li").forEach((li, i) => Object.assign(li.style, { left: "12px", top: `${12 + i * 96}px` }));
+  }],
+  ["Changer de thème", () => document.querySelector(".dk-theme").click()],
+  ["Paramètres", () => open("parametres")],
+];
+for (const [label, run] of ACTIONS) {
+  const b = menu.appendChild(el("li", "")).appendChild(el("button", label));
+  b.type = "button";
+  b.addEventListener("click", () => { menu.hidden = true; run(); });
+}
+document.body.append(menu);
+desk.addEventListener("contextmenu", (e) => {
+  // Seulement sur le fond : les fenêtres, notes et icônes gardent le menu du navigateur.
+  if (!e.target.matches(".dk, .dk-icons, .dk-wall")) return;
+  e.preventDefault();
+  const r = desk.getBoundingClientRect();
+  at = [e.clientX - r.left, e.clientY - r.top];
+  menu.hidden = false;
+  menu.style.left = `${Math.min(e.clientX, innerWidth - menu.offsetWidth - 4)}px`;
+  menu.style.top = `${Math.min(e.clientY, innerHeight - menu.offsetHeight - 4)}px`;
+  menu.querySelector("button").focus();
+});
+document.addEventListener("pointerdown", (e) => { if (!menu.contains(e.target)) menu.hidden = true; });
+menu.addEventListener("keydown", (e) => { if (e.key === "Escape") menu.hidden = true; });

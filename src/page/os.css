@@ -1,19 +1,13 @@
 /* Style Windows choisi dans les paramètres de l'accueil (body[data-os]) : bureau et pages des créations. */
 body[data-os]{--os-font:Tahoma,"Segoe UI",Verdana,sans-serif;--os-title:"Trebuchet MS",Tahoma,sans-serif;--os-frame:#0855dd;--os-bw:3px;--os-radius:9px;--os-btn-radius:3px;--os-face:#ece9d8;--os-ink:#000;--os-bar-bg:linear-gradient(#3d95ff,#0a5ae0 14%,#0a5ae0 72%,#3d95ff 92%,#0a5ae0);--os-bar-ink:#fff;--os-btn:linear-gradient(#fff,#ecebe5 80%,#d6d0c5);--os-btn-line:#003c74;--os-shadow:3px 5px 14px #0006}
 body[data-os="7"]{--os-font:"Segoe UI",Tahoma,sans-serif;--os-title:"Segoe UI",Tahoma,sans-serif;--os-frame:#9ab9d9;--os-bw:6px;--os-radius:8px;--os-face:#f0f0f0;--os-bar-bg:linear-gradient(#d8e8f8,#b9d1ea 45%,#9ab9d9 50%,#b4cde8);--os-bar-ink:#10243a;--os-btn:linear-gradient(#f2f2f2,#ebebeb 48%,#ddd 52%,#cfcfcf);--os-btn-line:#707070;--os-shadow:0 0 0 1px #3c5a78,0 8px 24px #0007}
-body[data-os="10"]{--os-font:"Segoe UI",system-ui,sans-serif;--os-title:"Segoe UI",system-ui,sans-serif;--os-frame:#0078d7;--os-bw:1px;--os-radius:0px;--os-btn-radius:0px;--os-face:#fff;--os-bar-bg:#fff;--os-bar-ink:#000;--os-btn:#ccc;--os-btn-line:#ccc;--os-shadow:0 4px 18px #0005}
-body[data-os="11"]{--os-font:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;--os-title:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;--os-frame:#d6dbe4;--os-bw:1px;--os-radius:12px;--os-btn-radius:6px;--os-face:#f9f9fb;--os-bar-bg:#eef2f9;--os-bar-ink:#111;--os-btn:#fff;--os-btn-line:#d0d4dc;--os-shadow:0 12px 34px #0004}
 body[data-os][data-theme="dark"]{--os-face:#26262a;--os-ink:#f2f2f2;--os-btn:#38383e;--os-btn-line:#6a6a74}
-body[data-os="10"][data-theme="dark"],body[data-os="11"][data-theme="dark"]{--os-frame:#3f3f46;--os-bar-bg:#1f1f22;--os-bar-ink:#fff}
 
 /* Pages des créations */
 body[data-os] .iso-page{font-family:var(--os-font)}
 body[data-os] .nv{--mc-display:var(--os-font);background:var(--bar,#245edb);box-shadow:0 0 0 100vmax var(--bar,#245edb);font-family:var(--os-font)}
 body[data-os="7"] .nv{background:var(--bar,#2b4d73);box-shadow:0 0 0 100vmax var(--bar,#2b4d73)}
-body[data-os="10"] .nv{background:var(--bar,#101010);box-shadow:0 0 0 100vmax var(--bar,#101010)}
-body[data-os="11"] .nv{background:var(--bar,#e8eef6);box-shadow:0 0 0 100vmax var(--bar,#e8eef6)}
 body[data-os] .nv a{color:var(--bar-ink,#fff)}
-body[data-os="11"] .nv a{color:var(--bar-ink,#111)}
 body[data-os] .sb,body[data-os] .niv{--mc-display:var(--os-title)}
 body[data-os] .iso-plate,body[data-os] .sb-legend,body[data-os] .niv{border:var(--os-bw) solid var(--os-frame);border-radius:var(--os-radius);box-shadow:var(--os-shadow)}
 body[data-os] .iso-plate{position:relative;overflow:hidden}

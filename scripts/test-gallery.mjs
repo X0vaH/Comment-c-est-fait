@@ -53,15 +53,22 @@ const prompt = p.evals[0] ?? "";
 check(/Une tour/.test(prompt) && prompt.includes("<b>les ventilateurs</b>") && /CLAUDE[.]md/.test(prompt) && !/npm run|collect-data/.test(prompt), "le prompt reprend la demande sans répéter la procédure");
 
 // ---------- Barre des tâches, calendrier et fonds d'écran ----------
-const SET = `document.querySelector('input[value="11"]').click();const c=document.querySelector('input[type=color]');c.value='#102030';c.dispatchEvent(new Event('input'));const d=new DataTransfer();d.items.add(new File(['<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>'],'a.svg',{type:'image/svg+xml'}));const i=document.querySelector('[data-wall]');i.files=d.files;i.dispatchEvent(new Event('change'));1`;
+const SET = `document.querySelector('input[value="7"]').click();const c=document.querySelector('input[type=color]');c.value='#102030';c.dispatchEvent(new Event('input'));const d=new DataTransfer();d.items.add(new File(['<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>'],'a.svg',{type:'image/svg+xml'}));const i=document.querySelector('[data-wall]');i.files=d.files;i.dispatchEvent(new Event('change'));1`;
 const AGAIN = `const d2=new DataTransfer();d2.items.add(new File(['<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>'],'b.svg',{type:'image/svg+xml'}));const j=document.querySelector('[data-wall]');j.files=d2.files;j.dispatchEvent(new Event('change'));1`;
 const AFTER = `[document.querySelector('.xp-bar').dataset.style,document.querySelector('.xp-bar').style.getPropertyValue('--bar'),document.querySelectorAll('.dk-walls li').length,!!document.querySelector('.dk-wall'),document.querySelector('.xp-clock').textContent,document.querySelectorAll('.xp-cal li').length]`;
 const s = drive(join(ROOT, "docs/index.html"), [wait, ["eval", SET], wait, ["eval", AGAIN], wait, ["eval", "location.reload();1"], ["wait", 1200], ["eval", AFTER]]);
 const [style, color, walls, shown, time, events] = s.evals.at(-1) ?? [];
-check(style === "11" && color === "#102030", "paramètres gardés après rechargement", `${style} ${color}`);
+check(style === "7" && color === "#102030", "paramètres gardés après rechargement", `${style} ${color}`);
 check(walls === 2 && shown, "anciens fonds d'écran gardés, le dernier affiché", String(walls));
 check(/ · /.test(time), "date et heure dans la barre", time);
 check(events === vehicles.filter((v) => v.cree).length && events === vehicles.length, "chaque création a sa date au calendrier", String(events));
+
+// ---------- Une création s'ouvre en fenêtres, le thème change sans recharger ----------
+const OPEN = `window.marker=1;document.querySelector('.mv-card a').click();1`;
+const SEEN = `(()=>{const f=document.querySelector('.dk-creation');document.querySelector('.dk-theme').click();return [window.marker===1,!!f&&f.style.clipPath.split('M').length-1,document.body.dataset.theme,f===document.querySelector('.dk-creation')]})()`;
+const w = drive(join(ROOT, "docs/index.html"), [wait, ["eval", OPEN], ["wait", 5000], ["eval", SEEN]], ["--width", "1440", "--height", "900"]);
+check(JSON.stringify(w.evals.at(-1)) === '[true,3,"dark",true]', "création en trois fenêtres, thème changé sans recharger", JSON.stringify(w.evals.at(-1)));
+clean(w, "fenêtres");
 
 // ---------- Création « en préparation » : bureau construit dans un dossier temporaire ----------
 mkdirSync(join(dir, "src/page"), { recursive: true });
