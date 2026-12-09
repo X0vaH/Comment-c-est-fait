@@ -35,7 +35,7 @@ const wait = ["wait", 600];
 const light = drive(join(ROOT, "docs/index.html"), [wait, ["eval", STATE], ["click", ".dk-icon[data-open=creations]"], wait, ["eval", STATE], ["click", "#w-creations .dk-close"], ["eval", STATE]]);
 const [a = {}, b = {}, c = {}] = light.evals;
 check(a.lang === "fr-CA" && a.h1 === "Comment c'est fait?", "titre et langue", a.h1);
-check(JSON.stringify(a.icons) === JSON.stringify(["Bienvenue", "Mes créations", "Mon site web", "Nouveau modèle", "Fond d'écran", "Paramètres"]), "six icônes", JSON.stringify(a.icons));
+check(JSON.stringify(a.icons) === JSON.stringify(["Bienvenue", "Mes créations", "Mon site web", "Échecs", "Nouveau modèle", "Fond d'écran", "Paramètres"]), "sept icônes", JSON.stringify(a.icons));
 check(JSON.stringify(a.open) === '["bienvenue"]' && !a.frame, "au départ : Bienvenue seulement, site non chargé", JSON.stringify(a.open));
 check(b.open?.includes("creations") && !c.open?.includes("creations"), "l'icône ouvre la fenêtre, × la ferme", JSON.stringify([b.open, c.open]));
 check(b.links?.length === vehicles.filter((v) => v.statut === "publié").length && b.links.includes("impreza-2013/index.html") && b.imgs.every((w) => w > 0), "une carte liée par création publiée, aperçus chargés", JSON.stringify(b.links));
@@ -69,6 +69,13 @@ const SEEN = `(()=>{const f=document.querySelector('.dk-creation');document.quer
 const w = drive(join(ROOT, "docs/index.html"), [wait, ["eval", OPEN], ["wait", 5000], ["eval", SEEN]], ["--width", "1440", "--height", "900"]);
 check(JSON.stringify(w.evals.at(-1)) === '[true,3,"dark",true]', "création en trois fenêtres, thème changé sans recharger", JSON.stringify(w.evals.at(-1)));
 clean(w, "fenêtres");
+
+// ---------- Échecs : cadre chargé à l'ouverture, gardé en vie, thème changé sans recharger ----------
+const CH = `(() => document.querySelector('#w-echecs iframe'))()`;
+const chess = drive(join(ROOT, "docs/index.html"), [wait, ["eval", `!${CH}.getAttribute('src')`], ["click", ".dk-icon[data-open=echecs]"], wait, ["eval", `window.f=${CH};${CH}.getAttribute('src')`], ["click", "#w-echecs .dk-close"], ["click", ".dk-icon[data-open=echecs]"], ["click", ".dk-theme"], wait, ["eval", `[window.f===${CH},${CH}.getAttribute('src'),document.body.dataset.theme]`]]);
+check(chess.evals[0] === true, "échecs : le cadre n'a pas de src avant l'ouverture");
+check(/^echecs\/index\.html$/.test(chess.evals[1] ?? ""), "échecs : la page se charge à l'ouverture", chess.evals[1]);
+check(JSON.stringify(chess.evals[2]) === '[true,"echecs/index.html","dark"]', "échecs : fermer puis rouvrir et changer de thème ne recharge pas le cadre", JSON.stringify(chess.evals[2]));
 
 // ---------- Création « en préparation » : bureau construit dans un dossier temporaire ----------
 mkdirSync(join(dir, "src/page"), { recursive: true });

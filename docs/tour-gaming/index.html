@@ -383,7 +383,7 @@ document.addEventListener("click", (e) => {
   const label = `Passer au thème ${dark ? "clair" : "sombre"}`;
   toggle.setAttribute("aria-label", label);
   toggle.title = label;
-  for (const f of document.querySelectorAll("iframe.dk-creation")) f.contentWindow.postMessage({ ccf: true, theme: document.body.dataset.theme }, "*");
+  for (const f of document.querySelectorAll("iframe.dk-creation, iframe.dk-app")) f.contentWindow.postMessage({ ccf: true, theme: document.body.dataset.theme }, "*");
   // L'adresse suit le thème : un rechargement ou un lien partagé garde le même.
   try { history.replaceState(null, "", target + location.hash); } catch {} // refusé quand la page est ouverte en fichier
 });

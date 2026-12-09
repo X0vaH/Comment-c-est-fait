@@ -10,6 +10,13 @@ const THINK_MS = 350; // pause avant la réponse, pour que le coup ne tombe pas 
 const make = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls ?? "", textContent: text ?? "" });
 const levelName = (l) => (l.elo === 9999 ? "Maximum" : `Elo visé ${l.elo}`);
 
+// Dans le bureau : même thème que lui, au chargement puis à chaque changement.
+if (window.parent !== window) {
+  try { document.body.dataset.theme = window.parent.document.body.dataset.theme || document.body.dataset.theme; } catch {}
+  addEventListener("message", (e) => {
+    if (e.source === window.parent && e.data?.ccf && (e.data.theme === "light" || e.data.theme === "dark")) document.body.dataset.theme = e.data.theme;
+  });
+}
 const app = document.getElementById("ch-app");
 const engine = createEngine("stockfish-19-lite-single.js");
 let game = null;

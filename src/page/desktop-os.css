@@ -13,7 +13,7 @@ body[data-os="7"] .dk-close{width:44px;border:1px solid #5c1f14;background:linea
 body[data-os] .dk-btn{border:1px solid var(--os-btn-line);border-radius:var(--os-btn-radius);background:var(--os-btn);color:var(--os-ink);font-weight:400}
 body[data-os] .dk-btn:hover{box-shadow:inset 0 0 0 2px #ffb933}
 body[data-os="7"] .dk-btn:hover{box-shadow:inset 0 0 0 1px #0078d7}
-body[data-os] .mv-card,body[data-os] .dk input,body[data-os] .dk textarea,body[data-os] .dk fieldset,body[data-os] .dk-pick,body[data-os] #w-site iframe{border-width:1px;border-radius:var(--os-btn-radius)}
+body[data-os] .mv-card,body[data-os] .dk input,body[data-os] .dk textarea,body[data-os] .dk fieldset,body[data-os] .dk-pick,body[data-os] #w-site iframe,body[data-os] #w-echecs iframe{border-width:1px;border-radius:var(--os-btn-radius)}
 body[data-os] .mv-shot{border-bottom-width:1px}
 body[data-os="7"] .i-gloss [stroke="#6d6a5c"],body[data-os="7"] .i-gloss [stroke="#9a6d0a"]{stroke:#ffffffb0}
 body[data-os="7"] #g-blue stop:first-child{stop-color:#e4f6ff}

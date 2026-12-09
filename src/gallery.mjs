@@ -17,6 +17,7 @@ const ICONS = {
   creations: svg(`<path d="M4 11l13-2 4 5 19 1v24l-36 2z" fill="url(#g-gold)" stroke="#9a6d0a"/><path d="M10 13l26 2v14l-26 2z" fill="#fff" stroke="#8a8878"/><path d="M4 21l32-1 9 2-5 19-36 1z" fill="url(#g-gold)" stroke="#9a6d0a"/>`),
   site: svg(`<circle cx="24" cy="24" r="19" fill="url(#g-blue)" stroke="#1d437f"/><path d="M12 13q9-6 15-2l-4 6 5 4-6 4-2 8-6-5 1-6-6-2zM31 27l9-3q0 9-8 14l-4-5z" fill="url(#g-green)"/><ellipse cx="18" cy="13" rx="10" ry="6" fill="#fff" opacity=".4"/>`),
   nouveau: svg(`<path d="M9 4h21l9 9v30H9z" fill="url(#g-grey)" stroke="#6d6a5c"/><path d="M30 4v9h9z" fill="#fff" stroke="#6d6a5c"/><path d="M14 17h18M14 22h18M14 27h9" stroke="#5a86c8" stroke-width="2"/><circle cx="33" cy="34" r="11" fill="url(#g-green)" stroke="#155e12"/><path d="M33 28v12M27 34h12" stroke="#fff" stroke-width="4"/>`),
+  echecs: svg(`<rect x="5" y="5" width="38" height="38" rx="2" fill="url(#g-grey)" stroke="#6d6a5c"/><path d="M13 5h8v8h-8zM29 5h8v8h-8zM5 13h8v8H5zM21 13h8v8h-8zM37 13h6v8h-6zM13 21h8v8h-8zM29 21h8v8h-8zM5 29h8v8H5zM21 29h8v8h-8zM37 29h6v8h-6zM13 37h8v6h-8zM29 37h8v6h-8z" fill="#4a5a78"/><circle cx="24" cy="17" r="5" fill="url(#g-gold)" stroke="#9a6d0a"/><path d="M20 24h8l3 9h-14zM15 33h18v4H15z" fill="url(#g-gold)" stroke="#9a6d0a"/>`),
   fond: svg(`<rect x="5" y="8" width="38" height="32" rx="2" fill="#fff" stroke="#6d6a5c"/><path d="M9 12h30v24H9z" fill="url(#g-blue)"/><circle cx="31" cy="19" r="4" fill="url(#g-gold)"/><path d="M9 36l11-13 8 9 4-4 7 8z" fill="url(#g-green)"/>`),
 };
 // Marque du bouton « démarrer » selon le style choisi dans les paramètres
@@ -25,6 +26,7 @@ const APPS = [
   ["bienvenue", "Bienvenue"],
   ["creations", "Mes créations"],
   ["site", "Mon site web"],
+  ["echecs", "Échecs"],
   ["nouveau", "Nouveau modèle"],
   ["fond", "Fond d'écran"],
   ["parametres", "Paramètres"],
@@ -53,6 +55,7 @@ export function buildGallery({ root, vehicles, theme }) {
     win("bienvenue", "Bienvenue", `<h1>Comment c'est fait?</h1><p>Mon bureau d'atelier : je démonte des choses pièce par pièce pour comprendre comment elles marchent.</p><p>Ouvre une icône pour commencer. Tu peux aussi les déplacer.</p><p class="dk-actions"><button type="button" class="dk-btn" data-open="creations">Voir mes créations</button><button type="button" class="dk-btn" data-open="nouveau">Créer un nouveau modèle</button></p>`),
     win("creations", "Mes créations", `<ul class="mv-grid">${vehicles.map(card).join("")}</ul>`),
     win("site", "Mon site web", `<p class="dk-actions"><a class="dk-btn" href="${SITE}" target="_blank" rel="noopener">Ouvrir mon site dans un onglet</a></p><iframe title="Mon site web" data-src="${SITE}" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>`),
+    win("echecs", "Échecs", `<iframe class="dk-app" title="Échecs" data-src="echecs/${page}" sandbox="allow-scripts allow-same-origin"></iframe>`),
     win("nouveau", "Nouveau modèle", `<form class="dk-form"><label for="dk-name">Qu'est-ce qu'on démonte ?</label><input id="dk-name" required maxlength="80" placeholder="Une tour d'ordinateur"><label for="dk-wish">Décris ce que tu veux voir</label><textarea id="dk-wish" rows="4" maxlength="2000" placeholder="Toutes les pièces, leur rôle et comment elles sont branchées."></textarea><button class="dk-btn">Écrire le prompt</button></form><div class="dk-result" hidden><label for="dk-prompt">Colle ce prompt dans Claude Code, dans le dossier du projet</label><textarea id="dk-prompt" rows="5" readonly></textarea><p class="dk-actions"><button type="button" class="dk-btn" data-copy>Copier le prompt</button><span role="status"></span></p></div>`),
     win("fond", "Fond d'écran", `<p>Choisis une vidéo, un GIF ou une image qui est sur ton ordinateur. Le fichier reste dans ce navigateur : il n'est ni envoyé ni publié.</p><p class="dk-actions"><label class="dk-btn">Choisir un fichier<input type="file" accept="video/mp4,video/webm,image/*" data-wall hidden></label><button type="button" class="dk-btn" data-wall-reset>Remettre le fond jaune</button><span role="status"></span></p><h3>Mes fonds d'écran</h3><ul class="dk-walls"></ul>`),
     win("parametres", "Paramètres", `<fieldset><legend>Bouton Windows</legend>${[["xp", "Windows XP"], ["7", "Windows 7"]].map(([v, t]) => `<label><input type="radio" name="style" value="${v}"> ${t}</label>`).join("")}</fieldset><fieldset><legend>Couleur de la barre des tâches</legend><label><input type="color"> Choisir une couleur</label><button type="button" class="dk-btn" data-color-reset>Couleur d'origine</button></fieldset>`),

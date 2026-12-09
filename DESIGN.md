@@ -12,6 +12,8 @@ propriétaire (idée seulement : aucune image ni texte repris). Accueil seulemen
   « Informations » (fiche, parcours, prix, NIV) en bas. Plusieurs créations à la fois, chacune ouverte tant qu'on ne la ferme pas ; sous 900 px, une seule fenêtre.
 - Toutes les fenêtres se redimensionnent par le coin. Clic droit sur le fond : notes (gardées dans le navigateur),
   fond d'écran, rangement des icônes, thème, paramètres.
+- Icône « Échecs » : partie contre Stockfish (dans le navigateur), dans une fenêtre qui charge `echecs/` à l'ouverture.
+  Niveaux 500 et 1000 imités (Stockfish ne descend pas sous 1320 Elo) : Elo visé, approximatif.
 - Le thème clair ou sombre change sans recharger la page.
 - Icônes style XP dessinées en SVG, déplaçables (positions gardées dans le navigateur), ouvertes d'un clic.
 - Fenêtres blanches, contour noir de 2 px, coins arrondis, ombre décalée sans flou ; déplaçables, fermables.
