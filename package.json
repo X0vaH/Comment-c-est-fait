@@ -1,5 +1,5 @@
 {
-  "name": "impreza-2013-anatomy",
+  "name": "comment-cest-fait",
   "private": true,
   "scripts": {
     "build": "node build.mjs && node build.mjs --light",

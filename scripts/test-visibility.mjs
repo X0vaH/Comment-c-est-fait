@@ -30,7 +30,7 @@ const check = (ok, label, detail = "") => {
 
 // Pièces choisies dans la page : le premier système de freins ou, à défaut, le deuxième de la légende.
 const STATE = `(()=>{const q=(s)=>document.querySelector(s);const its=[...document.querySelectorAll('.car .it')];const vis=e=>getComputedStyle(e).display!=='none';const sec=q('.sb-cat[data-sys="brake"]').closest('.sb-sys');const ids=[...sec.querySelectorAll('button[data-part]')].map(b=>b.dataset.part);const of=(id)=>its.filter(e=>e.dataset.p===id);const svg=q('.sb-stage svg');const s=svg.getBoundingClientRect();let out=0;for(const e of its){if(!vis(e))continue;const r=e.getBoundingClientRect();if(r.left<s.left-2||r.right>s.right+2||r.top<s.top-2||r.bottom>s.bottom+2)out++}
-return {total:its.length,shown:its.filter(vis).length,brake:its.filter(e=>ids.includes(e.dataset.p)).length,brakeShown:its.filter(e=>ids.includes(e.dataset.p)&&vis(e)).length,first:ids[0],firstShown:of(ids[0]).filter(vis).length,sys:q('[data-hide-sys="brake"]').getAttribute('aria-pressed'),part:q('.sb-legend [data-hide="'+ids[0]+'"]').getAttribute('aria-pressed'),sheet:(q('.sb-sheet-hide')||{getAttribute:()=>null}).getAttribute('aria-pressed'),showAll:!q('[data-show-all]').disabled,iso:q('.car').getAttribute('data-iso'),dim:q('.car').hasAttribute('data-sel'),vb:svg.getAttribute('viewBox'),out,order:its.map(e=>e.dataset.n).join(),sw:document.documentElement.scrollWidth}})()`;
+return {total:its.length,shown:its.filter(vis).length,brake:its.filter(e=>ids.includes(e.dataset.p)).length,brakeShown:its.filter(e=>ids.includes(e.dataset.p)&&vis(e)).length,first:ids[0],firstShown:of(ids[0]).filter(vis).length,sys:q('[data-hide-sys="brake"]').getAttribute('aria-pressed'),part:q('.sb-legend [data-hide="'+ids[0]+'"]').getAttribute('aria-pressed'),sheet:(q('.sb-sheet-hide')||{getAttribute:()=>null}).getAttribute('aria-pressed'),iso:q('.car').getAttribute('data-iso'),dim:q('.car').hasAttribute('data-sel'),vb:svg.getAttribute('viewBox'),out,order:its.map(e=>e.dataset.n).join(),sw:document.documentElement.scrollWidth}})()`;
 const FIRST = `.sb-legend button[data-part]`;
 const SYS = '[data-hide-sys="brake"]';
 const probe = drive([["eval", `document.querySelector('.sb-cat[data-sys="brake"]').closest('.sb-sys').querySelector('button[data-part]').dataset.part`]]);
@@ -52,7 +52,7 @@ const main = drive([
   ["scroll", `${FIRST}[data-part="${id}"]`], ["move", `${FIRST}[data-part="${id}"]`, 0.5, 0.5], ["eval", STATE],
   ["click", `${FIRST}[data-part="${id}"]`], ["wait", 500], ["eval", STATE],
   ["key", "Escape", ".sb-sheet-back"], ["wait", 500], ["eval", STATE],
-  ...press("[data-show-all]"), ["eval", STATE],
+  ...press(SYS), ["eval", STATE],
   // pièce : depuis la légende, puis depuis sa fiche
   ...press(EYE), ["eval", STATE],
   ...press(EYE), ["eval", STATE],
@@ -65,12 +65,12 @@ if (main.evals.length < 10) {
   process.exit(1);
 }
 const [s0, sSys, sHover, sSheet, sClosed, sAll, sPart, sBack, sFromSheet, sPartClosed] = main.evals;
-check(s0.shown === s0.total && !s0.showAll && s0.sys === "false", "état initial : tout visible", `${s0.shown}/${s0.total}`);
-check(sSys.brakeShown === 0 && sSys.shown === sSys.total - sSys.brake && sSys.sys === "true" && sSys.part === "true" && sSys.showAll, "Entrée sur l'œil du système : freins masqués, aria-pressed", `${sSys.shown}/${sSys.total} · ${sSys.sys}`);
+check(s0.shown === s0.total && s0.sys === "false", "état initial : tout visible", `${s0.shown}/${s0.total}`);
+check(sSys.brakeShown === 0 && sSys.shown === sSys.total - sSys.brake && sSys.sys === "true" && sSys.part === "true", "Entrée sur l'œil du système : freins masqués, aria-pressed", `${sSys.shown}/${sSys.total} · ${sSys.sys}`);
 check(!sHover.dim, "survol d'une pièce masquée : le reste n'est pas atténué");
 check(sSheet.iso === id && sSheet.firstShown > 0 && sSheet.sheet === "true", "fiche d'une pièce masquée : affichée, bouton enfoncé", `${sSheet.iso} · ${sSheet.firstShown}`);
 check(!sClosed.iso && sClosed.brakeShown === 0, "fermeture : le masquage revient", `${sClosed.brakeShown}`);
-check(sAll.shown === sAll.total && !sAll.showAll && sAll.sys === "false", "« Tout afficher »", `${sAll.shown}/${sAll.total}`);
+check(sAll.shown === sAll.total && sAll.sys === "false", "second clic sur l'œil du système : tout réaffiché", `${sAll.shown}/${sAll.total}`);
 check(sPart.firstShown === 0 && sPart.part === "true" && sPart.sys === "mixed", "œil d'une pièce : masquée, système « mixed »", `${sPart.part} · ${sPart.sys}`);
 check(sBack.shown === sBack.total && sBack.part === "false", "second clic : réaffichée");
 check(sFromSheet.iso === id && sFromSheet.firstShown > 0 && sFromSheet.sheet === "true", "masquer depuis la fiche : reste lisible dans la fiche");

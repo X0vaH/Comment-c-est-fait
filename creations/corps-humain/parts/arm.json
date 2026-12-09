@@ -1,0 +1,255 @@
+{
+  "deltoid": {
+    "fr": "Deltoïde",
+    "en": "Deltoid",
+    "sys": "arm",
+    "role_fr": "Lève le bras sur le côté, vers l'avant et vers l'arrière ; il donne à l'épaule sa forme ronde.",
+    "role_en": "Raises the arm.",
+    "specs": [
+      "Emplacement : Pointe de l'épaule"
+    ],
+    "shops": null
+  },
+  "supraspinatus": {
+    "fr": "Supra-épineux",
+    "en": "Supraspinatus",
+    "sys": "arm",
+    "role_fr": "Amorce l'élévation du bras sur le côté et retient la tête de l'humérus ; souvent blessé.",
+    "role_en": "Rotator cuff.",
+    "specs": [
+      "Emplacement : Haut de l'omoplate (coiffe)"
+    ],
+    "shops": null
+  },
+  "infraspinatus": {
+    "fr": "Infra-épineux",
+    "en": "Infraspinatus",
+    "sys": "arm",
+    "role_fr": "Tourne le bras vers l'extérieur et stabilise l'épaule comme membre de la coiffe des rotateurs.",
+    "role_en": "Rotator cuff.",
+    "specs": [
+      "Emplacement : Arrière de l'omoplate (coiffe)"
+    ],
+    "shops": null
+  },
+  "teresMinor": {
+    "fr": "Petit rond",
+    "en": "Teres minor",
+    "sys": "arm",
+    "role_fr": "Aide à tourner le bras vers l'extérieur et maintient l'articulation de l'épaule bien en place.",
+    "role_en": "Rotator cuff.",
+    "specs": [
+      "Emplacement : Bord de l'omoplate (coiffe)"
+    ],
+    "shops": null
+  },
+  "subscapularis": {
+    "fr": "Subscapulaire",
+    "en": "Subscapularis",
+    "sys": "arm",
+    "role_fr": "Tourne le bras vers l'intérieur ; c'est le plus gros muscle de la coiffe des rotateurs.",
+    "role_en": "Rotator cuff.",
+    "specs": [
+      "Emplacement : Face avant de l'omoplate (coiffe)"
+    ],
+    "shops": null
+  },
+  "teresMajor": {
+    "fr": "Grand rond",
+    "en": "Teres major",
+    "sys": "arm",
+    "role_fr": "Ramène le bras vers le corps et le tourne vers l'intérieur, en aide au grand dorsal.",
+    "role_en": "Adducts the arm.",
+    "specs": [
+      "Emplacement : Sous le petit rond"
+    ],
+    "shops": null
+  },
+  "coracobrachialis": {
+    "fr": "Coraco-brachial",
+    "en": "Coracobrachialis",
+    "sys": "arm",
+    "role_fr": "Aide à lever le bras vers l'avant et à le ramener contre le corps.",
+    "role_en": "Flexes the arm.",
+    "specs": [
+      "Emplacement : Haut du bras, côté intérieur"
+    ],
+    "shops": null
+  },
+  "biceps": {
+    "fr": "Biceps brachial",
+    "en": "Biceps brachii",
+    "sys": "arm",
+    "role_fr": "Plie le coude et tourne la paume vers le haut, comme quand on tourne un tournevis.",
+    "role_en": "Flexes the elbow.",
+    "specs": [
+      "Emplacement : Devant du bras"
+    ],
+    "shops": null
+  },
+  "brachialis": {
+    "fr": "Brachial",
+    "en": "Brachialis",
+    "sys": "arm",
+    "role_fr": "C'est le fléchisseur le plus puissant du coude, peu importe la position de la main.",
+    "role_en": "Strongest elbow flexor.",
+    "specs": [
+      "Emplacement : Sous le biceps"
+    ],
+    "shops": null
+  },
+  "triceps": {
+    "fr": "Triceps brachial",
+    "en": "Triceps brachii",
+    "sys": "arm",
+    "role_fr": "Tend le coude, pour pousser une porte ou se relever d'une chaise avec les mains.",
+    "role_en": "Extends the elbow.",
+    "specs": [
+      "Emplacement : Arrière du bras"
+    ],
+    "shops": null
+  },
+  "brachioradialis": {
+    "fr": "Brachio-radial",
+    "en": "Brachioradialis",
+    "sys": "arm",
+    "role_fr": "Plie le coude surtout quand le pouce pointe vers le haut, comme pour tenir un verre.",
+    "role_en": "Flexes the elbow.",
+    "specs": [
+      "Emplacement : Côté pouce de l'avant-bras"
+    ],
+    "shops": null
+  },
+  "pronatorTeres": {
+    "fr": "Rond pronateur",
+    "en": "Pronator teres",
+    "sys": "arm",
+    "role_fr": "Tourne la paume vers le bas en faisant pivoter le radius par-dessus l'ulna.",
+    "role_en": "Turns the palm down.",
+    "specs": [
+      "Emplacement : Haut de l'avant-bras"
+    ],
+    "shops": null
+  },
+  "supinator": {
+    "fr": "Supinateur",
+    "en": "Supinator",
+    "sys": "arm",
+    "role_fr": "Tourne la paume vers le haut en ramenant le radius à côté de l'ulna.",
+    "role_en": "Turns the palm up.",
+    "specs": [
+      "Emplacement : Haut de l'avant-bras, en profondeur"
+    ],
+    "shops": null
+  },
+  "flexorCarpiRadialis": {
+    "fr": "Fléchisseur radial du carpe",
+    "en": "Flexor carpi radialis",
+    "sys": "arm",
+    "role_fr": "Plie le poignet et l'incline du côté du pouce quand on saisit un objet.",
+    "role_en": "Flexes the wrist.",
+    "specs": [
+      "Emplacement : Devant de l'avant-bras"
+    ],
+    "shops": null
+  },
+  "palmarisLongus": {
+    "fr": "Long palmaire",
+    "en": "Palmaris longus",
+    "sys": "arm",
+    "role_fr": "Aide à plier le poignet et tend la peau de la paume ; il est absent chez certaines personnes.",
+    "role_en": "Missing in some people.",
+    "specs": [
+      "Emplacement : Milieu de l'avant-bras"
+    ],
+    "shops": null
+  },
+  "flexorCarpiUlnaris": {
+    "fr": "Fléchisseur ulnaire du carpe",
+    "en": "Flexor carpi ulnaris",
+    "sys": "arm",
+    "role_fr": "Plie le poignet et l'incline du côté du petit doigt, comme pour donner un coup de marteau.",
+    "role_en": "Flexes the wrist.",
+    "specs": [
+      "Emplacement : Côté auriculaire de l'avant-bras"
+    ],
+    "shops": null
+  },
+  "flexorDigitorum": {
+    "fr": "Fléchisseurs des doigts",
+    "en": "Finger flexors",
+    "sys": "arm",
+    "role_fr": "Plient les doigts grâce à de longs tendons ; ils donnent la force de la poigne.",
+    "role_en": "Grip strength.",
+    "specs": [
+      "Emplacement : Avant-bras, en profondeur"
+    ],
+    "shops": null
+  },
+  "extensorCarpiRadialis": {
+    "fr": "Extenseurs radiaux du carpe",
+    "en": "Extensor carpi radialis",
+    "sys": "arm",
+    "role_fr": "Redressent le poignet et le stabilisent quand on serre le poing.",
+    "role_en": "Extend the wrist.",
+    "specs": [
+      "Emplacement : Arrière de l'avant-bras, côté pouce"
+    ],
+    "shops": null
+  },
+  "extensorDigitorum": {
+    "fr": "Extenseur des doigts",
+    "en": "Extensor digitorum",
+    "sys": "arm",
+    "role_fr": "Ouvre et redresse les quatre doigts longs et aide à relever le poignet.",
+    "role_en": "Straightens the fingers.",
+    "specs": [
+      "Emplacement : Arrière de l'avant-bras"
+    ],
+    "shops": null
+  },
+  "extensorCarpiUlnaris": {
+    "fr": "Extenseur ulnaire du carpe",
+    "en": "Extensor carpi ulnaris",
+    "sys": "arm",
+    "role_fr": "Redresse le poignet et l'incline du côté du petit doigt. Il stabilise aussi la poigne.",
+    "role_en": "Extends the wrist.",
+    "specs": [
+      "Emplacement : Arrière de l'avant-bras, côté auriculaire"
+    ],
+    "shops": null
+  },
+  "thenar": {
+    "fr": "Muscles du pouce (éminence thénar)",
+    "en": "Thenar muscles",
+    "sys": "arm",
+    "role_fr": "Déplacent le pouce et l'opposent aux autres doigts, ce qui permet de saisir et de pincer.",
+    "role_en": "Move and oppose the thumb.",
+    "specs": [
+      "Emplacement : Base du pouce"
+    ],
+    "shops": null
+  },
+  "hypothenar": {
+    "fr": "Muscles de l'auriculaire (hypothénar)",
+    "en": "Hypothenar muscles",
+    "sys": "arm",
+    "role_fr": "Déplacent le petit doigt et creusent la paume pour mieux tenir les objets.",
+    "role_en": "Move the little finger.",
+    "specs": [
+      "Emplacement : Bord de la paume"
+    ],
+    "shops": null
+  },
+  "interossei": {
+    "fr": "Interosseux de la main",
+    "en": "Interossei",
+    "sys": "arm",
+    "role_fr": "Écartent et rapprochent les doigts et participent aux gestes fins comme écrire.",
+    "role_en": "Spread and close the fingers.",
+    "specs": [
+      "Emplacement : Entre les métacarpiens"
+    ],
+    "shops": null
+  }
+}

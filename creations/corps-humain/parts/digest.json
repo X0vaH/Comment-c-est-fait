@@ -1,0 +1,134 @@
+{
+  "tongue": {
+    "fr": "Langue",
+    "en": "Tongue",
+    "sys": "digest",
+    "role_fr": "Muscle agile qui mélange la nourriture, aide à avaler et à articuler les mots.",
+    "role_en": "Mixes food, forms speech.",
+    "specs": [
+      "Emplacement : Bouche"
+    ],
+    "shops": null
+  },
+  "salivaryGlands": {
+    "fr": "Glandes salivaires",
+    "en": "Salivary glands",
+    "sys": "digest",
+    "role_fr": "Produisent la salive qui mouille les aliments et commence à digérer l'amidon.",
+    "role_en": "Make saliva.",
+    "specs": [
+      "Emplacement : Joues et sous la mâchoire"
+    ],
+    "shops": null
+  },
+  "pharynx": {
+    "fr": "Pharynx",
+    "en": "Pharynx",
+    "sys": "digest",
+    "role_fr": "Carrefour qui dirige les aliments vers l'œsophage et l'air vers le larynx.",
+    "role_en": "Throat.",
+    "specs": [
+      "Emplacement : Gorge"
+    ],
+    "shops": null
+  },
+  "esophagus": {
+    "fr": "Œsophage",
+    "en": "Esophagus",
+    "sys": "digest",
+    "role_fr": "Pousse les aliments jusqu'à l'estomac par des vagues de contractions.",
+    "role_en": "Food pipe.",
+    "specs": [
+      "Emplacement : De la gorge à l'estomac"
+    ],
+    "shops": null
+  },
+  "stomach": {
+    "fr": "Estomac",
+    "en": "Stomach",
+    "sys": "digest",
+    "role_fr": "Brasse les aliments avec de l'acide et des enzymes qui commencent à digérer les protéines.",
+    "role_en": "Churns food.",
+    "specs": [
+      "Emplacement : Haut gauche de l'abdomen"
+    ],
+    "shops": null
+  },
+  "liver": {
+    "fr": "Foie",
+    "en": "Liver",
+    "sys": "digest",
+    "role_fr": "Filtre le sang, détoxifie, stocke le sucre, fabrique la bile et de nombreuses protéines.",
+    "role_en": "Filters blood, makes bile.",
+    "specs": [
+      "Emplacement : Haut droit de l'abdomen"
+    ],
+    "shops": null
+  },
+  "gallbladder": {
+    "fr": "Vésicule biliaire",
+    "en": "Gallbladder",
+    "sys": "digest",
+    "role_fr": "Emmagasine et concentre la bile, puis la libère pour digérer les graisses.",
+    "role_en": "Stores bile.",
+    "specs": [
+      "Emplacement : Sous le foie"
+    ],
+    "shops": null
+  },
+  "pancreas": {
+    "fr": "Pancréas",
+    "en": "Pancreas",
+    "sys": "digest",
+    "role_fr": "Fournit des enzymes digestives à l'intestin et régule le sucre sanguin avec ses hormones.",
+    "role_en": "Enzymes and blood sugar.",
+    "specs": [
+      "Emplacement : Derrière l'estomac"
+    ],
+    "shops": null
+  },
+  "smallIntestine": {
+    "fr": "Intestin grêle",
+    "en": "Small intestine",
+    "sys": "digest",
+    "role_fr": "Termine la digestion et absorbe la majorité des nutriments sur plusieurs mètres.",
+    "role_en": "Absorbs nutrients.",
+    "specs": [
+      "Emplacement : Centre de l'abdomen"
+    ],
+    "shops": null
+  },
+  "largeIntestine": {
+    "fr": "Côlon (gros intestin)",
+    "en": "Large intestine",
+    "sys": "digest",
+    "role_fr": "Récupère l'eau et les sels et abrite des bactéries utiles, formant les selles.",
+    "role_en": "Recovers water.",
+    "specs": [
+      "Emplacement : Pourtour de l'abdomen"
+    ],
+    "shops": null
+  },
+  "appendix": {
+    "fr": "Appendice",
+    "en": "Appendix",
+    "sys": "digest",
+    "role_fr": "Petit tube au début du côlon, riche en tissu immunitaire ; son inflammation est l'appendicite.",
+    "role_en": "Small immune pouch.",
+    "specs": [
+      "Emplacement : Bas droit de l'abdomen"
+    ],
+    "shops": null
+  },
+  "rectum": {
+    "fr": "Rectum et canal anal",
+    "en": "Rectum and anal canal",
+    "sys": "digest",
+    "role_fr": "Retient les selles jusqu'à leur évacuation, contrôlée par des sphincters.",
+    "role_en": "Holds stool.",
+    "specs": [
+      "Emplacement : Fin de l'intestin"
+    ],
+    "shops": null
+  }
+}

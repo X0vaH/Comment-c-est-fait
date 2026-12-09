@@ -1,7 +1,6 @@
 // ---------- Masquer / afficher ----------
 // Ajouté après zoom.js. Un seul état : les ids masqués ; « système masqué » = toutes ses pièces le sont.
 const hidden = new Set();
-const showAll = document.querySelector("[data-show-all]");
 const ORDER = [...car.querySelectorAll(".it")];
 
 const pressed = (ids) => {
@@ -17,7 +16,6 @@ function mark(button) {
 function paint() {
   for (const el of ORDER) el.toggleAttribute("data-off", hidden.has(el.dataset.p));
   document.querySelectorAll("[data-hide], [data-hide-sys]").forEach(mark);
-  showAll.disabled = !hidden.size;
   select(null);
 }
 // Bouton de la fiche (sheet.js)
@@ -25,7 +23,7 @@ function hideButton(id) {
   const b = make("button", "sb-sheet-hide");
   b.type = "button";
   b.dataset.hide = id;
-  b.append(document.querySelector(`.sb-legend [data-hide="${id}"] svg`).cloneNode(true), "Masquer cette pièce");
+  b.append(document.querySelector(`.sb-legend [data-hide="${id}"] svg`).cloneNode(true), D.store ? "Masquer cette pièce" : "Masquer cet élément");
   b.setAttribute("aria-pressed", hidden.has(id));
   return b;
 }
@@ -36,9 +34,4 @@ document.addEventListener("click", (e) => {
   const off = pressed(ids) !== "true";
   for (const id of ids) hidden[off ? "add" : "delete"](id);
   paint();
-});
-showAll.addEventListener("click", () => {
-  hidden.clear();
-  paint();
-  stage.focus({ preventScroll: true }); // le bouton désactivé perdrait le focus
 });

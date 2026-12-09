@@ -1,4 +1,4 @@
-// ---------- Identification par NIV (galerie) ----------
+// ---------- Identification par NIV (sous l'anatomie d'un véhicule) ----------
 // Ajouté après services/vin.mjs et services/match.mjs. Le NIV n'est ni conservé, ni affiché, ni envoyé : seul le motif
 // (sans numéro de série) part vers NHTSA vPIC. Rappels et consommation sont demandés par marque, modèle et année.
 const NIV = __NIV__; // { configurations (avec details, src/niv-data.mjs), pages: { slug: fichier } }
@@ -128,7 +128,7 @@ function pdfButton(vehicle) {
   const button = el("button", "Exporter en PDF", { type: "button", class: "niv-pdf" });
   button.addEventListener("click", () => {
     const title = document.title;
-    document.title = `My car - ${vehicle}`;
+    document.title = `Comment c'est fait - ${vehicle}`;
     out.dataset.date = new Date().toLocaleDateString("fr-CA");
     print();
     document.title = title;

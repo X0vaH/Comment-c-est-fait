@@ -1,0 +1,32 @@
+[
+  {
+    "slug": "impreza-2013",
+    "titre": "Subaru Impreza 2013 2.0i berline",
+    "title": "2013 Subaru Impreza 2.0i sedan",
+    "annee": 2013,
+    "marque": "Subaru",
+    "modele": "Impreza 2.0i berline",
+    "moteur": "FB20 · 4 cyl. à plat 2,0 L · CVT",
+    "statut": "publié",
+    "resume_fr": "Châssis roulant en isométrique : boxer FB20, CVT, transmission intégrale, 119 pièces avec fiches et prix en magasin.",
+    "resume_en": "Isometric rolling chassis: FB20 boxer, CVT, all-wheel drive, 119 parts with sheets and store prices.",
+    "vedettes": [
+      "brake/caliper",
+      "engine/oilf"
+    ]
+  },
+  {
+    "slug": "corps-humain",
+    "type": "corps",
+    "titre": "Corps humain",
+    "title": "Human body",
+    "statut": "publié",
+    "resume_fr": "Muscles, os, organes, vaisseaux et nerfs : chaque élément nommé en français et en anglais, avec son utilité.",
+    "resume_en": "Muscles, bones, organs, vessels and nerves, each named and explained.",
+    "vedettes": [
+      "cardio/heart",
+      "arm/biceps",
+      "nerv/sciaticNerve"
+    ]
+  }
+]

@@ -6,6 +6,11 @@ const SLOW = 40; // ralenti d'affichage
 const stage = document.querySelector(".sb-stage");
 const svg = stage.querySelector("svg");
 const car = svg.querySelector(".car");
+const readout = document.querySelector("[data-readout]");
+const nameFr = document.querySelector(".sb-part-fr");
+const nameEn = document.querySelector(".sb-part-en");
+const slider = document.querySelector("[data-throttle]");
+const fmt = (v, d = 0) => v.toLocaleString("fr-CA", { minimumFractionDigits: d, maximumFractionDigits: d });
 const buttons = [...document.querySelectorAll(".sb-legend button[data-part]")];
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 const pistons = D.pistons.map((p, i) => ({ ...p, el: svg.querySelector(`[data-piston="${i}"]`) }));
@@ -18,8 +23,14 @@ function select(part) {
     for (const el of car.querySelectorAll(`.it[data-p="${part}"]`)) el.setAttribute("data-on", "");
     // Une pièce masquée n'atténue pas le reste.
     car.toggleAttribute("data-sel", !!car.querySelector(`.it[data-p="${part}"]:not([data-off])`));
+    const { fr, en, sys } = D.parts[part];
+    const [sysFr, sysEn] = D.systems[sys];
+    nameFr.textContent = fr;
+    nameEn.textContent = `${en} · ${sysFr} / ${sysEn}`;
   } else {
     car.removeAttribute("data-sel");
+    nameFr.textContent = D.store ? "Survolez une pièce" : "Survolez un élément";
+    nameEn.textContent = "Hover a part";
   }
   for (const b of buttons) b.toggleAttribute("data-on", b.dataset.part === part);
 }
@@ -43,14 +54,35 @@ for (const b of buttons) {
   b.addEventListener("click", () => openSheet(b.dataset.part, b));
 }
 
-// ---------- Conduite ----------
+// ---------- Conduite (véhicules seulement : sans accélérateur, rien n'est animé) ----------
+if (slider) {
 let throttle = 0;
+let target = 0;
+let touched = false;
+let idleTimer = 0;
 let clock = 0;
 let crank = 0;
 let wheel = 0;
 let frame = 0;
 let last = 0;
 let visible = false;
+const steer = (t) => {
+  touched = true;
+  target = Math.max(0, Math.min(1, t));
+  slider.value = String(Math.round(target * 100));
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => { touched = false; clock = 0; run(); }, 6000);
+  run();
+};
+slider.addEventListener("input", () => steer(slider.value / 100));
+stage.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === "ArrowUp") steer(target + 0.1);
+  else if (e.key === "ArrowLeft" || e.key === "ArrowDown") steer(target - 0.1);
+  else if (e.key === "Home") steer(0);
+  else if (e.key === "End") steer(1);
+  else return;
+  e.preventDefault();
+});
 // Visite au repos : ralenti, accélération douce, croisière, retour
 const tour = (t) => {
   const c = t % 24;
@@ -60,7 +92,7 @@ const tour = (t) => {
   if (c < 20) return 0.55 - ((c - 16) / 4) * 0.55;
   return 0;
 };
-function draw() {
+function draw(state) {
   for (const p of pistons) {
     const phase = p.n <= 2 ? 0 : Math.PI;
     const dy = p.side * (pinOf(crank + phase) - p.y0);
@@ -73,20 +105,23 @@ function draw() {
     s.frames[f].style.display = "";
     s.shown = f;
   }
+  const text = `${fmt(Math.round(state.rpm / 10) * 10)} tr/min · ${fmt(state.kmh)} km/h · CVT ${fmt(state.ratio, 2)}${state.slip ? " (convertisseur)" : ""}`;
+  if (readout.textContent !== text) readout.textContent = text;
 }
 function tick(now) {
   const dt = last ? Math.min((now - last) / 1000, 1 / 30) : 1 / 60;
   last = now;
-  if (!still.matches) clock += dt;
-  throttle += (tour(clock) - throttle) * (1 - Math.exp(-dt / 0.6));
+  if (!touched && !still.matches) { clock += dt; target = tour(clock); slider.value = String(Math.round(target * 100)); }
+  throttle += (target - throttle) * (1 - Math.exp(-dt / 0.6));
   const state = drive(throttle);
   if (!still.matches) {
     crank += ((state.rpm / 60) * TAU * dt) / SLOW;
     wheel += ((state.wheelRpm / 60) * TAU * dt) / SLOW;
   }
-  draw();
+  draw(state);
   frame = visible && !still.matches ? requestAnimationFrame(tick) : 0;
 }
 const run = () => { if (!frame && visible) { last = 0; frame = requestAnimationFrame(tick); } };
 new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; if (visible) run(); else { cancelAnimationFrame(frame); frame = 0; } }, { rootMargin: "120px 0px" }).observe(stage);
-draw();
+draw(drive(0));
+}

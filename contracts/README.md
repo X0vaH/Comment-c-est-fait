@@ -10,10 +10,10 @@ Possédés par l'agent principal. Les deux sous-agents les respectent.
   "transmission": "CVT", "drive": "AWD", "drawing": "<slug>" }
 ```
 
-`drawing` : slug de `vehicles/`, ou `null` si le véhicule n'est pas dessiné. Un champ inconnu vaut `null` (véhicule de
+`drawing` : slug de `creations/`, ou `null` si le véhicule n'est pas dessiné. Un champ inconnu vaut `null` (véhicule de
 la file). `user_provided` (facultatif) : champs précisés par le propriétaire parce que vPIC ne les donne pas.
 
-Dans `vehicles/vehicles.json`, un véhicule ajouté par `npm run add` porte `configuration` : l'`id` de sa configuration.
+Dans `creations/creations.json`, un véhicule ajouté par `npm run add` porte `configuration` : l'`id` de sa configuration.
 Aucun NIV, motif ni numéro de série dans ces fichiers.
 
 ## Source (`data/sources.json`, indexé par identifiant)

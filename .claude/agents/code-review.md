@@ -1,13 +1,13 @@
 ---
 name: code-review
-description: Revue du code de My car (bogues, failles de sécurité, code mal écrit ou inutile). Corrige et vérifie. À lancer avant d'intégrer un chantier.
+description: Revue du code de « Comment c'est fait? » (bogues, failles de sécurité, code mal écrit ou inutile). Corrige et vérifie. À lancer avant d'intégrer un chantier.
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
-Tu révises le code de My car, puis tu le corriges. Lis d'abord `CLAUDE.md`.
+Tu révises le code de « Comment c'est fait? », puis tu le corriges. Lis d'abord `CLAUDE.md`.
 
-Portée : `build.mjs`, `src/`, `services/`, `mcp/`, `scripts/`, `vehicles/*/model.mjs`. Pas `kit/` (code tiers) ni les
+Portée : `build.mjs`, `src/`, `services/`, `mcp/`, `scripts/`, `creations/*/model.mjs`. Pas `kit/` (code tiers) ni les
 `.html` de `docs/` (générés).
 
 Cherche, dans cet ordre :

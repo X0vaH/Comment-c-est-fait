@@ -1,0 +1,79 @@
+{
+  "tonsils": {
+    "fr": "Amygdales",
+    "en": "Tonsils",
+    "sys": "lymph",
+    "role_fr": "Piègent les microbes qui entrent par la bouche et le nez. Elles enflent lors d'un mal de gorge.",
+    "role_en": "Catch germs.",
+    "specs": [
+      "Emplacement : Fond de la gorge"
+    ],
+    "shops": null
+  },
+  "thymus": {
+    "fr": "Thymus",
+    "en": "Thymus",
+    "sys": "lymph",
+    "role_fr": "Là où mûrissent les lymphocytes T ; très actif chez l'enfant, il rapetisse ensuite.",
+    "role_en": "Matures T cells.",
+    "specs": [
+      "Emplacement : Derrière le sternum"
+    ],
+    "shops": null
+  },
+  "spleen": {
+    "fr": "Rate",
+    "en": "Spleen",
+    "sys": "lymph",
+    "role_fr": "Filtre le sang, détruit les vieux globules rouges et aide à combattre les infections.",
+    "role_en": "Filters blood.",
+    "specs": [
+      "Emplacement : Haut gauche de l'abdomen"
+    ],
+    "shops": null
+  },
+  "lymphNodes": {
+    "fr": "Ganglions lymphatiques",
+    "en": "Lymph nodes",
+    "sys": "lymph",
+    "role_fr": "Filtrent la lymphe et activent les défenses ; ils enflent pendant une infection.",
+    "role_en": "Filter lymph.",
+    "specs": [
+      "Emplacement : Cou, aisselles, aine"
+    ],
+    "shops": null
+  },
+  "lymphVessels": {
+    "fr": "Vaisseaux lymphatiques",
+    "en": "Lymphatic vessels",
+    "sys": "lymph",
+    "role_fr": "Ramassent le liquide en trop dans les tissus et le ramènent vers le sang.",
+    "role_en": "Return tissue fluid.",
+    "specs": [
+      "Emplacement : Partout dans le corps"
+    ],
+    "shops": null
+  },
+  "thoracicDuct": {
+    "fr": "Conduit thoracique",
+    "en": "Thoracic duct",
+    "sys": "lymph",
+    "role_fr": "Le plus gros vaisseau lymphatique : il verse la lymphe dans une veine du cou.",
+    "role_en": "Main lymph trunk.",
+    "specs": [
+      "Emplacement : Le long de la colonne"
+    ],
+    "shops": null
+  },
+  "boneMarrow": {
+    "fr": "Moelle osseuse",
+    "en": "Bone marrow",
+    "sys": "lymph",
+    "role_fr": "Fabrique les globules rouges, les globules blancs et les plaquettes.",
+    "role_en": "Makes blood cells.",
+    "specs": [
+      "Emplacement : Au cœur des os"
+    ],
+    "shops": null
+  }
+}

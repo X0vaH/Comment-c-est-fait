@@ -1,12 +1,12 @@
 // Gabarit d'un nouveau véhicule : npm run new-vehicle -- <slug> "<Titre>"
-// Crée vehicles/<slug>/ (model.mjs, geometry/caisse.mjs, parts/) et ajoute l'entrée « en préparation » à vehicles/vehicles.json.
+// Crée creations/<slug>/ (model.mjs, geometry/caisse.mjs, parts/) et ajoute l'entrée « en préparation » à creations/creations.json.
 // Pour un véhicule de la file (npm run add), le titre est facultatif et l'entrée existante est gardée.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const LIST = join(ROOT, "vehicles", "vehicles.json");
+const LIST = join(ROOT, "creations", "creations.json");
 const [slug, givenTitle] = process.argv.slice(2);
 const fail = (msg) => {
   console.error(msg);
@@ -15,7 +15,7 @@ const fail = (msg) => {
 if (!slug) fail('usage : npm run new-vehicle -- <slug> "<Titre>"   (ex. : npm run new-vehicle -- civic-2019 "Honda Civic 2019")');
 if (!/^[a-z0-9-]+$/.test(slug)) fail(`slug invalide : « ${slug} » (minuscules, chiffres et tirets seulement)`);
 const vehicles = JSON.parse(readFileSync(LIST, "utf8"));
-const dir = join(ROOT, "vehicles", slug);
+const dir = join(ROOT, "creations", slug);
 // Un véhicule de la file (npm run add) a déjà son entrée, mais pas encore son dossier.
 const queued = vehicles.find((v) => v.slug === slug);
 if (existsSync(dir) || (queued && queued.statut === "publié")) fail(`le véhicule « ${slug} » existe déjà`);
@@ -67,7 +67,7 @@ export const FIGURE = {
 };
 `,
   "geometry/caisse.mjs": `// Caisse : pour commencer, un simple plancher posé au sol. Remplacer par le vrai dessin.
-// Outils de forme dans ctx (src/ctx.mjs) : box, cylV, turned, prism, rod, route… ; voir vehicles/impreza-2013/geometry/.
+// Outils de forme dans ctx (src/ctx.mjs) : box, cylV, turned, prism, rod, route… ; voir creations/impreza-2013/geometry/.
 import * as k from "../../../kit/iso-kit.mjs";
 import * as A from "../../../kit/audit.mjs";
 import { CAR } from "../model.mjs";
@@ -119,5 +119,5 @@ if (!queued) vehicles.push({
   resume_en: "Drawing in progress.",
 });
 writeFileSync(LIST, json(vehicles));
-console.log(`créé vehicles/${slug}/ (${Object.keys(files).join(", ")}) ; ${queued ? "entrée de la file conservée" : "ajouté à vehicles/vehicles.json (en préparation)"}`);
-console.log(`ensuite : node build.mjs --light --vehicle ${slug}, puis vehicles/README.md`);
+console.log(`créé creations/${slug}/ (${Object.keys(files).join(", ")}) ; ${queued ? "entrée de la file conservée" : "ajouté à creations/creations.json (en préparation)"}`);
+console.log(`ensuite : node build.mjs --light --vehicle ${slug}, puis creations/README.md`);

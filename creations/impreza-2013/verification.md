@@ -128,7 +128,7 @@ Le site a ensuite répondu « 503 Service Temporarily Unavailable » et la véri
 
 ### NAPA
 
-Page d'accueil seulement (voir `vehicles/impreza-2013/parts/README.md`), non vérifiée.
+Page d'accueil seulement (voir `creations/impreza-2013/parts/README.md`), non vérifiée.
 
 ## Produits Canadian Tire ajustés à la voiture (2026-12-08)
 

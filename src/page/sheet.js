@@ -38,7 +38,7 @@ function fill(id) {
   const p = D.parts[id];
   const [sysFr, sysEn] = D.systems[p.sys];
   const from = category;
-  const back = backButton(from ? `Retour à la catégorie ${D.systems[from][0]}` : "Retour à la voiture entière", from ? () => openCategory(from, null, id) : closeSheet);
+  const back = backButton(from ? `Retour à la catégorie ${D.systems[from][0]}` : `Retour à ${D.whole}`, from ? () => openCategory(from, null, id) : closeSheet);
   const head = make("header", "sb-sheet-head");
   head.append(make("p", "sb-sheet-sys", `${sysFr} · ${sysEn}`), Object.assign(make("h2", "sb-sheet-fr", p.fr), { id: "sb-sheet-title" }), make("p", "sb-sheet-en", p.en));
   const nodes = [back, head, hideButton(id), make("p", "sb-sheet-role", p.role_fr)];
@@ -47,8 +47,10 @@ function fill(id) {
     for (const s of p.specs) list.append(make("li", null, s));
     nodes.push(make("h3", null, "Caractéristiques"), list);
   }
-  nodes.push(make("h3", null, "En magasin"));
-  if (!p.shops) {
+  if (D.store) nodes.push(make("h3", null, "En magasin"));
+  if (!D.store) {
+    // rien à acheter
+  } else if (!p.shops) {
     nodes.push(make("p", "sb-shop-none", p.sys === "body" ? "Pièce de structure, non vendue en magasin" : "Aucun magasin répertorié pour cette pièce"));
   } else {
     const list = make("ul", "sb-shops");
@@ -89,7 +91,7 @@ function backButton(label, action) {
 function fillCategory(sys, ids) {
   const [fr, en] = D.systems[sys];
   const role = D.roles[sys] ?? {};
-  const back = backButton("Retour à la voiture entière", closeSheet);
+  const back = backButton(`Retour à ${D.whole}`, closeSheet);
   const head = make("header", "sb-sheet-head");
   head.append(make("p", "sb-sheet-sys", "Catégorie · Category"), Object.assign(make("h2", "sb-sheet-fr", fr), { id: "sb-sheet-title" }), make("p", "sb-sheet-en", en));
   const nodes = [back, head];
@@ -105,7 +107,7 @@ function fillCategory(sys, ids) {
     li.append(b);
     list.append(li);
   }
-  nodes.push(make("h3", null, `Pièces (${ids.length})`), list);
+  nodes.push(make("h3", null, `${D.store ? "Pièces" : "Éléments"} (${ids.length})`), list);
   panel.replaceChildren(...nodes);
   return back;
 }
@@ -303,4 +305,6 @@ addEventListener("resize", () => {
   rest(to);
   setBox(to);
 });
+// Lien direct vers une fiche (accueil) : page.html#p-<id>. Différé : panel.js n'est pas encore initialisé.
+if (location.hash.startsWith("#p-")) setTimeout(() => openSheet(location.hash.slice(3)));
 for (const b of document.querySelectorAll(".sb-legend button[data-sys]")) b.addEventListener("click", () => openCategory(b.dataset.sys, b));

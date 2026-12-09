@@ -1,6 +1,6 @@
 ---
 paths:
-  - "vehicles/*/geometry/**"
+  - "creations/*/geometry/**"
   - "src/ctx.mjs"
 ---
 

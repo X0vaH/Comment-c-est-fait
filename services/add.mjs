@@ -27,7 +27,7 @@ function options() {
 // Ouvre Claude Code pour dessiner le véhicule. Seul le slug lui est transmis, jamais le NIV.
 // Au terminal seulement : une exécution par un script ou un test ne lance rien.
 function draw(slug, root) {
-  const request = `Construis le vehicule ${slug} de la file en suivant vehicles/README.md.`;
+  const request = `Construis le vehicule ${slug} de la file en suivant creations/README.md.`;
   if (process.stdin.isTTY && process.stdout.isTTY) {
     console.log("\nOuverture de Claude Code pour dessiner le véhicule (/exit pour quitter)...\n");
     // Un shell pour trouver claude.cmd sous Windows ; le slug ne contient que [a-z0-9-].
@@ -52,7 +52,7 @@ try {
     console.log(result.status === "queued" ? `Ajouté à la file (en préparation) : ${names}.` : `Déjà dans la file : ${names}.`);
     console.log(`Configuration : data/configurations/${result.configurations[0].id}.json`);
     if (existsSync(join(root, "src/page/gallery.css"))) {
-      const vehicles = JSON.parse(readFileSync(join(root, "vehicles/vehicles.json"), "utf8"));
+      const vehicles = JSON.parse(readFileSync(join(root, "creations/creations.json"), "utf8"));
       for (const theme of ["light", "dark"]) buildGallery({ root, vehicles, theme });
       console.log("Galerie mise à jour : docs/index.html");
     }

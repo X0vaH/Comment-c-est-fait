@@ -61,7 +61,7 @@ export async function queueVehicle(pattern, { root, choices = {}, ...decodeOptio
   }
   const known = { ...found, ...choices };
 
-  const listPath = join(root, "vehicles", "vehicles.json");
+  const listPath = join(root, "creations", "creations.json");
   const vehicles = JSON.parse(readFileSync(listPath, "utf8"));
   const dir = join(root, "data", "configurations");
   mkdirSync(dir, { recursive: true });

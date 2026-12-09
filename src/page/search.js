@@ -19,7 +19,7 @@ function filter() {
     setFold(fold, !!q && n > 0);
     found += n;
   }
-  noMatch.textContent = found ? "" : "Aucune pièce";
+  noMatch.textContent = found ? "" : D.store ? "Aucune pièce" : "Aucun élément";
 }
 search.addEventListener("input", filter);
 

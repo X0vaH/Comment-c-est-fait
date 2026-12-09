@@ -55,12 +55,12 @@ async function decodeVin({ vin }) {
   return { ...result, decoded };
 }
 
-// Fiches de vehicles/<drawing>/parts/. Leurs textes n'ont ni source citée ni date de vérification.
+// Fiches de creations/<drawing>/parts/. Leurs textes n'ont ni source citée ni date de vérification.
 function components({ configuration_id, system, component_id }) {
   const { drawing } = configuration(configuration_id);
   if (!drawing) return { configuration_id, drawing: null, confidence: "indisponible", components: [] };
   if (!/^[a-z0-9-]+$/.test(drawing)) throw new ToolError("Nom de dessin invalide.");
-  const read = (name) => JSON.parse(readFileSync(new URL(`../vehicles/${drawing}/parts/${name}.json`, import.meta.url), "utf8"));
+  const read = (name) => JSON.parse(readFileSync(new URL(`../creations/${drawing}/parts/${name}.json`, import.meta.url), "utf8"));
   const systems = read("_systems");
   if (system !== undefined && !Object.hasOwn(systems, system)) {
     throw new ToolError(`Système inconnu. Disponibles : ${Object.keys(systems).join(", ")}.`);
@@ -79,7 +79,7 @@ function components({ configuration_id, system, component_id }) {
       fr: part.fr,
       en: part.en,
       sys: part.sys,
-      source: { title: `vehicles/${drawing}/parts/${part.sys}.json`, publisher: "My car", url: null, type: "tierce" },
+      source: { title: `creations/${drawing}/parts/${part.sys}.json`, publisher: "Comment c'est fait?", url: null, type: "tierce" },
       verified_on: null,
       confidence: "à confirmer",
       ...(detail && { role_fr: part.role_fr, specs: part.specs }),
@@ -183,7 +183,7 @@ async function handle(line) {
       return send({ id, result: {
         protocolVersion: VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : VERSIONS[0],
         capabilities: { tools: {} },
-        serverInfo: { name: "my-car", version: "0.1.0" },
+        serverInfo: { name: "comment-cest-fait", version: "0.1.0" },
       } });
     }
     if (method === "ping") return send({ id, result: {} });

@@ -16,9 +16,9 @@ const raw = JSON.parse(readFileSync(new URL("fixtures/vpic-JF1GJAA6_DH.json", im
 // Racine jetable : copie de la liste, des données et de la galerie ; le cache remplace vPIC.
 function sandbox() {
   const root = mkdtempSync(join(tmpdir(), "queue-"));
-  for (const path of ["data", "vehicles/vehicles.json", "src/page/gallery.css"]) cpSync(join(REPO, path), join(root, path), { recursive: true });
-  const list = JSON.parse(readFileSync(join(root, "vehicles/vehicles.json"), "utf8")).filter((v) => v.statut === "publié");
-  writeFileSync(join(root, "vehicles/vehicles.json"), JSON.stringify(list));
+  for (const path of ["data", "creations/creations.json", "src/page/gallery.css"]) cpSync(join(REPO, path), join(root, path), { recursive: true });
+  const list = JSON.parse(readFileSync(join(root, "creations/creations.json"), "utf8")).filter((v) => v.statut === "publié" && !v.type);
+  writeFileSync(join(root, "creations/creations.json"), JSON.stringify(list));
   for (const file of readdirSync(join(root, "data/configurations"))) {
     const c = JSON.parse(readFileSync(join(root, "data/configurations", file), "utf8"));
     if (!c.drawing) rmSync(join(root, "data/configurations", file));
@@ -60,7 +60,7 @@ test("véhicule inconnu du site : mis en file sans rien deviner, puis complété
     assert.match(first.out, /Ajouté à la file/);
     assert.match(first.out, /transmission/);
 
-    const [, queued] = box.json("vehicles/vehicles.json");
+    const [, queued] = box.json("creations/creations.json");
     assert.equal(queued.statut, "en préparation");
     assert.equal(queued.slug, "impreza-2014");
     const path = `data/configurations/${queued.configuration}.json`;
@@ -74,14 +74,14 @@ test("véhicule inconnu du site : mis en file sans rien deviner, puis complété
     assert.match(second.out, /Déjà dans la file/);
     assert.equal(box.json(path).transmission, "manual");
     assert.deepEqual(box.json(path).user_provided, ["transmission"]);
-    assert.equal(box.json("vehicles/vehicles.json").length, 2);
+    assert.equal(box.json("creations/creations.json").length, 2);
 
     // Aucun NIV ni numéro de série, nulle part : fichiers, noms, cache, sorties.
     for (const text of [first.out, second.out, ...box.files(), ...box.files().map((f) => readFileSync(f, "utf8"))]) {
       assert.ok(!text.includes(vin) && !text.includes(SERIAL));
     }
     // Les fichiers de la file ne gardent pas non plus le motif.
-    for (const file of [path, "vehicles/vehicles.json", "docs/index.html"]) {
+    for (const file of [path, "creations/creations.json", "docs/index.html"]) {
       assert.ok(!readFileSync(join(box.root, file), "utf8").includes("JF1GPAA6"), file);
     }
   } finally {

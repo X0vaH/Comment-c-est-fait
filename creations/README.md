@@ -1,21 +1,29 @@
-# Mes véhicules
+# Mes créations
 
-Un dossier par véhicule (`vehicles/<slug>/`) et une liste, `vehicles.json`, qui alimente la galerie (`docs/index.html`).
-Le code commun reste partagé : `kit/`, `src/ctx.mjs`, `src/page/`, `scripts/`, `build.mjs`.
+Un dossier par création (`creations/<slug>/`) et une liste, `creations.json`, qui alimente l'accueil.
 
 ```
-vehicles/
-  vehicles.json            { slug, titre, title, annee, marque, modele, moteur, statut, resume_fr, resume_en }
+creations/
+  creations.json     { slug, type, titre, title, annee, marque, modele, moteur, statut, resume_fr, resume_en, vedettes }
   <slug>/
-    SOURCES.md             sources des données du véhicule
-    model.mjs              vraies valeurs (CAR, ENGINE, DRIVE, TIRE, drive(), pinOf()), GEOMETRY (ordre des modules), FIGURE (textes de la page)
-    geometry/<module>.mjs  dessin : export function build(ctx)
-    parts/                 _systems.json, _order.json, une fiche JSON par système (voir `parts/README.md` d'un véhicule existant)
+    SOURCES.md       sources et limites
+    model.mjs        valeurs, GEOMETRY (ordre des modules), FIGURE (textes de la page)
+    geometry/*.mjs   dessin : export function build(ctx)
+    parts/           _systems.json, _order.json, une fiche JSON par système
 ```
+
+- `type` : absent = véhicule (isométrique, accélérateur, NIV, magasins). Autre valeur (`corps`, `ordinateur`) : planches.
+- `vedettes` : pièces montrées dans la question de l'accueil, en `"système/id"`.
+
+## Créer une création en planches
+
+Prendre `corps-humain/` pour modèle : `model.mjs` exporte `PANELS` (avec `place` pour la 3D), `CELL`, `COLUMNS`,
+`SILHOUETTE`, `COLORS`, `GEOMETRY`, `FIGURE` ; les modules dessinent avec `g.on`, `g.shape`, `g.oval`, `g.line`
+(`src/plan.mjs`). Puis `npm run build`, `npm run check`, `npm run preview`.
 
 ## Construire un véhicule de la file
 
-`npm run add` crée l'entrée « en préparation » de `vehicles.json` et sa configuration
+`npm run add` crée l'entrée « en préparation » de `creations.json` et sa configuration
 (`data/configurations/<id>.json`, champ `configuration` de l'entrée). Lancée au terminal, elle ouvre ensuite Claude Code
 (s'il est installé) pour la construction ; sinon, lui demander « construis `<slug>` » :
 
@@ -23,11 +31,11 @@ vehicles/
    `npm run add` avec les options). Ne rien deviner, ne pas demander le NIV.
 2. **Gabarit** (agent principal) : `npm run new-vehicle -- <slug>` ; le titre et l'entrée de la file sont gardés.
 3. **En parallèle**, au plus deux sous-agents, jamais sur les mêmes fichiers :
-   - `anatomy` : `vehicles/<slug>/geometry/` et `parts/`. Dessin **complet** : dresser d'abord l'inventaire de toutes
+   - `anatomy` : `creations/<slug>/geometry/` et `parts/`. Dessin **complet** : dresser d'abord l'inventaire de toutes
      les pièces de la variante exacte, système par système, dont les pièces d'entretien et d'usure (plaquettes, bougies,
      filtres, courroies, pompe à eau, thermostat, capteurs, roulements, rotules, bagues, ampoules, balais), la caisse,
      l'éclairage et l'habitacle ; comparer au dessin et nommer chaque pièce absente avec sa raison ;
-   - `vehicle-data` : `data/specs/<id>.json`, `data/recalls/<id>.json`, `data/sources.json`, avec la source et la date de
+   - `data` : `data/specs/<id>.json`, `data/recalls/<id>.json`, `data/sources.json`, avec la source et la date de
      chaque valeur ; une valeur introuvable reste `indisponible`.
 4. **Agent principal :** remplir `model.mjs` (valeurs sourcées), mettre `"drawing": "<slug>"` dans la configuration,
    puis construire et vérifier (étape 4 ci-dessous).
@@ -36,8 +44,8 @@ vehicles/
 ## Créer un véhicule à la main
 
 1. **Gabarit** : `npm run new-vehicle -- <slug> "<Titre>"` (ex. : `npm run new-vehicle -- civic-2019 "Honda Civic 2019"`).
-   Le slug ne prend que des minuscules, des chiffres et des tirets. Le script crée `vehicles/<slug>/` (un plancher
-   simple qui se construit déjà) et ajoute le véhicule à `vehicles.json` avec le statut « en préparation » :
+   Le slug ne prend que des minuscules, des chiffres et des tirets. Le script crée `creations/<slug>/` (un plancher
+   simple qui se construit déjà) et ajoute le véhicule à `creations.json` avec le statut « en préparation » :
    la galerie montre une carte grisée, sans lien.
 2. **Géométrie** : remplir `model.mjs` avec les vraies valeurs, puis dessiner dans `geometry/` (un module par système,
    listé dans `GEOMETRY`, dans l'ordre d'appel). La `geometry/` d'un véhicule publié sert d'exemple.
@@ -49,7 +57,7 @@ vehicles/
    - `node scripts/check-parts.mjs <slug>` : chaque pièce dessinée a sa fiche, et l'inverse ;
    - `node build.mjs --vehicle <slug> --audit` et `node build.mjs --light --vehicle <slug> --audit` : 0 problème ;
    - `node scripts/lines.mjs docs/<slug>/index.html` et `docs/<slug>/dark.html` : 0 extrémité flottante.
-5. **Publier** : passer `"statut": "publié"` dans `vehicles.json`. À partir de là, `npm run build`, `npm run audit`,
+5. **Publier** : passer `"statut": "publié"` dans `creations.json`. À partir de là, `npm run build`, `npm run audit`,
    `npm run lines` et `npm run check` couvrent aussi ce véhicule. Puis `npm run preview` capture l'aperçu de la galerie
    (`docs/<slug>/preview.png` et `preview-dark.png`, à committer avec les pages).
 

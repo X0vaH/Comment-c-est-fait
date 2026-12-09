@@ -126,7 +126,7 @@ test("get_vehicle_components", async () => {
     call(3, "get_vehicle_components", args({ component_id: "engmount" })),
     call(4, "get_vehicle_components", args({ system: "../../model" })),
   ]);
-  const order = JSON.parse(readFileSync(new URL("../vehicles/impreza-2013/parts/_order.json", import.meta.url), "utf8"));
+  const order = JSON.parse(readFileSync(new URL("../creations/impreza-2013/parts/_order.json", import.meta.url), "utf8"));
   assert.equal(body(byId.get(1)).components.length, order.length);
   assert.ok(body(byId.get(2)).components.every((p) => p.sys === "engine" && p.specs.length && p.confidence === "à confirmer"));
   const [mount] = body(byId.get(3)).components;

@@ -1,4 +1,4 @@
-// Galerie « Mes véhicules » et liens entre pages : pilote les pages construites dans Chrome sans tête (scripts/drive.mjs).
+// Galerie « Mes créations » et liens entre pages : pilote les pages construites dans Chrome sans tête (scripts/drive.mjs).
 // node scripts/test-gallery.mjs
 import { spawnSync } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
@@ -34,14 +34,14 @@ const light = drive(join(ROOT, "docs/index.html"), [["eval", STATE]]);
 const dark = drive(join(ROOT, "docs/dark.html"), [["eval", STATE]]);
 const phone = drive(join(ROOT, "docs/index.html"), [["eval", STATE]], ["--width", "390", "--height", "844"]);
 const [g = {}] = light.evals, [gd = {}] = dark.evals, [gp = {}] = phone.evals;
-const vehicles = JSON.parse(readFileSync(join(ROOT, "vehicles/vehicles.json"), "utf8"));
-check(g.lang === "fr-CA" && g.theme === "light" && /Mes véhicules/.test(g.h1) && /My vehicles/.test(g.h1), "galerie claire : fr-CA, « Mes véhicules · My vehicles »", `${g.lang} · ${g.theme} · ${g.h1}`);
+const vehicles = JSON.parse(readFileSync(join(ROOT, "creations/creations.json"), "utf8"));
+check(g.lang === "fr-CA" && g.theme === "light" && /Comment c.est fait/.test(g.h1), "galerie claire : fr-CA, titre « Comment c'est fait? »", `${g.lang} · ${g.theme} · ${g.h1}`);
 check(g.cards?.length === vehicles.length + 1, "une carte par véhicule, plus « Prochain véhicule »", `${g.cards?.length} cartes`);
 const imp = g.cards?.find((c) => /Impreza/.test(c.text)) ?? {};
 check(JSON.stringify(imp.links) === JSON.stringify(["impreza-2013/index.html"]) && /2013/.test(imp.text) && /FB20/.test(imp.text), "Impreza : titre, année, moteur, lien relatif vers impreza-2013/index.html", JSON.stringify(imp.links));
 check(imp.img > 0, "Impreza : aperçu chargé", `${imp.img} px`);
 const next = g.cards?.at(-1) ?? {};
-check(next.next && /Bientôt : mon prochain véhicule/.test(next.text) && !next.links.length && !next.buttons, "dernière carte « + Prochain véhicule » : texte, sans lien ni formulaire", next.text);
+check(next.next && /Bientôt : ma prochaine création/.test(next.text) && !next.links.length && !next.buttons, "dernière carte « + Prochain véhicule » : texte, sans lien ni formulaire", next.text);
 check(g.hrefs?.includes("dark.html") && !abs(g.hrefs).length, "lien vers la galerie sombre, liens relatifs seulement", JSON.stringify(g.hrefs));
 check(g.cols >= 2 && g.sw <= g.cw, "1440 px : 2 ou 3 colonnes, pas de défilement horizontal", `${g.cols} colonnes · ${g.sw}/${g.cw}`);
 check(gd.theme === "dark" && gd.lang === "fr-CA" && gd.hrefs?.includes("index.html") && gd.cards?.find((c) => /Impreza/.test(c.text))?.links[0] === "impreza-2013/dark.html", "galerie sombre : vers impreza-2013/dark.html et vers la galerie claire", JSON.stringify(gd.hrefs));
@@ -69,7 +69,7 @@ for (const [page, theme, gallery, other, label] of [
   ["docs/impreza-2013/dark.html", "Passer au thème clair", "../dark.html", "index.html", "page sombre"],
 ]) {
   const n = navOf(page);
-  const want = [[gallery, "My car"], [gallery, "Mes véhicules"], ["#anatomie", "Anatomie"], [`${gallery}#niv`, "NIV"], [other, theme]];
+  const want = [[gallery, "Comment c'est fait?"], [gallery, "Mes créations"], ["#anatomie", "Anatomie"], [other, theme]];
   check(n.label === "Principale" && JSON.stringify(n.links) === JSON.stringify(want), `${label} : barre avec retour à la galerie du même thème`, JSON.stringify(n.links));
   check(n.theme === other && n.old === 0, `${label} : a.nv-theme vers l'autre thème, anciens liens retirés`, `${n.theme} · ${n.old}`);
   check(n.anchors?.length === 1 && n.anchors.every(Boolean), `${label} : les ancres existent`, JSON.stringify(n.anchors));
@@ -81,7 +81,7 @@ for (const [page, theme, gallery, other, label] of [
   ["docs/dark.html", "Passer au thème clair", "dark.html", "index.html", "galerie sombre"],
 ]) {
   const n = navOf(page);
-  check(JSON.stringify(n.links) === JSON.stringify([[gallery, "My car"], [gallery, "Mes véhicules"], ["#niv", "NIV"], [other, theme]]) && n.theme === other && n.old === 0, `${label} : barre sans ancres de véhicule`, JSON.stringify(n.links));
+  check(JSON.stringify(n.links) === JSON.stringify([[gallery, "Comment c'est fait?"], [gallery, "Mes créations"], [other, theme]]) && n.theme === other && n.old === 0, `${label} : barre sans ancres de véhicule`, JSON.stringify(n.links));
   const p = navOf(page, PHONE);
   check(p.label && p.sw <= p.cw, `${label}, 390 px : pas de défilement horizontal`, `${p.sw}/${p.cw}`);
 }

@@ -1,0 +1,101 @@
+{
+  "epidermis": {
+    "fr": "Épiderme",
+    "en": "Epidermis",
+    "sys": "skin",
+    "role_fr": "Barrière qui se renouvelle sans cesse, bloque les microbes et contient la mélanine.",
+    "role_en": "Outer barrier.",
+    "specs": [
+      "Emplacement : Couche de surface"
+    ],
+    "shops": null
+  },
+  "dermis": {
+    "fr": "Derme",
+    "en": "Dermis",
+    "sys": "skin",
+    "role_fr": "Donne résistance et élasticité grâce au collagène et contient vaisseaux et nerfs.",
+    "role_en": "Strength layer.",
+    "specs": [
+      "Emplacement : Sous l'épiderme"
+    ],
+    "shops": null
+  },
+  "hypodermis": {
+    "fr": "Hypoderme",
+    "en": "Hypodermis",
+    "sys": "skin",
+    "role_fr": "Couche de graisse qui isole, amortit les chocs et met de l'énergie en réserve.",
+    "role_en": "Fat layer.",
+    "specs": [
+      "Emplacement : Couche profonde"
+    ],
+    "shops": null
+  },
+  "hair": {
+    "fr": "Poils et cheveux",
+    "en": "Hair",
+    "sys": "skin",
+    "role_fr": "Protègent, conservent un peu de chaleur et aident à sentir les contacts légers.",
+    "role_en": "Protection.",
+    "specs": [
+      "Emplacement : Surface de la peau"
+    ],
+    "shops": null
+  },
+  "hairFollicle": {
+    "fr": "Follicule pileux",
+    "en": "Hair follicle",
+    "sys": "skin",
+    "role_fr": "Petite poche vivante au creux de la peau où le poil prend naissance et pousse.",
+    "role_en": "Where hair grows.",
+    "specs": [
+      "Emplacement : Dans le derme"
+    ],
+    "shops": null
+  },
+  "sebaceousGland": {
+    "fr": "Glande sébacée",
+    "en": "Sebaceous gland",
+    "sys": "skin",
+    "role_fr": "Sécrète le sébum, un gras qui assouplit et protège la peau et les cheveux.",
+    "role_en": "Oils the skin.",
+    "specs": [
+      "Emplacement : À côté du follicule"
+    ],
+    "shops": null
+  },
+  "sweatGland": {
+    "fr": "Glande sudoripare",
+    "en": "Sweat gland",
+    "sys": "skin",
+    "role_fr": "Produit la sueur qui refroidit le corps en s'évaporant à la surface.",
+    "role_en": "Cooling.",
+    "specs": [
+      "Emplacement : Dans le derme"
+    ],
+    "shops": null
+  },
+  "skinReceptors": {
+    "fr": "Récepteurs du toucher",
+    "en": "Skin receptors",
+    "sys": "skin",
+    "role_fr": "Terminaisons nerveuses qui détectent pression, vibration, chaleur, froid et douleur.",
+    "role_en": "Touch and pain.",
+    "specs": [
+      "Emplacement : Dans la peau"
+    ],
+    "shops": null
+  },
+  "nail": {
+    "fr": "Ongles",
+    "en": "Nails",
+    "sys": "skin",
+    "role_fr": "Plaques de kératine qui protègent le bout des doigts et aident à saisir de petits objets.",
+    "role_en": "Protect fingertips.",
+    "specs": [
+      "Emplacement : Bout des doigts"
+    ],
+    "shops": null
+  }
+}

@@ -1,38 +1,39 @@
-# My car
+# Comment c'est fait?
 
 Référence des sessions Claude Code. Présentation, commandes et sources : [README.md](README.md).
 
 ## Projet
 
-Encyclopédie automobile personnelle (NIV → identification → anatomie → spécifications sourcées), pour l'usage du
-propriétaire seulement. Plusieurs véhicules, un dossier chacun. Site statique publié sur GitHub Pages,
-généré par Node (modules ES), sans framework ni dépendance.
+Encyclopédie illustrée personnelle de « comment les choses marchent » (véhicules, corps humain, tour d'ordinateur,
+portable…), pour l'usage du propriétaire seulement. Une « création » par sujet. Site statique sur GitHub Pages, généré
+par Node (modules ES), sans framework ni dépendance.
 
-**Décisions :** anatomie isométrique (pas de 3D) ; ni comptes ni backend ; site gratuit, qui fonctionne sans IA ; le NIV
-n'est jamais conservé. **À prendre :** remplacer Mitchell 1 (manuel du propriétaire proposé) ; licence du code hors `kit/`.
+**Décisions :** isométrique pour le mécanique, planches par couches pour le vivant ; vue 3D en WebGL écrit à la main
+(pas de Three.js) ; ni comptes ni backend ; site gratuit, qui fonctionne sans IA ; le NIV n'est jamais conservé.
+**À prendre :** remplacer Mitchell 1 (manuel du propriétaire proposé) ; licence du code hors `kit/`.
 
 ## Architecture
 
 | Chemin | Rôle |
 |---|---|
-| `build.mjs` | génère les véhicules « publié » et la galerie ; porte le balisage de la page |
-| `vehicles/` | `vehicles.json`, puis par véhicule `model.mjs`, `geometry/`, `parts/` ([mode d'emploi](vehicles/README.md)) |
-| `src/ctx.mjs` | outils de dessin et chargement des fiches |
+| `build.mjs` | génère les créations « publié » et l'accueil ; porte le balisage de la page |
+| `creations/` | `creations.json`, puis un dossier par création ([mode d'emploi](creations/README.md)) |
+| `src/ctx.mjs`, `src/plan.mjs` | dessin isométrique ; planches |
+| `src/solids.mjs`, `src/page/view3d.js` | formes et rendu 3D |
 | `src/page/` | code du navigateur, concaténé dans la page |
-| `src/gallery.mjs`, `src/nav.mjs`, `src/niv-data.mjs` | galerie ; navigation et boutons fournisseurs ; données affichées après un NIV |
-| `data/`, `contracts/` | configurations, spécifications, rappels, sources, et leurs formats |
-| `services/` | NIV, vPIC, cache (`.cache/`, ignoré), file d'attente (`vin.mjs` et `match.mjs` vont aussi dans la page) |
-| `mcp/` | serveur MCP local en lecture seule |
+| `src/gallery.mjs`, `src/nav.mjs` | accueil ; navigation et boutons fournisseurs |
+| `src/niv-section.mjs`, `src/niv-data.mjs` | section NIV sous l'anatomie d'un véhicule |
+| `data/`, `contracts/`, `services/`, `mcp/` | données sourcées, NIV, serveur MCP (`vin.mjs` et `match.mjs` vont dans la page) |
 | `kit/` | moteur isométrique et audit, code tiers (MIT) : à modifier le moins possible |
 | `docs/` | **site généré et committé** (ne pas éditer les `.html`) |
 
-Seule la galerie appelle des services (vPIC, rappels NHTSA, EPA), et seulement quand on identifie un NIV.
+Le SVG est la référence de l'état (masqué, isolé, survolé) : la 3D le lit, elle n'en garde pas de copie.
+Seule la section NIV appelle des services (vPIC, rappels NHTSA, EPA), et seulement quand on identifie un NIV.
 
 ## Sous-agents
 
-`anatomy` (dessin, fiches, page) et `vehicle-data` (`data/`, `services/`, `mcp/`), définis dans `.claude/agents/`.
-Deux au maximum, jamais sur les mêmes fichiers ; ils ne committent pas et n'en lancent pas d'autres. L'agent principal
-intègre et vérifie.
+`anatomy` (dessin, 3D, fiches, page), `data` (`data/`, `services/`, `mcp/`) et `code-review`, dans `.claude/agents/`.
+Deux au maximum, jamais sur les mêmes fichiers ; ils ne committent pas et n'en lancent pas d'autres.
 
 ## Conventions
 
@@ -40,6 +41,7 @@ intègre et vérifie.
 - Identifiants en anglais, commentaires et textes affichés en français québécois.
 - Slug : minuscules, chiffres, tirets. Identifiant de pièce : anglais court en camelCase (`oilf`, `knuckleR`).
 - Dans la page : `textContent` pour le texte, `safeUrl` (`src/page/sheet.js`) pour les liens externes.
+- Pas de longs décimaux dans les pages : arrondir (le test « aucun NIV » les prendrait pour des NIV).
 - Commits en français (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`), compte GitHub **X0vaH** seulement.
 - Aucune clé dans le dépôt ; aucun vrai NIV ni numéro de série dans un fichier, le cache, les journaux ou git.
 

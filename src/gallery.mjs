@@ -1,11 +1,9 @@
-// Galerie « Mes véhicules / My vehicles » : docs/index.html (clair) et docs/dark.html (sombre).
-// Une carte par véhicule de vehicles/vehicles.json ; seules les cartes « publié » ont un lien. Liens relatifs seulement.
+// Galerie « Mes créations / My creations » : docs/index.html (clair) et docs/dark.html (sombre).
+// Une carte par création de creations/creations.json ; seules les cartes « publié » ont un lien. Liens relatifs seulement.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import * as k from "../kit/iso-kit.mjs";
-import { footerHtml, navHtml } from "./nav.mjs";
-import { loadConfigurations } from "../services/specs.mjs";
-import { detailsOf } from "./niv-data.mjs";
+import { navHtml } from "./nav.mjs";
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -17,22 +15,30 @@ export function buildGallery({ root, vehicles, theme }) {
     // Aperçu capturé par npm run preview (docs/<slug>/preview.png, et preview-dark.png pour le thème sombre)
     const shot = [light ? "preview.png" : "preview-dark.png", "preview.png"].find((f) => existsSync(join(root, "docs", v.slug, f)));
     const img = ready && shot ? `<img src="${esc(v.slug)}/${shot}" alt="Aperçu : ${esc(v.titre)}" width="1200" height="610" loading="lazy">` : `<span class="mv-blank" aria-hidden="true"></span>`;
-    const meta = `<p class="mv-meta"><span>${esc(v.annee)}</span><span>${esc(v.moteur)}</span></p>`;
-    const text = `<h2 class="mv-title">${esc(v.titre)}</h2><p class="mv-title-en" lang="en">${esc(v.title)}</p><p class="mv-sum">${esc(v.resume_fr)}</p><p class="mv-sum-en" lang="en">${esc(v.resume_en)}</p>`;
-    if (!ready) return `<li class="mv-card" data-statut="prep"><div class="mv-shot">${img}<span class="mv-badge">En préparation</span></div>${meta}${text}</li>`;
-    return `<li class="mv-card"><a class="mv-link" href="${esc(v.slug)}/${page}"><div class="mv-shot">${img}</div>${meta}${text}<span class="mv-go">Voir l'anatomie</span></a></li>`;
+    const meta = [v.annee, v.moteur].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("");
+    const text = `<h2 class="mv-title">${esc(v.titre)}</h2><p class="mv-title-en" lang="en">${esc(v.title)}</p><p class="mv-sum">${esc(v.resume_fr)}</p>${meta ? `<p class="mv-meta">${meta}</p>` : ""}`;
+    const type = `data-type="${esc(v.type ?? "vehicule")}"`;
+    if (!ready) return `<li class="mv-card" ${type} data-statut="prep"><div class="mv-shot"><span class="mv-badge">En préparation</span></div><div class="mv-text">${text}</div></li>`;
+    return `<li class="mv-card" ${type}><a class="mv-link" href="${esc(v.slug)}/${page}"><div class="mv-shot">${img}</div><div class="mv-text">${text}<span class="mv-go">Démonter</span></div></a></li>`;
   };
-  const next = `<li class="mv-card mv-next"><span class="mv-plus" aria-hidden="true">+</span><h2 class="mv-title">Prochain véhicule</h2><p class="mv-sum">Bientôt : mon prochain véhicule</p><p class="mv-sum-en" lang="en">Coming soon: my next vehicle</p></li>`;
+  const next = `<li class="mv-card mv-next"><h2 class="mv-title">Prochaine création</h2><p class="mv-sum">Bientôt : ma prochaine création</p></li>`;
+  // Vraies pièces, prises dans les fiches : la question du titre change et mène à la fiche.
+  const asks = vehicles.filter((v) => v.statut === "publié").flatMap((v) => (v.vedettes ?? []).flatMap((ref) => {
+    const [sys, id] = ref.split("/");
+    const file = join(root, "creations", v.slug, "parts", `${sys}.json`);
+    const part = existsSync(file) && JSON.parse(readFileSync(file, "utf8"))[id];
+    return part ? [{ fr: part.fr, en: part.en, href: `${v.slug}/${page}#p-${id}` }] : [];
+  }));
+  const first = asks[0];
+  const ask = first ? `<p class="mv-ask">Par exemple : <a href="${esc(first.href)}">${esc(first.fr)}</a> <span lang="en">${esc(first.en)}</span></p>` : "";
+  const script = `const ASKS=${JSON.stringify(asks).replace(/</g, "\\u003c")};
+const ask=document.querySelector(".mv-ask");
+if(ask&&!matchMedia("(prefers-reduced-motion: reduce)").matches){let i=0;const a=ask.querySelector("a"),en=ask.querySelector("span");
+setInterval(()=>{if(ask.matches(":hover")||ask.contains(document.activeElement))return;const x=ASKS[++i%ASKS.length];a.textContent=x.fr;a.setAttribute("href",x.href);en.textContent=x.en;},3200)}`;
   // nav.css est lu à côté du module : root peut ne contenir que les données de la galerie (tests).
   const css = readFileSync(new URL("./page/nav.css", import.meta.url), "utf8") + readFileSync(join(root, "src/page/gallery.css"), "utf8");
-  // Les mêmes fonctions que le terminal (services/), insérées sans leurs « export ».
-  const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8").replace(/^export /gm, "");
-  const pages = Object.fromEntries(vehicles.filter((v) => v.statut === "publié").map((v) => [v.slug, `${v.slug}/${page}`]));
-  const data = JSON.stringify({ configurations: loadConfigurations().map((c) => ({ ...c, details: detailsOf(c) })), pages }).replace(/</g, "\\u003c");
-  const script = source("../services/vin.mjs") + source("../services/match.mjs") + source("./page/niv.js").replace("__NIV__", () => data);
-  const niv = `<section class="niv" id="niv" aria-labelledby="niv-h"><h2 id="niv-h">Identifier un véhicule</h2><form class="niv-form" novalidate><label for="niv-input">NIV (17 caractères)</label><div class="niv-row"><input class="niv-input" id="niv-input" type="text" maxlength="25" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"><button type="submit">Identifier</button></div><span class="niv-reveal"><label><input type="checkbox"> Montrer pendant la saisie</label></span></form><p class="niv-note">Le NIV n'est pas conservé. Le numéro de série ne quitte pas ton appareil.</p><p class="niv-status" role="status"></p><div class="niv-result"></div></section>`;
-  const body = `<style>${css}</style>${navHtml({ theme, vehicle: false })}<header class="mv-head"><p class="mv-kicker"><span>Anatomies isométriques</span></p><h1>Mes véhicules <span lang="en">· My vehicles</span></h1><p class="mv-lede">Mes véhicules démontés en isométrique : pièces nommées en français et en anglais, fiches et prix en magasin.</p></header><ul class="mv-grid">${vehicles.map(card).join("")}${next}</ul>${niv}${footerHtml()}`;
-  const html = k.pageHtml({ title: "Mes véhicules · My vehicles", theme, body, script, width: 1240 }).replace('<html lang="en">', '<html lang="fr-CA">');
+  const body = `<style>${css}</style>${navHtml({ theme, figure: false })}<header class="mv-head"><h1>Comment c'est fait?</h1>${ask}<p class="mv-lede">Mes créations, démontées pièce par pièce et nommées en français et en anglais.</p></header><ul class="mv-grid">${vehicles.map(card).join("")}${next}</ul>`;
+  const html = k.pageHtml({ title: "Comment c'est fait? · Mes créations", theme, body, script, width: 1240 }).replace('<html lang="en">', '<html lang="fr-CA">');
   const name = `docs/${page}`;
   mkdirSync(join(root, "docs"), { recursive: true });
   writeFileSync(join(root, name), html);

@@ -1,5 +1,5 @@
 // Contexte de dessin partagé par les modules de géométrie : projection, enregistreur, outils de forme, registre des pièces.
-// makeCtx({ theme, dir, model }) : dir = dossier du véhicule (vehicles/<slug>), model = son model.mjs importé.
+// makeCtx({ theme, dir, model }) : dir = dossier du véhicule (creations/<slug>), model = son model.mjs importé.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import * as k from "../kit/iso-kit.mjs";
@@ -17,7 +17,7 @@ const ELEVATION = 38;
 // ---------- Pièces : nom français, nom anglais, système ----------
 // Systèmes : <dir>/parts/_systems.json ({ clé: { fr, en, role_fr, role_en } }), dans l'ordre de la légende.
 // Fiches : <dir>/parts/<système>.json ; _order.json garde l'ordre historique des pièces (les ids absents suivent).
-function loadParts(dir) {
+export function loadParts(dir) {
   const read = (name) => JSON.parse(readFileSync(join(dir, "parts", name), "utf8"));
   const SYSINFO = read("_systems.json");
   const SYSTEMS = Object.fromEntries(Object.entries(SYSINFO).map(([key, s]) => [key, [s.fr, s.en]]));

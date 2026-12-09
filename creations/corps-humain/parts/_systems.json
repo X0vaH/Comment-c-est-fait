@@ -1,0 +1,92 @@
+{
+  "head": {
+    "fr": "Muscles de la tête et du cou",
+    "en": "Head and neck muscles",
+    "role_fr": "Ils animent le visage, permettent de mâcher et tiennent la tête en la faisant tourner ou pencher.",
+    "role_en": "They move the face, chew and steady the head."
+  },
+  "trunk": {
+    "fr": "Muscles du tronc",
+    "en": "Trunk muscles",
+    "role_fr": "Ils tiennent la colonne droite, font respirer, protègent les organes et relient les bras au corps.",
+    "role_en": "Support the spine, drive breathing."
+  },
+  "arm": {
+    "fr": "Muscles de l'épaule, du bras et de la main",
+    "en": "Shoulder, arm and hand muscles",
+    "role_fr": "Ils placent l'épaule, plient et tendent le coude et donnent à la main sa force et sa précision.",
+    "role_en": "Position the arm and control the hand."
+  },
+  "leg": {
+    "fr": "Muscles de la hanche, de la jambe et du pied",
+    "en": "Hip, leg and foot muscles",
+    "role_fr": "Ce sont les muscles les plus puissants : ils nous tiennent debout et font marcher, courir et sauter.",
+    "role_en": "Standing, walking, running."
+  },
+  "skel": {
+    "fr": "Squelette et cartilages",
+    "en": "Skeleton and cartilage",
+    "role_fr": "Les os (206 chez l'adulte) soutiennent le corps, protègent les organes, servent de leviers et gardent le calcium.",
+    "role_en": "206 adult bones."
+  },
+  "resp": {
+    "fr": "Système respiratoire",
+    "en": "Respiratory system",
+    "role_fr": "Il fait entrer l'oxygène dans le sang et rejette le gaz carbonique ; il permet aussi de parler.",
+    "role_en": "Gas exchange."
+  },
+  "digest": {
+    "fr": "Système digestif",
+    "en": "Digestive system",
+    "role_fr": "Il découpe les aliments, absorbe les nutriments et l'eau, puis élimine les déchets.",
+    "role_en": "Digestion and elimination."
+  },
+  "urin": {
+    "fr": "Système urinaire",
+    "en": "Urinary system",
+    "role_fr": "Il filtre le sang, élimine les déchets dans l'urine et règle l'eau, les sels et la pression.",
+    "role_en": "Fluid balance."
+  },
+  "cardio": {
+    "fr": "Cœur et vaisseaux sanguins",
+    "en": "Cardiovascular system",
+    "role_fr": "Le cœur pompe le sang dans les artères (rouge) et le sang revient par les veines (bleu).",
+    "role_en": "Heart, arteries, veins."
+  },
+  "nerv": {
+    "fr": "Système nerveux",
+    "en": "Nervous system",
+    "role_fr": "Le cerveau, la moelle et les nerfs reçoivent l'information, décident et commandent le corps.",
+    "role_en": "Sense and command."
+  },
+  "endo": {
+    "fr": "Système endocrinien",
+    "en": "Endocrine system",
+    "role_fr": "Des glandes libèrent dans le sang des hormones qui règlent la croissance, l'énergie et l'humeur.",
+    "role_en": "Hormones."
+  },
+  "lymph": {
+    "fr": "Système lymphatique et immunitaire",
+    "en": "Lymphatic and immune system",
+    "role_fr": "Il ramène les liquides vers le sang et défend le corps contre les microbes.",
+    "role_en": "Defense and drainage."
+  },
+  "senses": {
+    "fr": "Organes des sens",
+    "en": "Sense organs",
+    "role_fr": "Ils captent la lumière, les sons, les odeurs et les saveurs et les traduisent pour le cerveau.",
+    "role_en": "The senses."
+  },
+  "repro": {
+    "fr": "Système reproducteur",
+    "en": "Reproductive system",
+    "role_fr": "Il produit les cellules sexuelles et les hormones ; chez la femme, il porte aussi la grossesse.",
+    "role_en": "Reproduction."
+  },
+  "skin": {
+    "fr": "Peau et annexes",
+    "en": "Skin and appendages",
+    "role_fr": "Le plus grand organe du corps : barrière, toucher, réglage de la température et vitamine D.",
+    "role_en": "Largest organ."
+  }
+}

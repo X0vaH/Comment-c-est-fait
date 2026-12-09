@@ -25,7 +25,7 @@ const check = (ok, label, detail = "") => {
   if (!ok) failures++;
 };
 
-const STATE = `(()=>{const q=(s)=>document.querySelector(s);const shown=(e)=>!!e&&e.getClientRects().length>0;const input=q('.sb-search');const none=q('.sb-search-none');const a=document.activeElement;const lists=[...document.querySelectorAll('.sb-sys ol')];return {type:input&&input.type,value:input&&input.value,parts:[...document.querySelectorAll('.sb-legend button[data-part]')].filter(shown).map(b=>b.dataset.part),none:shown(none)?none.textContent:null,open:lists.filter(shown).length,lists:lists.length,iso:q('.car').getAttribute('data-iso'),caliper:[...document.querySelectorAll('.car .it[data-p="caliper"]')].filter(shown).length,focus:a&&(a.dataset.part||a.className),panel:shown(q('.sb-legend'))}})()`;
+const STATE = `(()=>{const q=(s)=>document.querySelector(s);const shown=(e)=>!!e&&e.getClientRects().length>0;const input=q('.sb-search');const none=q('.sb-search-none');const a=document.activeElement;const lists=[...document.querySelectorAll('.sb-sys ol')];return {type:input&&input.type,value:input&&input.value,parts:[...document.querySelectorAll('.sb-legend button[data-part]')].filter(shown).map(b=>b.dataset.part),none:shown(none)?none.textContent:null,open:lists.filter(shown).length,lists:lists.length,iso:q('.car').getAttribute('data-iso'),caliper:[...document.querySelectorAll('.car .it[data-p="caliper"]')].filter(shown).length,focus:a&&(a.dataset.part||a.className),throttle:q('[data-throttle]').value,panel:shown(q('.sb-legend'))}})()`;
 const type = (text) => [...text].map((c) => ["key", c, ".sb-search"]);
 const CLEAR = ["key", "Escape", ".sb-search"];
 const BACK = [["key", "Escape", ".sb-sheet-back"], ["wait", 500]];
@@ -63,6 +63,7 @@ check(sOpen.iso === "caliper", "Entrée : fiche de l'étrier (data-iso=caliper)"
 check(!sNone.iso && sNone.none === "Aucune pièce" && !sNone.parts.length, "« zzzz » + Entrée : rien ne s'ouvre, « Aucune pièce »", `${sNone.iso} · ${sNone.none}`);
 check(sEmpty.none === null && sEmpty.open === 0 && sEmpty.value === "", "Échap : message retiré, listes repliées");
 check(sSlash.focus === "sb-search" && sSlash.value === "", "« / » donne le focus au champ", `${sSlash.focus} · « ${sSlash.value} »`);
+check(sArrows.throttle === "0", "les flèches dans le champ ne changent pas l'accélérateur", sArrows.throttle);
 check(sHidden.caliper === 0, "pièce masquée depuis le résultat", `${sHidden.caliper}`);
 check(sSheet.iso === "caliper" && sSheet.caliper > 0, "pièce masquée trouvée : affichée dans la fiche", `${sSheet.iso} · ${sSheet.caliper}`);
 check(!sClosed.iso && sClosed.caliper === 0, "masquée à la fermeture", `${sClosed.caliper}`);

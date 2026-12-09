@@ -1,20 +1,20 @@
-// Vérifie les fiches de pièces : vehicles/<slug>/parts/<système>.json contre les ids dessinés dans docs/<slug>/index.html.
-// node scripts/check-parts.mjs [slug]  (sans slug : chaque véhicule « publié » de vehicles/vehicles.json)
+// Vérifie les fiches de pièces : creations/<slug>/parts/<système>.json contre les ids dessinés dans docs/<slug>/index.html.
+// node scripts/check-parts.mjs [slug]  (sans slug : chaque véhicule « publié » de creations/creations.json)
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
-const VEHICLES = JSON.parse(readFileSync(new URL("vehicles/vehicles.json", root), "utf8"));
+const VEHICLES = JSON.parse(readFileSync(new URL("creations/creations.json", root), "utf8"));
 const wanted = process.argv[2];
 if (wanted && !VEHICLES.some((v) => v.slug === wanted)) {
   console.log(`véhicule inconnu : ${wanted}`);
   process.exit(1);
 }
 let total = 0;
-for (const v of VEHICLES.filter((v) => (wanted ? v.slug === wanted : v.statut === "publié"))) total += await checkVehicle(v.slug);
+for (const v of VEHICLES.filter((v) => (wanted ? v.slug === wanted : v.statut === "publié"))) total += await checkVehicle(v.slug, (v.type ?? "vehicule") === "vehicule");
 process.exit(total ? 1 : 0);
 
-async function checkVehicle(slug) {
-  const vdir = new URL(`vehicles/${slug}/`, root);
+async function checkVehicle(slug, isCar) {
+  const vdir = new URL(`creations/${slug}/`, root);
   const dir = new URL("parts/", vdir);
   const HOSTS = { napa: "napacanada.com", pasuper: "pasuper.com", canadiantire: "canadiantire.ca" };
   const bad = new Map(); // fichier -> [messages]
@@ -43,7 +43,7 @@ async function checkVehicle(slug) {
       if (typeof p.role_en !== "string" || !p.role_en.trim()) flag(f, `${id}: role_en vide`);
       if (!Array.isArray(p.specs) || !p.specs.length) flag(f, `${id}: specs vide`);
       if (p.shops === null) {
-        if (!UNSOLD.includes(id)) flag(f, `${id}: aucun magasin (absent de UNSOLD)`);
+        if (isCar && !UNSOLD.includes(id)) flag(f, `${id}: aucun magasin (absent de UNSOLD)`);
         continue;
       }
       if (typeof p.shops !== "object" || p.shops === undefined) { flag(f, `${id}: shops invalide`); continue; }

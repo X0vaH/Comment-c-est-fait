@@ -1,0 +1,31 @@
+export function build(g) {
+  const a = (extra = {}) => ({ kind: "art", ...extra });
+  const v = (extra = {}) => ({ kind: "vein", ...extra });
+  const M = { mirror: true };
+  g.on("blood");
+  g.line("superiorVenaCava", [[-6, 108], [-6, 140]], 6, v());
+  g.line("inferiorVenaCava", [[-6, 160], [-6, 255]], 6, v());
+  g.line("iliacVein", [[-6, 255], [-24, 290]], 4.5, v());
+  g.line("iliacVein", [[-6, 255], [12, 290]], 4.5, v());
+  g.line("femoralVein", [[18, 290], [20, 350], [24, 408]], 3.4, v(M));
+  g.line("saphenousVein", [[12, 300], [7, 400], [13, 480], [19, 540]], 2, v(M));
+  g.line("jugularVein", [[16, 52], [11, 80], [6, 108]], 3.4, v(M));
+  g.line("subclavianVein", [[6, 108], [30, 104], [52, 112]], 3.4, v(M));
+  g.line("armVeins", [[52, 112], [70, 150], [74, 200], [88, 282]], 2, v(M));
+  g.line("pulmonaryArtery", [[-26, 132], [0, 128], [26, 132]], 5, v());
+  g.line("pulmonaryVeins", [[-26, 144], [0, 142], [26, 144]], 4, a());
+  g.line("aorta", [[-2, 140], [0, 116], [10, 118], [6, 150], [4, 255]], 7, a());
+  g.line("carotidArtery", [[3, 116], [8, 80], [12, 48]], 3, a(M));
+  g.line("cerebralArteries", [[12, 48], [8, 28], [16, 16]], 2, a(M));
+  g.line("coronaryArteries", [[0, 138], [10, 150], [12, 162]], 1.8, a());
+  g.line("subclavianArtery", [[5, 112], [32, 108], [50, 118]], 3.4, a(M));
+  g.line("brachialArtery", [[50, 118], [64, 160], [72, 202]], 3, a(M));
+  g.line("radialArtery", [[72, 202], [88, 250], [96, 286]], 2, a(M));
+  g.line("ulnarArtery", [[72, 202], [78, 245], [87, 286]], 2, a(M));
+  g.line("renalArtery", [[4, 212], [22, 212]], 3.4, a(M));
+  g.line("hepaticPortalVein", [[8, 240], [-8, 215], [-22, 195]], 4, v());
+  g.line("iliacArtery", [[4, 255], [18, 286]], 4.5, a(M));
+  g.line("femoralArtery", [[18, 286], [25, 345], [27, 408]], 4, a(M));
+  g.line("tibialArteries", [[27, 408], [28, 470], [25, 530], [30, 550]], 2.4, a(M));
+  g.shape("heart", [[-10, 136], [4, 132], [17, 144], [18, 160], [10, 166], [-8, 152]], a());
+}

@@ -6,7 +6,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CAPACITIES, EPA, RECALLS_TC, TIRE } from "../vehicles/impreza-2013/model.mjs";
+import { CAPACITIES, EPA, RECALLS_TC, TIRE } from "../creations/impreza-2013/model.mjs";
 import { checkDigit, validateVin, vinPattern } from "./vin.mjs";
 import { decodePattern } from "./vpic.mjs";
 import { fileCache } from "./cache.mjs";

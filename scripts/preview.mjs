@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const vehicles = JSON.parse(readFileSync(join(ROOT, "vehicles/vehicles.json"), "utf8")).filter((v) => v.statut === "publié");
+const vehicles = JSON.parse(readFileSync(join(ROOT, "creations/creations.json"), "utf8")).filter((v) => v.statut === "publié");
 let failed = 0;
 for (const { slug } of vehicles) {
   for (const [page, out] of [["index.html", "preview.png"], ["dark.html", "preview-dark.png"]]) {
@@ -19,9 +19,11 @@ for (const { slug } of vehicles) {
     // Figure au repos (mouvement réduit), sans les boutons de zoom ni le cadre
     const actions = [
       ["eval", `document.querySelector('.sb-zoom')?.style.setProperty('display','none')`],
+      // Vue 3D (corps) : hauteur fixe pour que le corps entier tienne dans l'image
+      ["eval", `const s=document.querySelector('.sb-stage[data-3d]');if(s){s.style.height=s.style.minHeight='520px';s.querySelector('svg').style.display='none'}1`],
       ["scroll", ".sb-stage"],
       ["wait", 300],
-      ["shot", join(ROOT, "docs", slug, out), ".sb-stage svg", 1],
+      ["shot", join(ROOT, "docs", slug, out), ".sb-stage", 1],
     ];
     const run = spawnSync(process.execPath, [join(ROOT, "scripts/drive.mjs"), file, JSON.stringify(actions), "--reduced", "--width", "1440", "--height", "1000"], { stdio: "inherit" });
     if (run.status !== 0) failed++;

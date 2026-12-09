@@ -1,0 +1,376 @@
+{
+  "frontalBone": {
+    "fr": "Os frontal",
+    "en": "Frontal bone",
+    "sys": "skel",
+    "role_fr": "Forme le front et le toit des orbites et protège l'avant du cerveau.",
+    "role_en": "Forehead.",
+    "specs": [
+      "Emplacement : Front"
+    ],
+    "shops": null
+  },
+  "parietalBone": {
+    "fr": "Os pariétal",
+    "en": "Parietal bone",
+    "sys": "skel",
+    "role_fr": "Les deux os pariétaux forment la voûte du crâne qui protège le cerveau.",
+    "role_en": "Roof of the skull.",
+    "specs": [
+      "Emplacement : Dessus et côtés du crâne"
+    ],
+    "shops": null
+  },
+  "temporalBone": {
+    "fr": "Os temporal",
+    "en": "Temporal bone",
+    "sys": "skel",
+    "role_fr": "Abrite l'oreille interne et reçoit l'articulation de la mâchoire.",
+    "role_en": "Houses the inner ear.",
+    "specs": [
+      "Emplacement : Côté du crâne"
+    ],
+    "shops": null
+  },
+  "zygomaticBone": {
+    "fr": "Os zygomatique",
+    "en": "Zygomatic bone",
+    "sys": "skel",
+    "role_fr": "Forme la pommette et le côté de l'orbite, ce qui protège l'œil.",
+    "role_en": "Cheekbone.",
+    "specs": [
+      "Emplacement : Pommette"
+    ],
+    "shops": null
+  },
+  "maxilla": {
+    "fr": "Maxillaire",
+    "en": "Maxilla",
+    "sys": "skel",
+    "role_fr": "Porte les dents du haut et forme le palais et une partie du nez.",
+    "role_en": "Upper jaw.",
+    "specs": [
+      "Emplacement : Mâchoire supérieure"
+    ],
+    "shops": null
+  },
+  "mandible": {
+    "fr": "Mandibule",
+    "en": "Mandible",
+    "sys": "skel",
+    "role_fr": "C'est le seul os mobile du visage ; il porte les dents du bas et sert à mâcher et parler.",
+    "role_en": "Lower jaw.",
+    "specs": [
+      "Emplacement : Mâchoire inférieure"
+    ],
+    "shops": null
+  },
+  "nasalCartilage": {
+    "fr": "Cartilage du nez",
+    "en": "Nasal cartilage",
+    "sys": "skel",
+    "role_fr": "Donne au nez sa forme souple et garde les narines ouvertes pour respirer.",
+    "role_en": "Shapes the nose.",
+    "specs": [
+      "Emplacement : Bout du nez"
+    ],
+    "shops": null
+  },
+  "cervicalVertebrae": {
+    "fr": "Vertèbres cervicales",
+    "en": "Cervical vertebrae",
+    "sys": "skel",
+    "role_fr": "Soutiennent la tête, permettent de la tourner et protègent la moelle épinière.",
+    "role_en": "Neck vertebrae.",
+    "specs": [
+      "Emplacement : Cou (7)"
+    ],
+    "shops": null
+  },
+  "thoracicVertebrae": {
+    "fr": "Vertèbres thoraciques",
+    "en": "Thoracic vertebrae",
+    "sys": "skel",
+    "role_fr": "Portent les côtes et forment la partie la moins mobile de la colonne.",
+    "role_en": "Rib-bearing vertebrae.",
+    "specs": [
+      "Emplacement : Haut du dos (12)"
+    ],
+    "shops": null
+  },
+  "lumbarVertebrae": {
+    "fr": "Vertèbres lombaires",
+    "en": "Lumbar vertebrae",
+    "sys": "skel",
+    "role_fr": "Les plus grosses vertèbres : elles supportent le poids du haut du corps.",
+    "role_en": "Weight-bearing vertebrae.",
+    "specs": [
+      "Emplacement : Bas du dos (5)"
+    ],
+    "shops": null
+  },
+  "sacrum": {
+    "fr": "Sacrum",
+    "en": "Sacrum",
+    "sys": "skel",
+    "role_fr": "Cinq vertèbres soudées qui transmettent le poids de la colonne au bassin.",
+    "role_en": "Joins spine and pelvis.",
+    "specs": [
+      "Emplacement : Base de la colonne"
+    ],
+    "shops": null
+  },
+  "coccyx": {
+    "fr": "Coccyx",
+    "en": "Coccyx",
+    "sys": "skel",
+    "role_fr": "Petit reste de queue où s'attachent des muscles et des ligaments du bassin.",
+    "role_en": "Tailbone.",
+    "specs": [
+      "Emplacement : Bout de la colonne"
+    ],
+    "shops": null
+  },
+  "clavicle": {
+    "fr": "Clavicule",
+    "en": "Clavicle",
+    "sys": "skel",
+    "role_fr": "Tient l'épaule écartée du thorax pour que le bras bouge librement ; elle se casse souvent.",
+    "role_en": "Collarbone.",
+    "specs": [
+      "Emplacement : Du sternum à l'épaule"
+    ],
+    "shops": null
+  },
+  "scapula": {
+    "fr": "Scapula (omoplate)",
+    "en": "Scapula",
+    "sys": "skel",
+    "role_fr": "Os plat mobile qui reçoit le bras et sert d'attache à de nombreux muscles.",
+    "role_en": "Shoulder blade.",
+    "specs": [
+      "Emplacement : Haut du dos"
+    ],
+    "shops": null
+  },
+  "ribs": {
+    "fr": "Côtes",
+    "en": "Ribs",
+    "sys": "skel",
+    "role_fr": "Forment la cage qui protège le cœur et les poumons et bougent à chaque respiration.",
+    "role_en": "Rib cage.",
+    "specs": [
+      "Emplacement : Thorax (12 paires)"
+    ],
+    "shops": null
+  },
+  "costalCartilage": {
+    "fr": "Cartilage costal",
+    "en": "Costal cartilage",
+    "sys": "skel",
+    "role_fr": "Relie les côtes au sternum et donne à la cage thoracique son élasticité.",
+    "role_en": "Joins ribs to sternum.",
+    "specs": [
+      "Emplacement : Bout avant des côtes"
+    ],
+    "shops": null
+  },
+  "sternum": {
+    "fr": "Sternum",
+    "en": "Sternum",
+    "sys": "skel",
+    "role_fr": "Os plat qui ferme l'avant de la cage thoracique et protège le cœur ; on y appuie en réanimation.",
+    "role_en": "Breastbone.",
+    "specs": [
+      "Emplacement : Milieu de la poitrine"
+    ],
+    "shops": null
+  },
+  "ilium": {
+    "fr": "Ilium",
+    "en": "Ilium",
+    "sys": "skel",
+    "role_fr": "Grande aile du bassin, qu'on sent à la hanche, où s'attachent les fessiers.",
+    "role_en": "Upper pelvis.",
+    "specs": [
+      "Emplacement : Haut de la hanche"
+    ],
+    "shops": null
+  },
+  "pubis": {
+    "fr": "Pubis",
+    "en": "Pubis",
+    "sys": "skel",
+    "role_fr": "Ferme le bassin à l'avant et protège la vessie. Les deux côtés se rejoignent au milieu.",
+    "role_en": "Front of the pelvis.",
+    "specs": [
+      "Emplacement : Avant du bassin"
+    ],
+    "shops": null
+  },
+  "ischium": {
+    "fr": "Ischion",
+    "en": "Ischium",
+    "sys": "skel",
+    "role_fr": "L'os sur lequel on s'assoit ; les ischio-jambiers y prennent naissance.",
+    "role_en": "Sitting bone.",
+    "specs": [
+      "Emplacement : Bas du bassin"
+    ],
+    "shops": null
+  },
+  "humerus": {
+    "fr": "Humérus",
+    "en": "Humerus",
+    "sys": "skel",
+    "role_fr": "L'os du bras, entre l'épaule et le coude, qui sert de levier aux gros muscles.",
+    "role_en": "Upper arm bone.",
+    "specs": [
+      "Emplacement : Bras"
+    ],
+    "shops": null
+  },
+  "radius": {
+    "fr": "Radius",
+    "en": "Radius",
+    "sys": "skel",
+    "role_fr": "Tourne autour de l'ulna pour orienter la paume vers le haut ou le bas.",
+    "role_en": "Forearm, thumb side.",
+    "specs": [
+      "Emplacement : Avant-bras, côté pouce"
+    ],
+    "shops": null
+  },
+  "ulna": {
+    "fr": "Ulna (cubitus)",
+    "en": "Ulna",
+    "sys": "skel",
+    "role_fr": "Forme la pointe du coude et stabilise l'avant-bras. Il longe le radius.",
+    "role_en": "Forms the elbow.",
+    "specs": [
+      "Emplacement : Avant-bras, côté auriculaire"
+    ],
+    "shops": null
+  },
+  "carpals": {
+    "fr": "Os du carpe",
+    "en": "Carpal bones",
+    "sys": "skel",
+    "role_fr": "Huit petits os qui donnent au poignet sa souplesse. Ils forment deux rangées.",
+    "role_en": "Wrist bones.",
+    "specs": [
+      "Emplacement : Poignet (8)"
+    ],
+    "shops": null
+  },
+  "metacarpals": {
+    "fr": "Métacarpiens",
+    "en": "Metacarpals",
+    "sys": "skel",
+    "role_fr": "Forment la charpente de la paume et les jointures du poing. Un par doigt.",
+    "role_en": "Palm bones.",
+    "specs": [
+      "Emplacement : Paume (5)"
+    ],
+    "shops": null
+  },
+  "phalangesHand": {
+    "fr": "Phalanges de la main",
+    "en": "Hand phalanges",
+    "sys": "skel",
+    "role_fr": "Les petits os des doigts, qui permettent de saisir avec précision.",
+    "role_en": "Finger bones.",
+    "specs": [
+      "Emplacement : Doigts (14)"
+    ],
+    "shops": null
+  },
+  "femur": {
+    "fr": "Fémur",
+    "en": "Femur",
+    "sys": "skel",
+    "role_fr": "L'os le plus long et le plus solide du corps ; il porte tout le poids entre hanche et genou.",
+    "role_en": "Thigh bone.",
+    "specs": [
+      "Emplacement : Cuisse"
+    ],
+    "shops": null
+  },
+  "patella": {
+    "fr": "Patella (rotule)",
+    "en": "Patella",
+    "sys": "skel",
+    "role_fr": "Protège le genou et augmente la force de levier du quadriceps.",
+    "role_en": "Kneecap.",
+    "specs": [
+      "Emplacement : Devant du genou"
+    ],
+    "shops": null
+  },
+  "meniscus": {
+    "fr": "Ménisques",
+    "en": "Menisci",
+    "sys": "skel",
+    "role_fr": "Deux coussinets de cartilage qui amortissent les chocs et stabilisent le genou.",
+    "role_en": "Knee shock absorbers.",
+    "specs": [
+      "Emplacement : Dans le genou"
+    ],
+    "shops": null
+  },
+  "tibia": {
+    "fr": "Tibia",
+    "en": "Tibia",
+    "sys": "skel",
+    "role_fr": "Porte le poids du corps entre le genou et la cheville. On le sent sous la peau.",
+    "role_en": "Shinbone.",
+    "specs": [
+      "Emplacement : Avant de la jambe"
+    ],
+    "shops": null
+  },
+  "fibula": {
+    "fr": "Fibula (péroné)",
+    "en": "Fibula",
+    "sys": "skel",
+    "role_fr": "Os mince qui stabilise la cheville et sert d'attache à des muscles.",
+    "role_en": "Lateral leg bone.",
+    "specs": [
+      "Emplacement : Côté extérieur de la jambe"
+    ],
+    "shops": null
+  },
+  "tarsals": {
+    "fr": "Os du tarse",
+    "en": "Tarsal bones",
+    "sys": "skel",
+    "role_fr": "Forment le talon et la cheville et encaissent le poids à chaque pas.",
+    "role_en": "Ankle and heel.",
+    "specs": [
+      "Emplacement : Arrière du pied (7)"
+    ],
+    "shops": null
+  },
+  "metatarsals": {
+    "fr": "Métatarsiens",
+    "en": "Metatarsals",
+    "sys": "skel",
+    "role_fr": "Forment l'arche du pied et servent de levier pour pousser. Un par orteil.",
+    "role_en": "Midfoot bones.",
+    "specs": [
+      "Emplacement : Milieu du pied (5)"
+    ],
+    "shops": null
+  },
+  "phalangesFoot": {
+    "fr": "Phalanges du pied",
+    "en": "Foot phalanges",
+    "sys": "skel",
+    "role_fr": "Les os des orteils, utiles à l'équilibre et à la propulsion.",
+    "role_en": "Toe bones.",
+    "specs": [
+      "Emplacement : Orteils (14)"
+    ],
+    "shops": null
+  }
+}
