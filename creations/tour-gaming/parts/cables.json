@@ -1,0 +1,64 @@
+{
+  "frontWires": {
+    "fr": "Fils du bouton de façade",
+    "en": "Front panel wires",
+    "sys": "cables",
+    "role_fr": "Ils relient le bouton et sa DEL au connecteur JFP1, en bas de la carte mère.",
+    "role_en": "Button wires.",
+    "specs": [
+      "Vers JFP1"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "usbcCable": {
+    "fr": "Câble USB-C de façade",
+    "en": "Front USB-C cable",
+    "sys": "cables",
+    "role_fr": "Il relie la prise USB-C de la façade à son connecteur sur la carte mère.",
+    "role_en": "USB-C cable.",
+    "specs": [
+      "Vers JUSB1, au plus 10 Gb/s"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "usbCable": {
+    "fr": "Câble USB-A de façade",
+    "en": "Front USB-A cable",
+    "sys": "cables",
+    "role_fr": "Il relie les deux prises USB-A de la façade à la carte mère.",
+    "role_en": "USB-A cable.",
+    "specs": [
+      "Vers JUSB2, 5 Gb/s"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "audioCable": {
+    "fr": "Câble audio de façade",
+    "en": "Front audio cable",
+    "sys": "cables",
+    "role_fr": "Il amène le son de la carte mère jusqu'à la prise casque et micro de la façade.",
+    "role_en": "Audio cable.",
+    "specs": [
+      "Vers JAUD1"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "fanCables": {
+    "fr": "Câbles des ventilateurs",
+    "en": "Fan cables",
+    "sys": "cables",
+    "role_fr": "Ils alimentent les ventilateurs et leur transmettent la consigne de vitesse de la carte mère.",
+    "role_en": "Fan cables.",
+    "specs": [
+      "Ventilateurs du boîtier chaînés vers un SYS_FAN",
+      "Câble en Y du refroidisseur (à vérifier ; une seule branche dessinée)",
+      "Trajets schématiques"
+    ],
+    "included": "Fournis avec le boîtier et le refroidisseur",
+    "shops": null
+  }
+}

@@ -50,7 +50,7 @@ clean(phone, "téléphone");
 const FILL = `document.querySelector('#dk-name').value='Une tour';document.querySelector('#dk-wish').value='<b>les ventilateurs</b>';document.querySelector('.dk-form').requestSubmit();document.querySelector('#dk-prompt').value`;
 const p = drive(join(ROOT, "docs/index.html"), [wait, ["click", ".dk-icon[data-open=nouveau]"], ["eval", FILL]]);
 const prompt = p.evals[0] ?? "";
-check(/Une tour/.test(prompt) && prompt.includes("<b>les ventilateurs</b>") && /sous-agents/.test(prompt) && /anatomy/.test(prompt), "le prompt reprend le texte et nomme les sous-agents");
+check(/Une tour/.test(prompt) && prompt.includes("<b>les ventilateurs</b>") && /CLAUDE[.]md/.test(prompt) && !/npm run|collect-data/.test(prompt), "le prompt reprend la demande sans répéter la procédure");
 
 // ---------- Barre des tâches, calendrier et fonds d'écran ----------
 const SET = `document.querySelector('input[value="11"]').click();const c=document.querySelector('input[type=color]');c.value='#102030';c.dispatchEvent(new Event('input'));const d=new DataTransfer();d.items.add(new File(['<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>'],'a.svg',{type:'image/svg+xml'}));const i=document.querySelector('[data-wall]');i.files=d.files;i.dispatchEvent(new Event('change'));1`;

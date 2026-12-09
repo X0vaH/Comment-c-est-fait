@@ -36,7 +36,9 @@ export function loadParts(dir) {
 }
 
 export function makeCtx({ theme = "dark", dir, model }) {
-  const { CAR, ENGINE = {}, TIRE } = model;
+  // Un véhicule donne CAR et TIRE ; tout autre sujet donne SIZE { length, width, height }, en unités du dessin.
+  const { ENGINE = {}, TIRE = { radius: 0, rim: 0, width: 0 }, SIZE } = model;
+  const CAR = model.CAR ?? { overhangFront: 0, wheelbase: 0, trackFront: 0, trackRear: 0, ...SIZE };
   const { SYSINFO, SYSTEMS, PARTS, SHEETS } = loadParts(dir);
 
   // ---------- Implantation (1 unité = 10 mm, x vers l'avant, y vers la gauche, z vers le haut) ----------
@@ -61,13 +63,15 @@ export function makeCtx({ theme = "dark", dir, model }) {
       [CAR.length / 2, CAR.width / 2, 0],
       [-CAR.length / 2, -CAR.width / 2, 0],
       [-CAR.length / 2, CAR.width / 2, 0],
-      [25, 50, 100],
-      [-80, -60, 95],
-      [-80, 60, 95],
+      // Points hauts : ceux de la carrosserie, sinon le dessus de la boîte SIZE
+      ...(model.CAR
+        ? [[25, 50, 100], [-80, -60, 95], [-80, 60, 95]]
+        : [-1, 1].flatMap((x) => [-1, 1].map((y) => [(x * CAR.length) / 2, (y * CAR.width) / 2, CAR.height]))),
     ],
     W,
     H,
-    { pad: 40, azimuth: AZIMUTH, elevation: ELEVATION },
+    // CAMERA (facultatif, model.mjs) : une autre vue pour un sujet qui s’ouvre sur le côté.
+    { pad: 40, azimuth: AZIMUTH, elevation: ELEVATION, ...model.CAMERA },
   );
   const V = G.viewOf(P);
   const at = (p) => k.iso(p, P);

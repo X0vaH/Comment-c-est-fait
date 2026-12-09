@@ -1,0 +1,86 @@
+{
+  "m2Shield": {
+    "fr": "Dissipateur M.2 (retiré)",
+    "en": "M.2 heatsink",
+    "sys": "mem",
+    "role_fr": "Posé sur le SSD, il en retire la chaleur par un coussinet thermique. Il est mis de côté ici pour qu'on voie le SSD.",
+    "role_en": "SSD heatsink, set aside.",
+    "specs": [
+      "M.2 Shield Frozr",
+      "Retirer la pellicule du coussinet au montage"
+    ],
+    "included": "Fournie avec la carte mère",
+    "shops": null
+  },
+  "ram": {
+    "fr": "Mémoire Corsair Vengeance DDR5",
+    "en": "Memory (RAM)",
+    "sys": "mem",
+    "role_fr": "Elle garde à portée du processeur les données du jeu en cours. Tout s'efface à l'extinction.",
+    "role_en": "Memory.",
+    "specs": [
+      "2 x 8 Go DDR5-6000, CMK16GX5M2Y6000Z36, 1,35 V (selon Best Buy, à vérifier)",
+      "Activer le profil EXPO dans le BIOS",
+      "Hauteur des barrettes non publiée (dessin approximatif)"
+    ],
+    "shops": {
+      "bestbuy": {
+        "price": 435.99,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.bestbuy.ca/en-ca/product/corsair-vengeance-16gb-2-x-8gb-ddr5-6000mhz-desktop-memory-cmk16gx5m2y6000z36/19774883",
+        "product": "Corsair Vengeance 2 x 8 Go DDR5-6000"
+      },
+      "canadacomputers": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadacomputers.com/en/search?s=CMK16GX5M2Y6000Z36",
+        "product": "Corsair Vengeance 2 x 8 Go DDR5-6000"
+      },
+      "amazon": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.amazon.ca/s?k=CMK16GX5M2Y6000Z36",
+        "product": "Corsair Vengeance 2 x 8 Go DDR5-6000"
+      }
+    }
+  },
+  "ssd": {
+    "fr": "SSD Kingston NV3 1 To",
+    "en": "NVMe SSD",
+    "sys": "mem",
+    "role_fr": "Il garde Windows, les jeux et les fichiers même sans courant, et les envoie au processeur au chargement.",
+    "role_en": "SSD.",
+    "specs": [
+      "M.2 2280, NVMe PCIe 4.0 x4, SNV3S/1000G",
+      "Lecture 6000 Mo/s, écriture 4000 Mo/s",
+      "Endurance 320 To écrits, garantie limitée 5 ans"
+    ],
+    "shops": {
+      "bestbuy": {
+        "price": 239.99,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.bestbuy.ca/en-ca/product/kingston-nv3-1tb-nvme-pci-e-internal-solid-state-drive-nv3/18218228",
+        "product": "Kingston NV3 1 To",
+        "note": "Prix réduit jusqu'au 2026-12-28 (courant : 269,99 $)"
+      },
+      "canadacomputers": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadacomputers.com/en/search?s=SNV3S%2F1000G",
+        "product": "Kingston NV3 1 To"
+      },
+      "amazon": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.amazon.ca/s?k=SNV3S%2F1000G",
+        "product": "Kingston NV3 1 To"
+      }
+    }
+  }
+}

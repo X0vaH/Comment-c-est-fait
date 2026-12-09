@@ -265,17 +265,8 @@ form.addEventListener("submit", (e) => {
   const name = form.querySelector("input").value.trim();
   const wish = form.querySelector("textarea").value.trim();
   if (!name) return;
-  output.value = [
-    `Crée une nouvelle création pour « Comment c'est fait? » : ${name}.`,
-    wish ? `Ce que je veux voir : ${wish}` : "",
-    "",
-    "Suis CLAUDE.md et creations/README.md (ajoute la date du jour dans « cree »). Utilise les sous-agents, un après l'autre :",
-    "1. collect-data : recherche web avec la skill anthropic-skills:deep-research, sources officielles lues et vérifiées, dossier data/research/<slug>.md. Ne devine et n'invente rien ; une donnée absente est « indisponible ».",
-    "2. anatomy : inventaire des pièces, dessin (isométrique pour le mécanique, planches par couches pour le vivant), fiches en français et en anglais, entrée dans creations/creations.json.",
-    "3. code-review : relis et corrige.",
-    "",
-    "Vérifie avec npm run build, npm run check et npm test (npm run audit et npm run lines si le dessin est isométrique), puis npm run preview et npm run build. Montre-moi le résultat avant de committer.",
-  ].join("\n");
+  // Seulement la demande : la procédure est dans CLAUDE.md et les consignes dans .claude/agents/.
+  output.value = [`Nouveau modèle : ${name}.`, wish ? `Ce que je veux voir : ${wish}` : "", "Suis la procédure « Nouveau modèle » de CLAUDE.md."].filter(Boolean).join("\n");
   result.hidden = false;
   status.textContent = "";
   output.focus();

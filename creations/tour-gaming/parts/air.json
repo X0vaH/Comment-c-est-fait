@@ -1,0 +1,41 @@
+{
+  "filters": {
+    "fr": "Filtres à poussière",
+    "en": "Dust filters",
+    "sys": "air",
+    "role_fr": "Ils arrêtent la poussière avant qu'elle entre dans la tour. On les nettoie à l'air comprimé ou à l'eau, puis on les sèche bien.",
+    "role_en": "Dust filters.",
+    "specs": [
+      "3 filtres amovibles : avant, latéral (magnétique), dessous",
+      "Formes et emplacements schématiques"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "fanFront": {
+    "fr": "Ventilateurs avant (entrée)",
+    "en": "Front intake fans",
+    "sys": "air",
+    "role_fr": "Ils tirent l'air frais par la façade et le poussent vers le refroidisseur et la carte graphique.",
+    "role_en": "Intake fans.",
+    "specs": [
+      "Corsair RS120 PWM de 120 mm, chaînables",
+      "Place et sens : choix de montage, pas une donnée Corsair"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "fanRear": {
+    "fr": "Ventilateur arrière (sortie)",
+    "en": "Rear exhaust fan",
+    "sys": "air",
+    "role_fr": "Il chasse hors de la tour l'air réchauffé par le refroidisseur du processeur.",
+    "role_en": "Exhaust fan.",
+    "specs": [
+      "Corsair RS120 PWM de 120 mm",
+      "Place et sens : choix de montage"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  }
+}

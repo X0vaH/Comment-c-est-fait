@@ -17,11 +17,14 @@ des flèches, pas de grosses dalles vides.
 
 ## Méthode, dans l'ordre
 
-1. **La vérité d'abord** : variante exacte, nombres, comportement. Une valeur inconnue est omise, jamais inventée.
+1. **La vérité d'abord** : pour toute création, tes informations viennent de la recherche de l'agent `collect-data`,
+   `data/research/<slug>.md` : la lire en entier avant de concevoir. Variante exacte, nombres, comportement : une valeur
+   absente de la recherche est omise, jamais inventée. Sans ce fichier, arrête-toi et signale-le.
 2. **Inventaire** des pièces par système, avant toute géométrie (au moins 40) : nom français, nom anglais, rôle en mots
    simples, ce qui la porte. Noter dans `inventaire.md` chaque pièce absente et pourquoi.
-3. **Choisir le rendu** : isométrique (`kit/`, `geometry/` avec les outils de `src/ctx.mjs`) pour le mécanique ;
-   planches par couches (`src/plan.mjs`) pour le vivant.
+3. **Dessiner en isométrique**, quel que soit le sujet (véhicule, ordinateur, appareil, arme, bâtiment…) : `kit/`,
+   `geometry/` avec les outils de `src/ctx.mjs`, `SIZE` dans `model.mjs`. Les planches par couches (`src/plan.mjs`)
+   ne servent qu'au vivant, ou si le propriétaire les demande.
 4. **Dessiner** de l'arrière vers l'avant, chaque pièce posée sur une autre. Enregistrer la forme vraie : jamais une
    forme de substitution pour faire taire l'audit.
 5. **Vérifier en critique** : capturer (`scripts/drive.mjs`) et **lire chaque image**, à 1× et en gros plan, clair et

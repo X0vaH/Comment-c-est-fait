@@ -1,0 +1,327 @@
+{
+  "mobo": {
+    "fr": "Carte mère MSI MAG B650 TOMAHAWK WIFI",
+    "en": "Motherboard",
+    "sys": "board",
+    "role_fr": "Le grand circuit imprimé relie le processeur, la mémoire, la carte graphique, le SSD et les prises, et leur distribue données et courant.",
+    "role_en": "Main circuit board.",
+    "specs": [
+      "ATX 304 x 243 mm, socle AM5, jeu de puces B650",
+      "Disposition d'après le guide MSI ; composants simplifiés"
+    ],
+    "shops": {
+      "bestbuy": {
+        "price": 239.99,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.bestbuy.ca/en-ca/product/msi-b650-tomahawk-wifi-atx-am5-ddr5-motherboard-for-amd-ryzen-9000-8000-7000-series-cpus/16550116",
+        "product": "MSI MAG B650 TOMAHAWK WIFI"
+      },
+      "canadacomputers": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadacomputers.com/en/search?s=MAG+B650+TOMAHAWK+WIFI",
+        "product": "MSI MAG B650 TOMAHAWK WIFI"
+      },
+      "amazon": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.amazon.ca/s?k=MSI+MAG+B650+TOMAHAWK+WIFI",
+        "product": "MSI MAG B650 TOMAHAWK WIFI"
+      }
+    }
+  },
+  "ioShroud": {
+    "fr": "Capot des prises arrière",
+    "en": "I/O shroud",
+    "sys": "board",
+    "role_fr": "Ce capot couvre les circuits près des prises arrière et leur donne une surface lisse, à l'abri des câbles.",
+    "role_en": "Cover over the rear circuitry.",
+    "specs": [
+      "Forme schématique"
+    ],
+    "included": "Fournie avec la carte mère",
+    "shops": null
+  },
+  "ioPorts": {
+    "fr": "Prises arrière",
+    "en": "Rear I/O ports",
+    "sys": "board",
+    "role_fr": "C'est là qu'on branche clavier, souris, réseau et son. Les sorties vidéo de la carte mère ne servent qu'au graphique intégré du processeur.",
+    "role_en": "Rear ports.",
+    "specs": [
+      "3 USB-A 10 Gb/s, 1 USB-C 20 Gb/s, 4 USB-A 5 Gb/s, 2 USB 2.0",
+      "Réseau 2,5 Gb/s, 5 prises audio, 1 sortie optique",
+      "Dessin simplifié"
+    ],
+    "included": "Fournie avec la carte mère",
+    "shops": null
+  },
+  "vrm": {
+    "fr": "Régulateurs de tension et dissipateurs",
+    "en": "Voltage regulators",
+    "sys": "board",
+    "role_fr": "Ils abaissent le 12 V du bloc à la faible tension dont le processeur a besoin ; leurs dissipateurs en évacuent la chaleur.",
+    "role_en": "CPU voltage regulators.",
+    "specs": [
+      "Détail des étages à vérifier",
+      "Forme schématique"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "socket": {
+    "fr": "Socle AM5",
+    "en": "AM5 socket",
+    "sys": "board",
+    "role_fr": "Le socle reçoit le processeur et relie ses contacts à la carte mère. Un levier et un cadre le maintiennent en place.",
+    "role_en": "CPU socket.",
+    "specs": [
+      "AM5, processeurs Ryzen 7000, 8000 et 9000",
+      "Garder le capot protecteur"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "chipset": {
+    "fr": "Jeu de puces B650",
+    "en": "B650 chipset",
+    "sys": "board",
+    "role_fr": "Cette puce sert de carrefour pour les fentes, les ports et les disques secondaires, et rejoint le processeur.",
+    "role_en": "Chipset.",
+    "specs": [
+      "AMD B650, sous son dissipateur"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "dimmSlots": {
+    "fr": "Fentes mémoire DIMM",
+    "en": "DIMM slots",
+    "sys": "board",
+    "role_fr": "Elles reçoivent les barrettes de mémoire. Avec deux barrettes, on utilise les fentes A2 et B2 pour le double canal.",
+    "role_en": "Memory slots.",
+    "specs": [
+      "4 fentes DDR5 : A1, A2, B1, B2",
+      "Jusqu'à 256 Go selon MSI"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "m2Slot": {
+    "fr": "Connecteur et attache M2_1",
+    "en": "M2_1 slot and clip",
+    "sys": "board",
+    "role_fr": "Le connecteur reçoit le SSD et le relie directement au processeur ; l'attache retient l'autre bout sans vis.",
+    "role_en": "SSD connector.",
+    "specs": [
+      "PCIe 4.0 x4 du processeur",
+      "Attache EZ M.2 Clip"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "m2Others": {
+    "fr": "Emplacements M2_2 et M2_3",
+    "en": "Spare M.2 slots",
+    "sys": "board",
+    "role_fr": "Deux emplacements libres, sous leurs plaques, pour ajouter d'autres SSD plus tard.",
+    "role_en": "Free M.2 slots.",
+    "specs": [
+      "M2_2 : PCIe 4.0 x4 du processeur",
+      "M2_3 : PCIe 4.0 x4 du jeu de puces"
+    ],
+    "included": "Fournie avec la carte mère",
+    "shops": null
+  },
+  "pcie1": {
+    "fr": "Fente PCI_E1",
+    "en": "Primary PCIe slot",
+    "sys": "board",
+    "role_fr": "La grande fente reçoit la carte graphique et la relie directement au processeur.",
+    "role_en": "Graphics slot.",
+    "specs": [
+      "PCIe 4.0 x16, venant du processeur"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "pcieOther": {
+    "fr": "Fentes PCI_E2 et PCI_E3",
+    "en": "Secondary PCIe slots",
+    "sys": "board",
+    "role_fr": "Deux petites fentes pour des cartes d'extension. Elles restent vides dans ce montage.",
+    "role_en": "Spare slots.",
+    "specs": [
+      "PCIe 4.0 x2 et PCIe 3.0 x1, du jeu de puces"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "battery": {
+    "fr": "Pile bouton",
+    "en": "CMOS battery",
+    "sys": "board",
+    "role_fr": "Elle garde les réglages du BIOS quand la tour est débranchée. Elle se trouve près de la fente de la carte graphique.",
+    "role_en": "Keeps BIOS settings.",
+    "specs": [
+      "Entre PCI_E1 et PCI_E2",
+      "Type de pile à vérifier"
+    ],
+    "included": "Fournie avec la carte mère",
+    "shops": null
+  },
+  "bios": {
+    "fr": "Mémoire du BIOS",
+    "en": "BIOS flash chip",
+    "sys": "board",
+    "role_fr": "Elle contient le microprogramme UEFI qui réveille le matériel, le vérifie et lance le démarrage du système.",
+    "role_en": "UEFI firmware chip.",
+    "specs": [
+      "256 Mb, UEFI AMI",
+      "Position schématique"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "superio": {
+    "fr": "Contrôleur de surveillance",
+    "en": "Monitoring controller",
+    "sys": "board",
+    "role_fr": "Il lit les températures et les vitesses, et règle les ventilateurs selon la chaleur.",
+    "role_en": "Hardware monitor.",
+    "specs": [
+      "Nuvoton NCT6687D-R",
+      "Position schématique"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "audioChip": {
+    "fr": "Codec audio",
+    "en": "Audio codec",
+    "sys": "board",
+    "role_fr": "Il transforme le son numérique en signal pour le casque et les haut-parleurs, et fait l'inverse pour le micro.",
+    "role_en": "Audio codec.",
+    "specs": [
+      "Realtek ALC4080, 7.1",
+      "Position schématique"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "lanChip": {
+    "fr": "Puce réseau",
+    "en": "Ethernet controller",
+    "sys": "board",
+    "role_fr": "Elle gère la connexion filaire entre l'ordinateur et le routeur de la maison.",
+    "role_en": "Network chip.",
+    "specs": [
+      "Realtek 8125BG, 2,5 Gb/s",
+      "Position schématique"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "wifi": {
+    "fr": "Module Wi-Fi et Bluetooth",
+    "en": "Wi-Fi module",
+    "sys": "board",
+    "role_fr": "Il relie l'ordinateur au réseau sans fil et aux accessoires Bluetooth, par les deux antennes.",
+    "role_en": "Wireless module.",
+    "specs": [
+      "Wi-Fi 6E, Bluetooth 5.3 selon MSI",
+      "Préinstallé ; position schématique"
+    ],
+    "included": "Fournie avec la carte mère",
+    "shops": null
+  },
+  "antennas": {
+    "fr": "Antennes Wi-Fi",
+    "en": "Wi-Fi antennas",
+    "sys": "board",
+    "role_fr": "Vissées à l'arrière, elles émettent et captent le signal sans fil à l'extérieur du métal du boîtier.",
+    "role_en": "Antennas.",
+    "specs": [
+      "2 antennes",
+      "Forme schématique"
+    ],
+    "included": "Fournie avec la carte mère",
+    "shops": null
+  },
+  "atx24": {
+    "fr": "Connecteur ATX 24 broches",
+    "en": "24-pin ATX header",
+    "sys": "board",
+    "role_fr": "C'est l'arrivée principale du courant sur la carte mère ; il porte aussi les signaux qui allument le bloc.",
+    "role_en": "Main power input.",
+    "specs": [
+      "ATX_PWR1, bord droit"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "eps": {
+    "fr": "Connecteurs EPS 12 V",
+    "en": "CPU power headers",
+    "sys": "board",
+    "role_fr": "Ils amènent le 12 V réservé au processeur, près de ses régulateurs de tension.",
+    "role_en": "CPU power inputs.",
+    "specs": [
+      "CPU_PWR1 et CPU_PWR2, 2 x 8 broches"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "frontHeaders": {
+    "fr": "Connecteurs de façade",
+    "en": "Front panel headers",
+    "sys": "board",
+    "role_fr": "Ces rangées de broches reçoivent les câbles du bouton, des prises USB et du casque de la façade.",
+    "role_en": "Front panel headers.",
+    "specs": [
+      "JFP1, JUSB1, JUSB2, JAUD1"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "sata": {
+    "fr": "Ports SATA",
+    "en": "SATA ports",
+    "sys": "board",
+    "role_fr": "Ils serviraient à brancher des disques durs ou des SSD SATA. Aucun n'est utilisé dans ce montage.",
+    "role_en": "Unused SATA ports.",
+    "specs": [
+      "6 ports 6 Gb/s (3 dessinés, schématique)"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "fanHeaders": {
+    "fr": "Connecteurs de ventilateurs",
+    "en": "Fan headers",
+    "sys": "board",
+    "role_fr": "Ils alimentent les ventilateurs à 4 broches et règlent leur vitesse.",
+    "role_en": "Fan headers.",
+    "specs": [
+      "CPU_FAN1, PUMP_FAN1, SYS_FAN1 à 6",
+      "3 dessinés, positions schématiques"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  },
+  "debugLed": {
+    "fr": "DEL de diagnostic EZ Debug",
+    "en": "EZ Debug LEDs",
+    "sys": "board",
+    "role_fr": "Si la tour ne démarre pas, la DEL restée allumée dit quelle étape bloque : processeur, mémoire, graphique ou démarrage.",
+    "role_en": "Boot diagnostic LEDs.",
+    "specs": [
+      "CPU, DRAM, VGA, BOOT"
+    ],
+    "included": "Soudée sur la carte mère : rien à acheter",
+    "shops": null
+  }
+}

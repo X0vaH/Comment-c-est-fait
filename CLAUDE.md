@@ -4,13 +4,14 @@ Référence des sessions Claude Code. Présentation, commandes et sources : [REA
 
 ## Projet
 
-Encyclopédie illustrée personnelle de « comment les choses marchent » (véhicules, corps humain, tour d'ordinateur,
-portable…), pour l'usage du propriétaire seulement. Une « création » par sujet. Site statique sur GitHub Pages, généré
-par Node (modules ES), sans framework ni dépendance.
+Encyclopédie illustrée personnelle de « comment les choses marchent », **sur n'importe quel sujet** (ordinateur, appareil,
+arme, bâtiment, corps humain, véhicule…), pour l'usage du propriétaire seulement. Une « création » par sujet. Site statique
+sur GitHub Pages, généré par Node (modules ES), sans framework ni dépendance.
 
-**Décisions :** isométrique pour le mécanique, planches par couches pour le vivant ; pas de vue 3D (essayée et
-retirée) ; accueil en bureau d'ordinateur ([DESIGN.md](DESIGN.md)) ; ni comptes ni backend ; site gratuit, qui fonctionne sans IA ; le NIV n'est jamais conservé.
-**À prendre :** remplacer Mitchell 1 (manuel du propriétaire proposé) ; licence du code hors `kit/`.
+**Décisions :** dessin isométrique par `anatomy` pour tout sujet, planches par couches pour le vivant ; pas de vue 3D
+(essayée et retirée) ; accueil en bureau d'ordinateur ([DESIGN.md](DESIGN.md)) ; ni comptes ni backend ; site gratuit, qui
+fonctionne sans IA.
+**À prendre :** licence du code hors `kit/`.
 
 ## Architecture
 
@@ -21,25 +22,34 @@ retirée) ; accueil en bureau d'ordinateur ([DESIGN.md](DESIGN.md)) ; ni comptes
 | `src/ctx.mjs`, `src/plan.mjs` | dessin isométrique ; planches |
 | `src/page/` | code du navigateur, concaténé dans la page |
 | `src/gallery.mjs`, `src/page/desktop.js` | accueil : bureau, fenêtres, prompt d'un nouveau modèle |
-| `src/nav.mjs` | navigation des anatomies et boutons fournisseurs |
-| `src/niv-section.mjs`, `src/niv-data.mjs` | section NIV sous l'anatomie d'un véhicule |
-| `data/`, `contracts/`, `services/`, `mcp/` | données sourcées, NIV, serveur MCP (`vin.mjs` et `match.mjs` vont dans la page) |
+| `src/nav.mjs` | navigation des pages de création |
+| `data/` | données sourcées ; `data/research/<slug>.md` : la recherche de chaque modèle |
+| `src/niv-*.mjs`, `contracts/`, `services/`, `mcp/` | véhicules seulement : NIV et serveur MCP (`vin.mjs` et `match.mjs` vont dans la page) |
 | `kit/` | moteur isométrique et audit, code tiers (MIT) : à modifier le moins possible |
 | `docs/` | **site généré et committé** (ne pas éditer les `.html`) |
 
-Seule la section NIV appelle des services (vPIC, rappels NHTSA, EPA), et seulement quand on identifie un NIV. L'accueil ne charge le site
-personnel (`x0vah.github.io`) que si on ouvre sa fenêtre.
+L'accueil ne charge le site personnel (`x0vah.github.io`) que si on ouvre sa fenêtre.
 
-## Nouveau modèle : mettre le calendrier à jour
+## Nouveau modèle
 
-À chaque ajout d'un modèle, mettre sa date de création du jour (`"cree": "AAAA-MM-JJ"`) dans
-`creations/creations.json`, puis `npm run build` : le calendrier de l'accueil se génère à partir de ce champ. Ne jamais
-changer la date d'un modèle existant.
+Procédure à suivre quand le propriétaire demande un nouveau modèle (le prompt de l'accueil ne contient que sa demande).
+Les sous-agents passent **un après l'autre** ; leurs consignes sont dans leur fichier, ne pas les répéter.
+
+1. Avec la skill `prompt-master`, préciser la demande du propriétaire (pièces, fonctionnement, ce qu'il veut voir), sans
+   répéter les consignes des agents. La lui montrer et attendre son accord.
+2. `collect-data`, avec la demande précisée.
+3. `anatomy`, à partir de `data/research/<slug>.md` ([mode d'emploi](creations/README.md)).
+4. `code-review`, qui corrige et fait toutes les vérifications.
+5. Mettre la date du jour (`"cree": "AAAA-MM-JJ"`) dans `creations/creations.json`, puis `npm run build` : le calendrier
+   de l'accueil vient de ce champ. Ne jamais changer la date d'un modèle existant.
+6. Montrer le résultat au propriétaire. Ne committer qu'avec son accord.
+
+Une demande que le site ne sait pas encore faire se dit **avant** de commencer.
 
 ## Sous-agents
 
 `anatomy` (dessin, fiches, page), `collect-data` (recherche web vérifiée avant chaque modèle ; `data/`, `services/`, `mcp/`) et `code-review`, dans `.claude/agents/`.
-Deux au maximum, jamais sur les mêmes fichiers ; ils ne committent pas et n'en lancent pas d'autres.
+Jamais sur les mêmes fichiers ; ils ne committent pas et n'en lancent pas d'autres.
 
 ## Conventions
 
@@ -49,15 +59,24 @@ Deux au maximum, jamais sur les mêmes fichiers ; ils ne committent pas et n'en 
 - Dans la page : `textContent` pour le texte, `safeUrl` (`src/page/sheet.js`) pour les liens externes.
 - Pas de longs décimaux dans les pages : arrondir (le test « aucun NIV » les prendrait pour des NIV).
 - Commits en français (`feat:`, `fix:`, `docs:`, `refactor:`, `chore:`), compte GitHub **X0vaH** seulement.
-- Aucune clé dans le dépôt ; aucun vrai NIV ni numéro de série dans un fichier, le cache, les journaux ou git.
+- Aucune clé dans le dépôt ; aucun numéro de série réel dans un fichier, le cache, les journaux ou git.
 
 ## Règles
 
 1. **Ne jamais inventer une spécification, un prix ou une géométrie « exacte ».** Une donnée absente est « indisponible ».
-2. Chaque donnée technique a sa source et sa variante exacte ; ne pas mélanger deux motorisations ou transmissions.
-3. Prix Canadian Tire : seulement pour un produit que le site confirme pour la voiture.
-4. Préserver les fonctionnalités existantes.
-5. Pas de nouvelle dépendance ni de service qui facture sans le demander.
+2. Chaque donnée technique a sa source et sa variante exacte ; ne pas mélanger deux modèles ou deux versions.
+3. Préserver les fonctionnalités existantes.
+4. Pas de nouvelle dépendance ni de service qui facture sans le demander.
+
+## Véhicules seulement
+
+Ces points ne s'appliquent qu'à une création de type véhicule.
+
+- La page a une section NIV sous l'anatomie, seule à appeler des services (vPIC, rappels NHTSA, EPA), et seulement quand
+  on identifie un NIV. **Le NIV n'est jamais conservé** ; aucun vrai NIV dans un fichier, le cache, les journaux ou git.
+- Ne pas mélanger deux motorisations ou transmissions.
+- Les fiches affichent les magasins ; prix Canadian Tire seulement pour un produit que le site confirme pour la voiture.
+- À prendre : remplacer Mitchell 1 (manuel du propriétaire proposé).
 
 ## Vérifier
 

@@ -3,7 +3,7 @@
 const view = document.querySelector(".sb-view");
 const panel = document.querySelector(".sb-sheet");
 const HOME = (({ x, y, width, height }) => [x, y, width, height])(svg.viewBox.baseVal);
-const STORES = [["canadiantire", "Canadian Tire", "canadiantire.ca"], ["pasuper", "PA Super", "pasuper.com"], ["napa", "NAPA", "napacanada.com"]];
+const STORES = D.stores ?? [["canadiantire", "Canadian Tire", "canadiantire.ca"], ["pasuper", "PA Super", "pasuper.com"], ["napa", "NAPA", "napacanada.com"]];
 // Seuls les liens https vers le site du magasin sont gardés.
 const safeUrl = (url, host) => {
   try {
@@ -47,9 +47,12 @@ function fill(id) {
     for (const s of p.specs) list.append(make("li", null, s));
     nodes.push(make("h3", null, "Caractéristiques"), list);
   }
-  if (D.store) nodes.push(make("h3", null, "En magasin"));
-  if (!D.store) {
+  const shopping = D.store || !!D.stores; // véhicules, ou création qui donne ses magasins
+  if (shopping) nodes.push(make("h3", null, "En magasin"));
+  if (!shopping) {
     // rien à acheter
+  } else if (!p.shops && D.stores) {
+    nodes.push(make("p", "sb-shop-none", p.included ?? "Aucun magasin répertorié pour cette pièce"));
   } else if (!p.shops) {
     nodes.push(make("p", "sb-shop-none", p.sys === "body" ? "Pièce de structure, non vendue en magasin" : "Aucun magasin répertorié pour cette pièce"));
   } else {
@@ -60,9 +63,10 @@ function fill(id) {
       const row = make("li", "sb-shop");
       // Un prix sans date de relevé valide n'est pas affiché.
       const priced = Number.isFinite(s.price) && /^\d{4}-\d{2}-\d{2}$/.test(s.date ?? "");
-      row.append(make("span", "sb-shop-name", name), make("span", priced ? "sb-shop-price" : "sb-shop-price sb-shop-missing", priced ? money(s.price, s.currency) : "Prix non relevé"));
+      row.append(make("span", "sb-shop-name", name), make("span", priced ? "sb-shop-price" : "sb-shop-price sb-shop-missing", priced ? money(s.price, s.currency) : D.stores ? "indisponible" : "Prix non relevé"));
       row.append(make("span", "sb-shop-product", s.product || "Prix non relevé"));
       if (priced) row.append(make("span", "sb-shop-date", `relevé le ${s.date}`));
+      if (s.note) row.append(make("span", "sb-shop-note", s.note));
       const href = safeUrl(s.url, host);
       if (href) {
         const link = make("a", "sb-shop-link", priced ? `Voir chez ${name}` : key === "napa" ? "Ouvrir NAPA" : `Chercher chez ${name}`);

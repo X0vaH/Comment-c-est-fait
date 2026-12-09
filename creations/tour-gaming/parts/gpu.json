@@ -1,0 +1,88 @@
+{
+  "gpu": {
+    "fr": "Carte graphique MSI RTX 5060 Ti 8G SHADOW 2X OC",
+    "en": "Graphics card",
+    "sys": "gpu",
+    "role_fr": "Son processeur graphique calcule chaque image dans sa propre mémoire, puis l'envoie à l'écran.",
+    "role_en": "Graphics card.",
+    "specs": [
+      "8 Go GDDR7, G506T-8S2C (pas la « OC PLUS »)",
+      "231 x 126 x 50 mm selon Best Buy (à vérifier)",
+      "180 W (référence NVIDIA), un connecteur 8 broches"
+    ],
+    "shops": {
+      "bestbuy": {
+        "price": 569.99,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.bestbuy.ca/en-ca/product/msi-geforce-rtx-5060-ti-shadow-2x-oc-8gb-gddr7-video-card/19271268",
+        "product": "MSI RTX 5060 Ti 8G SHADOW 2X OC",
+        "note": "Épuisé en ligne"
+      },
+      "canadacomputers": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadacomputers.com/en/search?s=RTX+5060+Ti+8G+SHADOW+2X+OC",
+        "product": "MSI RTX 5060 Ti 8G SHADOW 2X OC"
+      },
+      "amazon": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.amazon.ca/s?k=MSI+RTX+5060+Ti+8G+SHADOW+2X+OC",
+        "product": "MSI RTX 5060 Ti 8G SHADOW 2X OC"
+      }
+    }
+  },
+  "gpuSink": {
+    "fr": "Radiateur de la carte graphique",
+    "en": "GPU heatsink",
+    "sys": "gpu",
+    "role_fr": "Ses ailettes reçoivent la chaleur de la puce graphique et la cèdent à l'air des ventilateurs.",
+    "role_en": "GPU fins.",
+    "specs": [
+      "Base en cuivre nickelé (à vérifier)",
+      "Ailettes schématiques"
+    ],
+    "included": "Fait partie de la carte graphique",
+    "shops": null
+  },
+  "gpuShroud": {
+    "fr": "Carénage de la carte graphique",
+    "en": "GPU shroud",
+    "sys": "gpu",
+    "role_fr": "La coque entoure le radiateur et canalise l'air des ventilateurs à travers les ailettes.",
+    "role_en": "GPU shroud.",
+    "specs": [
+      "Forme simplifiée"
+    ],
+    "included": "Fait partie de la carte graphique",
+    "shops": null
+  },
+  "gpuFans": {
+    "fr": "Ventilateurs de la carte graphique",
+    "en": "GPU fans",
+    "sys": "gpu",
+    "role_fr": "Placés sous la carte, ils soufflent sur le radiateur. Ouvrez cette fiche pour les voir seuls.",
+    "role_en": "GPU fans.",
+    "specs": [
+      "2 ventilateurs (à vérifier)",
+      "Forme schématique"
+    ],
+    "included": "Fait partie de la carte graphique",
+    "shops": null
+  },
+  "gpuBracket": {
+    "fr": "Équerre et sorties vidéo",
+    "en": "Bracket and video outputs",
+    "sys": "gpu",
+    "role_fr": "L'équerre visse la carte à la paroi arrière et porte les prises où se branche l'écran.",
+    "role_en": "Bracket and outputs.",
+    "specs": [
+      "DisplayPort et HDMI ; nombre exact à vérifier"
+    ],
+    "included": "Fait partie de la carte graphique",
+    "shops": null
+  }
+}

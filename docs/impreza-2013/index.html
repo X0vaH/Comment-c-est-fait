@@ -195,6 +195,7 @@ body{margin:0;background:var(--anatomy-page);color:var(--anatomy-text);font:14px
 .sb-shop-date{grid-column:1/-1;font-size:11px;color:var(--anatomy-muted)}
 .sb-shop-link{grid-column:1/-1;justify-self:start;margin-top:4px;padding:4px 9px;border-radius:3px;font-size:11.5px;color:var(--anatomy-strong);text-decoration:none;box-shadow:0 0 0 1px var(--anatomy-mid)}
 .sb-shop-link:hover,.sb-shop-link:focus-visible{background:var(--anatomy-face);box-shadow:0 0 0 1px var(--anatomy-hi)}
+.sb-shop-note{grid-column:1/-1;font-size:11.5px;color:var(--anatomy-strong)}
 .sb-shop-none{margin:0;color:var(--anatomy-muted)}
 @media (max-width:1100px){.sb-sheet{position:static;width:auto;margin-top:16px;overflow:visible}}
 @media (max-width:899px){
@@ -1163,7 +1164,7 @@ draw(drive(0));
 const view = document.querySelector(".sb-view");
 const panel = document.querySelector(".sb-sheet");
 const HOME = (({ x, y, width, height }) => [x, y, width, height])(svg.viewBox.baseVal);
-const STORES = [["canadiantire", "Canadian Tire", "canadiantire.ca"], ["pasuper", "PA Super", "pasuper.com"], ["napa", "NAPA", "napacanada.com"]];
+const STORES = D.stores ?? [["canadiantire", "Canadian Tire", "canadiantire.ca"], ["pasuper", "PA Super", "pasuper.com"], ["napa", "NAPA", "napacanada.com"]];
 // Seuls les liens https vers le site du magasin sont gardés.
 const safeUrl = (url, host) => {
   try {
@@ -1207,9 +1208,12 @@ function fill(id) {
     for (const s of p.specs) list.append(make("li", null, s));
     nodes.push(make("h3", null, "Caractéristiques"), list);
   }
-  if (D.store) nodes.push(make("h3", null, "En magasin"));
-  if (!D.store) {
+  const shopping = D.store || !!D.stores; // véhicules, ou création qui donne ses magasins
+  if (shopping) nodes.push(make("h3", null, "En magasin"));
+  if (!shopping) {
     // rien à acheter
+  } else if (!p.shops && D.stores) {
+    nodes.push(make("p", "sb-shop-none", p.included ?? "Aucun magasin répertorié pour cette pièce"));
   } else if (!p.shops) {
     nodes.push(make("p", "sb-shop-none", p.sys === "body" ? "Pièce de structure, non vendue en magasin" : "Aucun magasin répertorié pour cette pièce"));
   } else {
@@ -1220,9 +1224,10 @@ function fill(id) {
       const row = make("li", "sb-shop");
       // Un prix sans date de relevé valide n'est pas affiché.
       const priced = Number.isFinite(s.price) && /^\d{4}-\d{2}-\d{2}$/.test(s.date ?? "");
-      row.append(make("span", "sb-shop-name", name), make("span", priced ? "sb-shop-price" : "sb-shop-price sb-shop-missing", priced ? money(s.price, s.currency) : "Prix non relevé"));
+      row.append(make("span", "sb-shop-name", name), make("span", priced ? "sb-shop-price" : "sb-shop-price sb-shop-missing", priced ? money(s.price, s.currency) : D.stores ? "indisponible" : "Prix non relevé"));
       row.append(make("span", "sb-shop-product", s.product || "Prix non relevé"));
       if (priced) row.append(make("span", "sb-shop-date", `relevé le ${s.date}`));
+      if (s.note) row.append(make("span", "sb-shop-note", s.note));
       const href = safeUrl(s.url, host);
       if (href) {
         const link = make("a", "sb-shop-link", priced ? `Voir chez ${name}` : key === "napa" ? "Ouvrir NAPA" : `Chercher chez ${name}`);
@@ -1605,7 +1610,7 @@ document.addEventListener("click", (e) => {
 const legendPanel = document.querySelector(".sb-legend");
 const drawerButton = document.querySelector(".sb-drawer");
 // Derrière le tiroir : inertes tant qu'il est ouvert (pas .sb-work, qui le contient).
-const behind = [...document.querySelectorAll("nav.nv, .sb .iso-plate, .niv, footer.ft")];
+const behind = [...document.querySelectorAll("nav.nv, .sb .iso-plate, .px, .niv, footer.ft")];
 const folds = [...legendPanel.querySelectorAll(".sb-fold")];
 const narrow = matchMedia("(max-width: 899px)");
 
@@ -1768,7 +1773,7 @@ function matchConfigurations(raw, configurations) {
 // ---------- Identification par NIV (sous l'anatomie d'un véhicule) ----------
 // Ajouté après services/vin.mjs et services/match.mjs. Le NIV n'est ni conservé, ni affiché, ni envoyé : seul le motif
 // (sans numéro de série) part vers NHTSA vPIC. Rappels et consommation sont demandés par marque, modèle et année.
-const NIV = {"configurations":[{"id":"subaru-impreza-2013-sedan-fb20-cvt-ca","make":"Subaru","model":"Impreza","year":2013,"trim":null,"body":"sedan","market":"CA","engine":"FB20","displacement_l":2,"transmission":"CVT","drive":"AWD","drawing":"impreza-2013","details":{"variant":"FB20, CVT, AWD","fluids":[["Huile moteur","4,82 L avec filtre · 4,63 L sans filtre · 5,67 L au total (moteur à sec) · 0W-20 synthétique, API SN/SM, ILSAC GF-4/GF-5 (à confirmer)"],["Huile de transmission CVT","12,16 L · Subaru CVT oil for Lineartronic (CVTF), seulement le fluide prescrit ou un équivalent (à confirmer)"],["Différentiel avant","1,37 L · 75W-90 GL-5 (à confirmer)"],["Différentiel arrière","0,75 L · 75W-90 GL-5 (à confirmer)"],["Liquide de refroidissement","8,23 L · Subaru Super Coolant (à confirmer)"],["Liquide de frein","DOT 3 ou DOT 4 (FMVSS 116)"],["Climatisation","0,47 kg · HFC-134a ; huile de compresseur PAG 100 (à confirmer)"],["Réservoir d'essence","54,88 L"]],"fluidsSource":"Source : Mitchell 1 ProDemand, relevé le 2026-12-07","recalls":[["2013063 (2013-02-25)","Démarreur à distance installé par le concessionnaire (télécommande)."],["2018606 (2018-11-02)","Ressorts de soupape pouvant casser, avec risque de panne moteur ou de calage (NHTSA 18V772, Subaru WTY-84) ; remplacement gratuit chez le concessionnaire."],["2019104 (2019-03-01)","Commutateur des feux de freinage pouvant faillir ; avec la CVT, peut empêcher de quitter la position P (NHTSA 19V149, Subaru WUE-90) ; remplacement gratuit chez le concessionnaire."],["2019191 (2019-04-18)","Certains commutateurs d’allumage de remplacement peuvent laisser la clé quitter la position ON en roulant."]],"recallsSource":"Source : Transport Canada, relevé le 2026-12-07. Pour le modèle, pas pour ta voiture"}}],"pages":{"impreza-2013":"../impreza-2013/index.html","corps-humain":"../corps-humain/index.html"}}; // { configurations (avec details, src/niv-data.mjs), pages: { slug: fichier } }
+const NIV = {"configurations":[{"id":"subaru-impreza-2013-sedan-fb20-cvt-ca","make":"Subaru","model":"Impreza","year":2013,"trim":null,"body":"sedan","market":"CA","engine":"FB20","displacement_l":2,"transmission":"CVT","drive":"AWD","drawing":"impreza-2013","details":{"variant":"FB20, CVT, AWD","fluids":[["Huile moteur","4,82 L avec filtre · 4,63 L sans filtre · 5,67 L au total (moteur à sec) · 0W-20 synthétique, API SN/SM, ILSAC GF-4/GF-5 (à confirmer)"],["Huile de transmission CVT","12,16 L · Subaru CVT oil for Lineartronic (CVTF), seulement le fluide prescrit ou un équivalent (à confirmer)"],["Différentiel avant","1,37 L · 75W-90 GL-5 (à confirmer)"],["Différentiel arrière","0,75 L · 75W-90 GL-5 (à confirmer)"],["Liquide de refroidissement","8,23 L · Subaru Super Coolant (à confirmer)"],["Liquide de frein","DOT 3 ou DOT 4 (FMVSS 116)"],["Climatisation","0,47 kg · HFC-134a ; huile de compresseur PAG 100 (à confirmer)"],["Réservoir d'essence","54,88 L"]],"fluidsSource":"Source : Mitchell 1 ProDemand, relevé le 2026-12-07","recalls":[["2013063 (2013-02-25)","Démarreur à distance installé par le concessionnaire (télécommande)."],["2018606 (2018-11-02)","Ressorts de soupape pouvant casser, avec risque de panne moteur ou de calage (NHTSA 18V772, Subaru WTY-84) ; remplacement gratuit chez le concessionnaire."],["2019104 (2019-03-01)","Commutateur des feux de freinage pouvant faillir ; avec la CVT, peut empêcher de quitter la position P (NHTSA 19V149, Subaru WUE-90) ; remplacement gratuit chez le concessionnaire."],["2019191 (2019-04-18)","Certains commutateurs d’allumage de remplacement peuvent laisser la clé quitter la position ON en roulant."]],"recallsSource":"Source : Transport Canada, relevé le 2026-12-07. Pour le modèle, pas pour ta voiture"}}],"pages":{"impreza-2013":"../impreza-2013/index.html","corps-humain":"../corps-humain/index.html","tour-gaming":"../tour-gaming/index.html"}}; // { configurations (avec details, src/niv-data.mjs), pages: { slug: fichier } }
 const form = document.querySelector(".niv-form");
 const input = document.querySelector(".niv-input");
 const reveal = document.querySelector(".niv-reveal input");

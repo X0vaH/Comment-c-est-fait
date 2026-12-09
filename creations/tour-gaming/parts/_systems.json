@@ -1,0 +1,56 @@
+{
+  "case": {
+    "fr": "Boîtier",
+    "en": "Case",
+    "role_fr": "Le boîtier porte et protège toutes les pièces, guide l'air de l'avant vers l'arrière et amène les boutons et les prises sous la main.",
+    "role_en": "The case holds and protects every part, guides air and brings buttons and ports within reach."
+  },
+  "board": {
+    "fr": "Carte mère",
+    "en": "Motherboard",
+    "role_fr": "La carte mère relie toutes les pièces : elle transporte les données entre elles et distribue une partie du courant venu du bloc.",
+    "role_en": "The motherboard connects every part and distributes data and power."
+  },
+  "cpu": {
+    "fr": "Processeur et refroidisseur",
+    "en": "CPU and cooler",
+    "role_fr": "Le processeur exécute le programme ; la pâte, la base, les caloducs, les ailettes et les ventilateurs emportent sa chaleur.",
+    "role_en": "The processor runs the program while the cooler carries its heat away."
+  },
+  "mem": {
+    "fr": "Mémoire et stockage",
+    "en": "Memory and storage",
+    "role_fr": "La mémoire vive garde le travail en cours et se vide à l'extinction ; le SSD garde le système, les jeux et les fichiers sans courant.",
+    "role_en": "RAM holds work in progress; the SSD keeps files without power."
+  },
+  "gpu": {
+    "fr": "Carte graphique",
+    "en": "Graphics card",
+    "role_fr": "La carte graphique calcule les images du jeu dans sa propre mémoire et les envoie à l'écran par ses sorties vidéo.",
+    "role_en": "The graphics card computes the frames and sends them to the screen."
+  },
+  "power": {
+    "fr": "Alimentation",
+    "en": "Power",
+    "role_fr": "Le bloc transforme le courant de la prise en tensions continues et les amène aux pièces par ses câbles détachables.",
+    "role_en": "The power supply turns mains power into DC delivered through modular cables."
+  },
+  "air": {
+    "fr": "Ventilation du boîtier",
+    "en": "Case airflow",
+    "role_fr": "Les ventilateurs du boîtier font entrer l'air frais à l'avant et sortir l'air chaud à l'arrière ; les filtres retiennent la poussière.",
+    "role_en": "Case fans move air front to back; filters catch dust."
+  },
+  "cables": {
+    "fr": "Câbles internes",
+    "en": "Internal cables",
+    "role_fr": "Les câbles de façade et de ventilateurs relient les boutons, les prises et les ventilateurs aux connecteurs de la carte mère.",
+    "role_en": "Front panel and fan cables connect to the motherboard headers."
+  },
+  "ext": {
+    "fr": "Hors de la tour",
+    "en": "Outside the tower",
+    "role_fr": "La prise, l'écran et le clavier montrent où entre le courant et où passent les données. L'écran et le clavier ne sont pas compris.",
+    "role_en": "Outlet, screen and keyboard; screen and keyboard are not included."
+  }
+}

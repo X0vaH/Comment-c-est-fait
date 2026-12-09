@@ -14,6 +14,7 @@ import { buildGallery } from "./src/gallery.mjs";
 import { footerHtml, navHtml } from "./src/nav.mjs";
 import { drawPlan } from "./src/plan.mjs";
 import { nivSection } from "./src/niv-section.mjs";
+import { flowBar, shopSection } from "./src/shop-section.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const THEME = process.argv.includes("--light") ? "light" : "dark";
@@ -27,7 +28,7 @@ if (at >= 0 && !VEHICLES.some((v) => v.slug === only)) {
 for (const vehicle of only ? VEHICLES.filter((v) => v.slug === only) : VEHICLES.filter((v) => v.statut === "publié")) await buildVehicle(vehicle);
 if (!only) console.log("wrote", buildGallery({ root: HERE, vehicles: VEHICLES, theme: THEME }));
 
-// Figure isométrique (véhicules) : kit, ordre de peinture mesuré et audit.
+// Figure isométrique (tout sujet sans PANELS) : kit, ordre de peinture mesuré et audit.
 function drawIso(dir, model, systems) {
   const { FIGURE } = model;
   const ctx = makeCtx({ theme: THEME, dir, model });
@@ -97,10 +98,11 @@ async function buildVehicle(vehicle) {
   const dir = join(HERE, "creations", vehicle.slug);
   const url = (path) => pathToFileURL(join(dir, path)).href;
   const model = await import(url("model.mjs"));
-  const { ENGINE = {}, DRIVE = {}, TIRE, pinOf, drive, GEOMETRY, FIGURE } = model;
+  const { ENGINE = {}, DRIVE = {}, TIRE, pinOf, drive, GEOMETRY, FIGURE, STORES, BUY, FLOWS } = model; // STORES, BUY, FLOWS : facultatifs, hors véhicules
   const modules = await Promise.all(GEOMETRY.map((name) => import(url(`geometry/${name}.mjs`))));
   const isCar = (vehicle.type ?? "vehicule") === "vehicule";
-  const { svg, SYSTEMS, SYSINFO, PARTS, SHEETS, used, PISTONS = [], SPIN = 0, audit } = isCar ? drawIso(dir, model, modules) : drawPlan({ dir, model, modules });
+  const isIso = !model.PANELS; // le dessin vient du modèle ; le type ne règle que NIV, magasins et vocabulaire
+  const { svg, SYSTEMS, SYSINFO, PARTS, SHEETS, used, PISTONS = [], SPIN = 0, audit } = isIso ? drawIso(dir, model, modules) : drawPlan({ dir, model, modules });
   const LABEL = FIGURE.label;
   const noun = isCar ? "pièce" : "élément";
 
@@ -118,8 +120,9 @@ async function buildVehicle(vehicle) {
 
   const DATA = {
     P: audit?.P ?? null,
-    whole: FIGURE.whole ?? "la voiture entière",
+    whole: FIGURE.whole ?? (isCar ? "la voiture entière" : "le modèle entier"),
     store: isCar,
+    stores: STORES,
     systems: SYSTEMS,
     roles: Object.fromEntries(Object.entries(SYSINFO).map(([key, s]) => [key, { role_fr: s.role_fr }])),
     // Fiches des pièces dessinées, avec le nom de produit ; la devise n'est gardée que si elle n'est pas le dollar canadien.
@@ -127,9 +130,9 @@ async function buildVehicle(vehicle) {
       Object.keys(PARTS)
         .filter((id) => used.has(id))
         .map((id) => {
-          const { fr, en, sys, role_fr, specs, shops } = SHEETS[id];
-          const shop = (s) => ({ price: s.price, date: s.date, url: s.url, product: s.product, ...(s.currency && s.currency !== "CAD" ? { currency: s.currency } : {}) });
-          return [id, { fr, en, sys, role_fr, specs, shops: shops ? Object.fromEntries(Object.entries(shops).map(([k, v]) => [k, shop(v)])) : null }];
+          const { fr, en, sys, role_fr, specs, shops, included } = SHEETS[id];
+          const shop = (s) => ({ price: s.price, date: s.date, url: s.url, product: s.product, note: s.note, ...(s.currency && s.currency !== "CAD" ? { currency: s.currency } : {}) });
+          return [id, { fr, en, sys, role_fr, specs, included, shops: shops ? Object.fromEntries(Object.entries(shops).map(([k, v]) => [k, shop(v)])) : null }];
         }),
     ),
     pistons: PISTONS,
@@ -139,8 +142,8 @@ async function buildVehicle(vehicle) {
     spin: SPIN,
   };
 
-  const CSS = readFileSync(join(HERE, "src/page/nav.css"), "utf8") + readFileSync(join(HERE, "src/page/page.css"), "utf8") + (isCar ? "" : readFileSync(join(HERE, "src/page/body.css"), "utf8"));
-  const LIVE = (readFileSync(join(HERE, "src/page/live.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/sheet.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/zoom.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/visibility.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/panel.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/search.js"), "utf8")).replace("__DATA__", () => JSON.stringify(DATA).replace(/</g, "\\u003c")).replace("__PIN__", () => pinOf?.toString() ?? "null").replace("__DRIVE__", () => drive?.toString() ?? "null");
+  const CSS = readFileSync(join(HERE, "src/page/nav.css"), "utf8") + readFileSync(join(HERE, "src/page/page.css"), "utf8") + (isIso ? "" : readFileSync(join(HERE, "src/page/body.css"), "utf8")) + (STORES || FLOWS ? readFileSync(join(HERE, "src/page/shop.css"), "utf8") : "");
+  const LIVE = (readFileSync(join(HERE, "src/page/live.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/sheet.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/zoom.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/visibility.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/panel.js"), "utf8") + "\n" + readFileSync(join(HERE, "src/page/search.js"), "utf8") + (FLOWS ? "\n" + readFileSync(join(HERE, "src/page/flows.js"), "utf8") : "")).replace("__DATA__", () => JSON.stringify(DATA).replace(/</g, "\\u003c")).replace("__PIN__", () => pinOf?.toString() ?? "null").replace("__DRIVE__", () => drive?.toString() ?? "null");
   const theme = THEME === "light" ? "index.html" : "dark.html";
   const niv = isCar ? nivSection(Object.fromEntries(VEHICLES.filter((v) => v.statut === "publié").map((v) => [v.slug, `../${v.slug}/${theme}`]))) : { html: "", css: "", script: "" };
   const corners = `<div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="title">${FIGURE.corner}</span><span class="iso-plate-corner" data-corner="hint">${isCar ? "Cliquez une pièce · ←/→ accélérateur" : "Cliquez un élément pour sa fiche"}</span>${drive ? `<span class="iso-plate-corner" data-corner="readout" data-readout>750 tr/min · 0 km/h</span>` : ""}</div>`;
@@ -150,7 +153,7 @@ async function buildVehicle(vehicle) {
   const stage = `<div class="sb-view"><div class="sb-stage" tabindex="0" aria-label="${LABEL}">${svg}</div>${zoom}<aside class="sb-sheet" role="dialog" aria-labelledby="sb-sheet-title" hidden></aside></div>`;
   const drawer = `<button type="button" class="sb-drawer" aria-expanded="false" aria-controls="sb-panel">${isCar ? "Pièces" : "Éléments"}</button>`;
   const aside = `<aside class="sb-legend" id="sb-panel" aria-label="Liste des pièces"><button type="button" class="sb-drawer-close">Fermer</button><input type="search" class="sb-search" placeholder="Chercher ${isCar ? "une" : "un"} ${noun}  /" aria-label="Chercher ${isCar ? "une" : "un"} ${noun}" autocomplete="off" spellcheck="false"><p class="sb-search-none" role="status"></p>${legend}</aside><div class="sb-backdrop"></div>`;
-  const body = `${navHtml({ theme: THEME, figure: true })}<figure class="iso-figure sb" id="anatomie"><div class="sb-work">${drawer}${aside}<div class="iso-plate">${corners}${stage}${controls}</div></div></figure>${niv.html}${isCar ? footerHtml() : ""}`;
+  const body = `${navHtml({ theme: THEME, figure: true })}<figure class="iso-figure sb" id="anatomie"><div class="sb-work">${drawer}${aside}<div class="iso-plate">${corners}${stage}${controls}${flowBar(FLOWS)}</div></div></figure>${shopSection({ stores: STORES, buy: BUY, sheets: SHEETS })}${niv.html}${isCar ? footerHtml() : ""}`;
   const page = k.pageHtml({ title: FIGURE.title, theme: THEME, body: `<style>${CSS}${niv.css}</style>${body}`, script: kitScript() + LIVE + niv.script, width: 1440 }).replace('<html lang="en">', '<html lang="fr-CA">');
   const name = `docs/${vehicle.slug}/${THEME === "light" ? "index" : "dark"}.html`;
   mkdirSync(join(HERE, "docs", vehicle.slug), { recursive: true });

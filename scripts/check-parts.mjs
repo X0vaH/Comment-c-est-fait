@@ -16,7 +16,6 @@ process.exit(total ? 1 : 0);
 async function checkVehicle(slug, isCar) {
   const vdir = new URL(`creations/${slug}/`, root);
   const dir = new URL("parts/", vdir);
-  const HOSTS = { napa: "napacanada.com", pasuper: "pasuper.com", canadiantire: "canadiantire.ca" };
   const bad = new Map(); // fichier -> [messages]
   const flag = (file, msg) => (bad.get(file) ?? bad.set(file, []).get(file)).push(msg);
 
@@ -30,7 +29,9 @@ async function checkVehicle(slug, isCar) {
     if (typeof s.role_en !== "string" || !s.role_en.trim()) flag("_systems.json", `${key}: role_en vide`);
   }
 
-  const { CAPACITIES = {}, UNSOLD = [] } = await import(new URL("model.mjs", vdir)); // UNSOLD : pièces non vendues en magasin
+  const { CAPACITIES = {}, UNSOLD = [], STORES, BUY = [], FLOWS = [] } = await import(new URL("model.mjs", vdir)); // UNSOLD : pièces non vendues en magasin
+  // Magasins : ceux de la création (STORES, model.mjs), sinon ceux des véhicules.
+  const HOSTS = STORES ? Object.fromEntries(STORES.map(([key, , host]) => [key, host])) : { napa: "napacanada.com", pasuper: "pasuper.com", canadiantire: "canadiantire.ca" };
   const sheets = new Map(); // id -> fichier
   for (const f of files) {
     const data = JSON.parse(readFileSync(new URL(f, dir), "utf8"));
@@ -42,6 +43,8 @@ async function checkVehicle(slug, isCar) {
       if (typeof p.role_fr !== "string" || p.role_fr.length < 60) flag(f, `${id}: role_fr trop court (${(p.role_fr ?? "").length}/60)`);
       if (typeof p.role_en !== "string" || !p.role_en.trim()) flag(f, `${id}: role_en vide`);
       if (!Array.isArray(p.specs) || !p.specs.length) flag(f, `${id}: specs vide`);
+      if (STORES && BUY.includes(id) && !p.shops) flag(f, `${id}: pièce à acheter sans magasins`);
+      if (STORES && !BUY.includes(id) && (p.shops || !p.included)) flag(f, `${id}: attendu shops null et « included » (ou ajouter à BUY)`);
       if (p.shops === null) {
         if (isCar && !UNSOLD.includes(id)) flag(f, `${id}: aucun magasin (absent de UNSOLD)`);
         continue;
@@ -60,6 +63,9 @@ async function checkVehicle(slug, isCar) {
       }
     }
   }
+
+  for (const id of BUY) if (!sheets.has(id)) flag("(achats)", `${id}: dans BUY sans fiche`);
+  for (const flow of FLOWS) for (const [, ids] of flow.steps) for (const id of ids) if (!sheets.has(id)) flag("(parcours)", `${flow.name}: ${id} sans fiche`);
 
   // Capacités (model.mjs, Mitchell 1) : chaque valeur portée par une fiche y figure mot pour mot.
   const specText = files.flatMap((f) => Object.values(JSON.parse(readFileSync(new URL(f, dir), "utf8"))).flatMap((p) => p.specs ?? [])).join("\n");

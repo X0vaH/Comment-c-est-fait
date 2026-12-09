@@ -3,7 +3,7 @@
 const legendPanel = document.querySelector(".sb-legend");
 const drawerButton = document.querySelector(".sb-drawer");
 // Derrière le tiroir : inertes tant qu'il est ouvert (pas .sb-work, qui le contient).
-const behind = [...document.querySelectorAll("nav.nv, .sb .iso-plate, .niv, footer.ft")];
+const behind = [...document.querySelectorAll("nav.nv, .sb .iso-plate, .px, .niv, footer.ft")];
 const folds = [...legendPanel.querySelectorAll(".sb-fold")];
 const narrow = matchMedia("(max-width: 899px)");
 

@@ -1,0 +1,217 @@
+{
+  "chassis": {
+    "fr": "Boîtier Corsair FRAME 4000D RS",
+    "en": "Case (Corsair FRAME 4000D RS)",
+    "sys": "case",
+    "role_fr": "L'ossature en acier porte la carte mère, le bloc, les ventilateurs et les panneaux. Elle protège les pièces et fixe le chemin de l'air.",
+    "role_en": "Steel frame holding every part.",
+    "specs": [
+      "Noir, CC-9011312-WW, livré avec 3 ventilateurs RS120",
+      "486 x 490 x 239 mm (hauteur x longueur x largeur)",
+      "Carte graphique jusqu'à 430 mm, refroidisseur jusqu'à 170 mm",
+      "7 fentes d'extension selon Corsair (Best Buy en annonce 11)"
+    ],
+    "shops": {
+      "bestbuy": {
+        "price": 139.99,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.bestbuy.ca/en-ca/product/corsair-frame-4000d-mid-tower-atx-computer-case-black/18906095",
+        "product": "Corsair FRAME 4000D RS, noir",
+        "note": "Épuisé en ligne"
+      },
+      "canadacomputers": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadacomputers.com/en/search?s=CC-9011312-WW",
+        "product": "Corsair FRAME 4000D RS, noir"
+      },
+      "amazon": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.amazon.ca/s?k=CC-9011312-WW",
+        "product": "Corsair FRAME 4000D RS, noir"
+      }
+    }
+  },
+  "feet": {
+    "fr": "Pieds",
+    "en": "Case feet",
+    "sys": "case",
+    "role_fr": "Les pieds surélèvent la tour pour que le bloc puisse aspirer l'air par le dessous, à travers son filtre.",
+    "role_en": "Feet lift the tower.",
+    "specs": [
+      "Forme schématique"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "tray": {
+    "fr": "Plateau de carte mère",
+    "en": "Motherboard tray",
+    "sys": "case",
+    "role_fr": "La cloison reçoit la carte mère d'un côté et cache les câbles de l'autre, avec des points d'attache pour les tenir.",
+    "role_en": "Wall holding the board.",
+    "specs": [
+      "37 mm d'espace pour les câbles à l'arrière"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "grommets": {
+    "fr": "Passe-fils",
+    "en": "Cable pass-throughs",
+    "sys": "case",
+    "role_fr": "Ces passages dans le plateau laissent sortir chaque câble près de sa prise, sans qu'il traîne devant les pièces.",
+    "role_en": "Openings letting cables through.",
+    "specs": [
+      "Emplacements schématiques"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "standoffs": {
+    "fr": "Entretoises de carte mère",
+    "en": "Motherboard standoffs",
+    "sys": "case",
+    "role_fr": "Elles tiennent la carte mère décollée du métal. Une entretoise en trop sous la carte pourrait causer un court-circuit.",
+    "role_en": "Spacers keeping the board off the metal.",
+    "specs": [
+      "Vis 6-32 x 6 mm (quantités confirmées pour la série seulement)",
+      "Positions schématiques"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "rearWall": {
+    "fr": "Paroi arrière",
+    "en": "Rear panel",
+    "sys": "case",
+    "role_fr": "La paroi reçoit les prises de la carte mère et de la carte graphique, le ventilateur de sortie et le bloc d'alimentation.",
+    "role_en": "Back wall.",
+    "specs": [
+      "Vue de l'intérieur, forme simplifiée"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "slotCovers": {
+    "fr": "Caches de fentes d'extension",
+    "en": "Expansion slot covers",
+    "sys": "case",
+    "role_fr": "Ces lamelles bouchent les fentes inutilisées à l'arrière, pour garder la poussière dehors et l'air sur son trajet.",
+    "role_en": "Blanks closing unused slots.",
+    "specs": [
+      "Nombre dessiné : schématique"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "psuCover": {
+    "fr": "Cache du bloc d'alimentation",
+    "en": "PSU cover",
+    "sys": "case",
+    "role_fr": "Cette tablette sépare le bloc et ses câbles du reste de la tour, et porte le support de la carte graphique.",
+    "role_en": "Shelf over the PSU.",
+    "specs": [
+      "Places pour 2 ventilateurs de 120 mm",
+      "Joue latérale non dessinée, pour voir le bloc"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "gpuSupport": {
+    "fr": "Support anti-affaissement",
+    "en": "GPU anti-sag bracket",
+    "sys": "case",
+    "role_fr": "Ce petit appui soutient l'extrémité libre de la carte graphique pour qu'elle ne force pas sur la fente avec son poids.",
+    "role_en": "Prop under the card.",
+    "specs": [
+      "Forme schématique"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "powerButton": {
+    "fr": "Bouton d'alimentation avec DEL",
+    "en": "Power button with LED",
+    "sys": "case",
+    "role_fr": "Il envoie à la carte mère la demande de démarrage ou d'arrêt ; sa DEL indique que la tour est allumée.",
+    "role_en": "Power button.",
+    "specs": [
+      "Relié au connecteur JFP1",
+      "Aucun bouton de redémarrage dessiné (présence à vérifier)"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "frontPorts": {
+    "fr": "Prises de façade",
+    "en": "Front I/O ports",
+    "sys": "case",
+    "role_fr": "Elles mettent des prises USB et une prise casque à portée de main, reliées par câbles à la carte mère.",
+    "role_en": "Front USB and headset ports.",
+    "specs": [
+      "2 USB-A 3.2 Gen 1, 1 USB-C, 1 prise casque et micro",
+      "USB-C : au plus 10 Gb/s avec cette carte mère"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "glass": {
+    "fr": "Vitre latérale (retirée)",
+    "en": "Tempered glass side panel",
+    "sys": "case",
+    "role_fr": "La vitre ferme le côté gauche et laisse voir l'intérieur. Elle est retirée ici et posée debout derrière la tour.",
+    "role_en": "Glass side panel, removed.",
+    "specs": [
+      "Verre trempé",
+      "Vis à serrage manuel à l'arrière, ergots à l'avant",
+      "Taille approximative"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "steelSide": {
+    "fr": "Panneau d'acier (côté droit)",
+    "en": "Steel side panel",
+    "sys": "case",
+    "role_fr": "Il ferme le côté des câbles, derrière le plateau de carte mère, et protège les branchements.",
+    "role_en": "Steel side panel.",
+    "specs": [
+      "Se retire en dévissant à l'arrière",
+      "En place, caché derrière le plateau"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "frontPanel": {
+    "fr": "Façade ajourée (retirée)",
+    "en": "Mesh front panel",
+    "sys": "case",
+    "role_fr": "La façade laisse entrer l'air frais par ses ouvertures et protège les ventilateurs. Elle est retirée ici et posée devant la tour.",
+    "role_en": "Front panel, removed.",
+    "specs": [
+      "Acier ajouré « 3D-Y » (motif simplifié)",
+      "Se tire : 2 attaches à bille"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  },
+  "topPanel": {
+    "fr": "Dessus ajouré (retiré)",
+    "en": "Top panel",
+    "sys": "case",
+    "role_fr": "Le dessus laisse monter l'air chaud et protège les emplacements de ventilateurs. Il est retiré pour qu'on voie l'intérieur.",
+    "role_en": "Top panel, removed.",
+    "specs": [
+      "2 vis imperdables et une sangle (ce n'est pas une poignée)",
+      "Places pour 3 ventilateurs de 120 mm",
+      "Motif simplifié"
+    ],
+    "included": "Fournie avec le boîtier",
+    "shops": null
+  }
+}

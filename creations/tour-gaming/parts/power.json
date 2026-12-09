@@ -1,0 +1,111 @@
+{
+  "psu": {
+    "fr": "Bloc d'alimentation Corsair RM750e",
+    "en": "Power supply",
+    "sys": "power",
+    "role_fr": "Il transforme le courant de la prise (100 à 240 V) en tensions continues pour toute la tour.",
+    "role_en": "Power supply.",
+    "specs": [
+      "750 W, CP-9020295-NA, entièrement modulaire",
+      "ATX 3.1, PCIe 5.1, Cybenetics Gold",
+      "140 x 150 x 86 mm, garantie 7 ans"
+    ],
+    "shops": {
+      "bestbuy": {
+        "price": 124.98,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.bestbuy.ca/en-ca/product/corsair-rme-series-750-watt-atx-modular-power-supply/18933273",
+        "product": "Corsair RM750e 750 W",
+        "note": "Prix réduit, fin annoncée le 2026-12-11 (courant : 144,98 $)"
+      },
+      "canadacomputers": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadacomputers.com/en/search?s=CP-9020295-NA",
+        "product": "Corsair RM750e 750 W"
+      },
+      "amazon": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.amazon.ca/s?k=CP-9020295-NA",
+        "product": "Corsair RM750e 750 W"
+      }
+    }
+  },
+  "psuFan": {
+    "fr": "Ventilateur du bloc",
+    "en": "PSU fan",
+    "sys": "power",
+    "role_fr": "Il aspire l'air sous la tour pour refroidir le bloc, et s'arrête quand la charge est faible.",
+    "role_en": "PSU fan.",
+    "specs": [
+      "120 mm, arrêt à faible charge"
+    ],
+    "included": "Fournie avec le bloc d'alimentation",
+    "shops": null
+  },
+  "psuInlet": {
+    "fr": "Entrée secteur et interrupteur",
+    "en": "AC inlet and switch",
+    "sys": "power",
+    "role_fr": "Le cordon s'y branche ; l'interrupteur coupe tout, même la tension de veille.",
+    "role_en": "Inlet and switch.",
+    "specs": [
+      "100 à 240 V",
+      "Forme schématique"
+    ],
+    "included": "Fournie avec le bloc d'alimentation",
+    "shops": null
+  },
+  "cord": {
+    "fr": "Cordon secteur",
+    "en": "Power cord",
+    "sys": "power",
+    "role_fr": "Il amène le courant de la prise murale jusqu'au bloc d'alimentation de la tour.",
+    "role_en": "Power cord.",
+    "specs": [
+      "Trajet libre"
+    ],
+    "included": "Fournie avec le bloc d'alimentation",
+    "shops": null
+  },
+  "cable24": {
+    "fr": "Câble 24 broches",
+    "en": "24-pin cable",
+    "sys": "power",
+    "role_fr": "Il alimente la carte mère et porte les signaux PS_ON# et PWR_OK du démarrage.",
+    "role_en": "24-pin cable.",
+    "specs": [
+      "610 mm ; passe derrière le plateau"
+    ],
+    "included": "Fournie avec le bloc d'alimentation",
+    "shops": null
+  },
+  "cableCpu": {
+    "fr": "Câble EPS du processeur",
+    "en": "CPU EPS cable",
+    "sys": "power",
+    "role_fr": "Il amène le 12 V aux régulateurs du processeur, en haut de la carte mère.",
+    "role_en": "EPS cable.",
+    "specs": [
+      "EPS 4+4, 750 mm"
+    ],
+    "included": "Fournie avec le bloc d'alimentation",
+    "shops": null
+  },
+  "cableGpu": {
+    "fr": "Câble PCIe de la carte graphique",
+    "en": "PCIe power cable",
+    "sys": "power",
+    "role_fr": "Il donne à la carte graphique le courant que la fente seule ne peut pas fournir.",
+    "role_en": "PCIe cable.",
+    "specs": [
+      "PCIe 6+2 (8 broches), 650 mm (branchement à vérifier)"
+    ],
+    "included": "Fournie avec le bloc d'alimentation",
+    "shops": null
+  }
+}

@@ -21,5 +21,15 @@
     "resume_fr": "Muscles, os, organes, vaisseaux et nerfs : chaque élément nommé en français et en anglais, avec son utilité.",
     "resume_en": "Muscles, bones, organs, vessels and nerves, each named and explained.",
     "cree": "2026-12-08"
+  },
+  {
+    "slug": "tour-gaming",
+    "type": "ordinateur",
+    "titre": "Tour d’ordinateur de jeu",
+    "title": "Gaming PC tower",
+    "statut": "publié",
+    "resume_fr": "Tour ATX ouverte en isométrique : Ryzen 5 7600X, RTX 5060 Ti, démarrage, données, courant, air, branchements et prix en magasin.",
+    "resume_en": "Open ATX tower in isometric: parts, boot, data, power, airflow, wiring and store prices.",
+    "cree": "2026-12-08"
   }
 ]

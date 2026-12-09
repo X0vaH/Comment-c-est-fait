@@ -13,12 +13,22 @@ creations/
 ```
 
 - `cree` : date de création (`AAAA-MM-JJ`), montrée dans le calendrier de l'accueil.
-- `type` : absent = véhicule (isométrique, accélérateur, NIV, magasins). Autre valeur (`corps`, `ordinateur`) : planches.
+- `type` : absent = véhicule (NIV, magasins). Autre valeur (`corps`, `ordinateur`…) : ni NIV, et pas de magasins sauf ceux que `model.mjs` déclare (`STORES`).
+- Le **dessin** ne dépend pas du type : isométrique pour n'importe quel sujet ; planches seulement si `model.mjs`
+  exporte `PANELS`.
 
 ## Avant de dessiner
 
 Pour tout nouveau modèle : le sous-agent `collect-data` écrit `data/research/<slug>.md` (sources officielles lues et
 vérifiées) ; ajouter ensuite sa date du jour dans `cree`.
+
+## Créer un dessin isométrique (tout sujet)
+
+Dessiné par le sous-agent `anatomy`. `model.mjs` exporte `SIZE` (`{ length, width, height }`, en unités du dessin ;
+un véhicule exporte plutôt `CAR` et `TIRE`), `GEOMETRY` et `FIGURE` (`corner`, `label`, `footprint`, `whole`). Les modules
+de `geometry/` utilisent les outils de `src/ctx.mjs` (`box`, `cylV`, `prism`, `rod`, `route`…). `drive` est facultatif
+(il ajoute l'accélérateur). Facultatifs : `CAMERA` (autre angle de vue), `STORES` et `BUY` (magasins et pièces à
+acheter ; les autres fiches disent avec quoi elles viennent, champ `included`), `FLOWS` (parcours sous la figure). Puis `npm run build`, `check`, `audit`, `lines`, `preview`.
 
 ## Créer une création en planches
 

@@ -1,0 +1,125 @@
+{
+  "cpu": {
+    "fr": "Processeur AMD Ryzen 5 7600X",
+    "en": "Processor",
+    "sys": "cpu",
+    "role_fr": "Il exécute le programme du jeu, calcule sa logique et prépare le travail de la carte graphique.",
+    "role_en": "Processor.",
+    "specs": [
+      "6 cœurs, 12 fils, Zen 4",
+      "4,7 GHz de base, 5,3 GHz au maximum, 38 Mo de cache",
+      "105 W de TDP, socle AM5, refroidisseur à part"
+    ],
+    "shops": {
+      "bestbuy": {
+        "price": 214.98,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.bestbuy.ca/en-ca/product/amd-ryzen-5-7600x-6-core-4-7ghz-am5-processor/16489534",
+        "product": "AMD Ryzen 5 7600X",
+        "note": "Prix réduit (courant : 289,98 $)"
+      },
+      "canadacomputers": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadacomputers.com/en/search?s=Ryzen+5+7600X",
+        "product": "AMD Ryzen 5 7600X"
+      },
+      "amazon": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.amazon.ca/s?k=AMD+Ryzen+5+7600X",
+        "product": "AMD Ryzen 5 7600X"
+      }
+    }
+  },
+  "paste": {
+    "fr": "Pâte thermique",
+    "en": "Thermal paste",
+    "sys": "cpu",
+    "role_fr": "Elle comble les petits vides entre le capot du processeur et la base du refroidisseur, pour que la chaleur passe.",
+    "role_en": "Thermal paste.",
+    "specs": [
+      "TF7 fournie (à vérifier)",
+      "Épaisseur dessinée exagérée"
+    ],
+    "included": "Fournie avec le refroidisseur",
+    "shops": null
+  },
+  "cooler": {
+    "fr": "Refroidisseur Peerless Assassin 120 SE",
+    "en": "CPU cooler",
+    "sys": "cpu",
+    "role_fr": "Ses deux tours d'ailettes offrent une grande surface à l'air, qui emporte la chaleur montée par les caloducs.",
+    "role_en": "Twin tower cooler.",
+    "specs": [
+      "Thermalright, sans ARGB (pas V2 ni V3)",
+      "125 x 110 x 155 mm, 730 g (radiateur seul)",
+      "AM4 et AM5"
+    ],
+    "shops": {
+      "bestbuy": {
+        "price": 51.99,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.bestbuy.ca/en-ca/product/peerless-assassin-120-se-cpu-air-cooler-6-heat-pipes-cpu-cooler-dual-120mm-tl-c12c-pwm-fan-aluminium-heatsink-cover-aghp-technology-for-amd-am4-am5-intel-1150-1151-1200-1700/19470673",
+        "product": "Thermalright Peerless Assassin 120 SE",
+        "note": "Vendu par un tiers : Blue Ocean"
+      },
+      "canadacomputers": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.canadacomputers.com/en/search?s=Peerless+Assassin+120+SE",
+        "product": "Thermalright Peerless Assassin 120 SE"
+      },
+      "amazon": {
+        "price": null,
+        "currency": "CAD",
+        "date": "2026-12-08",
+        "url": "https://www.amazon.ca/s?k=Thermalright+Peerless+Assassin+120+SE",
+        "product": "Thermalright Peerless Assassin 120 SE"
+      }
+    }
+  },
+  "coolerBase": {
+    "fr": "Base et fixation du refroidisseur",
+    "en": "Cooler base",
+    "sys": "cpu",
+    "role_fr": "La base de cuivre presse sur le processeur et passe sa chaleur aux caloducs ; la barre la visse au socle.",
+    "role_en": "Cooler base.",
+    "specs": [
+      "Cuivre nickelé",
+      "Fixation schématique"
+    ],
+    "included": "Fournie avec le refroidisseur",
+    "shops": null
+  },
+  "heatpipes": {
+    "fr": "Caloducs",
+    "en": "Heat pipes",
+    "sys": "cpu",
+    "role_fr": "Un liquide s'y évapore au chaud et se recondense dans les ailettes : la chaleur voyage vite, sans pompe.",
+    "role_en": "Heat pipes.",
+    "specs": [
+      "6 caloducs de 6 mm"
+    ],
+    "included": "Fournie avec le refroidisseur",
+    "shops": null
+  },
+  "coolerFans": {
+    "fr": "Ventilateurs du refroidisseur",
+    "en": "Cooler fans",
+    "sys": "cpu",
+    "role_fr": "Ils poussent l'air à travers les deux tours, vers le ventilateur de sortie. Celui d'en avant est remonté pour dégager la mémoire.",
+    "role_en": "Cooler fans.",
+    "specs": [
+      "TL-C12C 120 mm, 1550 tr/min ±10 %, 4 broches",
+      "Nombre et sens du souffle : à vérifier"
+    ],
+    "included": "Fournie avec le refroidisseur",
+    "shops": null
+  }
+}

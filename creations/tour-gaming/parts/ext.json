@@ -1,0 +1,62 @@
+{
+  "outlet": {
+    "fr": "Prise murale",
+    "en": "Wall outlet",
+    "sys": "ext",
+    "role_fr": "C'est la source du courant alternatif qui alimente toute la tour et l'écran.",
+    "role_en": "Outlet.",
+    "specs": [
+      "Forme schématique"
+    ],
+    "included": "Non comprise dans ce montage",
+    "shops": null
+  },
+  "monitor": {
+    "fr": "Écran (non compris)",
+    "en": "Monitor",
+    "sys": "ext",
+    "role_fr": "Il affiche les images calculées par la carte graphique. On le branche sur la carte graphique, pas sur la carte mère.",
+    "role_en": "Monitor.",
+    "specs": [
+      "Taille et forme symboliques"
+    ],
+    "included": "Non comprise dans ce montage",
+    "shops": null
+  },
+  "dpCable": {
+    "fr": "Câble vidéo (non compris)",
+    "en": "Video cable",
+    "sys": "ext",
+    "role_fr": "Il porte les images de la carte graphique jusqu'à l'écran, à chaque rafraîchissement.",
+    "role_en": "Video cable.",
+    "specs": [
+      "DisplayPort ou HDMI"
+    ],
+    "included": "Non comprise dans ce montage",
+    "shops": null
+  },
+  "keyboard": {
+    "fr": "Clavier (non compris)",
+    "en": "Keyboard",
+    "sys": "ext",
+    "role_fr": "Il envoie les touches du joueur à l'ordinateur ; la souris, non dessinée, fait de même.",
+    "role_en": "Keyboard.",
+    "specs": [
+      "Taille et forme symboliques"
+    ],
+    "included": "Non comprise dans ce montage",
+    "shops": null
+  },
+  "usbLine": {
+    "fr": "Câble USB du clavier (non compris)",
+    "en": "Keyboard cable",
+    "sys": "ext",
+    "role_fr": "Il porte les touches du clavier jusqu'à une prise arrière de la carte mère.",
+    "role_en": "USB cable.",
+    "specs": [
+      "USB"
+    ],
+    "included": "Non comprise dans ce montage",
+    "shops": null
+  }
+}
