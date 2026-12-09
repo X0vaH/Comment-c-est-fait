@@ -1,0 +1,70 @@
+{
+  "tricepsLong": {
+    "fr": "Triceps, longue portion",
+    "en": "Triceps, long head",
+    "sys": "triceps",
+    "role_fr": "Étend le coude ; étend et adduit le bras, car il traverse l'épaule (W19).",
+    "role_en": "Straightens the elbow.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. triceps brachii, caput longum",
+      "Nom de salle (usage courant, non sourcé) : triceps long head",
+      "Groupe : Triceps · position (à valider avec un atlas) : superficiel, dos (face postérieure du bras)",
+      "Origine : Tubercule infra-glénoïdal (W19, S3)",
+      "Insertion : Olécrane de l'ulna, par le tendon commun (W19)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : extensions à la poulie, extensions couché, dips, développés prise serrée, pompes (W19, sans lien à une portion précise)",
+      "Sources et confiance : confirmée (S3 + W19) ; insertion à vérifier"
+    ],
+    "shops": null
+  },
+  "tricepsLateral": {
+    "fr": "Triceps, vaste latéral",
+    "en": "Triceps, lateral head",
+    "sys": "triceps",
+    "role_fr": "Étend le coude ; c'est le chef externe, visible sur le côté de l'arrière du bras (W19).",
+    "role_en": "Straightens the elbow.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. triceps brachii, caput laterale",
+      "Nom de salle (usage courant, non sourcé) : triceps lateral head",
+      "Groupe : Triceps · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Face dorsale de l'humérus, au-dessus du sillon radial (W19)",
+      "Insertion : Olécrane (W19)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : mêmes exercices que le triceps ; aucune page lue ne relie un exercice à une portion",
+      "Sources et confiance : à vérifier (W19)"
+    ],
+    "shops": null
+  },
+  "tricepsMedial": {
+    "fr": "Triceps, vaste médial",
+    "en": "Triceps, medial head",
+    "sys": "triceps",
+    "role_fr": "Étend le coude ; c'est le chef profond, caché sous les deux autres (W19).",
+    "role_en": "Straightens the elbow.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. triceps brachii, caput mediale",
+      "Nom de salle (usage courant, non sourcé) : triceps medial head",
+      "Groupe : Triceps · position (à valider avec un atlas) : profond (sous la longue portion et le latéral), dos",
+      "Origine : Face dorsale de l'humérus, sous le sillon radial, septum intermusculaire médial (W19)",
+      "Insertion : Olécrane (W19)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : mêmes exercices que le triceps ; aucune page lue ne relie un exercice à une portion",
+      "Sources et confiance : à vérifier (W19)"
+    ],
+    "shops": null
+  },
+  "anconeus": {
+    "fr": "Anconé",
+    "en": "Anconeus",
+    "sys": "triceps",
+    "role_fr": "Aide le triceps (rôle jugé « trivial » chez l'humain) ; stabilise le coude (W21).",
+    "role_en": "Helps the triceps, steadies the elbow.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. anconeus",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Triceps · position (à valider avec un atlas) : superficiel (petit), dos",
+      "Origine : Épicondyle latéral de l'humérus (W21, S3)",
+      "Insertion : Face latérale de l'olécrane et haut de l'ulna (W21)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : développé couché : aide l'extension (E1)",
+      "Sources et confiance : confirmée (S3 + W21)"
+    ],
+    "shops": null
+  }
+}

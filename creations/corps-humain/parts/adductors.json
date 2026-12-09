@@ -1,0 +1,87 @@
+{
+  "adductorMagnus": {
+    "fr": "Grand adducteur",
+    "en": "Adductor magnus",
+    "sys": "adductors",
+    "role_fr": "Adduction de la hanche ; portion pubo-fémorale : flexion ; portion ischio-condylienne : extension (W43). Muscle composite, deux nerfs différents.",
+    "role_en": "Brings the thigh inward.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. adductor magnus",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Adducteurs · position (à valider avec un atlas) : profond à superficiel (masse interne), face et dos",
+      "Origine : Branches du pubis et de l'ischium ; tubérosité ischiatique (W43)",
+      "Insertion : Ligne âpre et tubercule de l'adducteur du condyle médial du fémur (W43)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : squat : agoniste principal (E3)",
+      "Sources et confiance : confirmée (S4 + W43) ; insertion à vérifier"
+    ],
+    "shops": null
+  },
+  "adductorLongus": {
+    "fr": "Long adducteur",
+    "en": "Adductor longus",
+    "sys": "adductors",
+    "role_fr": "Adduit la cuisse et la fait tourner vers l'extérieur ; flexion modérée (W44).",
+    "role_en": "Brings the thigh inward.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. adductor longus",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Adducteurs · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Corps du pubis sous la crête, latéral à la symphyse (W44, S4)",
+      "Insertion : Tiers moyen de la lèvre médiale de la ligne âpre (W44)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S4 + W44)"
+    ],
+    "shops": null
+  },
+  "adductorBrevis": {
+    "fr": "Court adducteur",
+    "en": "Adductor brevis",
+    "sys": "adductors",
+    "role_fr": "Adduit la cuisse, c'est-à-dire la rapproche de l'autre jambe ; fléchisseur accessoire de la hanche (W45).",
+    "role_en": "Brings the thigh inward.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. adductor brevis",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Adducteurs · position (à valider avec un atlas) : profond, face",
+      "Origine : Face antérieure de la branche inférieure et corps du pubis (W45, S4)",
+      "Insertion : Petit trochanter et ligne âpre (W45)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S4 + W45)"
+    ],
+    "shops": null
+  },
+  "gracilis": {
+    "fr": "Gracile",
+    "en": "Gracilis",
+    "sys": "adductors",
+    "role_fr": "Adduit la cuisse et fléchit le genou ; la rotation dépend de la position (W46).",
+    "role_en": "Brings the thigh inward, bends the knee.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. gracilis",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Adducteurs · position (à valider avec un atlas) : superficiel, face (bord interne)",
+      "Origine : Symphyse et arcade pubienne (W46, S4)",
+      "Insertion : Face médiale haute du tibia, patte d'oie (W46)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S4 + W46)"
+    ],
+    "shops": null
+  },
+  "pectineus": {
+    "fr": "Pectiné",
+    "en": "Pectineus",
+    "sys": "adductors",
+    "role_fr": "Flexion et adduction de la hanche (W47). Désaccord : W47 donne la rotation interne dans le texte et externe dans l'encadré ; rotation non retenue.",
+    "role_en": "Lifts and brings the thigh inward.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. pectineus",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Adducteurs · position (à valider avec un atlas) : profond, face",
+      "Origine : Ligne pectinée du pubis (W47, S4)",
+      "Insertion : Ligne pectinée du fémur (W47)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée pour origine et flexion/adduction (S4 + W47)"
+    ],
+    "shops": null
+  }
+}

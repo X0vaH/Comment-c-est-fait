@@ -33,7 +33,7 @@ acheter ; les autres fiches disent avec quoi elles viennent, champ `included`), 
 ## Créer une création en planches
 
 Prendre `corps-humain/` pour modèle : `model.mjs` exporte `PANELS`, `CELL`, `COLUMNS`,
-`SILHOUETTE`, `GEOMETRY`, `FIGURE` ; les modules dessinent avec `g.on`, `g.shape`, `g.oval`, `g.line`
+`SILHOUETTE`, `GEOMETRY`, `FIGURE` ; les modules dessinent avec `g.on`, et `g.shape`
 (`src/plan.mjs`). Puis `npm run build`, `npm run check`, `npm run preview`.
 
 ## Construire un véhicule de la file

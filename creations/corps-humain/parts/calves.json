@@ -1,0 +1,70 @@
+{
+  "gastrocMedial": {
+    "fr": "Gastrocnémien, chef médial",
+    "en": "Gastrocnemius, medial head",
+    "sys": "calves",
+    "role_fr": "Pointe le pied et fléchit le genou ; surtout en courant et en sautant (W48).",
+    "role_en": "Points the foot, bends the knee.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. gastrocnemius, caput mediale",
+      "Nom de salle (usage courant, non sourcé) : calves",
+      "Groupe : Mollets et jambe · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Condyle médial du fémur (W48, S4)",
+      "Insertion : Tendon calcanéen, face postérieure du calcanéus (W48)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : élévations de mollets debout : « travaille davantage le gastrocnémien » (E8)",
+      "Sources et confiance : confirmée (S4 + W48)"
+    ],
+    "shops": null
+  },
+  "gastrocLateral": {
+    "fr": "Gastrocnémien, chef latéral",
+    "en": "Gastrocnemius, lateral head",
+    "sys": "calves",
+    "role_fr": "Pointe le pied et fléchit le genou ; surtout en courant et en sautant (W48).",
+    "role_en": "Points the foot, bends the knee.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. gastrocnemius, caput laterale",
+      "Nom de salle (usage courant, non sourcé) : calves",
+      "Groupe : Mollets et jambe · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Condyle latéral du fémur (W48, S4)",
+      "Insertion : Tendon calcanéen, face postérieure du calcanéus (W48)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : élévations de mollets debout : « travaille davantage le gastrocnémien » (E8)",
+      "Sources et confiance : confirmée (S4 + W48)"
+    ],
+    "shops": null
+  },
+  "soleus": {
+    "fr": "Soléaire",
+    "en": "Soleus",
+    "sys": "calves",
+    "role_fr": "Flexion plantaire ; maintien de la posture ; pompe veineuse (W49).",
+    "role_en": "Points the foot, holds posture.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. soleus",
+      "Nom de salle (usage courant, non sourcé) : soleus",
+      "Groupe : Mollets et jambe · position (à valider avec un atlas) : profond (sous le gastrocnémien), dos",
+      "Origine : Tête et quart supérieur de la fibula, ligne du soléaire du tibia (W49)",
+      "Insertion : Tendon calcanéen (W49)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : élévations de mollets assis, genou fléchi : accent sur le soléaire (E8)",
+      "Sources et confiance : confirmée (S4 + W49)"
+    ],
+    "shops": null
+  },
+  "tibialisAnterior": {
+    "fr": "Tibial antérieur",
+    "en": "Tibialis anterior",
+    "sys": "calves",
+    "role_fr": "Relève le pied (dorsiflexion) et tourne la plante vers l'intérieur ; ralentit le mouvement (W50).",
+    "role_en": "Lifts the foot.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. tibialis anterior",
+      "Nom de salle (usage courant, non sourcé) : shins",
+      "Groupe : Mollets et jambe · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Deux tiers supérieurs de la face latérale du tibia, membrane interosseuse (W50)",
+      "Insertion : Cunéiforme médial et base du 1er métatarsien (W50)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S4 + W50)"
+    ],
+    "shops": null
+  }
+}

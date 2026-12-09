@@ -1,0 +1,138 @@
+{
+  "brachioradialis": {
+    "fr": "Brachio-radial",
+    "en": "Brachioradialis",
+    "sys": "forearm",
+    "role_fr": "Fléchit le coude, surtout rapidement ou sous charge ; stabilise en position médiane (W20, S3).",
+    "role_en": "Bends the elbow, mostly under load.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. brachioradialis",
+      "Nom de salle (usage courant, non sourcé) : brachioradialis",
+      "Groupe : Avant-bras · position (à valider avec un atlas) : superficiel, face (visible sur le côté)",
+      "Origine : Crête supracondylaire latérale de l'humérus (W20, S3)",
+      "Insertion : Processus styloïde du radius (W20)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : curl : cible aussi le brachio-radial (E10)",
+      "Sources et confiance : confirmée (S3 + W20)"
+    ],
+    "shops": null
+  },
+  "pronatorTeres": {
+    "fr": "Rond pronateur",
+    "en": "Pronator teres",
+    "sys": "forearm",
+    "role_fr": "Pronation de l'avant-bras (paume vers le bas) ; fléchit faiblement le coude (W25).",
+    "role_en": "Turns the forearm palm down.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. pronator teres",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Avant-bras · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Crête supracondylaire médiale et tendon commun des fléchisseurs ; processus coronoïde (W25)",
+      "Insertion : Milieu de la face latérale du radius (W25)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S3 + W25)"
+    ],
+    "shops": null
+  },
+  "flexorCarpiRadialis": {
+    "fr": "Fléchisseur radial du carpe",
+    "en": "Flexor carpi radialis",
+    "sys": "forearm",
+    "role_fr": "Fléchit le poignet et l'abduit, c'est-à-dire l'incline du côté du pouce (W22, S3).",
+    "role_en": "Bends the wrist.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. flexor carpi radialis",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Avant-bras · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Épicondyle médial (W22, S3)",
+      "Insertion : Base du 2e métacarpien (W22)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S3 + W22)"
+    ],
+    "shops": null
+  },
+  "flexorCarpiUlnaris": {
+    "fr": "Fléchisseur ulnaire du carpe",
+    "en": "Flexor carpi ulnaris",
+    "sys": "forearm",
+    "role_fr": "Fléchit le poignet et l'adduit, c'est-à-dire l'incline du côté du petit doigt (W23, S3).",
+    "role_en": "Bends the wrist.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. flexor carpi ulnaris",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Avant-bras · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Épicondyle médial ; olécrane et bord dorsal de l'ulna (W23)",
+      "Insertion : Pisiforme, hamulus de l'hamatum, base du 5e métacarpien (W23)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S3 + W23)"
+    ],
+    "shops": null
+  },
+  "flexorDigitorumSuperficialis": {
+    "fr": "Fléchisseur superficiel des doigts",
+    "en": "Flexor digitorum superficialis",
+    "sys": "forearm",
+    "role_fr": "Fléchit les 4 doigts, à l'articulation interphalangienne proximale (W24).",
+    "role_en": "Bends the four fingers.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. flexor digitorum superficialis",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Avant-bras · position (à valider avec un atlas) : superficiel à profond, face",
+      "Origine : Épicondyle médial, processus coronoïde, radius (W24, S3)",
+      "Insertion : Base des phalanges moyennes (W24)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S3 + W24)"
+    ],
+    "shops": null
+  },
+  "extensorCarpiRadialisLongus": {
+    "fr": "Long extenseur radial du carpe",
+    "en": "Extensor carpi radialis longus",
+    "sys": "forearm",
+    "role_fr": "Étend le poignet et l'abduit, c'est-à-dire l'incline du côté du pouce (W26, S3).",
+    "role_en": "Extends the wrist.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. extensor carpi radialis longus",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Avant-bras · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Crête supracondylaire latérale (W26, S3)",
+      "Insertion : Face dorsale de la base du 2e métacarpien (W26)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S3 + W26)"
+    ],
+    "shops": null
+  },
+  "extensorDigitorum": {
+    "fr": "Extenseur des doigts",
+    "en": "Extensor digitorum",
+    "sys": "forearm",
+    "role_fr": "Étend la main, le poignet et les doigts : il les relève vers le dessus de l'avant-bras (W27, S3).",
+    "role_en": "Extends the fingers and wrist.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. extensor digitorum",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Avant-bras · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Épicondyle latéral, par le tendon extenseur commun (W27)",
+      "Insertion : Expansion extensorielle des doigts 2 à 5 (W27)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S3 + W27)"
+    ],
+    "shops": null
+  },
+  "extensorCarpiUlnaris": {
+    "fr": "Extenseur ulnaire du carpe",
+    "en": "Extensor carpi ulnaris",
+    "sys": "forearm",
+    "role_fr": "Étend le poignet et l'adduit, c'est-à-dire l'incline du côté du petit doigt (W28, S3).",
+    "role_en": "Extends the wrist.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. extensor carpi ulnaris",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Avant-bras · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Épicondyle latéral ; olécrane et face postérieure de l'ulna (W28)",
+      "Insertion : Base du 5e métacarpien (W28)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S3 + W28)"
+    ],
+    "shops": null
+  }
+}

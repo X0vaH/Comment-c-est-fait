@@ -1,0 +1,70 @@
+{
+  "supraspinatus": {
+    "fr": "Supra-épineux",
+    "en": "Supraspinatus",
+    "sys": "cuff",
+    "role_fr": "Abduit le bras ; après environ 15° d'abduction, le deltoïde prend le relais (W8).",
+    "role_en": "Starts raising the arm sideways.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. supraspinatus",
+      "Nom de salle (usage courant, non sourcé) : supraspinatus",
+      "Groupe : Coiffe des rotateurs · position (à valider avec un atlas) : profond, dos",
+      "Origine : Deux tiers médiaux de la fosse supra-épineuse (W8) ; S3 : fosse supra-épineuse",
+      "Insertion : Facette supérieure du tubercule majeur de l'humérus (W8)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S3 + W8) ; insertion à vérifier"
+    ],
+    "shops": null
+  },
+  "infraspinatus": {
+    "fr": "Infra-épineux",
+    "en": "Infraspinatus",
+    "sys": "cuff",
+    "role_fr": "Rotateur externe principal de l'épaule : il tourne le bras vers l'extérieur (W7, S3).",
+    "role_en": "Main outward rotator of the shoulder.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. infraspinatus",
+      "Nom de salle (usage courant, non sourcé) : infraspinatus, rear-delt helper",
+      "Groupe : Coiffe des rotateurs · position (à valider avec un atlas) : profond (partiellement superficiel sous le deltoïde), dos",
+      "Origine : Partie médiale de la fosse infra-épineuse (W7)",
+      "Insertion : Facette moyenne du tubercule majeur (W7)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : inverted fly : assiste le deltoïde postérieur (E6)",
+      "Sources et confiance : confirmée (S3 + W7) ; insertion à vérifier"
+    ],
+    "shops": null
+  },
+  "teresMinor": {
+    "fr": "Petit rond",
+    "en": "Teres minor",
+    "sys": "cuff",
+    "role_fr": "Rotation externe du bras, c'est-à-dire le tourne vers l'extérieur (S3, W6).",
+    "role_en": "Turns the arm outward.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. teres minor",
+      "Nom de salle (usage courant, non sourcé) : teres minor",
+      "Groupe : Coiffe des rotateurs · position (à valider avec un atlas) : profond, dos",
+      "Origine : Bord latéral et face postérieure adjacente de la scapula (W6)",
+      "Insertion : Impression la plus basse du tubercule majeur (W6)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : inverted fly (E6)",
+      "Sources et confiance : confirmée (S3 + W6) ; insertion à vérifier"
+    ],
+    "shops": null
+  },
+  "subscapularis": {
+    "fr": "Subscapulaire",
+    "en": "Subscapularis",
+    "sys": "cuff",
+    "role_fr": "Rotation médiale et adduction de l'humérus ; stabilise l'épaule (W9, S3).",
+    "role_en": "Turns the arm inward, steadies the shoulder.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. subscapularis",
+      "Nom de salle (usage courant, non sourcé) : subscapularis",
+      "Groupe : Coiffe des rotateurs · position (à valider avec un atlas) : profond, face (côté costal de la scapula)",
+      "Origine : Fosse subscapulaire (W9, S3)",
+      "Insertion : Tubercule mineur de l'humérus et capsule antérieure (W9)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S3 + W9) ; insertion à vérifier"
+    ],
+    "shops": null
+  }
+}

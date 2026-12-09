@@ -15,12 +15,12 @@
   {
     "slug": "corps-humain",
     "type": "corps",
-    "titre": "Corps humain",
-    "title": "Human body",
+    "titre": "Le corps humain — musculation",
+    "title": "The human body — muscles",
     "statut": "publié",
-    "resume_fr": "Muscles, os, organes, vaisseaux et nerfs : chaque élément nommé en français et en anglais, avec son utilité.",
-    "resume_en": "Muscles, bones, organs, vessels and nerves, each named and explained.",
-    "cree": "2026-12-08"
+    "resume_fr": "Muscles squelettiques d’un homme musclé, en planches de face et de dos, superficiels puis profonds : fiche par muscle avec origine, insertion et exercices sourcés, et filtre par groupe musculaire.",
+    "resume_en": "Skeletal muscles of a muscular man, front and back plates, superficial then deep: a sheet per muscle with origin, insertion and sourced exercises, and a filter by muscle group.",
+    "cree": "2026-12-09"
   },
   {
     "slug": "tour-gaming",

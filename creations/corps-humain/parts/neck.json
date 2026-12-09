@@ -1,0 +1,87 @@
+{
+  "scm": {
+    "fr": "Sterno-cléido-mastoïdien",
+    "en": "Sternocleidomastoid",
+    "sys": "neck",
+    "role_fr": "D'un côté, tourne la tête du côté opposé et l'incline du même côté ; des deux côtés, fléchit le cou. Désaccord : W51 écrit aussi « étend la tête » dans une section ; non retenu, non tranché.",
+    "role_en": "Turns and tilts the head.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. sternocleidomastoideus",
+      "Nom de salle (usage courant, non sourcé) : SCM",
+      "Groupe : Cou · position (à valider avec un atlas) : superficiel, face et côté",
+      "Origine : Manubrium du sternum et tiers médial de la clavicule (W51, S1)",
+      "Insertion : Processus mastoïde et ligne nucale supérieure (W51, S1)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S1 + W51)"
+    ],
+    "shops": null
+  },
+  "spleniusCapitis": {
+    "fr": "Splénius de la tête",
+    "en": "Splenius capitis",
+    "sys": "neck",
+    "role_fr": "Étend la tête ; fléchit latéralement et tourne la tête (W52, S1).",
+    "role_en": "Extends the head.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. splenius capitis",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Cou · position (à valider avec un atlas) : profond (sous le trapèze), dos",
+      "Origine : Moitié inférieure du ligament nuchal, C7, T1–T3 (W52, S1)",
+      "Insertion : Processus mastoïde et os occipital (W52, S1)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S1 + W52)"
+    ],
+    "shops": null
+  },
+  "scaleneAnt": {
+    "fr": "Scalène antérieur",
+    "en": "Anterior scalene",
+    "sys": "neck",
+    "role_fr": "Soulève la 1re côte et incline le cou du même côté (W53) ; aide l'inspiration profonde (S1).",
+    "role_en": "Lifts the first rib, tilts the neck.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. scalenus anterior",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Cou · position (à valider avec un atlas) : profond, face et côté",
+      "Origine : Tubercules antérieurs des processus transverses C3–C6 (W53)",
+      "Insertion : Tubercule du scalène sur la 1re côte (W53)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : à vérifier (W53 ; S1 : action sans attaches)"
+    ],
+    "shops": null
+  },
+  "scaleneMed": {
+    "fr": "Scalène moyen",
+    "en": "Middle scalene",
+    "sys": "neck",
+    "role_fr": "Soulève la 1re côte et incline le cou du même côté (W53) ; aide l'inspiration profonde (S1).",
+    "role_en": "Lifts the first rib, tilts the neck.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. scalenus medius",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Cou · position (à valider avec un atlas) : profond, côté",
+      "Origine : Tubercules postérieurs des processus transverses des 6 cervicales inférieures (W53)",
+      "Insertion : Face supérieure de la 1re côte (W53)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : à vérifier"
+    ],
+    "shops": null
+  },
+  "scalenePost": {
+    "fr": "Scalène postérieur",
+    "en": "Posterior scalene",
+    "sys": "neck",
+    "role_fr": "Soulève la 2e côte et incline le cou du même côté ; l'action précise est à vérifier (W53).",
+    "role_en": "Lifts the second rib, tilts the neck.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. scalenus posterior",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Cou · position (à valider avec un atlas) : profond, côté",
+      "Origine : Tubercules postérieurs de C4–C6 (W53)",
+      "Insertion : Face externe de la 2e côte (W53)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : à vérifier"
+    ],
+    "shops": null
+  }
+}

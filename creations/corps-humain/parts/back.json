@@ -1,0 +1,206 @@
+{
+  "latissimusDorsi": {
+    "fr": "Grand dorsal",
+    "en": "Latissimus dorsi",
+    "sys": "back",
+    "role_fr": "Adduit, étend et fait tourner le bras vers l'intérieur ; aide à abaisser le bras (W2). OpenStax : ramène le bras vers l'arrière et écarte les coudes (S3).",
+    "role_en": "Pulls the arm down and back.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : musculus latissimus dorsi",
+      "Nom de salle (usage courant, non sourcé) : lats",
+      "Groupe : Dos · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Processus épineux de T7 à S5, fascia thoraco-lombaire, crête iliaque, 4 dernières côtes, angle inférieur de la scapula (W2). OpenStax : T7–T12, vertèbres inférieures, côtes 9–12, crête iliaque (S3).",
+      "Insertion : Fond du sillon intertuberculaire de l'humérus (W2)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : tractions, tirages (pull-downs), tractions en supination, tirages bras tendus, pullovers, soulevé de terre, rowings (W2) ; tractions (E5) ; rowing, coudes près du tronc (E9) ; soulevé de terre (E2)",
+      "Sources et confiance : confirmée (origine, fonction : S3 + W2) ; insertion à vérifier"
+    ],
+    "shops": null
+  },
+  "trapeziusUpper": {
+    "fr": "Trapèze supérieur",
+    "en": "Upper trapezius",
+    "sys": "back",
+    "role_fr": "Élève la scapula, c'est-à-dire monte l'épaule, comme dans un haussement d'épaules (W3).",
+    "role_en": "Shrugs the shoulder blade up.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. trapezius, pars descendens",
+      "Nom de salle (usage courant, non sourcé) : upper traps",
+      "Groupe : Dos · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Processus épineux de C7, protubérance occipitale externe, tiers médial de la ligne nucale supérieure, ligament nuchal (W3)",
+      "Insertion : Bord postérieur du tiers latéral de la clavicule (W3)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : haussements d'épaules, épaulé suspendu (hang clean), extension du cou (W3) ; lever latéral explosif (E6)",
+      "Sources et confiance : confirmée pour le muscle entier (S3 : crâne, colonne ; élève, rétracte, fait tourner la scapula) ; faisceaux : à vérifier (W3 seule)"
+    ],
+    "shops": null
+  },
+  "trapeziusMid": {
+    "fr": "Trapèze moyen",
+    "en": "Middle trapezius",
+    "sys": "back",
+    "role_fr": "Rétracte la scapula, c'est-à-dire la rapproche de la colonne (W3).",
+    "role_en": "Pulls the shoulder blade toward the spine.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. trapezius, pars transversa",
+      "Nom de salle (usage courant, non sourcé) : mid traps",
+      "Groupe : Dos · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Processus épineux de C7 et de T1 à T3 (W3)",
+      "Insertion : Bord médial de l'acromion et lèvre supérieure du bord postérieur de l'épine de la scapula (W3)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : rapprocher les omoplates (W3) ; rowing coudes écartés : « trapèze entier » (E9)",
+      "Sources et confiance : à vérifier (W3)"
+    ],
+    "shops": null
+  },
+  "trapeziusLower": {
+    "fr": "Trapèze inférieur",
+    "en": "Lower trapezius",
+    "sys": "back",
+    "role_fr": "Abaisse la scapula, c'est-à-dire la tire vers le bas, vers le milieu du dos (W3).",
+    "role_en": "Pulls the shoulder blade down.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. trapezius, pars ascendens",
+      "Nom de salle (usage courant, non sourcé) : lower traps",
+      "Groupe : Dos · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Processus épineux de T4 à T12 (W3)",
+      "Insertion : Tubercule à l'apex de la surface triangulaire de l'épine de la scapula, par une aponévrose (W3)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : abaisser les omoplates, bras presque tendus (W3)",
+      "Sources et confiance : à vérifier (W3)"
+    ],
+    "shops": null
+  },
+  "rhomboidMajor": {
+    "fr": "Grand rhomboïde",
+    "en": "Rhomboid major",
+    "sys": "back",
+    "role_fr": "Rétracte la scapula, la rapproche de la colonne, et la fait tourner vers le bas (S3).",
+    "role_en": "Pulls the shoulder blade toward the spine.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. rhomboideus major",
+      "Nom de salle (usage courant, non sourcé) : rhomboids",
+      "Groupe : Dos · position (à valider avec un atlas) : profond (sous le trapèze), dos",
+      "Origine : T2 à T5 (S3) ; W4 (page des deux rhomboïdes) : ligament nuchal et C7 à T5",
+      "Insertion : Bord médial de la scapula (S3, W4)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : rowing coudes écartés (E9) ; inverted fly (E6)",
+      "Sources et confiance : confirmée (S3 + W4)"
+    ],
+    "shops": null
+  },
+  "rhomboidMinor": {
+    "fr": "Petit rhomboïde",
+    "en": "Rhomboid minor",
+    "sys": "back",
+    "role_fr": "Rétracte la scapula, la rapproche de la colonne, et la fait tourner vers le bas (S3).",
+    "role_en": "Pulls the shoulder blade toward the spine.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. rhomboideus minor",
+      "Nom de salle (usage courant, non sourcé) : rhomboids",
+      "Groupe : Dos · position (à valider avec un atlas) : profond (sous le trapèze), dos",
+      "Origine : C7 à T1 (S3)",
+      "Insertion : Bord médial de la scapula (S3, W4)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : rowing coudes écartés (E9) ; inverted fly (E6)",
+      "Sources et confiance : confirmée (S3 + W4)"
+    ],
+    "shops": null
+  },
+  "levatorScapulae": {
+    "fr": "Élévateur de la scapula",
+    "en": "Levator scapulae",
+    "sys": "back",
+    "role_fr": "Élève la scapula et la fait tourner vers le bas ; incline le cou du même côté si l'épaule est fixe (W10).",
+    "role_en": "Lifts the shoulder blade.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. levator scapulae",
+      "Nom de salle (usage courant, non sourcé) : levator",
+      "Groupe : Dos · position (à valider avec un atlas) : profond, dos (côté du cou)",
+      "Origine : Tubercules postérieurs des processus transverses de C1 à C4 (W10)",
+      "Insertion : Partie supérieure du bord médial de la scapula (W10)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : à vérifier (W10 seule ; absent des tableaux OpenStax lus)"
+    ],
+    "shops": null
+  },
+  "teresMajor": {
+    "fr": "Grand rond",
+    "en": "Teres major",
+    "sys": "back",
+    "role_fr": "Étend le bras, le ramène vers le corps et le tourne vers l'intérieur (S3, W5).",
+    "role_en": "Pulls the arm down and in.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. teres major",
+      "Nom de salle (usage courant, non sourcé) : teres major",
+      "Groupe : Dos · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Face dorsale de l'angle inférieur et partie basse du bord latéral de la scapula (W5)",
+      "Insertion : Lèvre médiale du sillon intertuberculaire (W5)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S3 + W5) pour origine et fonction ; insertion à vérifier"
+    ],
+    "shops": null
+  },
+  "iliocostalis": {
+    "fr": "Iliocostal",
+    "en": "Iliocostalis",
+    "sys": "back",
+    "role_fr": "Colonne latérale des érecteurs du rachis ; action propre : indisponible. Le groupe est l'extenseur principal de la colonne, aide à la flexion latérale et à la rotation, et maintient la courbe lombaire (S1 + W11).",
+    "role_en": "Outer column of the spine erectors.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : iliocostalis lumborum, thoracis, cervicis",
+      "Nom de salle (usage courant, non sourcé) : spinal erectors, lower back (groupe)",
+      "Groupe : Dos · position (à valider avec un atlas) : superficiel, dos (colonne latérale)",
+      "Origine : Sacrum, aponévrose des érecteurs, crête iliaque (W11). Désaccord sur le groupe : W11 donne T9–T12 dans l'encadré et T11–T12 dans le texte ; origine précise non dessinée.",
+      "Insertion : Côtes 12 à 7 (lombaire) ; dernières 6 aux 6 premières côtes (thoracique) ; 6 premières côtes aux tubercules postérieurs de C6–C4 (cervical) (W11)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : soulevé de terre : érecteurs du rachis (E2) ; squat : usage isométrique (E3) ; liens au groupe, non à une colonne précise",
+      "Sources et confiance : à vérifier (attaches : W11 seule)"
+    ],
+    "shops": null
+  },
+  "longissimus": {
+    "fr": "Longissimus",
+    "en": "Longissimus",
+    "sys": "back",
+    "role_fr": "Colonne intermédiaire des érecteurs du rachis ; action propre : indisponible. Capitis : étend la tête (S1). Le groupe est l'extenseur principal de la colonne (S1 + W11).",
+    "role_en": "Middle column of the spine erectors.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : longissimus thoracis, cervicis, capitis",
+      "Nom de salle (usage courant, non sourcé) : spinal erectors, lower back (groupe)",
+      "Groupe : Dos · position (à valider avec un atlas) : superficiel et profond, dos (colonne intermédiaire)",
+      "Origine : Thoracique : sacrum, processus épineux lombaires ; cervical : processus transverses T6–T1 ; capitis : T3–T1 (W11). Désaccord sur le groupe : T9–T12 contre T11–T12 (W11) ; non tranché.",
+      "Insertion : Processus transverses lombaires, côtes (thoracique) ; C7–C2 (cervical) ; processus mastoïde (capitis) (W11, S1)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : soulevé de terre : érecteurs du rachis (E2) ; squat : usage isométrique (E3) ; liens au groupe, non à une colonne précise",
+      "Sources et confiance : à vérifier"
+    ],
+    "shops": null
+  },
+  "spinalis": {
+    "fr": "Épineux",
+    "en": "Spinalis",
+    "sys": "back",
+    "role_fr": "Colonne médiale des érecteurs du rachis ; action propre : indisponible. Le groupe est l'extenseur principal de la colonne (S1 + W11).",
+    "role_en": "Inner column of the spine erectors.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : spinalis thoracis, cervicis, capitis",
+      "Nom de salle (usage courant, non sourcé) : spinal erectors, lower back (groupe)",
+      "Groupe : Dos · position (à valider avec un atlas) : profond, dos (colonne la plus médiale)",
+      "Origine : Processus épineux L3–T10 (thoracique), T2–C6 (cervical) (W11). Désaccord sur le groupe : T9–T12 contre T11–T12 (W11) ; non tranché.",
+      "Insertion : Processus épineux T8–T2, C4–C2 ; capitis : protubérance occipitale externe (W11)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : soulevé de terre : érecteurs du rachis (E2) ; squat : usage isométrique (E3) ; liens au groupe, non à une colonne précise",
+      "Sources et confiance : à vérifier"
+    ],
+    "shops": null
+  },
+  "multifidus": {
+    "fr": "Multifide",
+    "en": "Multifidus",
+    "sys": "back",
+    "role_fr": "Étend la colonne ; incline du même côté et tourne du côté opposé (W12). OpenStax (lombaire) : aide l'extension et la flexion latérale (S1).",
+    "role_en": "Extends and steadies the spine.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. multifidus",
+      "Nom de salle (usage courant, non sourcé) : multifidus",
+      "Groupe : Dos · position (à valider avec un atlas) : profond, dos",
+      "Origine : Sacrum, aponévrose des érecteurs, épine iliaque postéro-supérieure médiale, crête iliaque, ligaments sacro-iliaques postérieurs ; processus mamillaires (lombaires), transverses (thoraciques), articulaires (cervicaux) (W12)",
+      "Insertion : Processus épineux des vertèbres sus-jacentes, 1 à 4 niveaux plus haut (W12)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée pour la fonction (S1 + W12) ; attaches à vérifier"
+    ],
+    "shops": null
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "rectusFemoris": {
+    "fr": "Droit fémoral",
+    "en": "Rectus femoris",
+    "sys": "quads",
+    "role_fr": "Étend le genou ; fléchit aussi la hanche, car il traverse l'articulation de la hanche (W54, S4).",
+    "role_en": "Straightens the knee, lifts the thigh.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. rectus femoris",
+      "Nom de salle (usage courant, non sourcé) : rectus femoris",
+      "Groupe : Quadriceps · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Épine iliaque antéro-inférieure et rebord de l'acétabulum (W54)",
+      "Insertion : Base de la patella, puis ligament patellaire jusqu'à la tubérosité tibiale (W54, S4)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : squat, presse à cuisses, extension de jambes (W41, quadriceps en général)",
+      "Sources et confiance : confirmée (S4 + W54)"
+    ],
+    "shops": null
+  },
+  "vastusLateralis": {
+    "fr": "Vaste latéral",
+    "en": "Vastus lateralis",
+    "sys": "quads",
+    "role_fr": "Étend le genou et le stabilise : c'est le gros muscle du côté externe de la cuisse (W55).",
+    "role_en": "Straightens the knee.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. vastus lateralis",
+      "Nom de salle (usage courant, non sourcé) : outer quad",
+      "Groupe : Quadriceps · position (à valider avec un atlas) : superficiel, face et côté",
+      "Origine : Grand trochanter, ligne intertrochantérique, ligne âpre (W55, S4)",
+      "Insertion : Bord latéral de la patella, ligament patellaire (W55)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : squat, presse à cuisses, extension de jambes (W41, quadriceps en général)",
+      "Sources et confiance : confirmée (S4 + W55)"
+    ],
+    "shops": null
+  },
+  "vastusMedialis": {
+    "fr": "Vaste médial",
+    "en": "Vastus medialis",
+    "sys": "quads",
+    "role_fr": "Étend le genou ; aide le suivi de la patella (W56). Les fibres distales (« oblique », VMO) n'ont pas de limite nette ; la division en deux muscles manque de preuves (W56) : dessiné comme un seul muscle.",
+    "role_en": "Straightens the knee.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. vastus medialis",
+      "Nom de salle (usage courant, non sourcé) : inner quad, teardrop",
+      "Groupe : Quadriceps · position (à valider avec un atlas) : superficiel, face (côté interne)",
+      "Origine : Ligne intertrochantérique, ligne pectinée, lèvre médiale de la ligne âpre, ligne supracondylaire médiale (W56)",
+      "Insertion : Tendon du quadriceps et bord médial de la patella (W56)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : squat, presse à cuisses, extension de jambes (W41, quadriceps en général)",
+      "Sources et confiance : confirmée (S4 + W56)"
+    ],
+    "shops": null
+  },
+  "vastusIntermedius": {
+    "fr": "Vaste intermédiaire",
+    "en": "Vastus intermedius",
+    "sys": "quads",
+    "role_fr": "Extension du genou ; muscle profond de l'avant de la cuisse, sous le droit fémoral (W57).",
+    "role_en": "Straightens the knee.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. vastus intermedius",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Quadriceps · position (à valider avec un atlas) : profond (sous le droit fémoral), face",
+      "Origine : Faces antérieure et latérale des deux tiers supérieurs du fémur (W57) ; S4 : diaphyse fémorale proximale",
+      "Insertion : Tendon du quadriceps, couche profonde (W57)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : squat, presse à cuisses, extension de jambes (W41, quadriceps en général)",
+      "Sources et confiance : confirmée (S4 + W57)"
+    ],
+    "shops": null
+  }
+}

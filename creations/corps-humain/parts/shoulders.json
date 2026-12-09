@@ -1,0 +1,53 @@
+{
+  "deltAnt": {
+    "fr": "Deltoïde antérieur",
+    "en": "Anterior deltoid",
+    "sys": "shoulders",
+    "role_fr": "Aide le pectoral à fléchir l'épaule ; rotation médiale avec le subscapulaire, le pectoral et le grand dorsal (W1).",
+    "role_en": "Lifts the arm forward.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. deltoideus, pars clavicularis",
+      "Nom de salle (usage courant, non sourcé) : front delt",
+      "Groupe : Épaules · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Bord antérieur et face supérieure du tiers latéral de la clavicule (W1)",
+      "Insertion : Tubérosité deltoïdienne de l'humérus (W1)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : développé militaire : « surtout le deltoïde antérieur » (E4) ; développé couché (E1) ; chest fly (E6)",
+      "Sources et confiance : confirmée (origine : S3 + W1) ; insertion à vérifier"
+    ],
+    "shops": null
+  },
+  "deltMid": {
+    "fr": "Deltoïde moyen",
+    "en": "Middle deltoid",
+    "sys": "shoulders",
+    "role_fr": "Abduction de l'épaule, bras tourné vers l'intérieur ; abduction horizontale si rotation externe (W1).",
+    "role_en": "Lifts the arm sideways.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. deltoideus, pars acromialis",
+      "Nom de salle (usage courant, non sourcé) : side delt",
+      "Groupe : Épaules · position (à valider avec un atlas) : superficiel, côté (face et dos)",
+      "Origine : Face supérieure de l'acromion (W1)",
+      "Insertion : Tubérosité deltoïdienne (W1)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : lever latéral : « tête moyenne principalement » (E6)",
+      "Sources et confiance : confirmée (S3 + W1)"
+    ],
+    "shops": null
+  },
+  "deltPost": {
+    "fr": "Deltoïde postérieur",
+    "en": "Posterior deltoid",
+    "sys": "shoulders",
+    "role_fr": "Aide le grand dorsal à étendre l'épaule ; rotation externe avec l'infra-épineux et le petit rond ; rowing (W1).",
+    "role_en": "Pulls the arm backward.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. deltoideus, pars spinalis",
+      "Nom de salle (usage courant, non sourcé) : rear delt",
+      "Groupe : Épaules · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Lèvre inférieure du bord postérieur de l'épine de la scapula (W1)",
+      "Insertion : Tubérosité deltoïdienne (W1)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : inverted fly : « travaille le deltoïde postérieur » (E6) ; rowing, coudes écartés (E9)",
+      "Sources et confiance : confirmée (S3 + W1)"
+    ],
+    "shops": null
+  }
+}

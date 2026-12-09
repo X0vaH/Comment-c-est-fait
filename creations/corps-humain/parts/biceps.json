@@ -1,0 +1,70 @@
+{
+  "bicepsLong": {
+    "fr": "Biceps brachial, longue portion",
+    "en": "Biceps brachii, long head",
+    "sys": "biceps",
+    "role_fr": "Traverse l'épaule et le coude ; aide à maintenir la tête humérale ; fléchit le coude et supine l'avant-bras (W16).",
+    "role_en": "Bends the elbow, turns the palm up.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. biceps brachii, caput longum",
+      "Nom de salle (usage courant, non sourcé) : biceps long head",
+      "Groupe : Biceps et bras avant · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Tubercule supra-glénoïdal de la scapula (W16)",
+      "Insertion : Tubérosité radiale, plus proximale ; aponévrose bicipitale (W16)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : curls haltères « waiter », curls prise serrée (W16) ; curl (E10) ; tractions (E5)",
+      "Sources et confiance : à vérifier pour les portions (W16 seule) ; muscle entier : origine S3 + W16 confirmée"
+    ],
+    "shops": null
+  },
+  "bicepsShort": {
+    "fr": "Biceps brachial, courte portion",
+    "en": "Biceps brachii, short head",
+    "sys": "biceps",
+    "role_fr": "Même action que la longue portion ; aide l'adduction horizontale, bras en rotation interne (W16).",
+    "role_en": "Bends the elbow, turns the palm up.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. biceps brachii, caput breve",
+      "Nom de salle (usage courant, non sourcé) : biceps short head",
+      "Groupe : Biceps et bras avant · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Processus coracoïde (W16, S3)",
+      "Insertion : Tubérosité radiale, plus distale (W16)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : curls aux haltères et à la barre, curl concentré (W16)",
+      "Sources et confiance : à vérifier pour les portions (W16 seule) ; muscle entier : origine S3 + W16 confirmée"
+    ],
+    "shops": null
+  },
+  "brachialis": {
+    "fr": "Brachial",
+    "en": "Brachialis",
+    "sys": "biceps",
+    "role_fr": "Fléchit le coude ; ne participe pas à la pronation ni à la supination (W17). L'affirmation « 50 % plus de force que le biceps » est contestée dans W17 : non utilisée.",
+    "role_en": "Bends the elbow.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. brachialis",
+      "Nom de salle (usage courant, non sourcé) : brachialis",
+      "Groupe : Biceps et bras avant · position (à valider avec un atlas) : profond (sous le biceps), face",
+      "Origine : Face antérieure de la moitié distale de l'humérus (W17, S3)",
+      "Insertion : Tubérosité ulnaire et processus coronoïde de l'ulna (W17)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : curl marteau : utilisé pour le volume du bras, cible le brachial (W16) ; curl (E10)",
+      "Sources et confiance : confirmée (S3 + W17) ; insertion à vérifier"
+    ],
+    "shops": null
+  },
+  "coracobrachialis": {
+    "fr": "Coraco-brachial",
+    "en": "Coracobrachialis",
+    "sys": "biceps",
+    "role_fr": "Fléchit le bras vers l'avant et l'adduit faiblement (W18, S3).",
+    "role_en": "Lifts the arm forward and brings it in.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. coracobrachialis",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Biceps et bras avant · position (à valider avec un atlas) : profond, face",
+      "Origine : Processus coracoïde (W18, S3)",
+      "Insertion : Face médiale du milieu de la diaphyse humérale (W18)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S3 + W18) ; insertion à vérifier"
+    ],
+    "shops": null
+  }
+}

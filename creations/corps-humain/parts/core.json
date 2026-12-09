@@ -1,0 +1,87 @@
+{
+  "rectusAbdominis": {
+    "fr": "Droit de l'abdomen",
+    "en": "Rectus abdominis",
+    "sys": "core",
+    "role_fr": "Fléchit la colonne lombaire ; posture ; expiration forcée ; pression intra-abdominale (W29). S3 : redressement assis.",
+    "role_en": "Curls the trunk forward.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. rectus abdominis",
+      "Nom de salle (usage courant, non sourcé) : abs, six-pack",
+      "Groupe : Abdominaux et tronc · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Symphyse, crête et tubercule du pubis (W29). S3 : pubis",
+      "Insertion : Processus xiphoïde et cartilages des côtes 5 à 7 (W29). S3 : sternum, côtes 5 et 7",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : crunch : « travaille le droit de l'abdomen » (E12) ; relevé de jambes ou de bassin (W29)",
+      "Sources et confiance : confirmée (S2 + W29)"
+    ],
+    "shops": null
+  },
+  "externalOblique": {
+    "fr": "Oblique externe",
+    "en": "External oblique",
+    "sys": "core",
+    "role_fr": "Fléchit le tronc et le tourne vers le côté opposé ; fléchit latéralement du même côté ; comprime l'abdomen (W30).",
+    "role_en": "Twists and bends the trunk.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. obliquus externus abdominis",
+      "Nom de salle (usage courant, non sourcé) : obliques",
+      "Groupe : Abdominaux et tronc · position (à valider avec un atlas) : superficiel, face et côté",
+      "Origine : Côtes 5 à 12, huit digitations (W30, S2)",
+      "Insertion : Processus xiphoïde, lèvre externe de la crête iliaque, pubis, ligne blanche, ligament inguinal (W30)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S2 + W30)"
+    ],
+    "shops": null
+  },
+  "internalOblique": {
+    "fr": "Oblique interne",
+    "en": "Internal oblique",
+    "sys": "core",
+    "role_fr": "Rotation et flexion latérale du même côté ; comprime l'abdomen (W31).",
+    "role_en": "Twists and bends the trunk.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. obliquus internus abdominis",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Abdominaux et tronc · position (à valider avec un atlas) : profond (sous l'oblique externe), face et côté",
+      "Origine : Ligament inguinal, crête iliaque, fascia thoraco-lombaire (W31, S2)",
+      "Insertion : Bords inférieurs des côtes 10 à 12, ligne blanche, pecten du pubis (W31)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S2 + W31)"
+    ],
+    "shops": null
+  },
+  "transversusAbdominis": {
+    "fr": "Transverse de l'abdomen",
+    "en": "Transversus abdominis",
+    "sys": "core",
+    "role_fr": "Comprime le contenu abdominal ; stabilise les côtes, le tronc et le bassin (W32).",
+    "role_en": "Braces the belly like a corset.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. transversus abdominis",
+      "Nom de salle (usage courant, non sourcé) : deep core",
+      "Groupe : Abdominaux et tronc · position (à valider avec un atlas) : profond, face",
+      "Origine : Face interne de la crête iliaque, tiers latéral du ligament inguinal, cartilages des 6 dernières côtes, fascia thoraco-lombaire (W32)",
+      "Insertion : Ligne blanche, crête du pubis (tendon conjoint) (W32)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S2 + W32)"
+    ],
+    "shops": null
+  },
+  "quadratusLumborum": {
+    "fr": "Carré des lombes",
+    "en": "Quadratus lumborum",
+    "sys": "core",
+    "role_fr": "Flexion latérale lombaire, élève l'ilium ; avec les deux côtés, étend la colonne lombaire (W33).",
+    "role_en": "Bends the lower back sideways.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. quadratus lumborum",
+      "Nom de salle (usage courant, non sourcé) : QL",
+      "Groupe : Abdominaux et tronc · position (à valider avec un atlas) : profond, dos",
+      "Origine : Bord postérieur de la crête iliaque, ligament ilio-lombaire (W33)",
+      "Insertion : 12e côte et processus transverses L1 à L4 (W33)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S2 + W33)"
+    ],
+    "shops": null
+  }
+}

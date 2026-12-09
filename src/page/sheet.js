@@ -132,7 +132,12 @@ function boxOf(els) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const el of els) {
     const b = el.getBBox();
-    x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
+    // getBBox ignore les transformations des groupes parents (planches décalées) : on ramène les coins dans le viewBox.
+    const m = svg.getScreenCTM().inverse().multiply(el.getScreenCTM());
+    for (const [px, py] of [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]]) {
+      const x = m.a * px + m.c * py + m.e, y = m.b * px + m.d * py + m.f;
+      x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+    }
   }
   return x0 < x1 ? [x0, y0, x1 - x0, y1 - y0] : HOME;
 }

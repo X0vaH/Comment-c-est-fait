@@ -18,14 +18,6 @@ export function smooth(points, closed = true) {
   return d + (closed ? "Z" : "");
 }
 const flip = (points) => points.map(([x, y, c]) => [-x, y, c]);
-const oval = (cx, cy, rx, ry, turn = 0) => {
-  const a = (turn * Math.PI) / 180;
-  return Array.from({ length: 8 }, (_, i) => {
-    const t = (i / 8) * Math.PI * 2;
-    const [x, y] = [rx * Math.cos(t), ry * Math.sin(t)];
-    return [cx + x * Math.cos(a) - y * Math.sin(a), cy + x * Math.sin(a) + y * Math.cos(a)];
-  });
-};
 
 export function drawPlan({ dir, model, modules }) {
   const { PANELS, CELL, SILHOUETTE, FIGURE } = model;
@@ -51,13 +43,6 @@ export function drawPlan({ dir, model, modules }) {
     // Surface fermée ; kind : couleur (page/body.css)
     shape(id, points, { kind = "mus", mirror = false } = {}) {
       add(id, `b-fill b-${kind}`, mirror, (side) => `d="${smooth(side ? flip(points) : points)}"`);
-    },
-    oval(id, cx, cy, rx, ry, { turn = 0, ...opts } = {}) {
-      g.shape(id, oval(cx, cy, rx, ry, turn), opts);
-    },
-    // Trait épais : os longs, vaisseaux, nerfs, conduits
-    line(id, points, width, { kind = "bone", mirror = false } = {}) {
-      add(id, `b-line b-${kind}`, mirror, (side) => `d="${smooth(side ? flip(points) : points, false)}" stroke-width="${width}"`);
     },
   };
   for (const module of modules) module.build(g);

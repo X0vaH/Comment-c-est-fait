@@ -1,0 +1,70 @@
+{
+  "bicepsFemorisLong": {
+    "fr": "Biceps fémoral, longue portion",
+    "en": "Biceps femoris, long head",
+    "sys": "hams",
+    "role_fr": "Étend la hanche, fléchit le genou, rotation externe de la jambe genou fléchi (W42).",
+    "role_en": "Bends the knee, extends the hip.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. biceps femoris, caput longum",
+      "Nom de salle (usage courant, non sourcé) : hamstrings",
+      "Groupe : Ischio-jambiers · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Tubérosité ischiatique (W42)",
+      "Insertion : Tête de la fibula, côté latéral (W42)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : leg curl : « cible les ischio-jambiers » (E11) ; soulevé de terre (E2)",
+      "Sources et confiance : confirmée (S4 + W42)"
+    ],
+    "shops": null
+  },
+  "bicepsFemorisShort": {
+    "fr": "Biceps fémoral, courte portion",
+    "en": "Biceps femoris, short head",
+    "sys": "hams",
+    "role_fr": "Fléchit le genou ; contrairement à la longue portion, ne touche pas la hanche (W42).",
+    "role_en": "Bends the knee.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. biceps femoris, caput breve",
+      "Nom de salle (usage courant, non sourcé) : hamstrings",
+      "Groupe : Ischio-jambiers · position (à valider avec un atlas) : profond (sous la longue portion), dos",
+      "Origine : Ligne âpre et ligne supracondylaire latérale du fémur (W42)",
+      "Insertion : Tête de la fibula (W42)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : leg curl (E11)",
+      "Sources et confiance : à vérifier pour la portion précise (W42 seule ; S4 donne le muscle entier)"
+    ],
+    "shops": null
+  },
+  "semitendinosus": {
+    "fr": "Semi-tendineux",
+    "en": "Semitendinosus",
+    "sys": "hams",
+    "role_fr": "Étend la hanche (tronc fixe), fléchit le genou, rotation interne de la jambe (W42).",
+    "role_en": "Bends the knee, extends the hip.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. semitendinosus",
+      "Nom de salle (usage courant, non sourcé) : hamstrings",
+      "Groupe : Ischio-jambiers · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Tubérosité ischiatique (W42, S4)",
+      "Insertion : Face médiale du tibia (W42)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : leg curl (E11)",
+      "Sources et confiance : confirmée (S4 + W42)"
+    ],
+    "shops": null
+  },
+  "semimembranosus": {
+    "fr": "Semi-membraneux",
+    "en": "Semimembranosus",
+    "sys": "hams",
+    "role_fr": "Même action que le semi-tendineux : étend la hanche, fléchit le genou et tourne la jambe vers l'intérieur (W42).",
+    "role_en": "Bends the knee, extends the hip.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. semimembranosus",
+      "Nom de salle (usage courant, non sourcé) : hamstrings",
+      "Groupe : Ischio-jambiers · position (à valider avec un atlas) : profond (sous le semi-tendineux), dos",
+      "Origine : Tubérosité ischiatique (W42, S4)",
+      "Insertion : Condyle médial du tibia (W42)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : leg curl (E11)",
+      "Sources et confiance : confirmée (S4 + W42)"
+    ],
+    "shops": null
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "pecClavicular": {
+    "fr": "Grand pectoral, faisceau claviculaire",
+    "en": "Pectoralis major, clavicular head",
+    "sys": "chest",
+    "role_fr": "Fléchit l'humérus ; contribue à l'adduction horizontale et à la rotation médiale (W14).",
+    "role_en": "Lifts the arm forward and brings it across.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. pectoralis major, pars clavicularis",
+      "Nom de salle (usage courant, non sourcé) : upper chest",
+      "Groupe : Pectoraux · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Face antérieure de la moitié médiale de la clavicule (W14)",
+      "Insertion : Lèvre latérale du sillon intertuberculaire (W14)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : développé couché : pectoral, deltoïde antérieur, triceps (E1)",
+      "Sources et confiance : confirmée (origine : S3 + W14) ; insertion à vérifier"
+    ],
+    "shops": null
+  },
+  "pecSternal": {
+    "fr": "Grand pectoral, faisceau sterno-costal",
+    "en": "Pectoralis major, sternocostal head",
+    "sys": "chest",
+    "role_fr": "Adduit l'humérus (horizontal et vertical), l'étend et le tourne vers l'intérieur ; abaisse la scapula (W14).",
+    "role_en": "Brings the arm across the body.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. pectoralis major, pars sternocostalis",
+      "Nom de salle (usage courant, non sourcé) : mid-lower chest",
+      "Groupe : Pectoraux · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Face antérieure du sternum, 6 premiers cartilages costaux, aponévrose de l'oblique externe (W14)",
+      "Insertion : Lèvre latérale du sillon intertuberculaire (lame postérieure) (W14)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : développé couché à la barre, aux haltères, à la machine (W14, E1) ; prise plus large : région sternale centrale (W14) ; chest fly : « travaille surtout les pectoraux » (E6)",
+      "Sources et confiance : confirmée (S3 + W14) ; insertion à vérifier"
+    ],
+    "shops": null
+  },
+  "pecAbdominal": {
+    "fr": "Grand pectoral, faisceau abdominal",
+    "en": "Pectoralis major, abdominal head",
+    "sys": "chest",
+    "role_fr": "Fonction : indisponible. W14 dit seulement que ce faisceau varie d'une personne à l'autre ou peut manquer.",
+    "role_en": "Function unavailable; may be missing.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. pectoralis major, pars abdominalis",
+      "Nom de salle (usage courant, non sourcé) : lower chest",
+      "Groupe : Pectoraux · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Aponévrose de l'oblique externe, mentionnée comme origine générale du grand pectoral (W14, S3)",
+      "Insertion : indisponible",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : indisponible"
+    ],
+    "shops": null
+  },
+  "pecMinor": {
+    "fr": "Petit pectoral",
+    "en": "Pectoralis minor",
+    "sys": "chest",
+    "role_fr": "Stabilise la scapula en l'abaissant et la tirant vers l'avant ; aide l'inspiration (S3). Désaccord : la section « fonction » de W15 la décrit autrement ; seule S3 est retenue.",
+    "role_en": "Steadies the shoulder blade.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. pectoralis minor",
+      "Nom de salle (usage courant, non sourcé) : pec minor",
+      "Groupe : Pectoraux · position (à valider avec un atlas) : profond, face",
+      "Origine : Face externe et bord supérieur des côtes 3 à 5 (W15) ; S3 : côtes 2–4 ou 3–5",
+      "Insertion : Processus coracoïde de la scapula (W15, S3)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : développé à plat : activé (E1)",
+      "Sources et confiance : confirmée (origine, insertion : S3 + W15) ; fonction à vérifier"
+    ],
+    "shops": null
+  },
+  "serratus": {
+    "fr": "Dentelé antérieur",
+    "en": "Serratus anterior",
+    "sys": "chest",
+    "role_fr": "Protracte et stabilise la scapula ; aide la rotation vers le haut et l'inspiration (W13, S3).",
+    "role_en": "Holds the shoulder blade against the ribs.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. serratus anterior",
+      "Nom de salle (usage courant, non sourcé) : serratus",
+      "Groupe : Pectoraux · position (à valider avec un atlas) : superficiel (flanc), face et côté",
+      "Origine : Languettes charnues des 9 premières côtes (W13) ; S3 : côtes 1–8 ou 1–9",
+      "Insertion : Face costale du bord médial de la scapula (W13, S3)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : lever latéral explosif : peut prendre le relais (E6)",
+      "Sources et confiance : confirmée (S3 + W13)"
+    ],
+    "shops": null
+  }
+}

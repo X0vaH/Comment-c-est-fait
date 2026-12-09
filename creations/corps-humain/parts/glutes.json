@@ -1,0 +1,53 @@
+{
+  "gluteusMaximus": {
+    "fr": "Grand fessier",
+    "en": "Gluteus maximus",
+    "sys": "glutes",
+    "role_fr": "Étend la hanche ; redresse le tronc après une flexion ; la partie basse adduit et tourne vers l'extérieur, la partie haute abduit (W34).",
+    "role_en": "Extends the hip.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. gluteus maximus",
+      "Nom de salle (usage courant, non sourcé) : glute max",
+      "Groupe : Fessiers · position (à valider avec un atlas) : superficiel, dos",
+      "Origine : Ligne glutéale postérieure de l'ilium, crête iliaque, bas du sacrum et du coccyx, fascia lombo-dorsal, ligament sacro-tubéral (W34)",
+      "Insertion : Partie superficielle : tractus iliotibial. Partie profonde : tubérosité glutéale du fémur (W34)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : hip thrust, pont fessier, extensions quadrupédiques, swing kettlebell, squats et variantes, soulevé de terre, reverse hyper, glute-ham raise (W34) ; hip thrust (E7) ; squat (E3) ; soulevé de terre (E2)",
+      "Sources et confiance : confirmée (S4 + W34)"
+    ],
+    "shops": null
+  },
+  "gluteusMedius": {
+    "fr": "Moyen fessier",
+    "en": "Gluteus medius",
+    "sys": "glutes",
+    "role_fr": "Abduit la hanche et stabilise le bassin ; fibres antérieures : flexion et rotation interne ; postérieures : extension et rotation externe (W35).",
+    "role_en": "Moves the leg sideways, steadies the pelvis.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. gluteus medius",
+      "Nom de salle (usage courant, non sourcé) : glute med",
+      "Groupe : Fessiers · position (à valider avec un atlas) : à moitié profond (sous le grand fessier en arrière, superficiel en haut du côté), dos et côté",
+      "Origine : Face externe de l'ilium, entre la crête et la ligne glutéale antérieure (W35)",
+      "Insertion : Face latérale du grand trochanter (W35)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible (W35 n'en nomme aucun)",
+      "Sources et confiance : confirmée (S4 + W35)"
+    ],
+    "shops": null
+  },
+  "gluteusMinimus": {
+    "fr": "Petit fessier",
+    "en": "Gluteus minimus",
+    "sys": "glutes",
+    "role_fr": "Abduit la hanche avec le moyen fessier ; stabilise le bassin (W36).",
+    "role_en": "Moves the leg sideways, steadies the pelvis.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. gluteus minimus",
+      "Nom de salle (usage courant, non sourcé) : glute min",
+      "Groupe : Fessiers · position (à valider avec un atlas) : profond, dos et côté",
+      "Origine : Face externe de l'ilium, entre les lignes glutéales antérieure et inférieure (W36)",
+      "Insertion : Impression antérieure du grand trochanter (W36)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S4 + W36)"
+    ],
+    "shops": null
+  }
+}

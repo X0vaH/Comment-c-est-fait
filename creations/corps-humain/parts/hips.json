@@ -1,0 +1,70 @@
+{
+  "iliopsoas": {
+    "fr": "Iliopsoas",
+    "en": "Iliopsoas",
+    "sys": "hips",
+    "role_fr": "Principal fléchisseur de la hanche (W37). Réunit le grand psoas et l'iliaque.",
+    "role_en": "Main hip flexor.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. iliopsoas (psoas major, iliacus)",
+      "Nom de salle (usage courant, non sourcé) : hip flexors",
+      "Groupe : Hanches · position (à valider avec un atlas) : profond, face",
+      "Origine : Psoas : T12 et L1–L3 (W37) ; S4 : T12 et L1–L5. Iliaque : fosse iliaque (W37, S4)",
+      "Insertion : Petit trochanter du fémur (W37)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S4 + W37)"
+    ],
+    "shops": null
+  },
+  "tensorFasciaeLatae": {
+    "fr": "Tenseur du fascia lata",
+    "en": "Tensor fasciae latae",
+    "sys": "hips",
+    "role_fr": "Tend le tractus iliotibial, stabilise le genou et le bassin ; aide l'extension de la hanche (W38).",
+    "role_en": "Tightens the band on the outer thigh.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. tensor fasciae latae",
+      "Nom de salle (usage courant, non sourcé) : TFL",
+      "Groupe : Hanches · position (à valider avec un atlas) : superficiel, côté et face",
+      "Origine : Partie antérieure de la crête iliaque, épine iliaque antéro-supérieure (W38, S4)",
+      "Insertion : Entre les deux couches du tractus iliotibial (W38)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S4 + W38)"
+    ],
+    "shops": null
+  },
+  "sartorius": {
+    "fr": "Sartorius",
+    "en": "Sartorius",
+    "sys": "hips",
+    "role_fr": "Fléchit, abduit faiblement et fait tourner vers l'extérieur la hanche ; fléchit le genou (W39).",
+    "role_en": "Crosses the thigh, bends hip and knee.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. sartorius",
+      "Nom de salle (usage courant, non sourcé) : sartorius",
+      "Groupe : Hanches · position (à valider avec un atlas) : superficiel, face",
+      "Origine : Épine iliaque antéro-supérieure (W39, S4)",
+      "Insertion : Face supéro-médiale du tibia, patte d'oie (W39)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S4 + W39)"
+    ],
+    "shops": null
+  },
+  "piriformis": {
+    "fr": "Piriforme",
+    "en": "Piriformis",
+    "sys": "hips",
+    "role_fr": "Rotateur externe de la cuisse (extension de la hanche) ; abducteur si la hanche est fléchie (W40).",
+    "role_en": "Turns the thigh outward.",
+    "specs": [
+      "Nom anatomique (latin, à vérifier contre la Terminologia Anatomica) : m. piriformis",
+      "Nom de salle (usage courant, non sourcé) : indisponible",
+      "Groupe : Hanches · position (à valider avec un atlas) : profond, dos",
+      "Origine : Face antérieure du sacrum (S2–S4), grande échancrure ischiatique (W40)",
+      "Insertion : Grand trochanter (W40)",
+      "Exercices (seulement ceux qu'une page lue relie au muscle) : indisponible",
+      "Sources et confiance : confirmée (S4 + W40)"
+    ],
+    "shops": null
+  }
+}

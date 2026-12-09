@@ -1,92 +1,92 @@
 {
-  "head": {
-    "fr": "Muscles de la tête et du cou",
-    "en": "Head and neck muscles",
-    "role_fr": "Ils animent le visage, permettent de mâcher et tiennent la tête en la faisant tourner ou pencher.",
-    "role_en": "They move the face, chew and steady the head."
+  "neck": {
+    "fr": "Cou",
+    "en": "Neck",
+    "role_fr": "Les muscles du cou inclinent, tournent et fléchissent ou étendent la tête ; les scalènes aident aussi à soulever les premières côtes.",
+    "role_en": "Tilt, turn and extend the head."
   },
-  "trunk": {
-    "fr": "Muscles du tronc",
-    "en": "Trunk muscles",
-    "role_fr": "Ils tiennent la colonne droite, font respirer, protègent les organes et relient les bras au corps.",
-    "role_en": "Support the spine, drive breathing."
+  "back": {
+    "fr": "Dos",
+    "en": "Back",
+    "role_fr": "Les muscles du dos tirent les bras vers le tronc, redressent la colonne et placent les omoplates : ce sont les muscles du rowing et des tractions.",
+    "role_en": "Pull, straighten the trunk, set the shoulder blades."
   },
-  "arm": {
-    "fr": "Muscles de l'épaule, du bras et de la main",
-    "en": "Shoulder, arm and hand muscles",
-    "role_fr": "Ils placent l'épaule, plient et tendent le coude et donnent à la main sa force et sa précision.",
-    "role_en": "Position the arm and control the hand."
+  "cuff": {
+    "fr": "Coiffe des rotateurs",
+    "en": "Rotator cuff",
+    "role_fr": "Quatre petits muscles autour de l'omoplate qui font tourner le bras et gardent la tête de l'humérus bien centrée dans l'épaule.",
+    "role_en": "Four small muscles that turn and steady the shoulder."
   },
-  "leg": {
-    "fr": "Muscles de la hanche, de la jambe et du pied",
-    "en": "Hip, leg and foot muscles",
-    "role_fr": "Ce sont les muscles les plus puissants : ils nous tiennent debout et font marcher, courir et sauter.",
-    "role_en": "Standing, walking, running."
+  "chest": {
+    "fr": "Pectoraux",
+    "en": "Chest",
+    "role_fr": "Les pectoraux poussent et rapprochent les bras devant le corps ; le petit pectoral et le dentelé gardent l'omoplate en place.",
+    "role_en": "Push and bring the arms together."
   },
-  "skel": {
-    "fr": "Squelette et cartilages",
-    "en": "Skeleton and cartilage",
-    "role_fr": "Les os (206 chez l'adulte) soutiennent le corps, protègent les organes, servent de leviers et gardent le calcium.",
-    "role_en": "206 adult bones."
+  "shoulders": {
+    "fr": "Épaules",
+    "en": "Shoulders",
+    "role_fr": "Le deltoïde recouvre l'épaule et lève le bras vers l'avant, sur le côté et vers l'arrière, avec ses trois faisceaux.",
+    "role_en": "Raise the arm, in three heads."
   },
-  "resp": {
-    "fr": "Système respiratoire",
-    "en": "Respiratory system",
-    "role_fr": "Il fait entrer l'oxygène dans le sang et rejette le gaz carbonique ; il permet aussi de parler.",
-    "role_en": "Gas exchange."
+  "biceps": {
+    "fr": "Biceps et bras avant",
+    "en": "Biceps and front of arm",
+    "role_fr": "Les muscles de la face avant du bras fléchissent le coude, et le biceps tourne aussi l'avant-bras paume vers le haut.",
+    "role_en": "Bend the elbow."
   },
-  "digest": {
-    "fr": "Système digestif",
-    "en": "Digestive system",
-    "role_fr": "Il découpe les aliments, absorbe les nutriments et l'eau, puis élimine les déchets.",
-    "role_en": "Digestion and elimination."
+  "triceps": {
+    "fr": "Triceps",
+    "en": "Triceps",
+    "role_fr": "Le triceps occupe l'arrière du bras et étend le coude : c'est le muscle des développés, des dips et des extensions à la poulie.",
+    "role_en": "Straighten the elbow."
   },
-  "urin": {
-    "fr": "Système urinaire",
-    "en": "Urinary system",
-    "role_fr": "Il filtre le sang, élimine les déchets dans l'urine et règle l'eau, les sels et la pression.",
-    "role_en": "Fluid balance."
+  "forearm": {
+    "fr": "Avant-bras",
+    "en": "Forearm",
+    "role_fr": "Les muscles de l'avant-bras bougent le poignet et les doigts et tournent l'avant-bras.",
+    "role_en": "Move the wrist and fingers."
   },
-  "cardio": {
-    "fr": "Cœur et vaisseaux sanguins",
-    "en": "Cardiovascular system",
-    "role_fr": "Le cœur pompe le sang dans les artères (rouge) et le sang revient par les veines (bleu).",
-    "role_en": "Heart, arteries, veins."
+  "core": {
+    "fr": "Abdominaux et tronc",
+    "en": "Abs and trunk",
+    "role_fr": "Les muscles de la paroi du ventre fléchissent et tournent le tronc, le gainent et compriment l'abdomen.",
+    "role_en": "Bend, twist and brace the trunk."
   },
-  "nerv": {
-    "fr": "Système nerveux",
-    "en": "Nervous system",
-    "role_fr": "Le cerveau, la moelle et les nerfs reçoivent l'information, décident et commandent le corps.",
-    "role_en": "Sense and command."
+  "glutes": {
+    "fr": "Fessiers",
+    "en": "Glutes",
+    "role_fr": "Les fessiers étendent la hanche et écartent la cuisse ; ils redressent le tronc et stabilisent le bassin.",
+    "role_en": "Extend the hip and steady the pelvis."
   },
-  "endo": {
-    "fr": "Système endocrinien",
-    "en": "Endocrine system",
-    "role_fr": "Des glandes libèrent dans le sang des hormones qui règlent la croissance, l'énergie et l'humeur.",
-    "role_en": "Hormones."
+  "hips": {
+    "fr": "Hanches",
+    "en": "Hips",
+    "role_fr": "Les muscles de la hanche fléchissent la cuisse, la font tourner et tendent la bandelette sur le côté de la cuisse.",
+    "role_en": "Flex and rotate the hip."
   },
-  "lymph": {
-    "fr": "Système lymphatique et immunitaire",
-    "en": "Lymphatic and immune system",
-    "role_fr": "Il ramène les liquides vers le sang et défend le corps contre les microbes.",
-    "role_en": "Defense and drainage."
+  "quads": {
+    "fr": "Quadriceps",
+    "en": "Quadriceps",
+    "role_fr": "Les quatre chefs de l'avant de la cuisse étendent le genou : ils font les squats, les presses à cuisses et les extensions de jambes.",
+    "role_en": "Straighten the knee."
   },
-  "senses": {
-    "fr": "Organes des sens",
-    "en": "Sense organs",
-    "role_fr": "Ils captent la lumière, les sons, les odeurs et les saveurs et les traduisent pour le cerveau.",
-    "role_en": "The senses."
+  "hams": {
+    "fr": "Ischio-jambiers",
+    "en": "Hamstrings",
+    "role_fr": "Les muscles de l'arrière de la cuisse fléchissent le genou et étendent la hanche, comme dans le leg curl et le soulevé de terre.",
+    "role_en": "Bend the knee, extend the hip."
   },
-  "repro": {
-    "fr": "Système reproducteur",
-    "en": "Reproductive system",
-    "role_fr": "Il produit les cellules sexuelles et les hormones ; chez la femme, il porte aussi la grossesse.",
-    "role_en": "Reproduction."
+  "adductors": {
+    "fr": "Adducteurs",
+    "en": "Adductors",
+    "role_fr": "Les muscles du côté interne de la cuisse la rapprochent de l'autre jambe ; le grand adducteur aide aussi à étendre la hanche.",
+    "role_en": "Bring the thigh inward."
   },
-  "skin": {
-    "fr": "Peau et annexes",
-    "en": "Skin and appendages",
-    "role_fr": "Le plus grand organe du corps : barrière, toucher, réglage de la température et vitamine D.",
-    "role_en": "Largest organ."
+  "calves": {
+    "fr": "Mollets et jambe",
+    "en": "Calves and lower leg",
+    "role_fr": "Le gastrocnémien et le soléaire pointent le pied ; le tibial antérieur le relève. Ils servent à marcher, courir et sauter.",
+    "role_en": "Point and lift the foot."
   }
 }

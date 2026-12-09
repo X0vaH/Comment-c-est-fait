@@ -1,40 +1,12 @@
-/* Planches à plat : couleurs par tissu. Le trait suit le thème. */
+/* Planches à plat : couleurs des muscles. */
 .sb .iso-svg{max-height:92vh}
 .sb .b-skin{fill:var(--anatomy-faint);stroke:var(--anatomy-lo);stroke-width:1}
 .sb .b-title{fill:var(--anatomy-strong);font:600 13px/1 var(--mc-display);text-anchor:middle}
 .sb .b-sub{fill:var(--anatomy-muted);font:10px/1 var(--mc-display);text-anchor:middle}
 .sb .b-fill{stroke:#3a2420;stroke-width:.7;stroke-linejoin:round}
-.sb path.b-line{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .sb .b-mus{fill:#c4574d}
 .sb .b-mus2{fill:#a8433f}
-.sb .b-tendon{fill:#e8ddc8}
-.sb .b-bone{fill:#eadfc4}
-.sb .b-line.b-bone{stroke:#d9c9a2}
-.sb .b-cart{fill:#a9cfd0}
-.sb .b-line.b-cart{stroke:#8fbfc2}
-.sb .b-lung{fill:#e39aa6}
-.sb .b-gut{fill:#e8a96f}
-.sb .b-line.b-gut{stroke:#e8a96f}
-.sb .b-liver{fill:#8d4a38}
-.sb .b-bile{fill:#6e9a4b}
-.sb .b-line.b-bile{stroke:#6e9a4b}
-.sb .b-kidney{fill:#a75a63}
-.sb .b-brain{fill:#d9a6b8}
-.sb .b-gland{fill:#b58bd0}
-.sb .b-lymph{fill:#7fb98a}
-.sb .b-line.b-lymph{stroke:#7fb98a}
-.sb .b-repro{fill:#d98b9f}
-.sb .b-line.b-repro{stroke:#d98b9f}
-.sb .b-art{fill:#d03b3b}
-.sb .b-line.b-art{stroke:#d03b3b}
-.sb .b-vein{fill:#3f6fc9}
-.sb .b-line.b-vein{stroke:#3f6fc9}
-.sb .b-nerve{fill:#d9a514}
-.sb .b-line.b-nerve{stroke:#d9a514}
-.sb .b-line.b-liver{stroke:#8d4a38}
-.sb .b-line.b-lung{stroke:#e39aa6}
 .sb-view[data-open] .b-title,.sb-view[data-open] .b-sub{display:none}
 .sb .it{cursor:pointer}
 .sb .car[data-sel] .it:not([data-on]){opacity:.3}
 .sb .it[data-on] .b-fill{fill:var(--mc-gold)}
-.sb .it[data-on] .b-line{stroke:var(--mc-gold)}

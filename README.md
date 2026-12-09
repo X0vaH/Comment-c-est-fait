@@ -9,7 +9,7 @@ Une encyclopédie illustrée pour comprendre comment les choses marchent, pièce
 | Création | Ce qu'on y trouve |
 |---|---|
 | Subaru Impreza 2013 2.0i | 119 pièces avec leur fiche, prix en magasin, accélérateur qui anime la mécanique, identification par NIV |
-| Corps humain | 225 muscles, os, organes, vaisseaux et nerfs, avec leur utilité, en planches |
+| Le corps humain — musculation | 74 muscles squelettiques d'un homme musclé, de face et de dos, superficiels puis profonds, avec fiches et filtre par groupe, en planches |
 | Tour d'ordinateur de jeu | 73 éléments avec leur fiche, 5 parcours de fonctionnement, prix des 8 pièces à acheter |
 
 ## Le bureau
