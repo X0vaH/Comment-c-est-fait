@@ -1,5 +1,6 @@
 // Terminal : une invite avec quelques commandes, et le donjon (donjon.js) joué au clavier ou avec les boutons.
 import { followDesk, make } from "../_commun/app.js";
+import { PROFILE, PROJECTS } from "../_commun/profil.js";
 import { draw, MOVES, newDungeon, restore, step } from "./donjon.js";
 
 const KEY = "ccf-donjon";
@@ -74,7 +75,7 @@ function leave(...lines) {
   form.hidden = false;
   for (const line of lines) print(line);
   print("[AH] Au revoir!");
-  print("Tape « donjon » pour rejouer.");
+  print("Tape « donjon » pour rejouer, ou « aide » pour voir les commandes.");
   input.focus();
 }
 const ENDS = {
@@ -119,30 +120,76 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ---------- Commandes ----------
+const link = (href, text = href) => Object.assign(make("a", "", text), { href, target: "_blank", rel: "noopener" });
+const row = (name, text) => print(`  ${name.padEnd(15)} ${text}`);
+// « echecs » trouve « Échecs »
+const plain = (s) => s.normalize("NFD").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+
+function projects(name) {
+  if (!name) {
+    for (const p of PROJECTS) row(p.id, p.name === p.id ? p.kind : p.name);
+    return print("Tape « projets » et un nom pour en savoir plus, par exemple « projets harmony ».");
+  }
+  const key = plain(name);
+  const p = PROJECTS.find((x) => plain(x.id) === key || plain(x.name) === key);
+  if (!p) return print(`Aucun projet « ${name} ». Tape « projets » pour voir la liste.`);
+  print(`${p.name}${p.kind ? `, ${p.kind.toLowerCase()}` : ""}`);
+  print(`  ${p.text}`);
+  for (const x of p.points ?? []) print(`  - ${x}`);
+  print(`  Technologies : ${p.tech.join(", ")}`);
+  print("  Code : ").append(link(p.repo));
+}
+// Icônes du bureau autour du terminal ; aucune si la page est ouverte seule.
+function deskIcons() {
+  if (window.parent === window) return [];
+  try { return [...window.parent.document.querySelectorAll(".dk-icon")]; } catch { return []; }
+}
+function openApp(name) {
+  const icons = deskIcons();
+  if (!icons.length) return print("  Ouvre d'abord le bureau : ").append(link("../index.html", "Comment c'est fait?"));
+  const key = plain(name);
+  const icon = key && icons.find((b) => b.dataset.open === key || plain(b.textContent) === key);
+  if (icon) return icon.click();
+  print(name ? `Aucune appli « ${name} ». Voici les noms :` : "Tape « ouvrir » et un nom :");
+  for (const b of icons) row(b.dataset.open, b.textContent);
+}
 const COMMANDS = {
-  aide: ["cette liste", () => { for (const [name, [what]] of Object.entries(COMMANDS)) print(`  ${name.padEnd(9)} ${what}`); }],
+  aide: ["cette liste", () => { for (const [name, [what]] of Object.entries(COMMANDS)) row(name, what); }],
+  projets: ["mes projets ; « projets harmony » pour les détails", projects],
+  cv: ["mon parcours en bref, et le PDF", () => {
+    print(`${PROFILE.name}, ${PROFILE.role.toLowerCase()}`);
+    print(PROFILE.internship);
+    for (const [when, what, where] of [...PROFILE.experience, ...PROFILE.education]) row(when, `${what}, ${where}`);
+    print("  CV complet : ").append(link(PROFILE.cv));
+  }],
+  contact: ["comment me joindre", () => {
+    print("  Courriel : ").append(link(`mailto:${PROFILE.email}`, PROFILE.email));
+    print("  GitHub : ").append(link(PROFILE.github));
+    print(`  Ville : ${PROFILE.city}`);
+  }],
+  ouvrir: ["ouvrir une appli du bureau, par exemple « ouvrir echecs »", openApp],
   donjon: ["jouer, ou reprendre la partie sauvegardée", startGame],
   regles: ["les règles et les touches", () => {
     for (const line of ["  HH  toi, le héros", "  TT  un trésor : ramasse-les tous pour gagner", "  XX  un piège : partie perdue", "  MM  le monstre : il avance vers toi à chaque tour", "", "  Flèches : bouger    Espace : attendre    Échap : sauvegarder et quitter    Q : abandonner"]) print(line);
   }],
   code: ["le code C# d'origine", () => {
-    const a = Object.assign(make("a", "", SOURCE), { href: SOURCE, target: "_blank", rel: "noopener" });
-    print("  Écrit en C# au cégep en 2022, porté en JavaScript pour ce bureau : ").append(a);
+    print("  Écrit en C# au cégep en 2022, porté en JavaScript pour ce bureau : ").append(link(SOURCE));
   }],
   effacer: ["vider l'écran", () => screen.replaceChildren()],
 };
-const ALIASES = { help: "aide", "?": "aide", règles: "regles", cls: "effacer", clear: "effacer", jouer: "donjon" };
+const ALIASES = { help: "aide", "?": "aide", projet: "projets", open: "ouvrir", règles: "regles", cls: "effacer", clear: "effacer", jouer: "donjon" };
 const past = []; // commandes tapées, avec ↑ et ↓
 let at = 0;
 function run(text) {
   print(`${PROMPT} ${text}`, "tm-echo");
-  const name = text.trim().toLowerCase();
+  const [word, ...rest] = text.trim().split(/\s+/);
+  const name = word.toLowerCase();
   if (!name) return;
   past.push(text);
   at = past.length;
   const command = Object.hasOwn(ALIASES, name) ? ALIASES[name] : name;
-  if (Object.hasOwn(COMMANDS, command)) COMMANDS[command][1]();
-  else print(`« ${text.trim()} » n'est pas une commande. Tape « aide » pour voir la liste.`);
+  if (Object.hasOwn(COMMANDS, command)) COMMANDS[command][1](rest.join(" "));
+  else print(`« ${word} » n'est pas une commande. Tape « aide » pour voir la liste.`);
 }
 form.addEventListener("submit", (e) => {
   e.preventDefault();

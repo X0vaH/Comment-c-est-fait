@@ -15,6 +15,8 @@ propriétaire (idée seulement : aucune image ni texte repris). Accueil seulemen
 - Icône « Échecs » : partie contre Stockfish (dans le navigateur), dans une fenêtre qui charge `echecs/` à l'ouverture.
   Niveaux 500 et 1000 imités (Stockfish ne descend pas sous 1320 Elo) : Elo visé, approximatif.
 - Icône « Dames » : dames 10×10 à deux sur le même écran, règles de l'application Android du propriétaire.
+- Icônes « Mes projets », « Mon CV » et « Me contacter » : juste après « Bienvenue », pour un recruteur pressé. Les mêmes
+  textes se lisent dans le terminal (`projets`, `cv`, `contact`).
 - Icône « Donjon » : un terminal toujours sombre, où le donjon C# du propriétaire se joue au clavier ou avec des boutons.
 - Un jeu dont la fenêtre est fermée ou réduite se met en pause.
 - Le thème clair ou sombre change sans recharger la page.

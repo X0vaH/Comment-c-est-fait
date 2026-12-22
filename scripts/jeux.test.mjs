@@ -1,6 +1,9 @@
 // Règles des dames et du donjon. node --test scripts/jeux.test.mjs
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { test } from "node:test";
+import { APPS } from "../src/apps.mjs";
+import { PROJECTS } from "../src/apps/_commun/profil.js";
 import { coords, createGame, numberAt, startPosition } from "../src/apps/dames/damier.js";
 import { draw, newDungeon, restore, step, winnable } from "../src/apps/donjon/donjon.js";
 import { LEVELS } from "../src/apps/echecs/levels.js";
@@ -11,6 +14,15 @@ const to = (game, from) => game.destinations(from).map((d) => d.to).sort((x, y) 
 
 test("échecs : chaque niveau fixe la limite de force, pour ne pas garder celle du niveau d'avant", () => {
   for (const l of LEVELS) assert.equal(typeof l.options.UCI_LimitStrength, "boolean", String(l.elo));
+});
+
+test("projets : noms uniques, dépôts GitHub, images présentes, applis existantes", () => {
+  assert.equal(new Set(PROJECTS.map((p) => p.id)).size, PROJECTS.length);
+  for (const p of PROJECTS) {
+    assert.match(p.repo, /^https:\/\/github\.com\/X0vaH\/[\w-]+$/);
+    for (const [file] of p.images ?? []) assert.ok(existsSync(new URL(`../src/apps/projets/images/${file}`, import.meta.url)), file);
+    if (p.app) assert.ok(APPS.some((a) => a.id === p.app), p.app);
+  }
 });
 
 // ---------- Dames ----------

@@ -1,5 +1,6 @@
 // Jeux du bureau : dames, donjon (terminal) et échecs, ouverts dans leur fenêtre comme un visiteur. Règles : scripts/jeux.test.mjs
 // node scripts/test-jeux.mjs
+import { PROFILE, PROJECTS } from "../src/apps/_commun/profil.js";
 import { check, clean, close, drive } from "./page-harness.mjs";
 
 const PHONE = ["--width", "390", "--height", "844"];
@@ -14,6 +15,11 @@ const last = (r) => r.evals.at(-1);
 const ICONS = `(() => { const d = document.querySelector('.dk').getBoundingClientRect(); const r = [...document.querySelectorAll('.dk-icon')].map((b) => b.getBoundingClientRect()); const hit = (a, b) => a !== b && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.top && b.top < a.bottom - 12; return { n: r.length, out: r.filter((x) => x.bottom > d.bottom + 8 || x.right > d.right).length, overlap: r.filter((a) => r.some((b) => hit(a, b))).length, win: document.querySelector('#w-bienvenue').getBoundingClientRect().left >= Math.max(...r.map((x) => x.right)) }; })()`;
 const laptop = await drive("index.html", [["wait", 300], ["eval", ICONS], ["size", 1366, 1000], ["wait", 300], ["eval", ICONS]], LAPTOP);
 check(laptop.evals.every((x) => x.out === 0 && x.overlap === 0 && x.win) && laptop.evals.length === 2, "icônes toutes visibles, sans se chevaucher ni passer sous Bienvenue", JSON.stringify(laptop.evals));
+
+// ---------- Fenêtres : chacune s'ouvre entièrement à l'écran ----------
+const OUT = `(() => { const desk = document.querySelector(".dk"), d = desk.getBoundingClientRect(), out = []; for (const b of document.querySelectorAll(".dk-icon")) { b.click(); const w = document.querySelector("#w-" + b.dataset.open), r = w.getBoundingClientRect(); if (r.left < d.left || r.right > d.right || r.bottom > d.bottom || desk.scrollLeft || desk.scrollTop) out.push([b.dataset.open, Math.round(r.right - d.right), Math.round(r.bottom - d.bottom)]); w.querySelector(".dk-close").click(); } return out; })()`;
+const fits = await drive("index.html", [["wait", 300], ["eval", OUT], ["size", 1024, 700], ["wait", 300], ["eval", OUT], ["size", 1440, 900], ["wait", 300], ["eval", OUT]], LAPTOP);
+check(fits.evals.length === 3 && fits.evals.every((x) => x.length === 0), "chaque fenêtre s'ouvre entièrement à l'écran (1366, 1024 et 1440 px)", JSON.stringify(fits.evals));
 
 // ---------- Échecs dans le bureau ----------
 const chess = await drive("index.html", [
@@ -80,5 +86,35 @@ for (const [label, size] of [["390 px", PHONE], ["fenêtre", ["--width", "860", 
 // Dans le bureau : le clavier va au jeu dès l'ouverture.
 const desk = await drive("index.html", [...open("donjon"), ["eval", `document.activeElement === document.querySelector("#w-donjon iframe")`]]);
 check(last(desk) === true, "donjon : le cadre reçoit le clavier à l'ouverture", String(last(desk)));
+
+// ---------- Terminal : projets, CV, contact et ouverture d'une appli ----------
+const say = (c) => `(() => { const i = document.querySelector("input"), s = document.querySelector(".tm-screen"); s.replaceChildren(); i.value = ${JSON.stringify(c)}; i.form.requestSubmit(); return [s.textContent, [...s.querySelectorAll("a")].map((a) => a.href).join(" ")]; })()`;
+const term = await drive("donjon/index.html", [READY, ["key", "Escape", ".tm-map"], ...["projets", "projets HARMONY", "projets rien", "cv", "contact", "ouvrir echecs", "aide"].map((c) => ["eval", say(c)])]);
+const [list, one, none, cv, contact, alone, help] = term.evals;
+check(PROJECTS.every((p) => list?.[0].includes(p.id)), "terminal : liste des projets");
+check(one?.[0].includes("RSA") && one[1] === "https://github.com/X0vaH/harmony", "terminal : détails d'un projet", one?.[1]);
+check(/Aucun projet « rien »/.test(none?.[0]), "terminal : projet inconnu");
+check(cv?.[1] === PROFILE.cv && contact?.[1].includes(`mailto:${PROFILE.email}`), "terminal : CV et contact", String([cv?.[1], contact?.[1]]));
+check(/index\.html$/.test(alone?.[1]), "terminal seul : « ouvrir » mène au bureau", alone?.[1]);
+check(["projets", "cv", "contact", "ouvrir", "donjon"].every((c) => help?.[0].includes(c)), "terminal : aide complète");
+clean(term, "terminal");
+const typed = (c) => inApp("donjon", `(() => { const i = d.querySelector("input"); i.value = "${c}"; i.form.requestSubmit(); return d.querySelector(".tm-screen").textContent; })()`);
+const opened = await drive("index.html", [...open("donjon"), ["eval", inApp("donjon", "w.donjon.act('sauver'), 1")], ["eval", typed("ouvrir rien")], ["eval", typed("ouvrir Échecs")], ["eval", "!document.querySelector('#w-echecs').hidden"]]);
+check(/Aucune appli « rien »/.test(opened.evals[1]) && opened.evals[1].includes("projets"), "terminal : appli inconnue, noms affichés");
+check(last(opened) === true, "terminal : « ouvrir Échecs » ouvre la fenêtre", String(last(opened)));
+clean(opened, "terminal dans le bureau");
+
+// ---------- Mes projets, Mon CV, Me contacter ----------
+const WIN = (id) => `(() => { const w = document.querySelector("#w-${id}"), b = w.querySelector(".dk-body"); return { shown: !w.hidden, wide: b.scrollWidth > b.clientWidth, page: document.documentElement.scrollWidth > document.documentElement.clientWidth, n: w.querySelectorAll(".pj").length, blank: [...w.querySelectorAll("a[target]")].every((a) => a.rel === "noopener") }; })()`;
+const IMAGES = "[...document.querySelectorAll('.pj-shots img')].every((i) => i.complete && i.naturalWidth === 480)";
+for (const [label, sizeOf] of [["1366 × 650", LAPTOP], ["390 px", PHONE]]) {
+  // Sur téléphone, la page défile : amener l'élément à l'écran avant de cliquer.
+  const see = (sel) => (sizeOf === PHONE ? [["scroll", sel]] : []);
+  const r = await drive("index.html", [["wait", 300], ...["projets", "cv", "contact"].flatMap((id) => [...see(`.dk-icon[data-open=${id}]`), ["click", `.dk-icon[data-open=${id}]`], ["wait", 200], ["eval", WIN(id)], ...(id === "projets" ? [["eval", "document.querySelector('.pj-shots').scrollIntoView(), 1"], ["until", IMAGES, 10000], ["eval", IMAGES]] : []), ...see(`#w-${id} .dk-close`), ["click", `#w-${id} .dk-close`]])], sizeOf);
+  const [projets, , images, cvWin, contactWin] = r.evals;
+  check([projets, cvWin, contactWin].every((w) => w?.shown && !w.wide && !w.page && w.blank) && projets.n === PROJECTS.length, `projets, CV et contact, ${label} : ouverts, sans défilement horizontal`, JSON.stringify(r.evals));
+  check(images === true, `projets, ${label} : captures chargées`);
+  clean(r, `projets, CV et contact, ${label}`);
+}
 
 close();

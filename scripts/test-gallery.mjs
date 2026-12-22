@@ -35,7 +35,7 @@ const wait = ["wait", 600];
 const light = drive(join(ROOT, "docs/index.html"), [wait, ["eval", STATE], ["click", ".dk-icon[data-open=creations]"], wait, ["eval", STATE], ["click", "#w-creations .dk-close"], ["eval", STATE]]);
 const [a = {}, b = {}, c = {}] = light.evals;
 check(a.lang === "fr-CA" && a.h1 === "Comment c'est fait?", "titre et langue", a.h1);
-check(JSON.stringify(a.icons) === JSON.stringify(["Bienvenue", "Mes créations", "Mon site web", "Échecs", "Dames", "Donjon", "Nouveau modèle", "Fond d'écran", "Paramètres"]), "neuf icônes", JSON.stringify(a.icons));
+check(JSON.stringify(a.icons) === JSON.stringify(["Bienvenue", "Mes projets", "Mon CV", "Me contacter", "Mes créations", "Mon site web", "Échecs", "Dames", "Donjon", "Nouveau modèle", "Fond d'écran", "Paramètres"]), "douze icônes", JSON.stringify(a.icons));
 check(JSON.stringify(a.open) === '["bienvenue"]' && !a.frame, "au départ : Bienvenue seulement, site non chargé", JSON.stringify(a.open));
 check(b.open?.includes("creations") && !c.open?.includes("creations"), "l'icône ouvre la fenêtre, × la ferme", JSON.stringify([b.open, c.open]));
 check(b.links?.length === creations.filter((v) => v.statut === "publié").length && b.links.includes("impreza-2013/index.html") && b.imgs.every((w) => w > 0), "une carte liée par création publiée, aperçus chargés", JSON.stringify(b.links));
