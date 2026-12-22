@@ -28,9 +28,11 @@ L'accueil fonctionne comme un bureau d'ordinateur.
   de titre). Les trois fenêtres d'une création se réduisent et s'agrandissent aussi.
 - **Échecs** : une partie contre l'ordinateur, avec cadence au choix (1, 3 + 2, 5, 10 ou 30 minutes, ou sans horloge) et
   niveau visé de 500, 1000, 1500, 2000 ou maximum. La partie se poursuit après un rechargement.
+- **Dames** : dames internationales 10×10 à deux sur le même écran, portées de [jeu-de-dames](https://github.com/X0vaH/jeu-de-dames) (Java).
+- **Donjon** : un terminal avec quelques commandes (`aide`) et le jeu porté de [donjon-console](https://github.com/X0vaH/donjon-console) (C#).
 - « Nouveau modèle » : on décrit un sujet et le site écrit la demande à donner à Claude Code.
 
-Notes, fonds d'écran, réglages, positions des icônes et partie d'échecs restent dans le navigateur.
+Notes, fonds d'écran, réglages, positions des icônes et parties en cours restent dans le navigateur.
 
 ## Explorer une création
 
@@ -51,7 +53,7 @@ Les sources et leurs limites sont données pour chaque création :
 
 ## Technique
 
-Site statique généré avec Node, sans compte, sans serveur et sans dépendance npm. Pour essayer le site en local : `npm run serve`, puis http://localhost:8080 (les échecs ne démarrent pas depuis un fichier ouvert directement). Les échecs utilisent
+Site statique généré avec Node, sans compte, sans serveur et sans dépendance npm. Pour essayer le site en local : `npm run serve`, puis http://localhost:8080 (les jeux ne démarrent pas depuis un fichier ouvert directement). Les échecs utilisent
 [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause) pour les règles et
 [Stockfish](https://github.com/nmrugg/stockfish.js) (GPL-3.0) pour l'adversaire, copiés tels quels dans `vendor/echecs/`
 avec leur licence (voir `SOURCE.md`). Le moteur isométrique vient de

@@ -1,5 +1,5 @@
 // Aperçus de la galerie : capture la figure de chaque véhicule « publié » (Chrome sans tête, scripts/drive.mjs),
-// docs/<slug>/preview.png (clair) et docs/<slug>/preview-dark.png (sombre). À lancer après npm run build : npm run preview
+// docs/<slug>/preview.png (clair) et docs/<slug>/preview-dark.png (sombre), puis docs/apercu.png. À lancer après npm run build : npm run preview
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -27,4 +27,7 @@ for (const { slug } of creations) {
     if (run.status !== 0) failed++;
   }
 }
+// Image des liens partagés (src/share.mjs) : le bureau, avec « Mes créations » ouverte.
+const desk = [["wait", 500], ["click", ".dk-icon[data-open=creations]"], ["wait", 800], ["shot", join(ROOT, "docs/apercu.png"), "body", 1]];
+if (spawnSync(process.execPath, [join(ROOT, "scripts/drive.mjs"), join(ROOT, "docs/index.html"), JSON.stringify(desk), "--width", "1200", "--height", "634"], { stdio: "inherit" }).status !== 0) failed++;
 process.exit(failed ? 1 : 0);

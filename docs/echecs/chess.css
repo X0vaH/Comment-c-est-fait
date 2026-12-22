@@ -1,6 +1,6 @@
 /* App Échecs : clair et sombre selon body[data-theme] */
-body{margin:0;--ink:#14140f;--face:#fff;--line:#8f8f80;--accent:#1d4fb8;--dark-sq:#b58863;--light-sq:#f0d9b5;--sel:#f6f669;background:var(--face);color:var(--ink);font:15px/1.5 Tahoma,"Segoe UI",system-ui,sans-serif}
-body[data-theme="dark"]{--ink:#f2f1e6;--face:#1d1e18;--line:#5a5b48;--accent:#9cc0ff;--dark-sq:#6b4f33;--light-sq:#a98c62;--sel:#b8b84a}
+body{--dark-sq:#b58863;--light-sq:#f0d9b5;--sel:#f6f669}
+body[data-theme="dark"]{--dark-sq:#6b4f33;--light-sq:#a98c62;--sel:#b8b84a}
 .ch{max-width:560px;margin:0 auto;padding:10px 14px 16px}
 .ch h1{margin:0 0 8px;font-size:20px}
 .ch button:focus-visible,.ch select:focus-visible,.ch input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}

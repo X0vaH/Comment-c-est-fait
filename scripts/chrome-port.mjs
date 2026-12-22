@@ -23,7 +23,7 @@ export async function chromePort(chrome, profile) {
           done(Number(match[1]));
         }
       };
-      const timer = setTimeout(() => error(new Error("Chrome did not start")), 20000);
+      const timer = setTimeout(() => error(new Error("Chrome did not start")), 60000);
       chrome.stderr.on("data", data);
       chrome.on("error", error);
       chrome.on("exit", exited);

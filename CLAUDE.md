@@ -23,7 +23,9 @@ fonctionne sans IA.
 | `src/ctx.mjs`, `src/draw-iso.mjs`, `src/plan.mjs` | contexte de dessin ; figure isométrique ; planches |
 | `src/page-assets.mjs`, `src/legend.mjs` | liste ordonnée des fichiers de `src/page/` (`PAGE_SCRIPTS`) ; panneau des pièces |
 | `src/page/` | code du navigateur, concaténé dans la page |
-| `src/gallery.mjs`, `src/page/desktop.js` | accueil : bureau, fenêtres, prompt d'un nouveau modèle |
+| `src/gallery.mjs`, `src/page/desk/` | accueil : bureau, fenêtres, barre des tâches, notes |
+| `src/apps/` | une appli du bureau par dossier ([mode d'emploi](src/apps/README.md)) ; `_commun/` : thème, pause, question |
+| `src/app-pages.mjs`, `src/share.mjs` | pages des applis (`docs/<id>/`) ; aperçu des liens partagés |
 | `src/nav.mjs` | navigation des pages de création |
 | `data/` | données sourcées ; `data/research/<slug>.md` : la recherche de chaque modèle |
 | `src/niv-*.mjs`, `contracts/`, `services/`, `mcp/` | véhicules seulement : NIV et serveur MCP (`vin.mjs` et `match.mjs` vont dans la page) |

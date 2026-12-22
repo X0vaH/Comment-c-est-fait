@@ -3,19 +3,20 @@
 //   sans --creation : chaque création « publié » de creations/creations.json, puis la galerie (docs/index.html clair, docs/dark.html sombre)
 //   --creation <slug> : cette création seulement, quel que soit son statut
 //   page d'une création : docs/<slug>/index.html (clair, --light) ou docs/<slug>/dark.html (sombre)
-import { writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import * as k from "./kit/iso-kit.mjs";
 import * as A from "./kit/audit.mjs";
 import { kitScript } from "./scripts/inline-kit.mjs";
 import { validateAll } from "./scripts/validate-creations.mjs";
-import { buildChess } from "./src/chess-page.mjs";
+import { buildAppPages } from "./src/app-pages.mjs";
 import { drawIso } from "./src/draw-iso.mjs";
 import { buildGallery } from "./src/gallery.mjs";
 import { legendHtml } from "./src/legend.mjs";
 import { footerHtml, navHtml } from "./src/nav.mjs";
 import { pageCss, pageScript } from "./src/page-assets.mjs";
+import { withShare } from "./src/share.mjs";
 import { drawPlan } from "./src/plan.mjs";
 import { nivSection } from "./src/niv-section.mjs";
 import { flowBar, shopSection } from "./src/shop-section.mjs";
@@ -38,7 +39,7 @@ if (at >= 0 && !only) {
 
 for (const creation of only ? CREATIONS.filter((v) => v.slug === only) : CREATIONS.filter((v) => v.statut === "publié")) await buildCreation(creation);
 if (!only) {
-  console.log("wrote", buildChess({ root: HERE, theme: THEME }));
+  for (const name of buildAppPages({ root: HERE, theme: THEME })) console.log("wrote", name);
   console.log("wrote", buildGallery({ root: HERE, creations: CREATIONS, theme: THEME }));
 }
 
@@ -100,7 +101,9 @@ async function buildCreation(creation) {
   const css = pageCss({ isIso, shop: Boolean(STORES || FLOWS) });
   const script = pageScript({ flows: FLOWS, data: pageData({ model, isCar, drawn }), pinOf, drive });
   const body = `<style>${css}${niv.css}</style>${pageBody({ model, isCar, drawn, niv })}`;
-  const page = k.pageHtml({ title: FIGURE.title, theme: THEME, body, script: kitScript() + script + niv.script, width: 1440 }).replace('<html lang="en">', '<html lang="fr-CA">');
+  const image = existsSync(join(HERE, "docs", creation.slug, "preview.png")) ? `${creation.slug}/preview.png` : "apercu.png";
+  const share = { title: creation.titre, description: creation.resume_fr, path: `${creation.slug}/`, image };
+  const page = withShare(k.pageHtml({ title: FIGURE.title, theme: THEME, body, script: kitScript() + script + niv.script, width: 1440 }).replace('<html lang="en">', '<html lang="fr-CA">'), share);
 
   const name = `docs/${creation.slug}/${THEME === "light" ? "index" : "dark"}.html`;
   mkdirSync(join(HERE, "docs", creation.slug), { recursive: true });

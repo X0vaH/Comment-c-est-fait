@@ -1,4 +1,5 @@
 // Page des échecs : assemble la partie, l'horloge, le moteur et l'échiquier. Rien n'est envoyé : tout reste dans le navigateur.
+import { ask, followDesk, make } from "../_commun/app.js";
 import { drawBoard } from "./board.js";
 import { CONTROLS } from "./clock.js";
 import { createEngine } from "./engine.js";
@@ -7,16 +8,16 @@ import { LEVELS, pickMove } from "./levels.js";
 
 const KEY = "ccf-echecs";
 const THINK_MS = 350; // pause avant la réponse, pour que le coup ne tombe pas d'un coup sec
-const make = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls ?? "", textContent: text ?? "" });
 const levelName = (l) => (l.elo === 9999 ? "Maximum" : `Elo visé ${l.elo}`);
 
-// Dans le bureau : même thème que lui, au chargement puis à chaque changement.
-if (window.parent !== window) {
-  try { document.body.dataset.theme = window.parent.document.body.dataset.theme || document.body.dataset.theme; } catch {}
-  addEventListener("message", (e) => {
-    if (e.source === window.parent && e.data?.ccf && (e.data.theme === "light" || e.data.theme === "dark")) document.body.dataset.theme = e.data.theme;
-  });
-}
+// Fenêtre fermée ou réduite : la partie est en pause. Elle repart quand on la montre de nouveau.
+const isVisible = followDesk((visible) => {
+  if (!game || ended) return;
+  if (visible) game.resume();
+  else { game.clock.pause(); save(); }
+});
+// Sans cette sauvegarde, un rechargement rendrait le temps passé à réfléchir.
+addEventListener("pagehide", () => { if (game && !ended) save(); });
 const app = document.getElementById("ch-app");
 const engine = createEngine("stockfish-19-lite-single.js");
 let game = null;
@@ -163,7 +164,7 @@ async function restore() {
   await engine.ready;
   engine.setLevel(game.level);
   ended = !!game.result();
-  game.resume();
+  if (isVisible()) game.resume();
   setup.hidden = true;
   play.hidden = false;
   paint();
@@ -171,9 +172,15 @@ async function restore() {
 }
 
 startButton.addEventListener("click", () => begin({ level: levelSelect.value, control: controlSelect.value, color: app.querySelector("[name=ch-color]:checked").value }));
-resignButton.addEventListener("click", () => { if (game && !game.result() && confirm("Abandonner la partie ?")) { game.resign(); finish(); } });
-newButton.addEventListener("click", () => {
-  if (game && !game.result() && !confirm("Quitter la partie en cours ?")) return;
+resignButton.addEventListener("click", async () => {
+  const asked = game;
+  if (!game || game.result() || !(await ask("Abandonner la partie ?", "Abandonner"))) return;
+  if (game !== asked || game.result()) return; // finie au temps pendant la question
+  game.resign();
+  finish();
+});
+newButton.addEventListener("click", async () => {
+  if (game && !game.result() && !(await ask("Quitter la partie en cours ?", "Quitter"))) return;
   ticket++;
   engine.cancel();
   game?.clock.pause();

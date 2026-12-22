@@ -66,6 +66,7 @@ if (window.parent !== window) {
 
   const shift = (Number(window.name.split("-")[1]) || 0) * 28;
   if (wide) {
+    document.documentElement.style.setProperty("--fr-left", `${Math.max(124, (Number(window.name.split("-")[2]) || 0) - 26)}px`);
     const legend = $(".sb-legend"), plate = $(".sb .iso-plate"), sheet = $(".sb-sheet");
     const info = [make("p", "fr-hint", "Clique une pièce dans la légende ou sur le dessin pour voir sa fiche."), sheet, ...[".fl", ".px", ".niv", "footer.ft"].map($).filter(Boolean)];
     const infoWin = frame("info", "Informations", info);
