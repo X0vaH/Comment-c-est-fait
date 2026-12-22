@@ -27,7 +27,7 @@ const win = (app, ctx) => {
 };
 
 // Taille d'ouverture (app.width, app.height) ; sur petit écran, la fenêtre suit la page.
-const size = ({ id, width, height }) => `#w-${id}{width:min(${width}px,calc(100% - var(--icons,150px) - 20px))${height ? `;top:12px;height:min(${height}px,calc(100% - 24px))` : ""}}`;
+const size = ({ id, width, height }) => `#w-${id}{--w:${width}px${height ? `;top:12px;height:min(${height}px,calc(100% - 24px));max-height:calc(100% - 24px)` : ""}}`;
 const SIZES = `@media (min-width:760px){${APPS.filter((a) => a.width).map(size).join("")}}`;
 
 export function buildGallery({ root, creations, theme }) {

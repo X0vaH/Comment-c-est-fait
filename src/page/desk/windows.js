@@ -92,7 +92,7 @@ document.addEventListener("click", (e) => {
 let n = 0;
 for (const w of wins.values()) {
   w.hidden = true;
-  w.style.setProperty("--n", n++);
+  w.style.setProperty("--n", n++ % 5);
   w.addEventListener("pointerdown", () => front(w));
   w.querySelector(".dk-close").addEventListener("click", () => close(w));
   w.querySelector(".dk-min").addEventListener("click", () => minimize(w));

@@ -7,11 +7,13 @@ import { shareTags } from "./share.mjs";
 
 function copy(from, to) {
   mkdirSync(to, { recursive: true });
-  for (const file of readdirSync(from)) if (/\.(js|css|wasm|txt|md)$/.test(file) && file !== "desk.js") copyFileSync(join(from, file), join(to, file));
+  for (const file of readdirSync(from)) if (/\.(js|css|wasm|txt|md|webp)$/.test(file) && file !== "desk.js") copyFileSync(join(from, file), join(to, file));
 }
 
 export function buildAppPages({ root, theme }) {
   copy(join(root, "src/apps/_commun"), join(root, "docs/_commun"));
+  // Images d'une appli : src/apps/<id>/images/ → docs/<id>/
+  for (const { id } of APPS) if (existsSync(join(root, "src/apps", id, "images"))) copy(join(root, "src/apps", id, "images"), join(root, "docs", id));
   return APPS.filter((app) => app.page).map(({ id, name, page }) => {
     const out = join(root, "docs", id);
     for (const from of [join(root, "vendor", id), join(root, "src/apps", id)]) if (existsSync(from)) copy(from, out);

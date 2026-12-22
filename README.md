@@ -29,7 +29,8 @@ L'accueil fonctionne comme un bureau d'ordinateur.
 - **Échecs** : une partie contre l'ordinateur, avec cadence au choix (1, 3 + 2, 5, 10 ou 30 minutes, ou sans horloge) et
   niveau visé de 500, 1000, 1500, 2000 ou maximum. La partie se poursuit après un rechargement.
 - **Dames** : dames internationales 10×10 à deux sur le même écran, portées de [jeu-de-dames](https://github.com/X0vaH/jeu-de-dames) (Java).
-- **Donjon** : un terminal avec quelques commandes (`aide`) et le jeu porté de [donjon-console](https://github.com/X0vaH/donjon-console) (C#).
+- **Mes projets**, **Mon CV** et **Me contacter** : textes dans `src/apps/_commun/profil.js`.
+- **Donjon** : un terminal avec quelques commandes (`projets`, `cv`, `contact`, `ouvrir`, `aide`) et le jeu porté de [donjon-console](https://github.com/X0vaH/donjon-console) (C#).
 - « Nouveau modèle » : on décrit un sujet et le site écrit la demande à donner à Claude Code.
 
 Notes, fonds d'écran, réglages, positions des icônes et parties en cours restent dans le navigateur.
