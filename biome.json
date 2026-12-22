@@ -16,7 +16,7 @@
   },
   "overrides": [
     {
-      "includes": ["src/page/**/*.js", "src/echecs/**/*.js"],
+      "includes": ["src/page/**/*.js", "src/apps/**/*.js"],
       "linter": { "rules": { "correctness": { "noUnusedVariables": "off", "noUnusedFunctionParameters": "off" } } }
     }
   ]

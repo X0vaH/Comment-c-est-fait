@@ -1,7 +1,7 @@
 // Accueil (bureau) et liens entre pages : pilote les pages construites dans Chrome sans tête (scripts/drive.mjs).
 // node scripts/test-gallery.mjs
 import { spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,7 +35,7 @@ const wait = ["wait", 600];
 const light = drive(join(ROOT, "docs/index.html"), [wait, ["eval", STATE], ["click", ".dk-icon[data-open=creations]"], wait, ["eval", STATE], ["click", "#w-creations .dk-close"], ["eval", STATE]]);
 const [a = {}, b = {}, c = {}] = light.evals;
 check(a.lang === "fr-CA" && a.h1 === "Comment c'est fait?", "titre et langue", a.h1);
-check(JSON.stringify(a.icons) === JSON.stringify(["Bienvenue", "Mes créations", "Mon site web", "Échecs", "Nouveau modèle", "Fond d'écran", "Paramètres"]), "sept icônes", JSON.stringify(a.icons));
+check(JSON.stringify(a.icons) === JSON.stringify(["Bienvenue", "Mes créations", "Mon site web", "Échecs", "Dames", "Donjon", "Nouveau modèle", "Fond d'écran", "Paramètres"]), "neuf icônes", JSON.stringify(a.icons));
 check(JSON.stringify(a.open) === '["bienvenue"]' && !a.frame, "au départ : Bienvenue seulement, site non chargé", JSON.stringify(a.open));
 check(b.open?.includes("creations") && !c.open?.includes("creations"), "l'icône ouvre la fenêtre, × la ferme", JSON.stringify([b.open, c.open]));
 check(b.links?.length === creations.filter((v) => v.statut === "publié").length && b.links.includes("impreza-2013/index.html") && b.imgs.every((w) => w > 0), "une carte liée par création publiée, aperçus chargés", JSON.stringify(b.links));
@@ -72,7 +72,7 @@ check(events === creations.filter((v) => v.cree).length && events === creations.
 // ---------- Une création s'ouvre en fenêtres, le thème change sans recharger ----------
 const OPEN = `window.marker=1;document.querySelector('.mv-card a').click();1`;
 const SEEN = `(()=>{const f=document.querySelector('.dk-creation');document.querySelector('.dk-theme').click();return [window.marker===1,!!f&&f.style.clipPath.split('M').length-1,document.body.dataset.theme,f===document.querySelector('.dk-creation')]})()`;
-const w = drive(join(ROOT, "docs/index.html"), [wait, ["eval", OPEN], ["wait", 5000], ["eval", SEEN]], ["--width", "1440", "--height", "900"]);
+const w = drive(join(ROOT, "docs/index.html"), [wait, ["eval", OPEN], ["until", "document.querySelector('.dk-creation[data-ready]')?.style.clipPath.split('M').length === 4", 30000], ["eval", SEEN]], ["--width", "1440", "--height", "900"]);
 check(JSON.stringify(w.evals.at(-1)) === '[true,3,"dark",true]', "création en trois fenêtres, thème changé sans recharger", JSON.stringify(w.evals.at(-1)));
 clean(w, "fenêtres");
 
@@ -96,7 +96,7 @@ clean(bar, "barre des tâches");
 // ---------- Fenêtres d'une création : touches dans la barre, réduire, agrandir, pas de texte de survol ----------
 const FR = `document.querySelector('iframe.dk-creation').contentDocument`;
 const crea = drive(join(ROOT, "docs/dark.html"), [
-  wait, ["click", ".dk-icon[data-open=creations]"], wait, ["eval", `document.querySelector('.mv-card a').click(), 1`], ["wait", 3500],
+  wait, ["click", ".dk-icon[data-open=creations]"], wait, ["eval", `document.querySelector('.mv-card a').click(), 1`], ["until", "document.querySelector('.dk-creation[data-ready]')?.style.clipPath.split('M').length === 4", 30000],
   ["eval", `(() => { const d = ${FR}; d.querySelector('.fr-legend .fr-min').click(); d.querySelector('.fr-anatomy .fr-max').click(); const a = d.querySelector('.fr-anatomy'); const svg = a.querySelector('.sb-stage svg').getBoundingClientRect(); return JSON.stringify({ tasks: [...document.querySelectorAll('.xp-tasks button')].map((b) => b.textContent).slice(2), legendMin: d.querySelector('.fr-legend').hasAttribute('data-min'), full: a.offsetWidth === d.documentElement.clientWidth, partText: getComputedStyle(a.querySelector('.sb-part')).display, svgFills: svg.width >= a.clientWidth - 4 }); })()`],
   ["eval", `[...document.querySelectorAll('.xp-tasks button')].find((b) => b.textContent === 'Légende').click(), 1`], ["eval", `${FR}.querySelector('.fr-legend').hasAttribute('data-min')`],
 ]);
@@ -115,8 +115,6 @@ check(/^echecs\/index\.html$/.test(chess.evals[1] ?? ""), "échecs : la page se 
 check(JSON.stringify(chess.evals[2]) === '[true,"echecs/index.html","dark"]', "échecs : fermer puis rouvrir et changer de thème ne recharge pas le cadre", JSON.stringify(chess.evals[2]));
 
 // ---------- Création « en préparation » : bureau construit dans un dossier temporaire ----------
-mkdirSync(join(dir, "src/page"), { recursive: true });
-copyFileSync(join(ROOT, "src/page/gallery.css"), join(dir, "src/page/gallery.css"));
 const prep = { slug: "test-auto", titre: "Auto d'essai 2030", annee: 2030, moteur: "à compléter", statut: "en préparation", resume_fr: "Figure en préparation." };
 buildGallery({ root: dir, creations: [...creations, prep], theme: "light" });
 const tp = drive(join(dir, "docs/index.html"), [["eval", `(()=>{const c=document.querySelector('.mv-card[data-statut=prep]');return {text:c.textContent,links:c.querySelectorAll('a').length}})()`]]);

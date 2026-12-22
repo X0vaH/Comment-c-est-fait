@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Corps humain · muscles pour l'entraînement</title><style>
+<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Corps humain · muscles pour l'entraînement</title><meta name="description" content="Muscles squelettiques d’un homme musclé, en planches de face et de dos, superficiels puis profonds : fiche par muscle avec origine, insertion et exercices sourcés, et filtre par groupe musculaire."><meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta property="og:site_name" content="Comment c'est fait?"><meta property="og:title" content="Le corps humain — musculation"><meta property="og:description" content="Muscles squelettiques d’un homme musclé, en planches de face et de dos, superficiels puis profonds : fiche par muscle avec origine, insertion et exercices sourcés, et filtre par groupe musculaire."><meta property="og:url" content="https://x0vah.github.io/Comment-c-est-fait/corps-humain/"><meta property="og:image" content="https://x0vah.github.io/Comment-c-est-fait/corps-humain/preview.png"><meta name="twitter:card" content="summary_large_image"><style>
 .iso{
   --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
   --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
@@ -292,9 +292,9 @@ body[data-frames="wide"] .sb-work{display:none}
 .fr-win[hidden],.fr-win[data-min]{display:none}
 .fr-win[data-max]{left:0!important;top:0!important;width:100%!important;height:100%!important;margin:0!important;border-radius:0;resize:none}
 .fr-win[data-max] .fr-bar{cursor:default}
-.fr-legend{left:124px;top:12px;width:260px;height:calc(62% - 12px)}
-.fr-anatomy{left:396px;top:12px;width:calc(100% - 436px);height:calc(62% - 12px)}
-.fr-info{left:124px;top:calc(62% + 12px);width:calc(100% - 164px);height:calc(38% - 24px)}
+.fr-legend{left:var(--fr-left,124px);top:12px;width:260px;height:calc(62% - 12px)}
+.fr-anatomy{left:calc(var(--fr-left,124px) + 272px);top:12px;width:calc(100% - var(--fr-left,124px) - 312px);height:calc(62% - 12px)}
+.fr-info{left:var(--fr-left,124px);top:calc(62% + 12px);width:calc(100% - var(--fr-left,124px) - 40px);height:calc(38% - 24px)}
 .fr-bar{display:flex;flex:none;align-items:center;gap:8px;min-height:32px;padding-left:10px;background:var(--os-bar-bg);color:var(--os-bar-ink);cursor:grab;touch-action:none;user-select:none}
 .fr-bar h2{flex:1;margin:0;font:600 13px var(--os-title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fr-min,.fr-max{flex:none;width:30px;height:24px;border:1px solid #fff;border-radius:4px;background:linear-gradient(135deg,#7aa4f7,#2455c8);color:#fff;font:700 13px/1 system-ui;cursor:pointer}
@@ -1118,6 +1118,7 @@ if (window.parent !== window) {
 
   const shift = (Number(window.name.split("-")[1]) || 0) * 28;
   if (wide) {
+    document.documentElement.style.setProperty("--fr-left", `${Math.max(124, (Number(window.name.split("-")[2]) || 0) - 26)}px`);
     const legend = $(".sb-legend"), plate = $(".sb .iso-plate"), sheet = $(".sb-sheet");
     const info = [make("p", "fr-hint", "Clique une pièce dans la légende ou sur le dessin pour voir sa fiche."), sheet, ...[".fl", ".px", ".niv", "footer.ft"].map($).filter(Boolean)];
     const infoWin = frame("info", "Informations", info);

@@ -14,8 +14,12 @@ propriétaire (idée seulement : aucune image ni texte repris). Accueil seulemen
   fond d'écran, rangement des icônes, thème, paramètres.
 - Icône « Échecs » : partie contre Stockfish (dans le navigateur), dans une fenêtre qui charge `echecs/` à l'ouverture.
   Niveaux 500 et 1000 imités (Stockfish ne descend pas sous 1320 Elo) : Elo visé, approximatif.
+- Icône « Dames » : dames 10×10 à deux sur le même écran, règles de l'application Android du propriétaire.
+- Icône « Donjon » : un terminal toujours sombre, où le donjon C# du propriétaire se joue au clavier ou avec des boutons.
+- Un jeu dont la fenêtre est fermée ou réduite se met en pause.
 - Le thème clair ou sombre change sans recharger la page.
-- Icônes style XP dessinées en SVG, déplaçables (positions gardées dans le navigateur), ouvertes d'un clic.
+- Icônes style XP dessinées en SVG, déplaçables (positions gardées dans le navigateur), ouvertes d'un clic, rangées en
+  colonnes selon la hauteur de l'écran.
 - Fenêtres blanches, contour noir de 2 px, coins arrondis, ombre décalée sans flou ; déplaçables, fermables.
 - Grand titre en caractères étroits à empattement ; le reste en police du système. Aucun téléchargement.
 - Le style choisi (XP ou 7) change aussi les icônes, la police et les fenêtres (`src/page/os.css`), sur le

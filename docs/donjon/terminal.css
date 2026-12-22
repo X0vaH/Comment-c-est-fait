@@ -1,0 +1,24 @@
+/* Terminal : toujours sombre, comme une console. */
+html,body{height:100%}
+body,body[data-theme]{--ink:#d6e4d6;--face:#0c100c;--line:#4c5a4c;--accent:#7ee787;color-scheme:dark}
+.tm{display:flex;flex-direction:column;box-sizing:border-box;height:100%;padding:10px 12px;font:14px/1.35 Consolas,"Cascadia Mono","DejaVu Sans Mono",ui-monospace,monospace}
+.tm h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tm-app{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.tm-screen{flex:1;min-height:0;overflow:auto;overflow-wrap:anywhere}
+.tm-screen p{margin:0;white-space:pre-wrap;min-height:1.35em}
+.tm-screen a{color:var(--accent)}
+.tm-echo,.tm-prompt span{color:var(--accent)}
+.tm-prompt{display:flex;gap:8px}
+.tm-prompt input{flex:1;min-width:0;padding:0;border:0;outline:0;background:transparent;color:inherit;font:inherit;caret-color:var(--accent)}
+.tm-prompt[hidden],.tm-play[hidden]{display:none}
+.tm-play{flex:none;display:flex;flex-direction:column;gap:6px;outline:0}
+.tm-map{margin:0;font:inherit;font-size:var(--fit,14px);line-height:1.2;white-space:pre}
+.tm-play .tm-map{outline:0}
+.tm-wall{color:#5b6b5b;background:#5b6b5b}
+.tm-treasure{color:#ffd54a;font-weight:700}
+.tm-trap{color:#ff7b72}
+.tm-monster{color:#0c100c;background:#ff7b72;font-weight:700}
+.tm-hero{color:#0c100c;background:#7ee787;font-weight:700}
+.tm-keys{display:flex;flex-wrap:wrap;gap:6px}
+.tm-keys .btn{min-width:40px;padding:6px 10px;touch-action:manipulation}
+@media (pointer:coarse){.tm-keys .btn{min-width:48px;min-height:44px}}

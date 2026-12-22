@@ -29,6 +29,8 @@ const check = (ok, label, detail = "") => {
 };
 const SVG = ".sb-stage svg";
 const vb = (s) => s.split(" ").map(Number);
+// Même vue, à l'arrondi près : la fin du lissage bouge encore de moins d'un dixième.
+const sameView = (a, b) => vb(a).every((v, i) => Math.abs(v - vb(b)[i]) <= 0.15);
 
 // Un point de l'svg où le plancher est au premier plan (fractions de la boîte de l'svg)
 const HIT = `(()=>{const s=document.querySelector('${SVG}').getBoundingClientRect();for(const e of document.querySelectorAll('.car .it[data-p="floor"]')){const r=e.getBoundingClientRect();for(let j=2;j<18;j++)for(let i=2;i<18;i++){const x=r.left+r.width*i/20,y=r.top+r.height*j/20;const h=document.elementFromPoint(x,y);if(h&&h.closest('.it')===e)return {fx:(x-s.left)/s.width,fy:(y-s.top)/s.height,w:s.width}}}return null})()`;
@@ -52,12 +54,14 @@ const main = drive([
   ["eval", STATE],
   ["wheel", SVG, hit.fx, hit.fy, -300],
   ["wait", 700],
+  SETTLE,
   ["eval", STATE],
   ["move", SVG, hit.fx, hit.fy],
   ["wait", 100],
   ["eval", STATE],
   ["drag", SVG, hit.fx, hit.fy, hit.fx + dx, hit.fy, 10],
   ["wait", 400],
+  SETTLE,
   ["eval", STATE],
   ["click", '.sb-zoom [data-zoom="reset"]'],
   SETTLE,
@@ -68,19 +72,23 @@ const main = drive([
   ["wait", 300],
   ["wheel", SVG, 0.8, 0.2, 2000],
   ["wait", 800],
+  SETTLE,
   ["eval", STATE],
   ["wheel", SVG, 0.5, 0.5, -5000],
   ["wait", 300],
   ["wheel", SVG, 0.5, 0.5, -5000],
   ["wait", 800],
+  SETTLE,
   ["eval", STATE],
   ["click", '.sb-zoom [data-zoom="reset"]'],
   SETTLE,
   ["key", "+", ".sb-stage"],
   ["wait", 800],
+  SETTLE,
   ["eval", STATE],
   ["key", "-", ".sb-stage"],
   ["wait", 800],
+  SETTLE,
   ["eval", STATE],
   // Fiche de l'étrier : sa boîte devient la vue de repos ; on y zoome, ⟲ y revient, Échap rend la voiture entière.
   ["click", '.sb-zoom [data-zoom="in"]'],
@@ -89,22 +97,27 @@ const main = drive([
   ["scroll", '.sb-legend button[data-part="caliper"]'],
   ["click", '.sb-legend button[data-part="caliper"]'],
   ["wait", 700],
+  SETTLE,
   ["eval", STATE],
   ["scroll", ".sb-stage"],
   ["wheel", SVG, 0.3, 0.5, -300],
   ["wait", 700],
+  SETTLE,
   ["eval", STATE],
   ["drag", SVG, 0.3, 0.5, 0.3 + dx, 0.55, 10],
   ["wait", 400],
+  SETTLE,
   ["eval", STATE],
   ["click", '.sb-zoom [data-zoom="reset"]'],
   SETTLE,
   ["eval", STATE],
   ["click", '.sb-zoom [data-zoom="out"]'],
   ["wait", 800],
+  SETTLE,
   ["eval", STATE],
   ["key", "Escape", ".sb-sheet-back"],
   ["wait", 700],
+  SETTLE,
   ["eval", STATE],
 ]);
 if (main.evals.length < 16) {
@@ -127,8 +140,8 @@ const D = vb(sDrag.vb);
 check(D[0] !== W[0] && Math.abs(D[2] - W[2]) < 0.2, "glisser de 50 px : x/y du viewBox changent", `${sWheel.vb} → ${sDrag.vb}`);
 check(Math.abs(W[0] - D[0] - 50 / (sDrag.rect[2] / W[2])) < 1.5, "glisser de 50 px : la vue suit le pointeur", `Δx ${(W[0] - D[0]).toFixed(1)}`);
 check(!sDrag.iso && !sDrag.open, "un glisser n'ouvre pas de fiche", `iso ${sDrag.iso}`);
-check(sReset.vb === s0.vb && !sReset.zoomed, "« ⟲ » rend la vue de repos", sReset.vb);
-check(sOut.vb === s0.vb && sOut.maxW <= H[2] + 0.05, "dézoomer ne dépasse jamais la vue de repos", `${sOut.vb} · largeur max ${sOut.maxW}`);
+check(sameView(sReset.vb, s0.vb) && !sReset.zoomed, "« ⟲ » rend la vue de repos", sReset.vb);
+check(sameView(sOut.vb, s0.vb) && sOut.maxW <= H[2] + 0.05, "dézoomer ne dépasse jamais la vue de repos", `${sOut.vb} · largeur max ${sOut.maxW}`);
 check(Math.abs(vb(sMax.vb)[2] - H[2] / 10) < 0.2, "zoom maximal : 10× la vue de repos", sMax.vb);
 check(vb(sPlus.vb)[2] < H[2] && vb(sMinus.vb)[2] > vb(sPlus.vb)[2], "touches + et − dans la figure", `${sPlus.vb} · ${sMinus.vb}`);
 const C = vb(sCal.vb);
@@ -136,9 +149,9 @@ check(sCal.iso === "caliper" && !sCal.zoomed && C[2] < H[2], "ouvrir la fiche (z
 const CZ = vb(sCalZoom.vb);
 check(sCalZoom.iso === "caliper" && CZ[2] < C[2] * 0.8 && sCalZoom.zoomed, "zoom dans l'étrier isolé", `${sCal.vb} → ${sCalZoom.vb}`);
 check(sCalDrag.iso === "caliper" && sCalDrag.vb !== sCalZoom.vb && sCalDrag.open, "glisser dans l'étrier isolé : la vue bouge, la fiche reste", sCalDrag.vb);
-check(sCalReset.vb === sCal.vb, "« ⟲ » avec la fiche ouverte : vue de l'étrier", sCalReset.vb);
-check(sCalOut.vb === sCal.vb, "« − » ne sort pas de la vue de l'étrier", sCalOut.vb);
-check(!sEsc.iso && sEsc.vb === s0.vb && !sEsc.zoomed, "Échap : voiture entière, vue initiale", sEsc.vb);
+check(sameView(sCalReset.vb, sCal.vb), "« ⟲ » avec la fiche ouverte : vue de l'étrier", sCalReset.vb);
+check(sameView(sCalOut.vb, sCal.vb), "« − » ne sort pas de la vue de l'étrier", sCalOut.vb);
+check(!sEsc.iso && sameView(sEsc.vb, s0.vb) && !sEsc.zoomed, "Échap : voiture entière, vue initiale", sEsc.vb);
 check(/console: clean/.test(main.out), "console propre", main.out.split(/\r?\n/).filter((l) => /console|exception/.test(l)).join(" "));
 
 // Mouvement réduit : la molette saute directement à la vue visée.
@@ -154,6 +167,7 @@ const phone = drive(
     ["eval", PHONE],
     ["click", '.sb-zoom [data-zoom="in"]'],
     ["wait", 800],
+    SETTLE,
     ["eval", PHONE],
     UNFOLD,
     ["scroll", ".sb-drawer"], ["click", ".sb-drawer"],
@@ -163,6 +177,7 @@ const phone = drive(
     ["scroll", ".sb-stage"],
     ["click", '.sb-zoom [data-zoom="in"]'],
     ["wait", 800],
+    SETTLE,
     ["eval", PHONE],
   ],
   ["--width", "390", "--height", "844"],

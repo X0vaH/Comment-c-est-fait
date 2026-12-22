@@ -1,0 +1,29 @@
+/* App Dames : clair et sombre selon body[data-theme] */
+body{--dark-sq:#8a5a34;--light-sq:#f0d9b5;--go:#3fb950}
+body[data-theme="dark"]{--dark-sq:#5c3d25;--light-sq:#a98c62}
+.da{max-width:580px;margin:0 auto;padding:10px 14px 16px}
+.da h1{margin:0 0 8px;font-size:20px}
+.da-setup{display:grid;gap:12px;justify-items:start}
+.da-setup[hidden],.da-game[hidden]{display:none}
+.da-setup label{display:grid;gap:4px;width:min(100%,280px);font-weight:600}
+.da-setup input{padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:var(--face);color:inherit;font:inherit;font-weight:400}
+.da-setup input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.da-setup p{margin:0;opacity:.75;font-size:13px}
+.da-players{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.da-players span{padding:2px 8px;border:2px solid transparent;border-radius:4px;overflow-wrap:anywhere}
+.da-players [data-turn]{border-color:var(--go)}
+/* Le damier tient dans la hauteur de la fenêtre, avec les boutons. */
+.da-board{container-type:inline-size;max-width:max(260px,calc(100vh - 210px));margin:6px auto}
+.da-grid{display:grid;grid-template:repeat(10,1fr)/repeat(10,1fr);aspect-ratio:1;background:var(--light-sq);border:2px solid var(--dark-sq)}
+.da-sq{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;min-width:0;min-height:0;background:var(--dark-sq);cursor:pointer}
+.da-sq small{position:absolute;top:2%;left:6%;color:#fffc;font-size:2.1cqw;line-height:1}
+.da-sq[data-last]{box-shadow:inset 0 0 0 100cqw #ffe45d40}
+.da-sq[data-selected]{box-shadow:inset 0 0 0 .7cqw #f6f669}
+.da-sq[data-target]{background:var(--go)}
+.da-sq:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.da-sq:disabled{cursor:default}
+.da-piece{display:grid;place-items:center;width:74%;height:74%;border-radius:50%;font-size:5cqw;line-height:1;box-shadow:0 .5cqw 0 #0007,inset 0 0 0 .5cqw #0000002e}
+.da-piece.b{background:radial-gradient(circle at 35% 30%,#fff,#d8d2c2);color:#7a4a12}
+.da-piece.n{background:radial-gradient(circle at 35% 30%,#555,#161616);color:#ffd54a}
+.da-status{margin:6px 0;min-height:3em}
+.da-actions{display:flex;flex-wrap:wrap;gap:8px}
