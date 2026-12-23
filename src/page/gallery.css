@@ -30,7 +30,7 @@ body[data-theme="dark"]{--d-desk:#2d2f16;--d-bar:#14150a;--d-win:#1d1e18;--d-ink
 .xp-cal li{display:flex;gap:8px;padding:3px 6px;align-items:baseline}
 .xp-cal li button{flex:none;width:92px;padding:0;border:0;background:transparent;color:#444;font:inherit;text-align:left;cursor:pointer}
 .xp-cal li a{color:#0046d5}
-.dk-wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.dk-wall,.dk-lines{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .dk-icons li,.dk-win{z-index:1}
 .dk{isolation:isolate;position:relative;height:calc(100vh - 34px);min-height:600px;overflow:hidden}
 .dk-icons{list-style:none;margin:0;padding:0}

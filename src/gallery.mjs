@@ -43,7 +43,7 @@ export function buildGallery({ root, creations, theme }) {
   // Lus à côté du module : root peut ne contenir que les données de la galerie (tests).
   const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
   // Les scripts partagent une même portée, dans cet ordre ; notes.js (menu du clic droit) se sert des applis.
-  const scripts = [...["windows", "tasks", "creations", "start"].map((f) => `./page/desk/${f}.js`), ...APPS.filter((a) => a.desk).map((a) => `./apps/${a.id}/desk.js`), "./page/desk/notes.js", "./page/theme.js"];
+  const scripts = [...["windows", "tasks", "creations", "start", "lignes"].map((f) => `./page/desk/${f}.js`), ...APPS.filter((a) => a.desk).map((a) => `./apps/${a.id}/desk.js`), "./page/desk/notes.js", "./page/theme.js"];
   const script = scripts.map(read).join("").replace("__EVENTS__", () => JSON.stringify(events).replace(/</g, "\\u003c"));
   const css = ["gallery", "os", "desktop-os"].map((f) => read(`./page/${f}.css`)).join("") + SIZES;
   const body = `<style>${css}</style>${DEFS}${menu}<main class="dk"><ul class="dk-icons">${icons}</ul>${windows}</main>`;

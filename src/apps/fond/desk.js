@@ -1,9 +1,11 @@
-// ---------- Fonds d'écran : des fichiers du propriétaire, gardés dans son navigateur seulement ----------
+// ---------- Fonds d'écran : « Lignes » (src/page/desk/lignes.js) par défaut, le jaune uni, ou des fichiers du propriétaire, gardés dans son navigateur seulement ----------
 const wallWin = wins.get("fond");
 const wallStatus = wallWin.querySelector("[role=status]");
 const wallList = wallWin.querySelector(".dk-walls");
-const ACTIVE = "ccf-fond";
+const ACTIVE = "ccf-fond"; // "" : Lignes ; "uni" : jaune ; sinon, la clé d'un fichier
+const PLAIN = "uni";
 let wall = null;
+let stopLines = null;
 function media(file, className) {
   const node = document.createElement(file.type.startsWith("video/") ? "video" : "img");
   node.className = className;
@@ -14,6 +16,9 @@ function media(file, className) {
 }
 function showWall(file) {
   if (wall) { URL.revokeObjectURL(wall.src); wall.remove(); wall = null; }
+  const lines = !file && current !== PLAIN;
+  if (lines) stopLines ??= startLines();
+  else { stopLines?.(); stopLines = null; }
   if (!file) return;
   wall = media(file, "dk-wall");
   if (wall.play) wall.autoplay = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,6 +31,7 @@ function store(mode, run) {
 }
 let current = "fichier"; // clé du premier fond gardé, avant l'historique
 try { current = localStorage.getItem(ACTIVE) ?? current; } catch {}
+if (current === "" || current === "fichier") showWall(); // sans attendre la lecture des fichiers
 function choose(key) {
   current = key;
   try { localStorage.setItem(ACTIVE, key); } catch {}
@@ -69,6 +75,10 @@ wallWin.querySelector("[data-wall]").addEventListener("change", (e) => {
 });
 wallWin.querySelector("[data-wall-reset]").addEventListener("click", () => {
   choose("");
+  wallStatus.textContent = "";
+});
+wallWin.querySelector("[data-wall-plain]").addEventListener("click", () => {
+  choose(PLAIN);
   wallStatus.textContent = "";
 });
 
