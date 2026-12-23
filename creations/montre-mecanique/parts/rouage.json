@@ -1,0 +1,132 @@
+{
+  "barrel": {
+    "fr": "Tambour de barillet",
+    "en": "Barrel",
+    "sys": "rouage",
+    "role_fr": "Une boîte ronde dentée qui renferme le ressort ; en se déroulant, il la fait tourner lentement.",
+    "role_en": "Toothed drum holding the mainspring.",
+    "specs": [
+      "96 dents, à vérifier",
+      "Un tour en 8 h (calculé, à vérifier)"
+    ],
+    "shops": null
+  },
+  "mainspring": {
+    "fr": "Ressort de barillet",
+    "en": "Mainspring",
+    "sys": "rouage",
+    "role_fr": "La longue lame enroulée qui emmagasine l'énergie donnée par la couronne.",
+    "role_en": "Coiled spring storing energy.",
+    "specs": [
+      "Réserve de marche : 46 h minimum, 52 h typique",
+      "1,50 x 0,18 x 450 mm, à vérifier",
+      "Nombre de spires dessiné : schématique",
+      "Ici il tourne en bloc avec le tambour ; en vrai, il se déroule"
+    ],
+    "shops": null
+  },
+  "barrelArbor": {
+    "fr": "Arbre de barillet",
+    "en": "Barrel arbor",
+    "sys": "rouage",
+    "role_fr": "L'axe du barillet : l'extrémité intérieure du ressort s'y accroche et le rochet le fait tourner.",
+    "role_en": "Arbor the spring winds on.",
+    "specs": [
+      "Forme schématique"
+    ],
+    "shops": null
+  },
+  "barrelLid": {
+    "fr": "Couvercle de barillet",
+    "en": "Barrel lid",
+    "sys": "rouage",
+    "role_fr": "Le disque qui ferme le tambour et retient le ressort à plat ; écarté ici pour voir l'intérieur.",
+    "role_en": "Lid closing the drum.",
+    "specs": [
+      "Compris dans le barillet complet (pièce 17)",
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "centerPinion": {
+    "fr": "Pignon de centre",
+    "en": "Centre pinion",
+    "sys": "rouage",
+    "role_fr": "Le petit pignon mené par le tambour du barillet, sur le même axe que la roue de centre.",
+    "role_en": "Pinion driven by the barrel.",
+    "specs": [
+      "12 ailes, à vérifier"
+    ],
+    "shops": null
+  },
+  "centerWheel": {
+    "fr": "Roue de centre",
+    "en": "Centre wheel",
+    "sys": "rouage",
+    "role_fr": "Au milieu de la montre, elle fait un tour par heure et mène la roue moyenne.",
+    "role_en": "Turns once an hour.",
+    "specs": [
+      "Pièce 15 d'ETA",
+      "80 dents, à vérifier"
+    ],
+    "shops": null
+  },
+  "thirdPinion": {
+    "fr": "Pignon de la roue moyenne",
+    "en": "Third pinion",
+    "sys": "rouage",
+    "role_fr": "Le pignon mené par la roue de centre, sur l'axe de la roue moyenne.",
+    "role_en": "Pinion driven by the centre wheel.",
+    "specs": [
+      "10 ailes, à vérifier"
+    ],
+    "shops": null
+  },
+  "thirdWheel": {
+    "fr": "Roue moyenne",
+    "en": "Third wheel",
+    "sys": "rouage",
+    "role_fr": "Elle relie la roue de centre à la roue de seconde et multiplie la vitesse.",
+    "role_en": "Links centre and second wheels.",
+    "specs": [
+      "Pièce 13 d'ETA",
+      "75 dents, à vérifier",
+      "8 tours par heure (calculé, à vérifier)"
+    ],
+    "shops": null
+  },
+  "secondPinion": {
+    "fr": "Pignon de seconde",
+    "en": "Second pinion",
+    "sys": "rouage",
+    "role_fr": "Le pignon mené par la roue moyenne, sur l'axe de la petite seconde.",
+    "role_en": "Pinion on the seconds arbor.",
+    "specs": [
+      "10 ailes, à vérifier"
+    ],
+    "shops": null
+  },
+  "secondWheel": {
+    "fr": "Roue de seconde",
+    "en": "Second wheel",
+    "sys": "rouage",
+    "role_fr": "Elle fait un tour par minute, porte la petite aiguille et mène l'échappement.",
+    "role_en": "Turns once a minute.",
+    "specs": [
+      "Pièce 14 d'ETA",
+      "80 dents, à vérifier"
+    ],
+    "shops": null
+  },
+  "escapePinion": {
+    "fr": "Pignon d'échappement",
+    "en": "Escape pinion",
+    "sys": "rouage",
+    "role_fr": "Le petit pignon qui reçoit la force du rouage et la donne à la roue d'échappement.",
+    "role_en": "Pinion of the escape wheel.",
+    "specs": [
+      "8 ailes, à vérifier"
+    ],
+    "shops": null
+  }
+}

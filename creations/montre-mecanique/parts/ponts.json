@@ -1,0 +1,243 @@
+{
+  "barrelBridge": {
+    "fr": "Pont de barillet",
+    "en": "Barrel bridge",
+    "sys": "ponts",
+    "role_fr": "Il tient le haut de l'arbre du barillet et porte le rochet, la roue de couronne et le cliquet.",
+    "role_en": "Holds the barrel and winding wheels.",
+    "specs": [
+      "Pièce 18 d'ETA",
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "trainBridge": {
+    "fr": "Pont de rouage",
+    "en": "Train wheel bridge",
+    "sys": "ponts",
+    "role_fr": "Il tient les pivots de la roue de centre, de la roue moyenne, de la seconde et de l'échappement.",
+    "role_en": "Holds the train pivots.",
+    "specs": [
+      "Pièce 16 d'ETA",
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "palletBridge": {
+    "fr": "Pont d'ancre",
+    "en": "Pallet bridge",
+    "sys": "ponts",
+    "role_fr": "Un petit pont qui tient le pivot de l'ancre. Pièce représentée de façon schématique.",
+    "role_en": "Holds the pallet fork.",
+    "specs": [
+      "Pièce 26 d'ETA",
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "balanceCock": {
+    "fr": "Pont de balancier",
+    "en": "Balance cock",
+    "sys": "ponts",
+    "role_fr": "Fixé d'un seul bout, il tient le pivot du balancier et les pièces de réglage.",
+    "role_en": "Cantilever holding the balance.",
+    "specs": [
+      "Pièce 28-1 d'ETA",
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "bridgeJewels": {
+    "fr": "Rubis des ponts",
+    "en": "Bridge jewels",
+    "sys": "ponts",
+    "role_fr": "Les paliers de pierre logés dans les ponts, pour le second pivot de chaque mobile.",
+    "role_en": "Jewel bearings in the bridges.",
+    "specs": [
+      "Répartition des 17 rubis : indisponible"
+    ],
+    "shops": null
+  },
+  "upperShock": {
+    "fr": "Amortisseur supérieur (Incabloc)",
+    "en": "Upper shock absorber",
+    "sys": "ponts",
+    "role_fr": "Le palier à ressort qui protège le pivot supérieur du balancier contre les chocs.",
+    "role_en": "Spring-loaded upper bearing.",
+    "specs": [
+      "Pièce 28-5 d'ETA"
+    ],
+    "shops": null
+  },
+  "studSupport": {
+    "fr": "Porte-piton",
+    "en": "Stud support",
+    "sys": "ponts",
+    "role_fr": "Le bras mobile qui tient le piton, et avec lui l'extrémité extérieure du spiral.",
+    "role_en": "Carries the stud.",
+    "specs": [
+      "Pièce 28-2 d'ETA (Etachron)"
+    ],
+    "shops": null
+  },
+  "stud": {
+    "fr": "Piton",
+    "en": "Stud",
+    "sys": "ponts",
+    "role_fr": "Le petit plot où est fixée l'extrémité extérieure du spiral.",
+    "role_en": "Anchors the outer end of the hairspring.",
+    "specs": [
+      "Livré avec le balancier réglé"
+    ],
+    "shops": null
+  },
+  "lowerIndex": {
+    "fr": "Raquette inférieure",
+    "en": "Lower index",
+    "sys": "ponts",
+    "role_fr": "Un bras portant deux goupilles entre lesquelles passe le spiral, ce qui fixe sa longueur active.",
+    "role_en": "Arm with curb pins.",
+    "specs": [
+      "Pièce 28-3 d'ETA"
+    ],
+    "shops": null
+  },
+  "upperIndex": {
+    "fr": "Raquette supérieure",
+    "en": "Upper index",
+    "sys": "ponts",
+    "role_fr": "L'aiguille de réglage : la déplacer vers un côté fait avancer ou retarder la montre.",
+    "role_en": "Regulator pointer.",
+    "specs": [
+      "Pièce 28-4 d'ETA",
+      "Repère et procédure de réglage : indisponible"
+    ],
+    "shops": null
+  },
+  "ratchet": {
+    "fr": "Rochet",
+    "en": "Ratchet wheel",
+    "sys": "ponts",
+    "role_fr": "La roue à dents inclinées vissée sur l'arbre du barillet ; elle arme le ressort.",
+    "role_en": "Winds the spring.",
+    "specs": [
+      "Pièce 23 d'ETA",
+      "Dentures : indisponible (dessin schématique)"
+    ],
+    "shops": null
+  },
+  "ratchetScrew": {
+    "fr": "Vis de rochet",
+    "en": "Ratchet screw",
+    "sys": "ponts",
+    "role_fr": "La grosse vis qui fixe le rochet sur l'arbre du barillet. Pièce représentée de façon schématique.",
+    "role_en": "Fixes the ratchet.",
+    "specs": [
+      "Vis 905 d'ETA (1)"
+    ],
+    "shops": null
+  },
+  "crownWheel": {
+    "fr": "Roue de couronne",
+    "en": "Crown wheel",
+    "sys": "ponts",
+    "role_fr": "Elle renvoie à angle droit la rotation de la tige vers le rochet.",
+    "role_en": "Passes winding to the ratchet.",
+    "specs": [
+      "Pièce 20 d'ETA",
+      "Dentures : indisponible (dessin schématique)"
+    ],
+    "shops": null
+  },
+  "crownRing": {
+    "fr": "Bague de roue de couronne",
+    "en": "Crown wheel ring",
+    "sys": "ponts",
+    "role_fr": "La portée ronde sur laquelle tourne la roue de couronne. Pièce représentée de façon schématique.",
+    "role_en": "Bearing ring for the crown wheel.",
+    "specs": [
+      "Pièce 19 d'ETA"
+    ],
+    "shops": null
+  },
+  "crownScrew": {
+    "fr": "Vis de roue de couronne",
+    "en": "Crown wheel screw",
+    "sys": "ponts",
+    "role_fr": "Elle retient la roue de couronne ; son filetage est à gauche.",
+    "role_en": "Left-hand threaded screw.",
+    "specs": [
+      "Vis 903 d'ETA (1)",
+      "Filetage à gauche"
+    ],
+    "shops": null
+  },
+  "click": {
+    "fr": "Cliquet",
+    "en": "Click",
+    "sys": "ponts",
+    "role_fr": "Un petit bec qui laisse le rochet avancer et l'empêche de revenir.",
+    "role_en": "Stops the spring unwinding.",
+    "specs": [
+      "Pièce 22 d'ETA",
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "clickSpring": {
+    "fr": "Ressort de cliquet",
+    "en": "Click spring",
+    "sys": "ponts",
+    "role_fr": "La lame qui repousse le cliquet dans les dents du rochet : on l'entend au remontage.",
+    "role_en": "Pushes the click into the ratchet.",
+    "specs": [
+      "Pièce 21 d'ETA",
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "clickScrew": {
+    "fr": "Vis de cliquet",
+    "en": "Click screw",
+    "sys": "ponts",
+    "role_fr": "La vis sur laquelle pivote le cliquet. Pièce représentée de façon schématique.",
+    "role_en": "Pivot screw of the click.",
+    "specs": [
+      "Vis 904 d'ETA (1)"
+    ],
+    "shops": null
+  },
+  "bridgeScrews": {
+    "fr": "Vis de pont",
+    "en": "Bridge screws",
+    "sys": "ponts",
+    "role_fr": "Les vis qui serrent les ponts de barillet et de rouage sur la platine.",
+    "role_en": "Fix the bridges.",
+    "specs": [
+      "Vis 902 d'ETA : 3 au barillet, 2 au rouage"
+    ],
+    "shops": null
+  },
+  "balanceScrew": {
+    "fr": "Vis de pont de balancier",
+    "en": "Balance cock screw",
+    "sys": "ponts",
+    "role_fr": "La vis unique qui retient le pont de balancier. Pièce représentée de façon schématique.",
+    "role_en": "Fixes the balance cock.",
+    "specs": [
+      "Vis 902 d'ETA (1)"
+    ],
+    "shops": null
+  },
+  "palletScrews": {
+    "fr": "Vis de pont d'ancre",
+    "en": "Pallet bridge screws",
+    "sys": "ponts",
+    "role_fr": "Deux petites vis qui fixent le pont d'ancre sur la platine. Pièce représentée de façon schématique.",
+    "role_en": "Fix the pallet bridge.",
+    "specs": [
+      "Vis 906 d'ETA (2)"
+    ],
+    "shops": null
+  }
+}

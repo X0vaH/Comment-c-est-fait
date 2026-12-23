@@ -22,6 +22,7 @@ const spins = [...svg.querySelectorAll("[data-spin]")].map((g) => ({ frames: [..
 // ---------- Pièces mobiles (model.motion) ----------
 const movers = [...svg.querySelectorAll("[data-move]")].map((el) => ({ el, key: el.dataset.move }));
 let wheel = 0; // angle de roue cumulé
+let free = 0; // le même angle, sauf si drive() plafonne l'affichage des pièces trop rapides (state.freeRpm)
 // Déplacement plan (x, z) d'une face perpendiculaire à y : rotation autour du pivot puis translation, vues en isométrique.
 function planar([dx, dz, turn = 0], pivot) {
   const EX = axisVector(D.P, [1, 0, 0]), EZ = axisVector(D.P, [0, 0, 1]);
@@ -33,8 +34,8 @@ function planar([dx, dz, turn = 0], pivot) {
   const e = x + dx * EX[0] + dz * EZ[0] - m[0] * x - m[1] * y, f = y + dx * EX[1] + dz * EZ[1] - m[2] * x - m[3] * y;
   return `matrix(${[m[0], m[2], m[1], m[3]].map((n) => n.toFixed(4))},${e.toFixed(2)},${f.toFixed(2)})`;
 }
-function pose(angle) {
-  const moves = motion(angle);
+function pose(angle, loose = angle) {
+  const moves = motion(angle, loose);
   for (const { el, key } of movers) if (moves[key]) el.setAttribute("transform", planar(moves[key], D.movers[key]));
 }
 
@@ -114,7 +115,7 @@ const tour = (t) => {
   return 0;
 };
 function draw(state) {
-  if (motion) pose(wheel);
+  if (motion) pose(wheel, free);
   for (const p of pistons) {
     const phase = p.n <= 2 ? 0 : Math.PI;
     const dy = p.side * (pinOf(crank + phase) - p.y0);
@@ -127,7 +128,7 @@ function draw(state) {
     s.frames[f].style.display = "";
     s.shown = f;
   }
-  const text = readoutOf ? readoutOf(state) : `${fmt(Math.round(state.rpm / 10) * 10)} tr/min · ${fmt(state.kmh)} km/h · CVT ${fmt(state.ratio, 2)}${state.slip ? " (convertisseur)" : ""}`;
+  const text = readoutOf ? readoutOf(state, wheel) : `${fmt(Math.round(state.rpm / 10) * 10)} tr/min · ${fmt(state.kmh)} km/h · CVT ${fmt(state.ratio, 2)}${state.slip ? " (convertisseur)" : ""}`;
   if (readout.textContent !== text) readout.textContent = text;
 }
 function tick(now) {
@@ -139,6 +140,7 @@ function tick(now) {
   if (!still.matches) {
     crank += ((state.rpm / 60) * TAU * dt) / SLOW;
     wheel += ((state.wheelRpm / 60) * TAU * dt) / SLOW;
+    free = state.freeRpm ? free + ((state.freeRpm / 60) * TAU * dt) / SLOW : wheel;
   }
   draw(state);
   frame = visible && !still.matches ? requestAnimationFrame(tick) : 0;

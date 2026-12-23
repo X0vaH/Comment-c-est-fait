@@ -1,0 +1,50 @@
+{
+  "habillage": {
+    "fr": "Habillage",
+    "en": "Case and strap",
+    "role_fr": "La boîte, la glace et le bracelet protègent le mouvement et le portent au poignet ; ici ils sont génériques et sans marque.",
+    "role_en": "Generic case, crystal and strap that protect the movement."
+  },
+  "affichage": {
+    "fr": "Cadran et aiguilles",
+    "en": "Dial and hands",
+    "role_fr": "Le cadran et les trois aiguilles donnent les heures, les minutes et la petite seconde, placée à 9 h sur ce mouvement (à vérifier).",
+    "role_en": "Dial and hands: hours, minutes and small seconds."
+  },
+  "minuterie": {
+    "fr": "Minuterie",
+    "en": "Motion works",
+    "role_fr": "Sous le cadran, quelques roues font tourner l'aiguille des heures douze fois moins vite que celle des minutes.",
+    "role_en": "The motion works drive the hour hand at one twelfth of the minute hand."
+  },
+  "remontoir": {
+    "fr": "Remontoir et mise à l'heure",
+    "en": "Keyless works",
+    "role_fr": "Avec une seule couronne, on remonte le ressort ou on met à l'heure selon que la tige est poussée ou tirée.",
+    "role_en": "One crown winds the watch or sets the hands."
+  },
+  "platine": {
+    "fr": "Platine",
+    "en": "Main plate",
+    "role_fr": "La platine est le châssis du mouvement : elle porte les rubis de pivot et toutes les autres pièces des deux côtés.",
+    "role_en": "The main plate is the frame of the movement."
+  },
+  "rouage": {
+    "fr": "Barillet et rouage",
+    "en": "Barrel and gear train",
+    "role_fr": "Le ressort du barillet fournit l'énergie ; une suite de roues et de pignons la transmet en tournant de plus en plus vite.",
+    "role_en": "The mainspring drives a train of wheels that speeds up step by step."
+  },
+  "echappement": {
+    "fr": "Échappement et balancier",
+    "en": "Escapement and balance",
+    "role_fr": "Le balancier oscille et l'ancre ne laisse avancer le rouage que d'une demi-dent à la fois : c'est le tic-tac.",
+    "role_en": "The balance and pallet fork let the train advance half a tooth at a time."
+  },
+  "ponts": {
+    "fr": "Ponts et remontage",
+    "en": "Bridges and winding wheels",
+    "role_fr": "Les ponts tiennent le second pivot de chaque mobile ; le rochet et le cliquet arment le ressort et le retiennent.",
+    "role_en": "Bridges hold the upper pivots; ratchet and click keep the spring wound."
+  }
+}

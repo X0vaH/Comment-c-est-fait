@@ -1,0 +1,106 @@
+{
+  "bezel": {
+    "fr": "Lunette",
+    "en": "Bezel",
+    "sys": "habillage",
+    "role_fr": "L'anneau du côté cadran qui tient la glace sur la carrure et en borde le tour.",
+    "role_en": "Ring holding the crystal.",
+    "specs": [
+      "Forme et place schématiques",
+      "Matériau : indisponible"
+    ],
+    "shops": null
+  },
+  "glass": {
+    "fr": "Glace",
+    "en": "Crystal",
+    "sys": "habillage",
+    "role_fr": "La fenêtre transparente qui protège le cadran et les aiguilles tout en les laissant lire.",
+    "role_en": "Transparent window over the dial.",
+    "specs": [
+      "Verre minéral, plastique ou saphir synthétique selon les montres",
+      "Matériau de cette montre : indisponible"
+    ],
+    "shops": null
+  },
+  "caseMiddle": {
+    "fr": "Carrure",
+    "en": "Case middle",
+    "sys": "habillage",
+    "role_fr": "L'anneau principal de la boîte : il entoure le mouvement et reçoit la lunette, le fond et la couronne.",
+    "role_en": "Main ring of the case.",
+    "specs": [
+      "Forme et place schématiques",
+      "Cotes du boîtier : indisponible"
+    ],
+    "shops": null
+  },
+  "crownTube": {
+    "fr": "Tube de couronne",
+    "en": "Crown tube",
+    "sys": "habillage",
+    "role_fr": "Le petit conduit de la carrure, à 3 h, par lequel la tige de remontoir entre dans la boîte.",
+    "role_en": "Tube letting the stem through the case.",
+    "specs": [
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "lugs": {
+    "fr": "Cornes",
+    "en": "Lugs",
+    "sys": "habillage",
+    "role_fr": "Les quatre pointes de la carrure entre lesquelles on attache les deux brins du bracelet.",
+    "role_en": "Horns that hold the strap.",
+    "specs": [
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "springBars": {
+    "fr": "Barrettes",
+    "en": "Spring bars",
+    "sys": "habillage",
+    "role_fr": "Deux petites tiges tendues entre les cornes, autour desquelles le bracelet est replié.",
+    "role_en": "Pins holding the strap between the lugs.",
+    "specs": [
+      "Schéma général, sans source lue"
+    ],
+    "shops": null
+  },
+  "strap": {
+    "fr": "Bracelet (amorces)",
+    "en": "Strap",
+    "sys": "habillage",
+    "role_fr": "Les deux brins qui tiennent la montre au poignet ; seuls leurs départs sont dessinés.",
+    "role_en": "Strap ends holding the watch on the wrist.",
+    "specs": [
+      "Cuir et coutures : choix de dessin",
+      "Longueur et boucle non dessinées"
+    ],
+    "shops": null
+  },
+  "gasket": {
+    "fr": "Joint de fond",
+    "en": "Case back gasket",
+    "sys": "habillage",
+    "role_fr": "Un anneau souple serré entre le fond et la carrure pour bloquer l'eau et la poussière.",
+    "role_en": "Seal between case back and case.",
+    "specs": [
+      "Élastomère, plastique ou métal selon les montres"
+    ],
+    "shops": null
+  },
+  "caseBack": {
+    "fr": "Fond",
+    "en": "Case back",
+    "sys": "habillage",
+    "role_fr": "Le couvercle arrière de la boîte, du côté du poignet, qu'on ouvre pour atteindre le mouvement.",
+    "role_en": "Back cover of the case.",
+    "specs": [
+      "Fond plein : choix de dessin",
+      "Vissé ou clipsé : indisponible"
+    ],
+    "shops": null
+  }
+}
