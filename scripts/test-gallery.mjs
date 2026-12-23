@@ -69,6 +69,19 @@ check(walls === 2 && shown, "anciens fonds d'écran gardés, le dernier affiché
 check(/ · /.test(time), "date et heure dans la barre", time);
 check(events === creations.filter((v) => v.cree).length && events === creations.length, "chaque création a sa date au calendrier", String(events));
 
+// ---------- Fond « Lignes » : par défaut, tiré par la souris, remplacé par le jaune uni ou un fichier ----------
+const LINES = `(()=>{const c=document.querySelector('.dk-lines');if(!c)return null;const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let h=0;for(let i=0;i<d.length;i+=404)h=(h*31+d[i]+d[i+1]*3+d[i+2]*7)>>>0;return h})()`;
+const PLAIN = "document.querySelector('[data-wall-plain]').click();1";
+const RESET = "document.querySelector('[data-wall-reset]').click();1";
+const l = drive(join(ROOT, "docs/index.html"), [wait, ["eval", LINES], ["wait", 300], ["eval", LINES], ["move", ".dk", 0.6, 0.75], ["wait", 500], ["eval", LINES], ["click", ".dk-theme"], ["wait", 200], ["eval", LINES], ["eval", PLAIN], wait, ["eval", LINES], ["eval", "location.reload();1"], ["wait", 1200], ["eval", LINES], ["eval", RESET], wait, ["eval", LINES], ["eval", SET], wait, ["eval", LINES]], ["--reduced"]);
+const [first, still, pulled, night, , plain, , kept, , back, , file] = l.evals;
+check(first && first === still, "fond Lignes par défaut, immobile si le système demande moins de mouvement", JSON.stringify([first, still]));
+check(pulled && pulled !== still, "la souris tire les lignes");
+check(night && night !== pulled, "le thème sombre change les couleurs des lignes");
+check(plain === null && kept === null && back, "jaune uni gardé après rechargement, puis retour aux lignes", JSON.stringify([plain, kept, back]));
+check(file === null, "un fichier personnel remplace les lignes", String(file));
+clean(l, "fond Lignes");
+
 // ---------- Une création s'ouvre en fenêtres, le thème change sans recharger ----------
 const OPEN = `window.marker=1;document.querySelector('.mv-card a').click();1`;
 const SEEN = `(()=>{const f=document.querySelector('.dk-creation');document.querySelector('.dk-theme').click();return [window.marker===1,!!f&&f.style.clipPath.split('M').length-1,document.body.dataset.theme,f===document.querySelector('.dk-creation')]})()`;

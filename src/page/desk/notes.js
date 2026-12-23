@@ -54,7 +54,8 @@ const ACTIONS = [
     showNote(note).focus();
   }],
   ["Changer le fond d'écran…", () => open("fond")],
-  ["Remettre le fond jaune", () => choose("")],
+  ["Fond animé « Lignes »", () => choose("")],
+  ["Fond jaune uni", () => choose(PLAIN)],
   ["Ranger les icônes", () => {
     saved = {};
     try { localStorage.removeItem(STORE); } catch {}

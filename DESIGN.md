@@ -4,7 +4,9 @@ Direction : **un bureau d'ordinateur rétro**, d'après la capture du gabarit «
 propriétaire (idée seulement : aucune image ni texte repris). Accueil seulement. Jetons : `--d-*` de
 `src/page/gallery.css`.
 
-- Bureau jaune uni (olive foncé en thème sombre) ; fond d'écran personnel possible (fichier local, jamais publié).
+- Fond d'écran « Lignes » par défaut (`src/page/desk/lignes.js`) : des collines faites de traits, aux couleurs de l'heure de
+  l'ordinateur (toujours la nuit en thème sombre). La souris les tire, un clic lance une onde. Au choix : jaune uni (olive
+  foncé en thème sombre) ou un fichier personnel (local, jamais publié).
 - Barre des tâches en haut (style XP ou 7 et couleur au choix, dans « Paramètres ») : bouton « démarrer »,
   logo du thème, date et heure ; les fonds d'écran déjà choisis sont gardés. L'horloge qui ouvre un calendrier des dates
   de création. Aucun logo ni image de Microsoft.
@@ -26,5 +28,6 @@ propriétaire (idée seulement : aucune image ni texte repris). Accueil seulemen
 - Grand titre en caractères étroits à empattement ; le reste en police du système. Aucun téléchargement.
 - Le style choisi (XP ou 7) change aussi les icônes, la police et les fenêtres (`src/page/os.css`), sur le
   bureau comme sur les pages des créations.
-- Texte en français seulement. Aucune animation, aucune pièce « au hasard ».
+- Texte en français seulement. Aucune animation, sauf le fond « Lignes » (immobile sans la souris si le
+  système demande moins de mouvement) ; aucune pièce « au hasard ».
 - Petit écran : icônes en rangée, une fenêtre à la fois, rien à déplacer.

@@ -20,6 +20,7 @@ L'accueil fonctionne comme un bureau d'ordinateur.
 - Fenêtres à déplacer, à redimensionner et à fermer.
 - Chaque création s'ouvre en trois fenêtres : « Légende », « Anatomie » et « Informations ». Plusieurs créations peuvent
   rester ouvertes en même temps.
+- Fond d'écran animé « Lignes », qui suit l'heure et la souris ; jaune uni ou fichier personnel au choix.
 - Clic droit sur le fond : nouvelle note, fond d'écran, rangement des icônes, thème et paramètres.
 - Fond d'écran personnel : vidéo, GIF ou image.
 - Style Windows XP ou 7, couleur de la barre des tâches au choix.
