@@ -1,0 +1,148 @@
+{
+  "smokebox": {
+    "fr": "Boîte à fumée",
+    "en": "Smokebox",
+    "sys": "fumee",
+    "role_fr": "Elle recueille les gaz sortant des tubes. La dépression qui y règne attire l'air à travers la grille.",
+    "role_en": "Collects gases; its partial vacuum draws the fire.",
+    "specs": [
+      "Type « tambour », à vérifier",
+      "Longueur et diamètre : indisponible"
+    ],
+    "shops": null
+  },
+  "smokeboxLining": {
+    "fr": "Intérieur de la boîte à fumée",
+    "en": "Smokebox interior",
+    "sys": "fumee",
+    "role_fr": "La tôle intérieure vue dans la coupe. Les escarbilles emportées par le tirage s'y déposent et doivent être vidées.",
+    "role_en": "Inside of the smokebox, where ash settles.",
+    "specs": [
+      "Vue en coupe"
+    ],
+    "shops": null
+  },
+  "smokeboxDoor": {
+    "fr": "Porte de boîte à fumée",
+    "en": "Smokebox door",
+    "sys": "fumee",
+    "role_fr": "Fermée de façon étanche, elle donne accès aux tubes et permet de sortir les escarbilles.",
+    "role_en": "Airtight front door for cleaning.",
+    "specs": [
+      "Forme de la fermeture : représentation"
+    ],
+    "shops": null
+  },
+  "saddle": {
+    "fr": "Selle de la boîte à fumée",
+    "en": "Smokebox saddle",
+    "sys": "fumee",
+    "role_fr": "Elle porte l'avant de la chaudière sur le châssis, entre les deux cylindres.",
+    "role_en": "Carries the front of the boiler on the frames.",
+    "specs": [
+      "Forme : représentation"
+    ],
+    "shops": null
+  },
+  "frontTubeplate": {
+    "fr": "Plaque tubulaire avant",
+    "en": "Front tubeplate",
+    "sys": "fumee",
+    "role_fr": "Elle ferme la chaudière à l'avant et tient le bout de tous les tubes, dont on voit ici les ouvertures.",
+    "role_en": "Front boiler wall holding all the tubes.",
+    "specs": [
+      "176 tubes et 14 gros tubes, à vérifier",
+      "Disposition des trous : schématique"
+    ],
+    "shops": null
+  },
+  "header": {
+    "fr": "Collecteur du surchauffeur",
+    "en": "Superheater header",
+    "sys": "fumee",
+    "role_fr": "Il répartit la vapeur du régulateur dans les éléments puis recueille la vapeur surchauffée pour les cylindres.",
+    "role_en": "Distributes and collects superheated steam.",
+    "specs": [
+      "Forme et place : représentation"
+    ],
+    "shops": null
+  },
+  "steamPipes": {
+    "fr": "Conduits d'admission aux cylindres",
+    "en": "Steam pipes",
+    "sys": "fumee",
+    "role_fr": "Ils descendent du collecteur vers les tiroirs. En 1931, ils restent à l'intérieur de la boîte à fumée.",
+    "role_en": "Internal pipes down to the valve chests.",
+    "specs": [
+      "Conduits intérieurs en 1931, à vérifier"
+    ],
+    "shops": null
+  },
+  "exhaustPipe": {
+    "fr": "Conduits d'échappement",
+    "en": "Exhaust passages",
+    "sys": "fumee",
+    "role_fr": "La vapeur qui a poussé les pistons revient par ces conduits jusqu'à la tuyère.",
+    "role_en": "Return the used steam to the blast pipe.",
+    "specs": [
+      "Tracé schématique"
+    ],
+    "shops": null
+  },
+  "blastPipe": {
+    "fr": "Tuyère d'échappement",
+    "en": "Blast pipe",
+    "sys": "fumee",
+    "role_fr": "Elle lance la vapeur usée droit dans la cheminée. Ce jet entraîne les gaz : plus la machine force, plus le feu s'avive.",
+    "role_en": "Shoots exhaust up the chimney to draw the fire.",
+    "specs": [
+      "Quatre coups d'échappement par tour avec deux cylindres, à vérifier",
+      "Diamètre : indisponible"
+    ],
+    "shops": null
+  },
+  "blower": {
+    "fr": "Couronne du souffleur",
+    "en": "Blower ring",
+    "sys": "fumee",
+    "role_fr": "À l'arrêt, des jets de vapeur dans cette couronne entretiennent le tirage et évitent que les flammes reviennent en cabine.",
+    "role_en": "Steam jets keeping the draught when standing.",
+    "specs": [
+      "Commandée par un robinet en cabine"
+    ],
+    "shops": null
+  },
+  "petticoat": {
+    "fr": "Bas de cheminée",
+    "en": "Chimney petticoat",
+    "sys": "fumee",
+    "role_fr": "Cet entonnoir guide le jet de la tuyère et les gaz vers la cheminée.",
+    "role_en": "Bell mouth guiding gases into the chimney.",
+    "specs": [
+      "Forme : représentation"
+    ],
+    "shops": null
+  },
+  "chimney": {
+    "fr": "Cheminée",
+    "en": "Chimney",
+    "sys": "fumee",
+    "role_fr": "Elle évacue ensemble la fumée et la vapeur usée, au-dessus de l'abri.",
+    "role_en": "Lets out smoke and steam.",
+    "specs": [
+      "Hauteur et diamètres : indisponible"
+    ],
+    "shops": null
+  },
+  "chimneyCap": {
+    "fr": "Couronne de cuivre",
+    "en": "Copper cap",
+    "sys": "fumee",
+    "role_fr": "Le bord de cuivre poli coiffe la cheminée : c'est l'une des marques des locomotives du Great Western.",
+    "role_en": "Polished copper chimney cap.",
+    "specs": [
+      "Cuivre poli, à vérifier"
+    ],
+    "shops": null
+  }
+}

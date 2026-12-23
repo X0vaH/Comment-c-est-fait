@@ -46,7 +46,7 @@ if (!only) {
 // Données de la page : tout ce que le navigateur lit dans `D` (src/page/live.js).
 function pageData({ model, isCar, drawn }) {
   const { ENGINE = {}, DRIVE = {}, TIRE, FIGURE, STORES } = model;
-  const { SYSTEMS, SYSINFO, PARTS, SHEETS, used, PISTONS = [], SPIN = 0, audit } = drawn;
+  const { SYSTEMS, SYSINFO, PARTS, SHEETS, used, PISTONS = [], SPIN = 0, MOVERS = {}, audit } = drawn;
   return {
     P: audit?.P ?? null,
     whole: FIGURE.whole ?? (isCar ? "la voiture entière" : "le modèle entier"),
@@ -69,15 +69,17 @@ function pageData({ model, isCar, drawn }) {
     drive: DRIVE,
     tire: TIRE,
     spin: SPIN,
+    motion: model.MOTION,
+    movers: MOVERS,
   };
 }
 
 // Corps de la page : plaque de la figure (coins, scène, zoom, commandes), panneau des pièces, boutiques et NIV.
 function pageBody({ model, isCar, drawn, niv }) {
-  const { FIGURE, STORES, BUY, FLOWS, drive } = model;
+  const { FIGURE, STORES, BUY, FLOWS, drive, THROTTLE = "Accélérateur" } = model;
   const noun = isCar ? "pièce" : "élément";
-  const corners = `<div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="title">${FIGURE.corner}</span><span class="iso-plate-corner" data-corner="hint">${isCar ? "Cliquez une pièce · ←/→ accélérateur" : "Cliquez un élément pour sa fiche"}</span>${drive ? `<span class="iso-plate-corner" data-corner="readout" data-readout>750 tr/min · 0 km/h</span>` : ""}</div>`;
-  const slider = drive ? `<label class="sb-throttle"><span>Accélérateur</span><input type="range" min="0" max="100" value="0" data-throttle aria-label="Accélérateur"></label>` : "";
+  const corners = `<div class="iso-plate-corners" aria-hidden="true"><span class="iso-plate-corner" data-corner="title">${FIGURE.corner}</span><span class="iso-plate-corner" data-corner="hint">${isCar ? "Cliquez une pièce · ←/→ accélérateur" : "Cliquez un élément pour sa fiche"}</span>${drive ? `<span class="iso-plate-corner" data-corner="readout" data-readout>${isCar ? "750 tr/min · 0 km/h" : "0 km/h"}</span>` : ""}</div>`;
+  const slider = drive ? `<label class="sb-throttle"><span>${THROTTLE}</span><input type="range" min="0" max="100" value="0" data-throttle aria-label="${THROTTLE}"></label>` : "";
   const controls = `<div class="sb-controls">${slider}<div class="sb-part" data-name aria-live="polite"><span class="sb-part-fr">${isCar ? "Survolez une pièce" : "Survolez un élément"}</span><span class="sb-part-en">Hover a part</span></div></div>`;
   const zoom = `<div class="sb-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="in" aria-label="Zoom avant">+</button><button type="button" data-zoom="out" aria-label="Zoom arrière">−</button><button type="button" data-zoom="reset" aria-label="Réinitialiser le zoom">⟲</button></div>`;
   const stage = `<div class="sb-view"><div class="sb-stage" tabindex="0" aria-label="${FIGURE.label}">${drawn.svg}</div>${zoom}<aside class="sb-sheet" role="dialog" aria-labelledby="sb-sheet-title" hidden></aside></div>`;
@@ -90,7 +92,7 @@ async function buildCreation(creation) {
   const dir = join(HERE, "creations", creation.slug);
   const url = (path) => pathToFileURL(join(dir, path)).href;
   const model = await import(url("model.mjs"));
-  const { pinOf, drive, GEOMETRY, FIGURE, STORES, FLOWS } = model; // STORES, FLOWS : facultatifs, hors véhicules
+  const { pinOf, drive, motion, readout, GEOMETRY, FIGURE, STORES, FLOWS } = model; // STORES, FLOWS : facultatifs, hors véhicules
   const modules = await Promise.all(GEOMETRY.map((name) => import(url(`geometry/${name}.mjs`))));
   const isCar = (creation.type ?? "vehicule") === "vehicule";
   const isIso = !model.PANELS; // le dessin vient du modèle ; le type ne règle que NIV, magasins et vocabulaire
@@ -99,7 +101,7 @@ async function buildCreation(creation) {
   const theme = THEME === "light" ? "index.html" : "dark.html";
   const niv = isCar ? nivSection(Object.fromEntries(CREATIONS.filter((v) => v.statut === "publié").map((v) => [v.slug, `../${v.slug}/${theme}`]))) : { html: "", css: "", script: "" };
   const css = pageCss({ isIso, shop: Boolean(STORES || FLOWS) });
-  const script = pageScript({ flows: FLOWS, data: pageData({ model, isCar, drawn }), pinOf, drive });
+  const script = pageScript({ flows: FLOWS, data: pageData({ model, isCar, drawn }), pinOf, drive, motion, readout });
   const body = `<style>${css}${niv.css}</style>${pageBody({ model, isCar, drawn, niv })}`;
   const image = existsSync(join(HERE, "docs", creation.slug, "preview.png")) ? `${creation.slug}/preview.png` : "apercu.png";
   const share = { title: creation.titre, description: creation.resume_fr, path: `${creation.slug}/`, image };

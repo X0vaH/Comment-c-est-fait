@@ -1,0 +1,159 @@
+{
+  "outerFirebox": {
+    "fr": "Enveloppe du foyer (Belpaire)",
+    "en": "Outer firebox (Belpaire)",
+    "sys": "foyer",
+    "role_fr": "La paroi extérieure, au dessus carré typique du foyer Belpaire, retient l'eau et la vapeur tout autour du foyer intérieur.",
+    "role_en": "Flat-topped outer wrapper around the firebox.",
+    "specs": [
+      "Foyer Belpaire, longueur 9 ft (2 743 mm), à vérifier",
+      "Largeur : indisponible"
+    ],
+    "shops": null
+  },
+  "innerFirebox": {
+    "fr": "Foyer intérieur en cuivre",
+    "en": "Inner copper firebox",
+    "sys": "foyer",
+    "role_fr": "La boîte où le charbon brûle. Entourée d'eau sur les côtés et le dessus, elle transmet la chaleur par rayonnement.",
+    "role_en": "The box where coal burns, jacketed in water.",
+    "specs": [
+      "Surface de chauffe : 154,78 ft² (14,38 m²), à vérifier",
+      "Matière cuivre : pratique courante, à vérifier"
+    ],
+    "shops": null
+  },
+  "rearTubeplate": {
+    "fr": "Plaque tubulaire arrière",
+    "en": "Rear tubeplate",
+    "sys": "foyer",
+    "role_fr": "La paroi avant du foyer est percée de trous : les tubes y débouchent et les gaz chauds s'y engouffrent.",
+    "role_en": "Firebox front wall holding the tube ends.",
+    "specs": [
+      "Percement non montré de ce côté"
+    ],
+    "shops": null
+  },
+  "foundationRing": {
+    "fr": "Cadre de base du foyer",
+    "en": "Foundation ring",
+    "sys": "foyer",
+    "role_fr": "Ce cadre épais relie les deux parois du foyer par le bas et ferme la lame d'eau qui les sépare.",
+    "role_en": "Ring closing the bottom of the water space.",
+    "specs": [
+      "Cotes : indisponible"
+    ],
+    "shops": null
+  },
+  "stays": {
+    "fr": "Entretoises et tirants",
+    "en": "Stays",
+    "sys": "foyer",
+    "role_fr": "Des tiges vissées, en grand nombre, retiennent les deux parois l'une à l'autre : sans elles, la pression les ferait gonfler.",
+    "role_en": "Stays holding the two walls against pressure.",
+    "specs": [
+      "Nombre réel : indisponible ; quelques-unes sont dessinées"
+    ],
+    "shops": null
+  },
+  "fusiblePlugs": {
+    "fr": "Bouchons fusibles",
+    "en": "Fusible plugs",
+    "sys": "foyer",
+    "role_fr": "Si l'eau descend sous le ciel du foyer, leur cœur de plomb fond : la vapeur siffle dans le feu et avertit l'équipe.",
+    "role_en": "Lead-cored plugs that warn of low water.",
+    "specs": [
+      "Nombre et place : indisponible"
+    ],
+    "shops": null
+  },
+  "grate": {
+    "fr": "Grille inclinée",
+    "en": "Sloping grate",
+    "sys": "foyer",
+    "role_fr": "Ses barreaux portent le feu et laissent monter l'air primaire. Sa pente aide le charbon à glisser vers l'avant.",
+    "role_en": "Bars carrying the fire and admitting primary air.",
+    "specs": [
+      "Surface : 27,07 ft² (2,51 m²), à vérifier",
+      "Inclinaison : indisponible"
+    ],
+    "shops": null
+  },
+  "fireCoal": {
+    "fr": "Lit de charbon",
+    "en": "Fire bed",
+    "sys": "foyer",
+    "role_fr": "La couche de charbon en combustion : épaisse à l'arrière, plus mince à l'avant, rechargée pelletée par pelletée.",
+    "role_en": "The burning coal bed.",
+    "specs": [
+      "Forme du lit : représentation"
+    ],
+    "shops": null
+  },
+  "fire": {
+    "fr": "Flammes et gaz chauds",
+    "en": "Flames and hot gases",
+    "sys": "foyer",
+    "role_fr": "Les flammes passent sous la voûte, reviennent vers la porte puis filent dans les tubes, tirées par l'échappement.",
+    "role_en": "Flames and gases drawn towards the tubes.",
+    "specs": [
+      "Représentation schématique"
+    ],
+    "shops": null
+  },
+  "ashpan": {
+    "fr": "Cendrier",
+    "en": "Ashpan",
+    "sys": "foyer",
+    "role_fr": "Sous la grille, il recueille cendres et braises pour qu'elles ne tombent pas sur la voie.",
+    "role_en": "Catches ash under the grate.",
+    "specs": [
+      "Forme et capacité : indisponible"
+    ],
+    "shops": null
+  },
+  "damper": {
+    "fr": "Registres du cendrier",
+    "en": "Dampers",
+    "sys": "foyer",
+    "role_fr": "Ces volets règlent l'air qui entre sous la grille. Le chauffeur les commande par des leviers au plancher.",
+    "role_en": "Flaps controlling primary air.",
+    "specs": [
+      "4 leviers au plancher sur une cabine GWR, à vérifier"
+    ],
+    "shops": null
+  },
+  "brickArch": {
+    "fr": "Voûte en briques",
+    "en": "Brick arch",
+    "sys": "foyer",
+    "role_fr": "Elle force les flammes à faire un détour : le charbon brûle plus complètement et les tubes sont protégés de l'air froid.",
+    "role_en": "Brick arch lengthening the gas path.",
+    "specs": [
+      "Voûte en briques réfractaires, à vérifier"
+    ],
+    "shops": null
+  },
+  "fireDoor": {
+    "fr": "Porte du foyer et volet",
+    "en": "Firehole door",
+    "sys": "foyer",
+    "role_fr": "Le chauffeur y lance le charbon. Entrouverte, elle laisse entrer l'air secondaire au-dessus du feu.",
+    "role_en": "Door for firing and secondary air.",
+    "specs": [
+      "Dimensions : indisponible"
+    ],
+    "shops": null
+  },
+  "deflector": {
+    "fr": "Déflecteur de porte",
+    "en": "Deflector plate",
+    "sys": "foyer",
+    "role_fr": "Cette tôle rabat vers le feu l'air froid de la porte pour qu'il ne frappe pas directement les tubes.",
+    "role_en": "Plate deflecting cold air down onto the fire.",
+    "specs": [
+      "Forme : représentation"
+    ],
+    "shops": null
+  }
+}

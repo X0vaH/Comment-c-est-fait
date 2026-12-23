@@ -10,7 +10,7 @@ const mean = (pts) => pts.reduce((a, p) => a.map((v, i) => v + p[i] / pts.length
 export function drawIso({ theme, dir, model, modules }) {
   const { FIGURE } = model;
   const ctx = makeCtx({ theme, dir, model });
-  const { W, H, P, R, Ln, used, SYSTEMS, SYSINFO, PARTS, SHEETS, PISTONS, SPIN } = ctx;
+  const { W, H, P, R, Ln, used, SYSTEMS, SYSINFO, PARTS, SHEETS, PISTONS, SPIN, MOVERS } = ctx;
   // L'ordre d'appel (GEOMETRY, model.mjs) fixe les noms (R.nameFor) et l'ordre des éléments : ne pas le changer.
   for (const system of modules) system.build(ctx);
 
@@ -31,15 +31,16 @@ export function drawIso({ theme, dir, model, modules }) {
     return [0, 1, 2].map((i) => s.F.o[i] + s.F.u[i] * c[0] + s.F.v[i] * c[1] + s.F.a[i] * h);
   };
 
+  const PAINT = model.PAINT ?? {}; // couleur vraie d'une pièce (page.css, data-paint)
   const one = nearestInstance(R.items, ctx, model.WHOLE);
-  const groups = R.items.map((item) => `<g class="it" data-p="${item.piece}" data-n="${item.name}"${one.has(item) ? " data-one" : ""}${item.tag ? " " + item.tag : ""}>${item.svg}</g>`);
+  const groups = R.items.map((item) => `<g class="it" data-p="${item.piece}" data-n="${item.name}"${one.has(item) ? " data-one" : ""}${PAINT[item.piece] ? ` data-paint="${PAINT[item.piece]}"` : ""}${item.tag ? " " + item.tag : ""}>${item.svg}</g>`);
 
   const footprint = FIGURE.footprint;
   const halo = `<path class="iso-halo" d="${k.haloOf(footprint, -2, 2, P)}"/>`;
   const ground = Ln(k.planOutline(footprint, 0, P, 10), { tone: "faint" });
 
   const svg = k.figureSvg({ width: W, height: H, label: FIGURE.label, body: [halo, ground, `<g class="car">${groups.join("")}</g>`] });
-  return { svg, SYSTEMS, SYSINFO, PARTS, SHEETS, used, PISTONS, SPIN, audit: { R, P } };
+  return { svg, SYSTEMS, SYSINFO, PARTS, SHEETS, used, PISTONS, SPIN, MOVERS, audit: { R, P } };
 
   // ---------- Fiche : une seule instance des pièces en plusieurs exemplaires ----------
   // Une pièce a plusieurs instances quand ses éléments sont tous hors de l'axe et que chaque élément du côté le moins

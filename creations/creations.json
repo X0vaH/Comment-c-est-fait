@@ -31,5 +31,17 @@
     "resume_fr": "Tour ATX ouverte en isométrique : Ryzen 5 7600X, RTX 5060 Ti, démarrage, données, courant, air, branchements et prix en magasin.",
     "resume_en": "Open ATX tower in isometric: parts, boot, data, power, airflow, wiring and store prices.",
     "cree": "2026-12-08"
+  },
+  {
+    "slug": "locomotive-hall",
+    "type": "locomotive",
+    "titre": "Locomotive à vapeur GWR Hall (1931)",
+    "title": "GWR Hall steam locomotive (1931)",
+    "annee": 1931,
+    "marque": "Great Western Railway",
+    "statut": "publié",
+    "resume_fr": "La 5900 Hinderton Hall et son tender en isométrique : chaudière, foyer, boîte à fumée et cylindre en coupe, roues et bielles animées, une fiche par pièce et cinq parcours.",
+    "resume_en": "GWR 5900 Hinderton Hall and tender in isometric: cutaway boiler, firebox, smokebox and cylinder, animated wheels and rods, part sheets and five flows.",
+    "cree": "2026-12-22"
   }
 ]

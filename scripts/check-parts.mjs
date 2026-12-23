@@ -29,7 +29,7 @@ async function checkCreation(slug, isCar) {
     if (typeof s.role_en !== "string" || !s.role_en.trim()) flag("_systems.json", `${key}: role_en vide`);
   }
 
-  const { CAPACITIES = {}, UNSOLD = [], STORES, BUY = [], FLOWS = [] } = await import(new URL("model.mjs", vdir)); // UNSOLD : pièces non vendues en magasin
+  const { CAPACITIES = {}, UNSOLD = [], STORES, BUY = [], FLOWS = [], PAINT = {} } = await import(new URL("model.mjs", vdir)); // UNSOLD : pièces non vendues en magasin
   // Magasins : ceux de la création (STORES, model.mjs), sinon ceux des véhicules.
   const HOSTS = STORES ? Object.fromEntries(STORES.map(([key, , host]) => [key, host])) : { napa: "napacanada.com", pasuper: "pasuper.com", canadiantire: "canadiantire.ca" };
   const sheets = new Map(); // id -> fichier
@@ -66,6 +66,8 @@ async function checkCreation(slug, isCar) {
 
   for (const id of BUY) if (!sheets.has(id)) flag("(achats)", `${id}: dans BUY sans fiche`);
   for (const flow of FLOWS) for (const [, ids] of flow.steps) for (const id of ids) if (!sheets.has(id)) flag("(parcours)", `${flow.name}: ${id} sans fiche`);
+
+  for (const id of Object.keys(PAINT)) if (!sheets.has(id)) flag("(couleurs)", `${id}: dans PAINT sans fiche`);
 
   // Capacités (model.mjs, Mitchell 1) : chaque valeur portée par une fiche y figure mot pour mot.
   const specText = files.flatMap((f) => Object.values(JSON.parse(readFileSync(new URL(f, dir), "utf8"))).flatMap((p) => p.specs ?? [])).join("\n");
