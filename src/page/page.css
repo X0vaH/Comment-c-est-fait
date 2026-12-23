@@ -136,3 +136,31 @@ body[data-drawer]{overflow:hidden}
 .sb-shop:not(:has(.sb-shop-missing)) .sb-shop-link{background:var(--mc-accent);color:var(--mc-on-accent);box-shadow:none}
 .sb-shop-link:hover,.sb-shop-link:focus-visible{box-shadow:0 0 0 2px var(--mc-accent)}
 @media (max-width:899px){.sb-legend{max-height:none}}
+/* Couleur vraie d'une pièce (model.PAINT) : seules les surfaces changent, les traits restent ceux du thème. */
+body[data-theme="light"] .it[data-paint="green"]{--anatomy-paper:#4d7355;--anatomy-top:#6b9172;--anatomy-shade-0:#355540;--anatomy-shade-1:#3e614a;--anatomy-shade-2:#476c52;--anatomy-shade-3:#507758}
+body[data-theme="dark"] .it[data-paint="green"]{--anatomy-paper:#243a2b;--anatomy-top:#2d4735;--anatomy-shade-0:#17271d;--anatomy-shade-1:#1b2d21;--anatomy-shade-2:#203427;--anatomy-shade-3:#253c2d}
+body[data-theme="light"] .it[data-paint="black"]{--anatomy-paper:#55565a;--anatomy-top:#717276;--anatomy-shade-0:#3c3d41;--anatomy-shade-1:#45464a;--anatomy-shade-2:#4e4f53;--anatomy-shade-3:#57585c}
+body[data-theme="dark"] .it[data-paint="black"]{--anatomy-paper:#1e1f22;--anatomy-top:#2a2b2f;--anatomy-shade-0:#121315;--anatomy-shade-1:#151619;--anatomy-shade-2:#18191c;--anatomy-shade-3:#1c1d20}
+body[data-theme="light"] .it[data-paint="red"]{--anatomy-paper:#c4574b;--anatomy-top:#d97669;--anatomy-shade-0:#963d34;--anatomy-shade-1:#a8463c;--anatomy-shade-2:#b84f44;--anatomy-shade-3:#c4574b}
+body[data-theme="dark"] .it[data-paint="red"]{--anatomy-paper:#5e2620;--anatomy-top:#74312a;--anatomy-shade-0:#3c1713;--anatomy-shade-1:#471c17;--anatomy-shade-2:#52211b;--anatomy-shade-3:#5e2620}
+body[data-theme="light"] .it[data-paint="copper"]{--anatomy-paper:#cd8a5c;--anatomy-top:#e2a87e;--anatomy-shade-0:#a0633b;--anatomy-shade-1:#b17146;--anatomy-shade-2:#c07e51;--anatomy-shade-3:#cd8a5c}
+body[data-theme="dark"] .it[data-paint="copper"]{--anatomy-paper:#6e4327;--anatomy-top:#875536;--anatomy-shade-0:#482a17;--anatomy-shade-1:#54321c;--anatomy-shade-2:#613a21;--anatomy-shade-3:#6e4327}
+body[data-theme="light"] .it[data-paint="brass"]{--anatomy-paper:#d8b95c;--anatomy-top:#ecd384;--anatomy-shade-0:#a98b38;--anatomy-shade-1:#bb9b43;--anatomy-shade-2:#cbab4f;--anatomy-shade-3:#d8b95c}
+body[data-theme="dark"] .it[data-paint="brass"]{--anatomy-paper:#6d5a24;--anatomy-top:#877132;--anatomy-shade-0:#473a15;--anatomy-shade-1:#544519;--anatomy-shade-2:#61501f;--anatomy-shade-3:#6d5a24}
+body[data-theme="light"] .it[data-paint="fire"]{--anatomy-paper:#e89a4a;--anatomy-top:#f5b974;--anatomy-shade-0:#c96f2b;--anatomy-shade-1:#d67c33;--anatomy-shade-2:#e08a3d;--anatomy-shade-3:#e89a4a}
+body[data-theme="dark"] .it[data-paint="fire"]{--anatomy-paper:#d97a26;--anatomy-top:#f2a447;--anatomy-shade-0:#8f420f;--anatomy-shade-1:#a85214;--anatomy-shade-2:#c0661b;--anatomy-shade-3:#d97a26}
+body[data-theme="light"] .it[data-paint="coal"]{--anatomy-paper:#3f4044;--anatomy-top:#55565a;--anatomy-shade-0:#2a2b2e;--anatomy-shade-1:#303135;--anatomy-shade-2:#37383c;--anatomy-shade-3:#3f4044}
+body[data-theme="dark"] .it[data-paint="coal"]{--anatomy-paper:#1a1b1d;--anatomy-top:#242528;--anatomy-shade-0:#0e0f10;--anatomy-shade-1:#111214;--anatomy-shade-2:#141517;--anatomy-shade-3:#17181a}
+body[data-theme="light"] .it[data-paint="brick"]{--anatomy-paper:#d6b49c;--anatomy-top:#e6cbb8;--anatomy-shade-0:#b08c74;--anatomy-shade-1:#bd9a82;--anatomy-shade-2:#caa78f;--anatomy-shade-3:#d6b49c}
+body[data-theme="dark"] .it[data-paint="brick"]{--anatomy-paper:#5a4538;--anatomy-top:#6d5546;--anatomy-shade-0:#3a2b22;--anatomy-shade-1:#443329;--anatomy-shade-2:#4e3b30;--anatomy-shade-3:#5a4538}
+body[data-theme="light"] .it[data-paint="water"]{--anatomy-paper:#9fc3d6;--anatomy-top:#bcd8e6;--anatomy-shade-0:#7ba3b8;--anatomy-shade-1:#87afc3;--anatomy-shade-2:#93b9cd;--anatomy-shade-3:#9fc3d6}
+body[data-theme="dark"] .it[data-paint="water"]{--anatomy-paper:#2c4a59;--anatomy-top:#38596a;--anatomy-shade-0:#1a2f3a;--anatomy-shade-1:#203845;--anatomy-shade-2:#26414f;--anatomy-shade-3:#2c4a59}
+body[data-theme="light"] .it[data-paint="steel"]{--anatomy-paper:#c9cdd2;--anatomy-top:#e3e6e9;--anatomy-shade-0:#9ea4ab;--anatomy-shade-1:#adb3ba;--anatomy-shade-2:#bbc0c6;--anatomy-shade-3:#c9cdd2}
+body[data-theme="dark"] .it[data-paint="steel"]{--anatomy-paper:#4b4f55;--anatomy-top:#666b72;--anatomy-shade-0:#303338;--anatomy-shade-1:#383c41;--anatomy-shade-2:#42464b;--anatomy-shade-3:#4b4f55}
+body[data-theme="light"] .it[data-paint="iron"]{--anatomy-paper:#8b8f95;--anatomy-top:#a7abb0;--anatomy-shade-0:#686c72;--anatomy-shade-1:#73777d;--anatomy-shade-2:#7f8389;--anatomy-shade-3:#8b8f95}
+body[data-theme="dark"] .it[data-paint="iron"]{--anatomy-paper:#34373b;--anatomy-top:#45494e;--anatomy-shade-0:#212326;--anatomy-shade-1:#27292d;--anatomy-shade-2:#2d3034;--anatomy-shade-3:#34373b}
+.it .bore{fill:#17181a}
+.iso-line.lining{stroke:#d58a3c}
+/* Faces sectionnées d'une coupe (peintes en rouge, comme sur les locomotives de musée) */
+body[data-theme="light"] .it .cutface{fill:#c8624c}
+body[data-theme="dark"] .it .cutface{fill:#8c3d2c}

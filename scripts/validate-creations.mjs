@@ -65,6 +65,9 @@ export function validateModel(slug, model, root = ROOT) {
 
   if (model.drive !== undefined && typeof model.drive !== "function") err("drive doit être une fonction");
   if (model.pinOf !== undefined && typeof model.pinOf !== "function") err("pinOf doit être une fonction");
+  for (const f of ["motion", "readout"]) if (model[f] !== undefined && typeof model[f] !== "function") err(`${f} doit être une fonction`);
+  if ((model.motion || model.readout) && !model.drive) err("motion et readout demandent drive");
+  if (model.PAINT !== undefined && !(typeof model.PAINT === "object" && Object.values(model.PAINT ?? {}).every(isStr))) err("PAINT doit associer un id de pièce à une couleur");
   // drive et pinOf sont recopiées dans la page par toString() : elles ne doivent rien lire hors d'elles-mêmes.
   if ((model.drive === undefined) !== (model.pinOf === undefined) && model.CAR) err("drive et pinOf vont ensemble");
 

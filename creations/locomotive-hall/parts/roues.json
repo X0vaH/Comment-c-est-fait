@@ -1,0 +1,93 @@
+{
+  "drivingWheels": {
+    "fr": "Roues motrices et couplées",
+    "en": "Driving and coupled wheels",
+    "sys": "roues",
+    "role_fr": "Les six grandes roues portent la plus grande part du poids : c'est leur adhérence qui tire le train.",
+    "role_en": "Six large wheels that pull the train.",
+    "specs": [
+      "Diamètre : 6 ft (1 829 mm)",
+      "20 rayons, à vérifier",
+      "Du côté droit, seul le bandage est dessiné"
+    ],
+    "shops": null
+  },
+  "counterweights": {
+    "fr": "Contrepoids",
+    "en": "Balance weights",
+    "sys": "roues",
+    "role_fr": "Ces masses dans la roue, à l'opposé du maneton, compensent le poids des bielles et réduisent les secousses.",
+    "role_en": "Balance the weight of the rods.",
+    "specs": [
+      "Forme et masse : indisponible"
+    ],
+    "shops": null
+  },
+  "bogieWheels": {
+    "fr": "Roues du bogie",
+    "en": "Bogie wheels",
+    "sys": "roues",
+    "role_fr": "Quatre petites roues pivotantes guident la locomotive dans les courbes et portent l'avant.",
+    "role_en": "Guide the engine into curves.",
+    "specs": [
+      "Diamètre : 3 ft (914 mm), à vérifier",
+      "Nombre de rayons : choix de dessin"
+    ],
+    "shops": null
+  },
+  "axleboxes": {
+    "fr": "Boîtes d'essieu",
+    "en": "Axleboxes",
+    "sys": "roues",
+    "role_fr": "Les paliers huilés dans lesquels tournent les essieux ; ils montent et descendent avec la suspension.",
+    "role_en": "Lubricated axle bearings.",
+    "specs": [
+      "Paliers de 10 x 8 3/4 in aux essieux moteurs, à vérifier"
+    ],
+    "shops": null
+  },
+  "springs": {
+    "fr": "Ressorts de suspension",
+    "en": "Suspension springs",
+    "sys": "roues",
+    "role_fr": "Des lames d'acier superposées absorbent les chocs de la voie et répartissent le poids entre les essieux.",
+    "role_en": "Leaf springs absorbing shocks.",
+    "specs": [
+      "Nombre de lames : indisponible"
+    ],
+    "shops": null
+  },
+  "brakeBlocks": {
+    "fr": "Sabots de frein",
+    "en": "Brake blocks",
+    "sys": "roues",
+    "role_fr": "Pressés contre les bandages, ils ralentissent les roues lorsque le vide des freins est détruit.",
+    "role_en": "Blocks pressed on the tyres.",
+    "specs": [
+      "Roues freinées sur la 5900 : indisponible"
+    ],
+    "shops": null
+  },
+  "brakeRigging": {
+    "fr": "Timonerie de frein",
+    "en": "Brake rigging",
+    "sys": "roues",
+    "role_fr": "Des leviers et des tringles répartissent sur tous les sabots l'effort du cylindre de frein.",
+    "role_en": "Levers spreading the brake force.",
+    "specs": [
+      "Disposition schématique"
+    ],
+    "shops": null
+  },
+  "brakeCylinder": {
+    "fr": "Cylindre de frein à vide",
+    "en": "Vacuum brake cylinder",
+    "sys": "roues",
+    "role_fr": "Quand l'air rentre d'un côté de son piston, il pousse la timonerie et serre les sabots.",
+    "role_en": "Its piston applies the brakes.",
+    "specs": [
+      "Place schématique, sous l'abri"
+    ],
+    "shops": null
+  }
+}

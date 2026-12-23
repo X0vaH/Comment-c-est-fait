@@ -1,0 +1,183 @@
+{
+  "tank": {
+    "fr": "Caisse à eau",
+    "en": "Water tank",
+    "sys": "tender",
+    "role_fr": "La grande réserve d'eau : la chaudière en consomme sans arrêt, bien plus vite que le charbon.",
+    "role_en": "The water supply.",
+    "specs": [
+      "4 000 gallons impériaux (18 184 L)",
+      "Dimensions de la caisse : indisponible"
+    ],
+    "shops": null
+  },
+  "tenderSides": {
+    "fr": "Parois de la soute",
+    "en": "Coal bunker sides",
+    "sys": "tender",
+    "role_fr": "Les tôles relevées au-dessus de la caisse retiennent le tas de charbon.",
+    "role_en": "Raised sheets holding the coal.",
+    "specs": [
+      "Profil : représentation"
+    ],
+    "shops": null
+  },
+  "lettering": {
+    "fr": "Lettrage et armoiries",
+    "en": "Lettering and crest",
+    "sys": "tender",
+    "role_fr": "GREAT WESTERN, de part et d'autre des armoiries, ici réduites à un écu neutre.",
+    "role_en": "Company lettering with a simplified crest.",
+    "specs": [
+      "Lettres or ombrées d'environ 165 mm, à vérifier",
+      "Armoiries non reproduites"
+    ],
+    "shops": null
+  },
+  "coal": {
+    "fr": "Charbon",
+    "en": "Coal",
+    "sys": "tender",
+    "role_fr": "La provision de combustible, que le chauffeur pellette vers le foyer tout au long du trajet.",
+    "role_en": "The fuel supply.",
+    "specs": [
+      "6 tonnes longues (6,1 t)"
+    ],
+    "shops": null
+  },
+  "shovelPlate": {
+    "fr": "Plaque de pelletage",
+    "en": "Shovelling plate",
+    "sys": "tender",
+    "role_fr": "Le charbon y glisse à la portée de la pelle, à la hauteur du plancher de l'abri.",
+    "role_en": "Where the fireman shovels from.",
+    "specs": [
+      "Forme : représentation"
+    ],
+    "shops": null
+  },
+  "filler": {
+    "fr": "Orifice de remplissage",
+    "en": "Water filler",
+    "sys": "tender",
+    "role_fr": "On y abaisse le bras d'une grue hydraulique pour refaire le plein d'eau en gare.",
+    "role_en": "Filled from a water crane.",
+    "specs": [
+      "Place : représentation"
+    ],
+    "shops": null
+  },
+  "scoop": {
+    "fr": "Écope",
+    "en": "Water scoop",
+    "sys": "tender",
+    "role_fr": "Abaissée en marche dans un long bac entre les rails, elle fait remonter l'eau dans la caisse sans s'arrêter.",
+    "role_en": "Picks up water from troughs at speed.",
+    "specs": [
+      "Dessinée relevée",
+      "Forme et place en 1931 : à vérifier"
+    ],
+    "shops": null
+  },
+  "scoopHandle": {
+    "fr": "Volant de l'écope",
+    "en": "Scoop handle",
+    "sys": "tender",
+    "role_fr": "Le chauffeur le tourne pour abaisser l'écope au bon moment et la relever avant la fin du bac.",
+    "role_en": "Lowers and raises the scoop.",
+    "specs": [
+      "Forme et place en 1931 : à vérifier"
+    ],
+    "shops": null
+  },
+  "handBrake": {
+    "fr": "Frein à main",
+    "en": "Hand brake",
+    "sys": "tender",
+    "role_fr": "Il immobilise la locomotive et le tender à l'arrêt, même sans vapeur ni vide.",
+    "role_en": "Parking brake.",
+    "specs": [
+      "Forme et place en 1931 : à vérifier"
+    ],
+    "shops": null
+  },
+  "waterCocks": {
+    "fr": "Robinets d'eau",
+    "en": "Water cocks",
+    "sys": "tender",
+    "role_fr": "Le chauffeur les ouvre pour laisser l'eau descendre vers les injecteurs.",
+    "role_en": "Open the supply to the injectors.",
+    "specs": [
+      "Nombre et place : représentation"
+    ],
+    "shops": null
+  },
+  "waterHose": {
+    "fr": "Tuyaux souples",
+    "en": "Flexible water hoses",
+    "sys": "tender",
+    "role_fr": "Ils font passer l'eau du tender à la locomotive en suivant les mouvements entre les deux.",
+    "role_en": "Carry water between tender and engine.",
+    "specs": [
+      "Tracé schématique"
+    ],
+    "shops": null
+  },
+  "tenderWheels": {
+    "fr": "Roues du tender",
+    "en": "Tender wheels",
+    "sys": "tender",
+    "role_fr": "Trois essieux portent le poids de l'eau et du charbon et guident le tender.",
+    "role_en": "Three axles carry the tender.",
+    "specs": [
+      "Diamètre : 4 ft 1 in (1 245 mm), à vérifier",
+      "12 rayons, à vérifier",
+      "Empattement : 7 ft 6 in + 7 ft 6 in (4 572 mm), à vérifier"
+    ],
+    "shops": null
+  },
+  "tenderFrame": {
+    "fr": "Châssis du tender",
+    "en": "Tender frames",
+    "sys": "tender",
+    "role_fr": "Des longerons placés à l'extérieur des roues portent la caisse et guident les essieux.",
+    "role_en": "Outside frames carrying the tank.",
+    "specs": [
+      "Découpes : représentation"
+    ],
+    "shops": null
+  },
+  "tenderSprings": {
+    "fr": "Ressorts du tender",
+    "en": "Tender springs",
+    "sys": "tender",
+    "role_fr": "Les lames visibles à l'extérieur soutiennent le châssis sur chaque boîte d'essieu.",
+    "role_en": "Leaf springs above each axlebox.",
+    "specs": [
+      "Nombre de lames : indisponible"
+    ],
+    "shops": null
+  },
+  "tenderBrakeCylinders": {
+    "fr": "Cylindres de frein du tender",
+    "en": "Tender brake cylinders",
+    "sys": "tender",
+    "role_fr": "Placés devant le premier essieu, ils serrent les freins du tender avec ceux de la locomotive.",
+    "role_en": "Apply the tender brakes.",
+    "specs": [
+      "Sous la plaque de pelletage, à vérifier"
+    ],
+    "shops": null
+  },
+  "vacuumTanks": {
+    "fr": "Réservoirs à vide",
+    "en": "Vacuum reservoirs",
+    "sys": "tender",
+    "role_fr": "Ils gardent une réserve de vide pour que le frein du tender agisse franchement.",
+    "role_en": "Store vacuum for the brake.",
+    "specs": [
+      "Dans le châssis, à vérifier"
+    ],
+    "shops": null
+  }
+}

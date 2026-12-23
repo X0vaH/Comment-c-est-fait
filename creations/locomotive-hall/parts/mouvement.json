@@ -1,0 +1,243 @@
+{
+  "cylinder": {
+    "fr": "Cylindre extérieur (en coupe)",
+    "en": "Outside cylinder (sectioned)",
+    "sys": "mouvement",
+    "role_fr": "La vapeur pousse le piston d'un côté puis de l'autre. La moitié tournée vers vous est retirée pour montrer l'intérieur.",
+    "role_en": "Double-acting cylinder, near half removed.",
+    "specs": [
+      "2 cylindres extérieurs à double effet",
+      "Alésage x course : 18 1/2 x 30 in (470 x 762 mm)",
+      "Position et inclinaison : indisponible ; dessiné à l'horizontale"
+    ],
+    "shops": null
+  },
+  "cylinderCovers": {
+    "fr": "Fonds de cylindre et garniture",
+    "en": "Cylinder covers and gland",
+    "sys": "mouvement",
+    "role_fr": "Les couvercles ferment les deux bouts ; la garniture laisse coulisser la tige sans laisser fuir la vapeur.",
+    "role_en": "End covers and the piston rod packing.",
+    "specs": [
+      "Cotes : indisponible"
+    ],
+    "shops": null
+  },
+  "cylinderBlock": {
+    "fr": "Bloc d'attache du cylindre",
+    "en": "Cylinder casting",
+    "sys": "mouvement",
+    "role_fr": "La pièce de fonte boulonnée au longeron, qui transmet au châssis la poussée de la vapeur.",
+    "role_en": "Casting bolted to the frame.",
+    "specs": [
+      "Forme : représentation"
+    ],
+    "shops": null
+  },
+  "drainCocks": {
+    "fr": "Robinets de purge",
+    "en": "Drain cocks",
+    "sys": "mouvement",
+    "role_fr": "Au démarrage, ils chassent l'eau condensée : un cylindre plein d'eau pourrait se briser.",
+    "role_en": "Drain condensed water from the cylinders.",
+    "specs": [
+      "Levier au plancher de la cabine"
+    ],
+    "shops": null
+  },
+  "piston": {
+    "fr": "Piston",
+    "en": "Piston",
+    "sys": "mouvement",
+    "role_fr": "Le disque qui reçoit la pression et fait la course complète à chaque demi-tour de roue.",
+    "role_en": "Takes the steam pressure.",
+    "specs": [
+      "Diamètre : 18 1/2 in (470 mm)",
+      "Course : 30 in (762 mm)"
+    ],
+    "shops": null
+  },
+  "pistonRings": {
+    "fr": "Segments",
+    "en": "Piston rings",
+    "sys": "mouvement",
+    "role_fr": "Des anneaux à ressort dans des gorges assurent l'étanchéité entre le piston et le cylindre.",
+    "role_en": "Spring rings sealing the piston.",
+    "specs": [
+      "Nombre : représentation"
+    ],
+    "shops": null
+  },
+  "pistonRod": {
+    "fr": "Tige de piston",
+    "en": "Piston rod",
+    "sys": "mouvement",
+    "role_fr": "Elle sort du cylindre et pousse la crosse, en avant comme en arrière.",
+    "role_en": "Links the piston to the crosshead.",
+    "specs": [
+      "Longueur : indisponible"
+    ],
+    "shops": null
+  },
+  "crosshead": {
+    "fr": "Crosse",
+    "en": "Crosshead",
+    "sys": "mouvement",
+    "role_fr": "Elle glisse en ligne droite, reçoit la bielle motrice et mène aussi la pompe à vide.",
+    "role_en": "Sliding joint between rod and connecting rod.",
+    "specs": [
+      "Forme : représentation"
+    ],
+    "shops": null
+  },
+  "slideBars": {
+    "fr": "Glissières",
+    "en": "Slide bars",
+    "sys": "mouvement",
+    "role_fr": "Deux barres guident la crosse et encaissent l'effort de travers de la bielle.",
+    "role_en": "Bars guiding the crosshead.",
+    "specs": [
+      "Longueur : indisponible"
+    ],
+    "shops": null
+  },
+  "connectingRod": {
+    "fr": "Bielle motrice",
+    "en": "Connecting rod",
+    "sys": "mouvement",
+    "role_fr": "Elle change le va-et-vient de la crosse en rotation en poussant sur le maneton de la roue motrice.",
+    "role_en": "Turns reciprocation into rotation.",
+    "specs": [
+      "Longueur et essieu attaqué : indisponible (choix de dessin)"
+    ],
+    "shops": null
+  },
+  "couplingRods": {
+    "fr": "Bielles d'accouplement",
+    "en": "Coupling rods",
+    "sys": "mouvement",
+    "role_fr": "Elles lient les trois essieux couplés pour qu'ils tournent ensemble et partagent l'effort.",
+    "role_en": "Couple the three driving axles.",
+    "specs": [
+      "Type ancien : la 5900 est la dernière Hall à l'avoir, à vérifier",
+      "Entraxes 7 ft et 7 ft 9 in (2 134 et 2 362 mm), à vérifier"
+    ],
+    "shops": null
+  },
+  "crankPins": {
+    "fr": "Manetons",
+    "en": "Crank pins",
+    "sys": "mouvement",
+    "role_fr": "Ces axes excentrés sur les roues reçoivent les bielles. Ceux de l'autre côté sont décalés d'un quart de tour.",
+    "role_en": "Offset pins carrying the rods.",
+    "specs": [
+      "Rayon de manivelle : 15 in (381 mm), à vérifier",
+      "Calage à 90°, à vérifier",
+      "Manivelle en avance : indisponible"
+    ],
+    "shops": null
+  },
+  "pistonValve": {
+    "fr": "Tiroir cylindrique",
+    "en": "Piston valve",
+    "sys": "mouvement",
+    "role_fr": "Deux petits pistons sur une tige ouvrent et ferment les lumières pour admettre et laisser sortir la vapeur.",
+    "role_en": "Two small pistons admitting and exhausting steam.",
+    "specs": [
+      "Diamètre : 10 in (254 mm), valeur d'une classe voisine, à vérifier",
+      "Course maximale : 7 1/2 in (191 mm), à vérifier",
+      "Mouvement animé : phase simplifiée"
+    ],
+    "shops": null
+  },
+  "valveChest": {
+    "fr": "Chapelle du tiroir",
+    "en": "Valve chest",
+    "sys": "mouvement",
+    "role_fr": "La chambre au-dessus du cylindre où se promène le tiroir et d'où la vapeur part vers chaque bout.",
+    "role_en": "Chamber housing the valve.",
+    "specs": [
+      "Cotes : indisponible"
+    ],
+    "shops": null
+  },
+  "valveRod": {
+    "fr": "Tige de tiroir",
+    "en": "Valve spindle",
+    "sys": "mouvement",
+    "role_fr": "Elle transmet au tiroir le mouvement venu du culbuteur dans la chapelle.",
+    "role_en": "Drives the valve from the rocker.",
+    "specs": [
+      "Longueur : indisponible"
+    ],
+    "shops": null
+  },
+  "rocker": {
+    "fr": "Culbuteur",
+    "en": "Rocking lever",
+    "sys": "mouvement",
+    "role_fr": "Un arbre et ses leviers portent le mouvement de la distribution, placée entre les longerons, jusqu'au tiroir extérieur.",
+    "role_en": "Carries the inside valve gear motion outwards.",
+    "specs": [
+      "Un culbuteur par côté, à vérifier"
+    ],
+    "shops": null
+  },
+  "eccentricRods": {
+    "fr": "Excentriques et barres d'excentrique",
+    "en": "Eccentrics and rods",
+    "sys": "mouvement",
+    "role_fr": "Des disques décentrés sur l'essieu donnent aux barres un va-et-vient qui commande la coulisse.",
+    "role_en": "Eccentrics driving the expansion link.",
+    "specs": [
+      "Distribution Stephenson entre les longerons, à vérifier",
+      "Représentation schématique"
+    ],
+    "shops": null
+  },
+  "expansionLink": {
+    "fr": "Coulisse et coulisseau",
+    "en": "Expansion link and die block",
+    "sys": "mouvement",
+    "role_fr": "Selon la hauteur de la coulisse, la machine avance ou recule, et la vapeur est admise plus ou moins longtemps.",
+    "role_en": "Sets direction and cut-off.",
+    "specs": [
+      "Admission maximale de 75 % (machine GWR non précisée), à vérifier"
+    ],
+    "shops": null
+  },
+  "weighshaft": {
+    "fr": "Arbre de relevage",
+    "en": "Weighshaft",
+    "sys": "mouvement",
+    "role_fr": "Un arbre en travers du châssis relève ou abaisse les deux coulisses à la fois.",
+    "role_en": "Cross shaft raising both links.",
+    "specs": [
+      "Forme : représentation"
+    ],
+    "shops": null
+  },
+  "reversingRod": {
+    "fr": "Barre de changement de marche",
+    "en": "Reversing rod",
+    "sys": "mouvement",
+    "role_fr": "La longue barre qui relie la vis de la cabine à l'arbre de relevage.",
+    "role_en": "Long rod from the cab screw.",
+    "specs": [
+      "Tracé schématique"
+    ],
+    "shops": null
+  },
+  "vacuumPump": {
+    "fr": "Pompe à vide",
+    "en": "Vacuum pump",
+    "sys": "mouvement",
+    "role_fr": "Mue par la crosse, elle entretient le vide des freins pendant que la machine roule, même sans éjecteur.",
+    "role_en": "Crosshead-driven pump keeping the brakes off.",
+    "specs": [
+      "Pompe entraînée par une crosse, à vérifier",
+      "Dimensions : indisponible"
+    ],
+    "shops": null
+  }
+}

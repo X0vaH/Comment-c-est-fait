@@ -14,13 +14,15 @@ export function pageCss({ isIso, shop }) {
   return ["nav.css", "page.css", ...(isIso ? [] : ["body.css"]), ...(shop ? ["shop.css"] : []), "frames.css"].map(read).join("");
 }
 
-// Remplace les trois marqueurs de live.js : données de la page, puis les fonctions pinOf et drive du modèle (recopiées telles quelles).
-export function pageScript({ flows, data, pinOf, drive }) {
+// Remplace les marqueurs de live.js : données de la page, puis les fonctions du modèle (recopiées telles quelles).
+export function pageScript({ flows, data, pinOf, drive, motion, readout }) {
   const files = [...PAGE_SCRIPTS, ...(flows ? ["flows.js"] : [])];
   return files
     .map(read)
     .join("\n")
     .replace("__DATA__", () => JSON.stringify(data).replace(/</g, "\\u003c"))
     .replace("__PIN__", () => pinOf?.toString() ?? "null")
-    .replace("__DRIVE__", () => drive?.toString() ?? "null");
+    .replace("__DRIVE__", () => drive?.toString() ?? "null")
+    .replace("__MOTION__", () => motion?.toString() ?? "null")
+    .replace("__READOUT__", () => readout?.toString() ?? "null");
 }

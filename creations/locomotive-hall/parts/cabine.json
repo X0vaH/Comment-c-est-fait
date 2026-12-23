@@ -1,0 +1,203 @@
+{
+  "cabSides": {
+    "fr": "Flancs de l'abri",
+    "en": "Cab sides",
+    "sys": "cabine",
+    "role_fr": "Ils protègent l'équipe du vent et portent le numéro 5900. L'arrière reste ouvert vers le tender.",
+    "role_en": "Side sheets carrying the number.",
+    "specs": [
+      "Abri à fenêtres latérales sur les Hall, à vérifier"
+    ],
+    "shops": null
+  },
+  "handRails": {
+    "fr": "Mains courantes",
+    "en": "Handrails",
+    "sys": "cabine",
+    "role_fr": "L'équipe s'y agrippe pour monter à bord ou pour passer au tender en marche.",
+    "role_en": "Grab rails at the cab entrance.",
+    "specs": [
+      "Cotes : indisponible"
+    ],
+    "shops": null
+  },
+  "cabFront": {
+    "fr": "Face avant de l'abri",
+    "en": "Cab front and spectacles",
+    "sys": "cabine",
+    "role_fr": "Percée de deux lunettes, elle laisse voir les signaux de chaque côté du foyer.",
+    "role_en": "Front sheet with two spectacle windows.",
+    "specs": [
+      "Forme des lunettes : représentation"
+    ],
+    "shops": null
+  },
+  "cabRoof": {
+    "fr": "Toit de l'abri",
+    "en": "Cab roof",
+    "sys": "cabine",
+    "role_fr": "La tôle cintrée abrite de la pluie ; elle reste courte pour que le chauffeur puisse pelleter à l'aise.",
+    "role_en": "Curved cab roof.",
+    "specs": [
+      "Hauteur hors tout : 13 ft 1 in ou 13 ft 3 in, sources en désaccord"
+    ],
+    "shops": null
+  },
+  "manifold": {
+    "fr": "Fontaine (distributeur de vapeur)",
+    "en": "Steam manifold",
+    "sys": "cabine",
+    "role_fr": "Ce répartiteur alimente en vapeur les injecteurs, l'éjecteur, le souffleur et les autres appareils.",
+    "role_en": "Steam supply for the auxiliaries.",
+    "specs": [
+      "Forme et place en 1931 : à vérifier"
+    ],
+    "shops": null
+  },
+  "regulatorHandle": {
+    "fr": "Levier du régulateur",
+    "en": "Regulator handle",
+    "sys": "cabine",
+    "role_fr": "L'accélérateur de la locomotive : le mécanicien le tire pour donner de la vapeur aux cylindres.",
+    "role_en": "The throttle lever.",
+    "specs": [
+      "Position : représentation"
+    ],
+    "shops": null
+  },
+  "pressureGauge": {
+    "fr": "Manomètre de chaudière",
+    "en": "Boiler pressure gauge",
+    "sys": "cabine",
+    "role_fr": "L'équipe y surveille la pression et règle son feu pour rester près de la marque sans faire souffler les soupapes.",
+    "role_en": "Shows boiler pressure.",
+    "specs": [
+      "Pression de service : 225 lbf/po² (15,5 bar)"
+    ],
+    "shops": null
+  },
+  "vacuumGauge": {
+    "fr": "Manomètre de vide",
+    "en": "Vacuum gauge",
+    "sys": "cabine",
+    "role_fr": "Il indique si les freins sont desserrés : l'aiguille tombe à zéro quand ils sont serrés à fond.",
+    "role_en": "Shows the brake vacuum.",
+    "specs": [
+      "25 inHg desserré, 0 serré, à vérifier"
+    ],
+    "shops": null
+  },
+  "waterGauge": {
+    "fr": "Niveau d'eau et robinets d'essai",
+    "en": "Water gauge and test cocks",
+    "sys": "cabine",
+    "role_fr": "Le tube de verre montre la hauteur de l'eau ; les robinets d'essai permettent de la vérifier s'il casse.",
+    "role_en": "Glass tube and test cocks.",
+    "specs": [
+      "Les machines GWR : un tube et des robinets d'essai"
+    ],
+    "shops": null
+  },
+  "blowerValve": {
+    "fr": "Robinet du souffleur",
+    "en": "Blower valve",
+    "sys": "cabine",
+    "role_fr": "Il envoie de la vapeur à la couronne de la boîte à fumée pour garder du tirage à l'arrêt.",
+    "role_en": "Controls the blower.",
+    "specs": [
+      "Position : représentation"
+    ],
+    "shops": null
+  },
+  "reverser": {
+    "fr": "Vis de changement de marche",
+    "en": "Screw reverser",
+    "sys": "cabine",
+    "role_fr": "Le volant fait avancer un écrou qui règle le sens de marche et la durée d'admission de la vapeur.",
+    "role_en": "Screw setting direction and cut-off.",
+    "specs": [
+      "Forme et place en 1931 : à vérifier",
+      "Du côté droit, celui du mécanicien"
+    ],
+    "shops": null
+  },
+  "brakeValve": {
+    "fr": "Robinet de frein",
+    "en": "Driver's brake valve",
+    "sys": "cabine",
+    "role_fr": "En laissant rentrer l'air dans la conduite, il serre les freins de tout le train.",
+    "role_en": "Admits air to apply the brakes.",
+    "specs": [
+      "Forme et place en 1931 : à vérifier"
+    ],
+    "shops": null
+  },
+  "ejector": {
+    "fr": "Éjecteurs à vide",
+    "en": "Vacuum ejectors",
+    "sys": "cabine",
+    "role_fr": "Un jet de vapeur aspire l'air de la conduite pour créer le vide : le petit entretient, le grand desserre vite.",
+    "role_en": "Steam jets creating the brake vacuum.",
+    "specs": [
+      "Petit et grand éjecteurs",
+      "Forme et place : représentation"
+    ],
+    "shops": null
+  },
+  "lubricator": {
+    "fr": "Graisseur à voyants",
+    "en": "Sight-feed lubricator",
+    "sys": "cabine",
+    "role_fr": "Il envoie goutte à goutte, dans la vapeur, l'huile qui lubrifie tiroirs et pistons.",
+    "role_en": "Drips oil into the steam.",
+    "specs": [
+      "Forme et place en 1931 : à vérifier"
+    ],
+    "shops": null
+  },
+  "atcBox": {
+    "fr": "Boîtier du contrôle automatique",
+    "en": "ATC cab unit",
+    "sys": "cabine",
+    "role_fr": "Une sonnerie signale la voie libre ; une sirène avertit et freine si le mécanicien n'intervient pas.",
+    "role_en": "Bell for clear, siren for caution.",
+    "specs": [
+      "Forme et place en 1931 : à vérifier"
+    ],
+    "shops": null
+  },
+  "whistles": {
+    "fr": "Sifflets",
+    "en": "Whistles",
+    "sys": "cabine",
+    "role_fr": "Posés sur le foyer, devant l'abri, ils avertissent les gens et les gares de l'arrivée du train.",
+    "role_en": "Warning whistles.",
+    "specs": [
+      "Deux sifflets : nombre à vérifier"
+    ],
+    "shops": null
+  },
+  "injectors": {
+    "fr": "Injecteurs",
+    "en": "Injectors",
+    "sys": "cabine",
+    "role_fr": "Sans pompe, ils utilisent un jet de vapeur pour pousser l'eau dans la chaudière contre sa propre pression.",
+    "role_en": "Force water into the boiler with steam.",
+    "specs": [
+      "Place sous l'abri : schématique",
+      "Type : indisponible"
+    ],
+    "shops": null
+  },
+  "drawbar": {
+    "fr": "Barre d'attelage du tender",
+    "en": "Engine to tender drawbar",
+    "sys": "cabine",
+    "role_fr": "La barre solide qui lie la locomotive à son tender ; l'équipe passe de l'un à l'autre au-dessus.",
+    "role_en": "Links engine and tender.",
+    "specs": [
+      "Forme : représentation"
+    ],
+    "shops": null
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "boilerShell": {
+    "fr": "Corps conique de chaudière",
+    "en": "Tapered boiler barrel",
+    "sys": "chaudiere",
+    "role_fr": "La grande enveloppe d'acier retient l'eau et la vapeur sous pression. Elle est plus large du côté du foyer.",
+    "role_en": "Tapered barrel holding water and steam.",
+    "specs": [
+      "Chaudière « Standard No 1 », conique, sans dôme",
+      "Longueur : 14 ft 10 in (4 521 mm)",
+      "Diamètre : 5 ft 6 in (1 676 mm) au foyer",
+      "Diamètre à l'avant : 4 ft 11 in (1 499 mm), à vérifier",
+      "Pression : 225 lbf/po² (15,5 bar)"
+    ],
+    "shops": null
+  },
+  "boilerLining": {
+    "fr": "Intérieur du corps de chaudière",
+    "en": "Barrel inner wall",
+    "sys": "chaudiere",
+    "role_fr": "La face intérieure de la tôle, vue par la coupe. Au-dessus de l'eau, l'espace se remplit de vapeur avant qu'elle soit prise par le régulateur.",
+    "role_en": "Inside of the barrel; steam space above the water.",
+    "specs": [
+      "Vue en coupe ; épaisseur de la tôle : indisponible"
+    ],
+    "shops": null
+  },
+  "boilerWater": {
+    "fr": "Eau de la chaudière",
+    "en": "Boiler water",
+    "sys": "chaudiere",
+    "role_fr": "L'eau entoure le foyer et les tubes. Elle doit toujours couvrir le ciel du foyer : à découvert, le métal surchaufferait et pourrait céder.",
+    "role_en": "Water surrounds the firebox and tubes.",
+    "specs": [
+      "Niveau dessiné : choix de dessin"
+    ],
+    "shops": null
+  },
+  "tubes": {
+    "fr": "Tubes à fumée",
+    "en": "Fire tubes",
+    "sys": "chaudiere",
+    "role_fr": "Les gaz brûlants du foyer passent dans ces tubes minces et chauffent l'eau qui les entoure avant d'arriver à la boîte à fumée.",
+    "role_en": "Small fire tubes heating the surrounding water.",
+    "specs": [
+      "176 tubes de 2 in (51 mm), à vérifier",
+      "Longueur : 14,83 ft (4 520 mm), à vérifier",
+      "Seuls les tubes du pourtour du faisceau sont dessinés en long"
+    ],
+    "shops": null
+  },
+  "flues": {
+    "fr": "Gros tubes du surchauffeur",
+    "en": "Superheater flues",
+    "sys": "chaudiere",
+    "role_fr": "Ces tubes plus larges logent les éléments du surchauffeur : la vapeur y passe une deuxième fois près des gaz chauds.",
+    "role_en": "Large flues holding the superheater elements.",
+    "specs": [
+      "14 tubes de 5 1/8 in (130 mm) en 2 rangées, état de 1931, à vérifier",
+      "La 5900 conservée aujourd'hui a 3 rangées : ce n'est pas l'état dessiné"
+    ],
+    "shops": null
+  },
+  "elements": {
+    "fr": "Éléments du surchauffeur",
+    "en": "Superheater elements",
+    "sys": "chaudiere",
+    "role_fr": "De petits tuyaux en boucle dans les gros tubes réchauffent la vapeur : plus sèche et plus chaude, elle pousse mieux les pistons.",
+    "role_en": "Looped pipes that superheat the steam.",
+    "specs": [
+      "Surface de surchauffe : 263 ft² (24,4 m²), à vérifier",
+      "Température d'environ 350 °C : valeur générale, à vérifier"
+    ],
+    "shops": null
+  },
+  "regulatorValve": {
+    "fr": "Soupape du régulateur",
+    "en": "Regulator valve",
+    "sys": "chaudiere",
+    "role_fr": "C'est le robinet principal : elle dose la vapeur qui part vers les cylindres selon la position du levier en cabine.",
+    "role_en": "Main steam valve worked from the cab.",
+    "specs": [
+      "Emplacement exact dans la chaudière No 1 : indisponible"
+    ],
+    "shops": null
+  },
+  "mainSteamPipe": {
+    "fr": "Tuyau principal de vapeur",
+    "en": "Main steam pipe",
+    "sys": "chaudiere",
+    "role_fr": "Il amène la vapeur du régulateur, à travers la plaque tubulaire avant, jusqu'au collecteur du surchauffeur dans la boîte à fumée.",
+    "role_en": "Carries steam from regulator to header.",
+    "specs": [
+      "Tracé schématique"
+    ],
+    "shops": null
+  },
+  "regulatorRod": {
+    "fr": "Tringle du régulateur",
+    "en": "Regulator rod",
+    "sys": "chaudiere",
+    "role_fr": "Une longue tige traverse la chaudière : le mouvement du levier en cabine ouvre ou ferme la soupape, loin à l'avant.",
+    "role_en": "Long rod linking the cab handle to the valve.",
+    "specs": [
+      "Tracé schématique"
+    ],
+    "shops": null
+  },
+  "feedTrays": {
+    "fr": "Plateaux d'alimentation",
+    "en": "Feed trays",
+    "sys": "chaudiere",
+    "role_fr": "L'eau froide arrivée par le dessus ruisselle sur ces plateaux et se réchauffe dans la vapeur avant de rejoindre le reste.",
+    "role_en": "Trays warming the incoming feed water.",
+    "specs": [
+      "Alimentation par le dessus, à vérifier",
+      "Forme des plateaux : indisponible"
+    ],
+    "shops": null
+  },
+  "safetyCasing": {
+    "fr": "Soupapes de sûreté et couvre-soupapes en laiton",
+    "en": "Safety valves and brass bonnet",
+    "sys": "chaudiere",
+    "role_fr": "Sous la garniture de laiton poli, des soupapes s'ouvrent seules si la pression monte trop. Cette machine n'a pas de dôme.",
+    "role_en": "Safety valves under the polished brass bonnet; no dome.",
+    "specs": [
+      "Couvre-soupapes en laiton poli, à vérifier",
+      "Réglage des soupapes : indisponible"
+    ],
+    "shops": null
+  },
+  "topFeed": {
+    "fr": "Clapets d'alimentation par le dessus",
+    "en": "Top feed clack valves",
+    "sys": "chaudiere",
+    "role_fr": "Des clapets laissent entrer l'eau des injecteurs et empêchent la chaudière de la repousser dans les tuyaux.",
+    "role_en": "Non-return valves for the feed water.",
+    "specs": [
+      "Alimentation par le dessus, à vérifier"
+    ],
+    "shops": null
+  },
+  "feedPipe": {
+    "fr": "Tuyaux de refoulement",
+    "en": "Feed delivery pipes",
+    "sys": "chaudiere",
+    "role_fr": "Ils conduisent l'eau sous pression des injecteurs jusqu'aux clapets placés en haut de la chaudière.",
+    "role_en": "Pipes from injectors to the clack valves.",
+    "specs": [
+      "Tracé partiel et schématique"
+    ],
+    "shops": null
+  }
+}

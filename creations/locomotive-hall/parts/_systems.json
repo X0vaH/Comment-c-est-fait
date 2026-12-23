@@ -1,0 +1,50 @@
+{
+  "chaudiere": {
+    "fr": "Chaudière",
+    "en": "Boiler",
+    "role_fr": "Le corps conique est un réservoir d'eau sous pression traversé par des tubes où passent les gaz chauds ; la vapeur s'accumule en haut.",
+    "role_en": "A tapered pressure vessel crossed by fire tubes, with steam collecting above the water."
+  },
+  "foyer": {
+    "fr": "Foyer",
+    "en": "Firebox",
+    "role_fr": "Le foyer brûle le charbon dans une boîte en métal entourée d'eau : c'est là que la chaudière reçoit le plus de chaleur.",
+    "role_en": "Coal burns in a water-jacketed box, the hottest part of the boiler."
+  },
+  "fumee": {
+    "fr": "Boîte à fumée et échappement",
+    "en": "Smokebox and exhaust",
+    "role_fr": "La vapeur usée jaillit vers la cheminée et crée le tirage qui attise le feu ; le surchauffeur y a son collecteur.",
+    "role_en": "Exhaust steam creates the draught; the superheater header sits here."
+  },
+  "mouvement": {
+    "fr": "Cylindres et mouvement",
+    "en": "Cylinders and motion",
+    "role_fr": "Les cylindres changent la pression de la vapeur en va-et-vient ; les bielles en font la rotation des roues.",
+    "role_en": "Cylinders turn steam pressure into motion; rods turn it into rotation."
+  },
+  "roues": {
+    "fr": "Roues et freins des roues",
+    "en": "Wheels and brakes",
+    "role_fr": "Six roues couplées donnent l'adhérence, quatre roues de bogie guident l'avant ; les sabots à vide les freinent.",
+    "role_en": "Six coupled wheels, a four-wheel bogie and vacuum brake blocks."
+  },
+  "chassis": {
+    "fr": "Châssis et caisse basse",
+    "en": "Frames and fittings",
+    "role_fr": "Les longerons portent la chaudière, les roues et les cylindres ; le tablier, les tampons et les sablières s'y fixent.",
+    "role_en": "Frames carry everything; footplate, buffers and sandboxes bolt on."
+  },
+  "cabine": {
+    "fr": "Abri et commandes",
+    "en": "Cab and controls",
+    "role_fr": "Le mécanicien, à droite, et le chauffeur, à gauche, mènent la machine depuis les commandes placées à l'arrière du foyer.",
+    "role_en": "Driver and fireman work from the controls on the firebox backhead."
+  },
+  "tender": {
+    "fr": "Tender",
+    "en": "Tender",
+    "role_fr": "Le tender suit la locomotive avec ses réserves : l'eau de la chaudière, le charbon du foyer et ses propres freins.",
+    "role_en": "The tender carries water, coal and its own brakes."
+  }
+}

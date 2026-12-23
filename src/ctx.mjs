@@ -89,9 +89,20 @@ export function makeCtx({ theme = "dark", dir, model }) {
   function put(id, ref, svg, shapes = [], { bias = 0, tag = "", owner } = {}) {
     if (!PARTS[id]) throw new Error("pièce inconnue " + id);
     used.add(id);
+    if (moving) svg = `<g data-move="${moving}">${svg}</g>`;
     const named = shapes.map((shape) => rec(shape, id, owner ?? shape.owner));
     R.put({ piece: id, at: ref, bias, svg, shapes: named, name: R.nameFor(`${id}.item`), tag });
     return named;
+  }
+  // Mouvement plan (x, z) : tout ce que draw() dessine suit model.motion(...)[key] = [dx, dz, angle], l'angle (de x vers z)
+  // tournant autour de pivot. Exact pour une face plate perpendiculaire à y ; garder les pièces tournantes minces.
+  const MOVERS = {};
+  let moving = null;
+  function move(key, pivot, draw) {
+    if (moving) throw new Error(`mouvement ${key} dans ${moving}`);
+    MOVERS[key] = pivot.map((v) => Math.round(v * 100) / 100); // recopié dans la page
+    moving = key;
+    try { return draw(); } finally { moving = null; }
   }
   const planOf = ([x0, y0], [x1, y1], r) => ({ x: Math.min(x0, x1), y: Math.min(y0, y1), w: Math.abs(x1 - x0), d: Math.abs(y1 - y0), r });
   // Boîte posée : coins (x0, y0, z0) et (x1, y1, z1)
@@ -216,6 +227,6 @@ export function makeCtx({ theme = "dark", dir, model }) {
     theme, TAU, W, H, FA, RA, TF, TRR, WZ, HALF, CRANK_Z, BORE_R, CYL, PISTON_LEN,
     P, V, at, S, Ln, Dots, TOWARD, SYSTEMS, SYSINFO, PARTS, SHEETS, R, used, ROUTES,
     rec, put, box, cylV, turned, discAt, ringAt, prism, slabRing, ball, rod, route, coilV, tireHalves,
-    XF, YF, seam, outline, screws, FLOOR_TOP, fx, PISTONS, NEAR, SPIN,
+    XF, YF, seam, outline, screws, FLOOR_TOP, fx, PISTONS, NEAR, SPIN, move, MOVERS,
   };
 }

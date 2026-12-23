@@ -1,0 +1,169 @@
+{
+  "frames": {
+    "fr": "Longerons",
+    "en": "Main frames",
+    "sys": "chassis",
+    "role_fr": "Deux longues plaques d'acier forment l'ossature. Une ouverture dans le dessin laisse voir la distribution entre elles.",
+    "role_en": "Two steel plates forming the backbone.",
+    "specs": [
+      "Longerons noirs, à vérifier",
+      "L'ouverture est un artifice du dessin, pas une pièce réelle"
+    ],
+    "shops": null
+  },
+  "stretchers": {
+    "fr": "Entretoises du châssis",
+    "en": "Frame stretchers",
+    "sys": "chassis",
+    "role_fr": "Des traverses rivées gardent les deux longerons bien parallèles sous l'effort.",
+    "role_en": "Cross members between the frames.",
+    "specs": [
+      "Place : représentation"
+    ],
+    "shops": null
+  },
+  "bogieFrame": {
+    "fr": "Châssis du bogie",
+    "en": "Bogie frame",
+    "sys": "chassis",
+    "role_fr": "Le petit châssis qui réunit les deux essieux avant et peut pivoter sous la locomotive.",
+    "role_en": "Frame of the leading bogie.",
+    "specs": [
+      "Entraxe du bogie : indisponible"
+    ],
+    "shops": null
+  },
+  "bogiePivot": {
+    "fr": "Pivot du bogie",
+    "en": "Bogie pivot",
+    "sys": "chassis",
+    "role_fr": "L'avant de la machine repose sur ce pivot, qui laisse le bogie tourner dans les courbes.",
+    "role_en": "Pivot letting the bogie swivel.",
+    "specs": [
+      "Forme : représentation"
+    ],
+    "shops": null
+  },
+  "footplate": {
+    "fr": "Tablier et retombée",
+    "en": "Running plate and valance",
+    "sys": "chassis",
+    "role_fr": "La plateforme qui court le long de la machine permet à l'équipe d'atteindre les points à graisser.",
+    "role_en": "Walkway along the engine.",
+    "specs": [
+      "Hauteur : choix de dessin"
+    ],
+    "shops": null
+  },
+  "splashers": {
+    "fr": "Garde-roues",
+    "en": "Splashers",
+    "sys": "chassis",
+    "role_fr": "Ces coffrages cintrés couvrent le haut des grandes roues, plus hautes que le tablier.",
+    "role_en": "Covers over the tops of the large wheels.",
+    "specs": [
+      "Forme : représentation"
+    ],
+    "shops": null
+  },
+  "nameplate": {
+    "fr": "Plaque de nom",
+    "en": "Nameplate",
+    "sys": "chassis",
+    "role_fr": "La plaque du garde-roue central porte le nom de la machine : Hinderton Hall.",
+    "role_en": "The engine's name on the middle splasher.",
+    "specs": [
+      "HINDERTON HALL, no 5900, mars 1931"
+    ],
+    "shops": null
+  },
+  "bufferBeam": {
+    "fr": "Traverses porte-tampons",
+    "en": "Buffer beams",
+    "sys": "chassis",
+    "role_fr": "Les traverses rouges aux deux bouts portent les tampons et le crochet ; le numéro est peint à l'avant.",
+    "role_en": "Red end beams with buffers and hook.",
+    "specs": [
+      "Rouge, à vérifier",
+      "Numéro 5900 à l'avant"
+    ],
+    "shops": null
+  },
+  "buffers": {
+    "fr": "Tampons",
+    "en": "Buffers",
+    "sys": "chassis",
+    "role_fr": "Montés sur ressorts, ils amortissent les chocs entre les véhicules.",
+    "role_en": "Spring buffers.",
+    "specs": [
+      "Longueur hors tampons avec tender : 63 ft 0 1/4 in (19 209 mm)"
+    ],
+    "shops": null
+  },
+  "coupling": {
+    "fr": "Crochets d'attelage",
+    "en": "Draw hooks",
+    "sys": "chassis",
+    "role_fr": "Les crochets aux deux bouts tirent les wagons à l'aide d'un attelage à vis.",
+    "role_en": "Hooks to couple vehicles.",
+    "specs": [
+      "Forme : représentation"
+    ],
+    "shops": null
+  },
+  "brakePipe": {
+    "fr": "Conduite générale de frein",
+    "en": "Vacuum train pipe",
+    "sys": "chassis",
+    "role_fr": "Ce tuyau court sur toute la longueur et transmet le vide, donc le freinage, à tous les véhicules du train.",
+    "role_en": "Carries the vacuum along the train.",
+    "specs": [
+      "Vide de 25 inHg au GWR, à vérifier"
+    ],
+    "shops": null
+  },
+  "sandboxes": {
+    "fr": "Sablières",
+    "en": "Sandboxes",
+    "sys": "chassis",
+    "role_fr": "Ces réserves de sable servent quand les roues patinent au démarrage ou sur un rail mouillé.",
+    "role_en": "Sand supply against wheel slip.",
+    "specs": [
+      "Sablières avant et arrière, 2 leviers en cabine"
+    ],
+    "shops": null
+  },
+  "sandPipes": {
+    "fr": "Tuyaux de sablage",
+    "en": "Sand pipes",
+    "sys": "chassis",
+    "role_fr": "Ils déposent le sable sur le rail, juste devant la roue motrice ou derrière elle.",
+    "role_en": "Drop sand onto the rail.",
+    "specs": [
+      "Tracé schématique"
+    ],
+    "shops": null
+  },
+  "steps": {
+    "fr": "Marchepieds",
+    "en": "Steps",
+    "sys": "chassis",
+    "role_fr": "Ils permettent de monter à l'abri et sur le tablier depuis le sol.",
+    "role_en": "Steps up to the cab and footplate.",
+    "specs": [
+      "Place : représentation"
+    ],
+    "shops": null
+  },
+  "atcShoe": {
+    "fr": "Sabot du contrôle automatique",
+    "en": "ATC shoe",
+    "sys": "chassis",
+    "role_fr": "Il touche une rampe placée dans la voie avant un signal et transmet l'information à la cabine.",
+    "role_en": "Picks up signals from a track ramp.",
+    "specs": [
+      "Contrôle automatique des trains du GWR, à vérifier"
+    ],
+    "shops": null
+  }
+}

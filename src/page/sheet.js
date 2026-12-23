@@ -130,7 +130,10 @@ const catItems = (sys) => [...car.querySelectorAll(".it")].filter((el) => D.part
 // Boîte des éléments donnés (unités du viewBox), mesurée pendant qu'ils sont affichés
 function boxOf(els) {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-  for (const el of els) {
+  // Une pièce mobile est mesurée sur tout un tour de roue : elle ne sort pas de sa fiche.
+  const turns = motion && els.some((el) => el.querySelector("[data-move]")) ? 12 : 0;
+  for (let i = 0; i <= turns; i++) for (const el of els) {
+    if (turns && el === els[0]) pose((i * TAU) / 12);
     const b = el.getBBox();
     // getBBox ignore les transformations des groupes parents (planches décalées) : on ramène les coins dans le viewBox.
     const m = svg.getScreenCTM().inverse().multiply(el.getScreenCTM());
@@ -139,6 +142,7 @@ function boxOf(els) {
       x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
     }
   }
+  if (turns) pose(wheel);
   return x0 < x1 ? [x0, y0, x1 - x0, y1 - y0] : HOME;
 }
 
