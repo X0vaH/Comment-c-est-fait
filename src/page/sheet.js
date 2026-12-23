@@ -133,7 +133,7 @@ function boxOf(els) {
   // Une pièce mobile est mesurée sur tout un tour de roue : elle ne sort pas de sa fiche.
   const turns = motion && els.some((el) => el.querySelector("[data-move]")) ? 12 : 0;
   for (let i = 0; i <= turns; i++) for (const el of els) {
-    if (turns && el === els[0]) pose((i * TAU) / 12);
+    if (turns && el === els[0]) pose(i * (D.motion.probe ?? TAU / 12));
     const b = el.getBBox();
     // getBBox ignore les transformations des groupes parents (planches décalées) : on ramène les coins dans le viewBox.
     const m = svg.getScreenCTM().inverse().multiply(el.getScreenCTM());
@@ -142,7 +142,7 @@ function boxOf(els) {
       x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
     }
   }
-  if (turns) pose(wheel);
+  if (turns) pose(wheel, free);
   return x0 < x1 ? [x0, y0, x1 - x0, y1 - y0] : HOME;
 }
 

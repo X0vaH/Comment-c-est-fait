@@ -1,0 +1,98 @@
+{
+  "escapeWheel": {
+    "fr": "Roue d'échappement",
+    "en": "Escape wheel",
+    "sys": "echappement",
+    "role_fr": "Sa dent pousse une palette, puis se bloque sur l'autre : elle n'avance que d'une demi-dent à la fois.",
+    "role_en": "Released half a tooth at a time.",
+    "specs": [
+      "Pièce 12 d'ETA, en acier",
+      "15 dents, à vérifier",
+      "12° par alternance, 10 tours par minute (calculé, à vérifier)"
+    ],
+    "shops": null
+  },
+  "palletFork": {
+    "fr": "Ancre",
+    "en": "Pallet fork",
+    "sys": "echappement",
+    "role_fr": "Un petit levier à deux bras et à fourchette, qui bloque la roue d'échappement et pousse le balancier.",
+    "role_en": "Locks the wheel and impulses the balance.",
+    "specs": [
+      "Pièce 25 d'ETA",
+      "Bascule entre deux butées (butées non dessinées)"
+    ],
+    "shops": null
+  },
+  "pallets": {
+    "fr": "Palettes",
+    "en": "Pallet jewels",
+    "sys": "echappement",
+    "role_fr": "Deux rubis au bout de l'ancre sur lesquels les dents se reposent puis glissent pour donner l'impulsion.",
+    "role_en": "Two ruby pallets.",
+    "specs": [
+      "En polyrubis"
+    ],
+    "shops": null
+  },
+  "roller": {
+    "fr": "Plateau",
+    "en": "Roller table",
+    "sys": "echappement",
+    "role_fr": "Un petit disque sur l'axe du balancier qui porte la cheville.",
+    "role_en": "Disc carrying the impulse pin.",
+    "specs": [
+      "Dard et petit plateau de sécurité non dessinés"
+    ],
+    "shops": null
+  },
+  "impulsePin": {
+    "fr": "Cheville de plateau",
+    "en": "Impulse jewel",
+    "sys": "echappement",
+    "role_fr": "Le doigt de rubis qui entre dans la fourchette de l'ancre à chaque passage du balancier.",
+    "role_en": "Ruby pin engaging the fork.",
+    "specs": [
+      "N'agit que sur l'angle de levée de 44°"
+    ],
+    "shops": null
+  },
+  "balance": {
+    "fr": "Balancier",
+    "en": "Balance wheel",
+    "sys": "echappement",
+    "role_fr": "La roue qui va et vient sous l'effet du spiral ; son rythme donne le temps.",
+    "role_en": "Oscillating wheel that keeps time.",
+    "specs": [
+      "18 000 A/h, soit 2,5 oscillations par seconde",
+      "Laiton doré",
+      "Amplitude : entre 180° et 320° ; 270° animés (à vérifier)",
+      "Nombre de bras : choix de dessin"
+    ],
+    "shops": null
+  },
+  "balanceStaff": {
+    "fr": "Axe de balancier",
+    "en": "Balance staff",
+    "sys": "echappement",
+    "role_fr": "L'axe très fin qui porte le balancier, le plateau et la virole du spiral.",
+    "role_en": "Thin axle of the balance.",
+    "specs": [
+      "Forme schématique"
+    ],
+    "shops": null
+  },
+  "hairspring": {
+    "fr": "Spiral",
+    "en": "Hairspring",
+    "sys": "echappement",
+    "role_fr": "Un ressort fin comme un cheveu qui rappelle toujours le balancier vers le centre.",
+    "role_en": "Fine spring returning the balance.",
+    "specs": [
+      "Nivarox 2, virole Nivatronic",
+      "Ici il tourne en bloc ; en vrai son bout extérieur est fixe et il se resserre puis s'ouvre",
+      "Nombre de spires dessiné : schématique"
+    ],
+    "shops": null
+  }
+}

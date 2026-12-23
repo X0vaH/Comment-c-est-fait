@@ -28,7 +28,7 @@ vérifiées) ; ajouter ensuite sa date du jour dans `cree`.
 Dessiné par le sous-agent `anatomy`. `model.mjs` exporte `SIZE` (`{ length, width, height }`, en unités du dessin ;
 un véhicule exporte plutôt `CAR` et `TIRE`), `GEOMETRY` et `FIGURE` (`corner`, `label`, `footprint`, `whole`). Les modules
 de `geometry/` utilisent les outils de `src/ctx.mjs` (`box`, `cylV`, `prism`, `rod`, `route`…). `drive` est facultatif
-(il ajoute l'accélérateur ; `THROTTLE` en change le nom et `readout(state)` le texte affiché). `motion(angle)` et `MOTION` animent ce qui est dessiné dans `ctx.move(clé, pivot, dessin)`, et `PAINT` donne une couleur vraie à une pièce (`data-paint`, `src/page/page.css`). Facultatifs : `WHOLE` (ids des pièces en plusieurs exemplaires que la fiche garde entières), `CAMERA` (autre angle de vue), `STORES` et `BUY` (magasins et pièces à
+(il ajoute l'accélérateur ; `THROTTLE` en change le nom et `readout(state, angle)` le texte affiché). `motion(angle)` et `MOTION` animent ce qui est dessiné dans `ctx.move(clé, pivot, dessin)`, (`freeRpm`, rendu par `drive`, plafonne le second angle passé à `motion` pour les pièces trop rapides), et `PAINT` donne une couleur vraie à une pièce (`data-paint`, `src/page/page.css`). Facultatifs : `WHOLE` (ids des pièces en plusieurs exemplaires que la fiche garde entières), `CAMERA` (autre angle de vue), `STORES` et `BUY` (magasins et pièces à
 acheter ; les autres fiches disent avec quoi elles viennent, champ `included`), `FLOWS` (parcours sous la figure). Puis `npm run build`, `check`, `audit`, `lines`, `preview`.
 
 ## Créer une création en planches

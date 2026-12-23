@@ -1,0 +1,85 @@
+{
+  "dial": {
+    "fr": "Cadran",
+    "en": "Dial",
+    "sys": "affichage",
+    "role_fr": "La face imprimée sur laquelle les aiguilles indiquent l'heure ; des pieds cachés la retiennent sur la platine.",
+    "role_en": "Printed face read by the hands.",
+    "specs": [
+      "Cadran générique sans marque",
+      "Couleur et chiffres : choix de dessin"
+    ],
+    "shops": null
+  },
+  "subDial": {
+    "fr": "Cadran de petite seconde",
+    "en": "Small seconds dial",
+    "sys": "affichage",
+    "role_fr": "Le petit cercle gradué à 9 h où tourne l'aiguille des secondes, directement sur la roue de seconde.",
+    "role_en": "Small seconds counter at 9 o'clock.",
+    "specs": [
+      "Position à 9 h, à vérifier (trois sources secondaires)"
+    ],
+    "shops": null
+  },
+  "dialFastener": {
+    "fr": "Fixateurs de cadran",
+    "en": "Dial fasteners",
+    "sys": "affichage",
+    "role_fr": "De petites clés qui serrent les pieds du cadran pour qu'il ne bouge pas sur la platine.",
+    "role_en": "Hold the dial feet.",
+    "specs": [
+      "Pièce 1-2 d'ETA",
+      "Nombre et position schématiques"
+    ],
+    "shops": null
+  },
+  "hourHand": {
+    "fr": "Aiguille des heures",
+    "en": "Hour hand",
+    "sys": "affichage",
+    "role_fr": "La plus courte des deux grandes aiguilles, chassée sur la roue des heures : un tour en douze heures.",
+    "role_en": "Short hand on the hour wheel.",
+    "specs": [
+      "Un tour en 12 h",
+      "Forme : choix de dessin"
+    ],
+    "shops": null
+  },
+  "minuteHand": {
+    "fr": "Aiguille des minutes",
+    "en": "Minute hand",
+    "sys": "affichage",
+    "role_fr": "La longue aiguille, chassée sur la chaussée : elle fait un tour complet chaque heure.",
+    "role_en": "Long hand on the cannon pinion.",
+    "specs": [
+      "Un tour par heure",
+      "Forme : choix de dessin"
+    ],
+    "shops": null
+  },
+  "secondHand": {
+    "fr": "Aiguille de petite seconde",
+    "en": "Small seconds hand",
+    "sys": "affichage",
+    "role_fr": "La fine aiguille à 9 h, portée par le pivot de la roue de seconde, qui fait un tour par minute.",
+    "role_en": "Thin hand on the second wheel arbor.",
+    "specs": [
+      "Un tour par minute",
+      "Avance par petits pas, cinq par seconde"
+    ],
+    "shops": null
+  },
+  "handAxes": {
+    "fr": "Axes des aiguilles (repères)",
+    "en": "Hand axes (guide lines)",
+    "sys": "affichage",
+    "role_fr": "Deux traits qui montrent quelles pièces partagent un axe : la roue de centre avec les minutes et les heures, la roue de seconde avec la petite aiguille.",
+    "role_en": "Guide lines linking the train to the hands.",
+    "specs": [
+      "Repères de la vue éclatée, pas des pièces",
+      "Dans la montre, les couches se touchent"
+    ],
+    "shops": null
+  }
+}

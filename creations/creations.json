@@ -43,5 +43,15 @@
     "resume_fr": "La 5900 Hinderton Hall et son tender en isométrique : chaudière, foyer, boîte à fumée et cylindre en coupe, roues et bielles animées, une fiche par pièce et cinq parcours.",
     "resume_en": "GWR 5900 Hinderton Hall and tender in isometric: cutaway boiler, firebox, smokebox and cylinder, animated wheels and rods, part sheets and five flows.",
     "cree": "2026-12-22"
+  },
+  {
+    "slug": "montre-mecanique",
+    "type": "montre",
+    "titre": "Montre mécanique à remontage manuel",
+    "title": "Hand-wound mechanical watch",
+    "statut": "publié",
+    "resume_fr": "Une montre à mouvement ETA 6497-1 en vue éclatée animée : balancier, ancre, rouage et aiguilles, une fiche par pièce et cinq parcours. Disposition schématique, dentures à vérifier.",
+    "resume_en": "A hand-wound ETA 6497-1 watch in an animated exploded view: balance, pallet fork, gear train and hands, part sheets and five flows. Schematic layout, tooth counts unverified.",
+    "cree": "2026-12-22"
   }
 ]

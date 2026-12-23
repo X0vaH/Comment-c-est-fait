@@ -1,0 +1,146 @@
+{
+  "crown": {
+    "fr": "Couronne",
+    "en": "Crown",
+    "sys": "remontoir",
+    "role_fr": "Le bouton cannelé à 3 h qu'on tourne pour remonter la montre, ou qu'on tire pour la mettre à l'heure.",
+    "role_en": "Knurled knob that winds and sets.",
+    "specs": [
+      "Position à 3 h, à vérifier",
+      "Deux positions : remontage, mise à l'heure"
+    ],
+    "shops": null
+  },
+  "stem": {
+    "fr": "Tige de remontoir",
+    "en": "Winding stem",
+    "sys": "remontoir",
+    "role_fr": "L'axe qui relie la couronne au mécanisme ; un carré y fait tourner le pignon coulant.",
+    "role_en": "Shaft linking the crown to the works.",
+    "specs": [
+      "Pièce 5 d'ETA",
+      "Reste immobile dans la figure"
+    ],
+    "shops": null
+  },
+  "windingPinion": {
+    "fr": "Pignon de remontoir",
+    "en": "Winding pinion",
+    "sys": "remontoir",
+    "role_fr": "Fou sur la tige, il est entraîné par le pignon coulant et fait tourner la roue de couronne.",
+    "role_en": "Turns the crown wheel.",
+    "specs": [
+      "Pièce 3 d'ETA",
+      "Dentures : indisponible (dessin schématique)"
+    ],
+    "shops": null
+  },
+  "slidingPinion": {
+    "fr": "Pignon coulant",
+    "en": "Sliding pinion",
+    "sys": "remontoir",
+    "role_fr": "Il glisse sur le carré de la tige : d'un côté il remonte, de l'autre il met à l'heure.",
+    "role_en": "Slides to select winding or setting.",
+    "specs": [
+      "Pièce 4 d'ETA",
+      "Dessiné en position de remontage"
+    ],
+    "shops": null
+  },
+  "settingLever": {
+    "fr": "Tirette",
+    "en": "Setting lever",
+    "sys": "remontoir",
+    "role_fr": "Elle suit la tige quand on la tire et commande la bascule pour changer de fonction.",
+    "role_en": "Follows the stem and moves the yoke.",
+    "specs": [
+      "Pièce 2 d'ETA",
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "yoke": {
+    "fr": "Bascule de pignon coulant",
+    "en": "Yoke",
+    "sys": "remontoir",
+    "role_fr": "Un levier en fourche qui pousse le pignon coulant d'une position à l'autre.",
+    "role_en": "Lever moving the sliding pinion.",
+    "specs": [
+      "Pièce 6 d'ETA",
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "yokeSpring": {
+    "fr": "Ressort de bascule",
+    "en": "Yoke spring",
+    "sys": "remontoir",
+    "role_fr": "Une lame élastique qui ramène la bascule vers la position de remontage.",
+    "role_en": "Spring returning the yoke.",
+    "specs": [
+      "Pièce 7 d'ETA",
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "settingWheel": {
+    "fr": "Renvoi",
+    "en": "Setting wheel",
+    "sys": "remontoir",
+    "role_fr": "Une petite roue qui relie le pignon coulant à la minuterie pendant la mise à l'heure.",
+    "role_en": "Links the sliding pinion to the motion works.",
+    "specs": [
+      "Pièce 8 d'ETA",
+      "Dentures : indisponible (dessin schématique)",
+      "Tourne avec la roue de minuterie pendant la marche (déduit de l'engrènement)"
+    ],
+    "shops": null
+  },
+  "intermediateWheel": {
+    "fr": "Renvoi intermédiaire",
+    "en": "Intermediate setting wheel",
+    "sys": "remontoir",
+    "role_fr": "La deuxième petite roue de la chaîne de mise à l'heure. Pièce représentée de façon schématique.",
+    "role_en": "Second wheel of the setting chain.",
+    "specs": [
+      "Pièce 9 d'ETA",
+      "Dentures : indisponible (dessin schématique)",
+      "Tourne avec la roue de minuterie pendant la marche (déduit de l'engrènement)"
+    ],
+    "shops": null
+  },
+  "jumper": {
+    "fr": "Sautoir de tirette",
+    "en": "Setting lever jumper",
+    "sys": "remontoir",
+    "role_fr": "Un ressort plat à crans qui maintient la tige dans chacune de ses deux positions.",
+    "role_en": "Holds the stem in position.",
+    "specs": [
+      "Pièce 11 d'ETA",
+      "Forme et place schématiques"
+    ],
+    "shops": null
+  },
+  "settingScrew": {
+    "fr": "Vis de tirette",
+    "en": "Setting lever screw",
+    "sys": "remontoir",
+    "role_fr": "La vis spéciale qui sert de pivot à la tirette ; on la desserre pour sortir la tige.",
+    "role_en": "Pivot screw of the setting lever.",
+    "specs": [
+      "Vis 900 d'ETA (1)"
+    ],
+    "shops": null
+  },
+  "jumperScrew": {
+    "fr": "Vis de sautoir",
+    "en": "Jumper screw",
+    "sys": "remontoir",
+    "role_fr": "La petite vis à tête noyée qui fixe le sautoir sur la platine.",
+    "role_en": "Fixes the jumper.",
+    "specs": [
+      "Vis 901 d'ETA (1)"
+    ],
+    "shops": null
+  }
+}

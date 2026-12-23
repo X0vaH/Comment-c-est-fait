@@ -1,0 +1,49 @@
+{
+  "cannonPinion": {
+    "fr": "Chaussée entraîneuse",
+    "en": "Cannon pinion",
+    "sys": "minuterie",
+    "role_fr": "Un tube à petit pignon serré sur l'axe de centre ; il porte l'aiguille des minutes et peut glisser à la mise à l'heure.",
+    "role_en": "Friction-fit pinion carrying the minute hand.",
+    "specs": [
+      "Pièce 24 d'ETA",
+      "12 ailes, à vérifier"
+    ],
+    "shops": null
+  },
+  "minuteWheel": {
+    "fr": "Roue de minuterie",
+    "en": "Minute wheel",
+    "sys": "minuterie",
+    "role_fr": "Menée par la chaussée, elle entraîne par son pignon la roue des heures.",
+    "role_en": "Wheel driven by the cannon pinion.",
+    "specs": [
+      "36 dents, à vérifier"
+    ],
+    "shops": null
+  },
+  "minutePinion": {
+    "fr": "Pignon de minuterie",
+    "en": "Minute pinion",
+    "sys": "minuterie",
+    "role_fr": "Solidaire de la roue de minuterie, il complète la réduction qui divise la vitesse par douze.",
+    "role_en": "Pinion completing the 1:12 reduction.",
+    "specs": [
+      "10 ailes, à vérifier",
+      "(12 / 36) x (10 / 40) = 1/12 (calculé, à vérifier)"
+    ],
+    "shops": null
+  },
+  "hourWheel": {
+    "fr": "Roue des heures",
+    "en": "Hour wheel",
+    "sys": "minuterie",
+    "role_fr": "Elle tourne librement autour de la chaussée et porte l'aiguille des heures.",
+    "role_en": "Wheel carrying the hour hand.",
+    "specs": [
+      "Pièce 29 d'ETA",
+      "40 dents, à vérifier"
+    ],
+    "shops": null
+  }
+}

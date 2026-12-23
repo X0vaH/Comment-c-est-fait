@@ -1,0 +1,39 @@
+{
+  "mainPlate": {
+    "fr": "Platine",
+    "en": "Main plate",
+    "sys": "platine",
+    "role_fr": "Le disque qui porte tout le mouvement, creusé des deux côtés pour loger les roues et les leviers.",
+    "role_en": "Base plate carrying everything.",
+    "specs": [
+      "Diamètre total : 37,20 mm ; emboîtage : 36,60 mm",
+      "Hauteur du mouvement : 4,50 mm",
+      "Matériau : indisponible"
+    ],
+    "shops": null
+  },
+  "plateJewels": {
+    "fr": "Rubis de la platine",
+    "en": "Plate jewels",
+    "sys": "platine",
+    "role_fr": "Des pierres synthétiques très dures, percées, dans lesquelles tournent les pivots avec peu de frottement.",
+    "role_en": "Synthetic jewel bearings.",
+    "specs": [
+      "17 rubis en tout dans le mouvement",
+      "Répartition exacte : indisponible"
+    ],
+    "shops": null
+  },
+  "lowerShock": {
+    "fr": "Amortisseur inférieur (Incabloc)",
+    "en": "Lower shock absorber",
+    "sys": "platine",
+    "role_fr": "Le palier à ressort sous le balancier : au choc il cède, puis recentre le pivot.",
+    "role_en": "Spring-loaded bearing under the balance.",
+    "specs": [
+      "Pièce 1-1 d'ETA",
+      "Antichoc Incabloc"
+    ],
+    "shops": null
+  }
+}

@@ -296,6 +296,23 @@ body[data-theme="dark"] .it[data-paint="iron"]{--anatomy-paper:#34373b;--anatomy
 /* Faces sectionnées d'une coupe (peintes en rouge, comme sur les locomotives de musée) */
 body[data-theme="light"] .it .cutface{fill:#c8624c}
 body[data-theme="dark"] .it .cutface{fill:#8c3d2c}
+/* Montre mécanique : rubis, acier bleui, maillechort, cuir, cadran clair (chiffres sombres dans les deux thèmes), glace transparente. */
+body[data-theme="light"] .it[data-paint="ruby"]{--anatomy-paper:#c2486b;--anatomy-top:#d9688a;--anatomy-shade-0:#8c2b4a;--anatomy-shade-1:#9f3355;--anatomy-shade-2:#b13d60;--anatomy-shade-3:#c2486b}
+body[data-theme="dark"] .it[data-paint="ruby"]{--anatomy-paper:#8e2448;--anatomy-top:#ab3360;--anatomy-shade-0:#56142b;--anatomy-shade-1:#661833;--anatomy-shade-2:#771d3c;--anatomy-shade-3:#8e2448}
+body[data-theme="light"] .it[data-paint="blued"]{--anatomy-paper:#3f66b0;--anatomy-top:#5b82c9;--anatomy-shade-0:#29467f;--anatomy-shade-1:#2f508f;--anatomy-shade-2:#365b9f;--anatomy-shade-3:#3f66b0}
+body[data-theme="dark"] .it[data-paint="blued"]{--anatomy-paper:#35589c;--anatomy-top:#4d76c0;--anatomy-shade-0:#1d3260;--anatomy-shade-1:#233b70;--anatomy-shade-2:#2a4682;--anatomy-shade-3:#35589c}
+body[data-theme="light"] .it[data-paint="nickel"]{--anatomy-paper:#c8c6be;--anatomy-top:#dcdad3;--anatomy-shade-0:#9c9a92;--anatomy-shade-1:#aaa8a0;--anatomy-shade-2:#b9b7af;--anatomy-shade-3:#c8c6be}
+body[data-theme="dark"] .it[data-paint="nickel"]{--anatomy-paper:#4a4a47;--anatomy-top:#5c5c58;--anatomy-shade-0:#2f2f2d;--anatomy-shade-1:#383835;--anatomy-shade-2:#41413e;--anatomy-shade-3:#4a4a47}
+body[data-theme="light"] .it[data-paint="leather"]{--anatomy-paper:#9a623c;--anatomy-top:#b1774d;--anatomy-shade-0:#6e4427;--anatomy-shade-1:#7c4d2d;--anatomy-shade-2:#8b5834;--anatomy-shade-3:#9a623c}
+body[data-theme="dark"] .it[data-paint="leather"]{--anatomy-paper:#5a3622;--anatomy-top:#6d432b;--anatomy-shade-0:#361f13;--anatomy-shade-1:#422717;--anatomy-shade-2:#4e2e1c;--anatomy-shade-3:#5a3622}
+body[data-theme="light"] .it[data-paint="dial"]{--anatomy-paper:#f4f0e2;--anatomy-top:#faf7ec;--anatomy-shade-0:#cfcab8;--anatomy-shade-1:#dad5c3;--anatomy-shade-2:#e7e2d0;--anatomy-shade-3:#f4f0e2}
+body[data-theme="dark"] .it[data-paint="dial"]{--anatomy-paper:#d6d1bf;--anatomy-top:#e4dfcd;--anatomy-shade-0:#9d998a;--anatomy-shade-1:#aea99a;--anatomy-shade-2:#c2bdac;--anatomy-shade-3:#d6d1bf}
+.it .ink{fill:#26282e;stroke:none}
+.it .stitch{fill:none;stroke:#e8cfa8;stroke-width:1.1;stroke-dasharray:4 3}
+.it[data-paint="glass"] :is(.iso-fill,.iso-top,.iso-shade){fill:#8fc3dc;fill-opacity:.09}
+.it .coil{stroke:#2f5fc4;stroke-width:1}
+.it .spring{stroke:#5b5f68;stroke-width:1.5}
+body[data-theme="dark"] .it .spring{stroke:#aab0bb}
 /* Création ouverte dans le bureau (body[data-frames], posé par frames.js). Couleurs et formes : os.css. */
 html.fr-root,html.fr-root body{background:transparent}
 body[data-frames] .nv{display:none}
@@ -1248,6 +1265,7 @@ const spins = [...svg.querySelectorAll("[data-spin]")].map((g) => ({ frames: [..
 // ---------- Pièces mobiles (model.motion) ----------
 const movers = [...svg.querySelectorAll("[data-move]")].map((el) => ({ el, key: el.dataset.move }));
 let wheel = 0; // angle de roue cumulé
+let free = 0; // le même angle, sauf si drive() plafonne l'affichage des pièces trop rapides (state.freeRpm)
 // Déplacement plan (x, z) d'une face perpendiculaire à y : rotation autour du pivot puis translation, vues en isométrique.
 function planar([dx, dz, turn = 0], pivot) {
   const EX = axisVector(D.P, [1, 0, 0]), EZ = axisVector(D.P, [0, 0, 1]);
@@ -1259,8 +1277,8 @@ function planar([dx, dz, turn = 0], pivot) {
   const e = x + dx * EX[0] + dz * EZ[0] - m[0] * x - m[1] * y, f = y + dx * EX[1] + dz * EZ[1] - m[2] * x - m[3] * y;
   return `matrix(${[m[0], m[2], m[1], m[3]].map((n) => n.toFixed(4))},${e.toFixed(2)},${f.toFixed(2)})`;
 }
-function pose(angle) {
-  const moves = motion(angle);
+function pose(angle, loose = angle) {
+  const moves = motion(angle, loose);
   for (const { el, key } of movers) if (moves[key]) el.setAttribute("transform", planar(moves[key], D.movers[key]));
 }
 
@@ -1340,7 +1358,7 @@ const tour = (t) => {
   return 0;
 };
 function draw(state) {
-  if (motion) pose(wheel);
+  if (motion) pose(wheel, free);
   for (const p of pistons) {
     const phase = p.n <= 2 ? 0 : Math.PI;
     const dy = p.side * (pinOf(crank + phase) - p.y0);
@@ -1353,7 +1371,7 @@ function draw(state) {
     s.frames[f].style.display = "";
     s.shown = f;
   }
-  const text = readoutOf ? readoutOf(state) : `${fmt(Math.round(state.rpm / 10) * 10)} tr/min · ${fmt(state.kmh)} km/h · CVT ${fmt(state.ratio, 2)}${state.slip ? " (convertisseur)" : ""}`;
+  const text = readoutOf ? readoutOf(state, wheel) : `${fmt(Math.round(state.rpm / 10) * 10)} tr/min · ${fmt(state.kmh)} km/h · CVT ${fmt(state.ratio, 2)}${state.slip ? " (convertisseur)" : ""}`;
   if (readout.textContent !== text) readout.textContent = text;
 }
 function tick(now) {
@@ -1365,6 +1383,7 @@ function tick(now) {
   if (!still.matches) {
     crank += ((state.rpm / 60) * TAU * dt) / SLOW;
     wheel += ((state.wheelRpm / 60) * TAU * dt) / SLOW;
+    free = state.freeRpm ? free + ((state.freeRpm / 60) * TAU * dt) / SLOW : wheel;
   }
   draw(state);
   frame = visible && !still.matches ? requestAnimationFrame(tick) : 0;
@@ -1509,7 +1528,7 @@ function boxOf(els) {
   // Une pièce mobile est mesurée sur tout un tour de roue : elle ne sort pas de sa fiche.
   const turns = motion && els.some((el) => el.querySelector("[data-move]")) ? 12 : 0;
   for (let i = 0; i <= turns; i++) for (const el of els) {
-    if (turns && el === els[0]) pose((i * TAU) / 12);
+    if (turns && el === els[0]) pose(i * (D.motion.probe ?? TAU / 12));
     const b = el.getBBox();
     // getBBox ignore les transformations des groupes parents (planches décalées) : on ramène les coins dans le viewBox.
     const m = svg.getScreenCTM().inverse().multiply(el.getScreenCTM());
@@ -1518,7 +1537,7 @@ function boxOf(els) {
       x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
     }
   }
-  if (turns) pose(wheel);
+  if (turns) pose(wheel, free);
   return x0 < x1 ? [x0, y0, x1 - x0, y1 - y0] : HOME;
 }
 
@@ -2012,7 +2031,7 @@ function matchConfigurations(raw, configurations) {
 // ---------- Identification par NIV (sous l'anatomie d'un véhicule) ----------
 // Ajouté après services/vin.mjs et services/match.mjs. Le NIV n'est ni conservé, ni affiché, ni envoyé : seul le motif
 // (sans numéro de série) part vers NHTSA vPIC. Rappels et consommation sont demandés par marque, modèle et année.
-const NIV = {"configurations":[{"id":"subaru-impreza-2013-sedan-fb20-cvt-ca","make":"Subaru","model":"Impreza","year":2013,"trim":null,"body":"sedan","market":"CA","engine":"FB20","displacement_l":2,"transmission":"CVT","drive":"AWD","drawing":"impreza-2013","details":{"variant":"FB20, CVT, AWD","fluids":[["Huile moteur","4,82 L avec filtre · 4,63 L sans filtre · 5,67 L au total (moteur à sec) · 0W-20 synthétique, API SN/SM, ILSAC GF-4/GF-5 (à confirmer)"],["Huile de transmission CVT","12,16 L · Subaru CVT oil for Lineartronic (CVTF), seulement le fluide prescrit ou un équivalent (à confirmer)"],["Différentiel avant","1,37 L · 75W-90 GL-5 (à confirmer)"],["Différentiel arrière","0,75 L · 75W-90 GL-5 (à confirmer)"],["Liquide de refroidissement","8,23 L · Subaru Super Coolant (à confirmer)"],["Liquide de frein","DOT 3 ou DOT 4 (FMVSS 116)"],["Climatisation","0,47 kg · HFC-134a ; huile de compresseur PAG 100 (à confirmer)"],["Réservoir d'essence","54,88 L"]],"fluidsSource":"Source : Mitchell 1 ProDemand, relevé le 2026-12-07","recalls":[["2013063 (2013-02-25)","Démarreur à distance installé par le concessionnaire (télécommande)."],["2018606 (2018-11-02)","Ressorts de soupape pouvant casser, avec risque de panne moteur ou de calage (NHTSA 18V772, Subaru WTY-84) ; remplacement gratuit chez le concessionnaire."],["2019104 (2019-03-01)","Commutateur des feux de freinage pouvant faillir ; avec la CVT, peut empêcher de quitter la position P (NHTSA 19V149, Subaru WUE-90) ; remplacement gratuit chez le concessionnaire."],["2019191 (2019-04-18)","Certains commutateurs d’allumage de remplacement peuvent laisser la clé quitter la position ON en roulant."]],"recallsSource":"Source : Transport Canada, relevé le 2026-12-07. Pour le modèle, pas pour ta voiture"}}],"pages":{"impreza-2013":"../impreza-2013/index.html","corps-humain":"../corps-humain/index.html","tour-gaming":"../tour-gaming/index.html","locomotive-hall":"../locomotive-hall/index.html"}}; // { configurations (avec details, src/niv-data.mjs), pages: { slug: fichier } }
+const NIV = {"configurations":[{"id":"subaru-impreza-2013-sedan-fb20-cvt-ca","make":"Subaru","model":"Impreza","year":2013,"trim":null,"body":"sedan","market":"CA","engine":"FB20","displacement_l":2,"transmission":"CVT","drive":"AWD","drawing":"impreza-2013","details":{"variant":"FB20, CVT, AWD","fluids":[["Huile moteur","4,82 L avec filtre · 4,63 L sans filtre · 5,67 L au total (moteur à sec) · 0W-20 synthétique, API SN/SM, ILSAC GF-4/GF-5 (à confirmer)"],["Huile de transmission CVT","12,16 L · Subaru CVT oil for Lineartronic (CVTF), seulement le fluide prescrit ou un équivalent (à confirmer)"],["Différentiel avant","1,37 L · 75W-90 GL-5 (à confirmer)"],["Différentiel arrière","0,75 L · 75W-90 GL-5 (à confirmer)"],["Liquide de refroidissement","8,23 L · Subaru Super Coolant (à confirmer)"],["Liquide de frein","DOT 3 ou DOT 4 (FMVSS 116)"],["Climatisation","0,47 kg · HFC-134a ; huile de compresseur PAG 100 (à confirmer)"],["Réservoir d'essence","54,88 L"]],"fluidsSource":"Source : Mitchell 1 ProDemand, relevé le 2026-12-07","recalls":[["2013063 (2013-02-25)","Démarreur à distance installé par le concessionnaire (télécommande)."],["2018606 (2018-11-02)","Ressorts de soupape pouvant casser, avec risque de panne moteur ou de calage (NHTSA 18V772, Subaru WTY-84) ; remplacement gratuit chez le concessionnaire."],["2019104 (2019-03-01)","Commutateur des feux de freinage pouvant faillir ; avec la CVT, peut empêcher de quitter la position P (NHTSA 19V149, Subaru WUE-90) ; remplacement gratuit chez le concessionnaire."],["2019191 (2019-04-18)","Certains commutateurs d’allumage de remplacement peuvent laisser la clé quitter la position ON en roulant."]],"recallsSource":"Source : Transport Canada, relevé le 2026-12-07. Pour le modèle, pas pour ta voiture"}}],"pages":{"impreza-2013":"../impreza-2013/index.html","corps-humain":"../corps-humain/index.html","tour-gaming":"../tour-gaming/index.html","locomotive-hall":"../locomotive-hall/index.html","montre-mecanique":"../montre-mecanique/index.html"}}; // { configurations (avec details, src/niv-data.mjs), pages: { slug: fichier } }
 const form = document.querySelector(".niv-form");
 const input = document.querySelector(".niv-input");
 const reveal = document.querySelector(".niv-reveal input");
