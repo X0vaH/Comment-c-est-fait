@@ -26,8 +26,9 @@ Une appli = un dossier. `app.mjs` suffit pour qu'elle apparaisse sur le bureau, 
    | `html` | `desk.js`, facultatif, ajouté au script du bureau (il partage sa portée) | `nouveau/` |
    | `page` | `main.js` remplit `#<root>` ; le contenu du dossier est copié dans `docs/<id>/` | `dames/` |
 
-3. Lancer `npm run build`, puis `npm run serve` pour l'essayer.
-4. Ajouter une vérification dans `scripts/test-jeux.mjs`, et l'appli au tableau du [README](../../README.md).
+3. Dessiner son icône (64 × 64) dans chaque jeu de `src/icons/`, sous l'id de l'appli.
+4. Lancer `npm run build`, puis `npm run serve` pour l'essayer.
+5. Ajouter une vérification dans `scripts/test-jeux.mjs`, et l'appli au tableau du [README](../../README.md).
 
 ## Fichiers copiés dans `docs/<id>/`
 

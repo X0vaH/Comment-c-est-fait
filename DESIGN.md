@@ -1,22 +1,38 @@
 # Design du bureau
 
-Direction : **un bureau d'ordinateur rétro**, inspiré du gabarit « DeskTales » (l'idée seulement, aucune image ni texte repris).
+Direction : **un bureau d'ordinateur** au style choisi par le visiteur, rétro (Windows XP) par défaut. Idée de départ : le gabarit
+« DeskTales » (l'idée seulement, aucune image ni texte repris).
 Ces règles valent pour l'accueil et les applis. Les couleurs sont les variables `--d-*` de `src/page/gallery.css`.
 
 ## Apparence
 
-- Fenêtres blanches, contour noir de 2 px, coins arrondis, ombre décalée sans flou.
-- Grand titre en caractères étroits à empattement ; le reste en police du système. Aucune police téléchargée.
-- Icônes dessinées en SVG. Aucun logo ni image de Microsoft.
-- Le style choisi (XP ou 7) change la barre, les icônes, la police et les fenêtres (`src/page/os.css`), sur le bureau comme sur
-  les pages des créations.
+- Polices du système seulement, aucune police téléchargée.
+- Icônes dessinées en SVG. Aucun logo ni image de Microsoft, d'Apple ou d'une distribution Linux.
+- Le style change la barre, les icônes, la police et les fenêtres, sur le bureau comme sur les pages des créations et des jeux.
 - Thème clair et thème sombre partout, sans recharger la page. Le terminal du donjon reste toujours sombre.
 - Texte en français seulement.
+
+## Styles et icônes
+
+Au choix dans Paramètres, gardés dans le navigateur (`ccf-barre`). Liste : `src/styles.mjs`.
+
+| Style | Ce qui le distingue | Icônes assorties |
+|---|---|---|
+| Windows XP (par défaut), Windows 7 | Barre en haut, bouton démarrer | D'origine (`app.mjs`) |
+| macOS | Dock en bas qui grossit sous la souris, boutons ronds à gauche | Tuiles brillantes |
+| Linux GNOME | Dock à gauche, heure au centre, applis en plein écran | Plat à tranche |
+| Linux tuiles | Les fenêtres se partagent l'écran, lanceur au clavier à gauche | Verre teinté |
+| Vue éclatée | Dessin technique : quadrillage, cartouche sous chaque fenêtre, barre en bas | Objets démontables, qui s'écartent au survol |
+
+- Chaque jeu d'icônes (`src/icons/`) va avec tous les styles.
+- Avec un dock, seules quatre icônes restent sur le bureau. Sur un petit écran : ni dock ni tuiles, toutes les icônes en rangée.
+- Ajouter un style : une ligne dans `src/styles.mjs`, ses couleurs dans `src/page/os.css` (et `_commun/app.css` pour les jeux), sa
+  disposition dans `src/page/desktop-styles.css`.
 
 ## Fond d'écran
 
 - « Lignes » par défaut (`src/page/desk/lignes.js`) : des collines faites de traits, aux couleurs de l'heure, toujours la nuit en
-  thème sombre. La souris les tire, un clic lance une onde.
+  thème sombre. La souris les tire, un clic lance une onde. « Linux tuiles » et « Vue éclatée » ont leurs propres couleurs.
 - Au choix : jaune uni (olive foncé en thème sombre) ou un fichier personnel, gardé dans le navigateur et jamais publié.
 - C'est la seule animation du bureau. Elle est immobile sans la souris si le système demande moins de mouvement.
 

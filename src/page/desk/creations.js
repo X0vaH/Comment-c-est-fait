@@ -13,7 +13,7 @@ function openCreation(href) {
     frame.contentWindow.postMessage({ ccf: true, show: true }, "*");
   } else {
     // name : décalage en cascade des fenêtres de la création suivante, puis place prise par les icônes (frames.js)
-    frame = Object.assign(document.createElement("iframe"), { className: "dk-creation", name: `ccf-${opened++ % 5}-${parseInt(desk.style.getPropertyValue("--icons"), 10)}`, src: href, title: "Création ouverte" });
+    frame = Object.assign(document.createElement("iframe"), { className: "dk-creation", name: `ccf-${opened++ % 5}-${parseInt(desk.style.getPropertyValue("--icons"), 10) - inset("left")}`, src: href, title: "Création ouverte" });
     creations.set(slugOf(href), frame);
     desk.setAttribute("data-loading", "");
     // Filet : une page sans fenêtres (petit écran) s'affiche dès son chargement.

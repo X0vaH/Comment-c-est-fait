@@ -1,0 +1,19 @@
+// « Verre teinté » : formes douces superposées, en dégradés, sans cadre.
+import { circle, gear, grad, KNIGHT, line, path, rect } from "./tools.mjs";
+
+const disc = (x, y, rx, ry, h, top, side) => `${path(`M${x - rx} ${y}v${h}a${rx} ${ry} 0 0 0 ${2 * rx} 0v${-h}z`, side)}<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${top}"/>`;
+
+export default {
+  bienvenue: path("M25 46h14l3 9H22z", grad("#8fa3bd", "#5d7190")) + rect(18, 53, 28, 5, 2.5, grad("#d3deec", "#9fb2cb")) + rect(4, 7, 56, 42, 7, grad("#4f86f7", "#1a46b8", 1)) + rect(8, 11, 48, 34, 4, grad("#3a2a86", "#ff9d7a")) + circle(36, 31, 10, grad("#fff0cf", "#ffc48a")) + path("M8 34q12-9 24-2t24-4v13a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z", grad("#8a4fc9", "#38207e")) + line("M9 40q12-7 23-2t23-3", "#ffd2df", 1.4),
+  projets: line("M23 18v-5a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v5", "#8a4b12", 4.5) + rect(4, 16, 56, 39, 8, grad("#f0a030", "#c2620e", 1)) + path("M4 24a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v6q-28 15-56 0z", grad("#ffd978", "#f7ac35", 1)) + rect(27, 31, 10, 11, 3, grad("#fff", "#e6d6c2")),
+  cv: path("M12 10a5 5 0 0 1 5-5h23l13 13v36a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5z", grad("#ffffff", "#cfdcf5", 1)) + path("M40 5l13 13H44a4 4 0 0 1-4-4z", "#8fb0ee") + circle(25, 25, 6, grad("#3fb3f5", "#1c62d1")) + path("M15 41q0-8 10-8t10 8z", grad("#3fb3f5", "#1c62d1")) + line("M41 28h6M41 35h6M20 48h25", "#7f9bd0", 3),
+  contact: rect(4, 13, 56, 40, 7, grad("#1fa5e8", "#1257c4", 1)) + path("M5 50l22-19h10l22 19q-2 3-6 3H11q-4 0-6-3z", grad("#3cc4f4", "#1f7be0")) + path("M4 20a7 7 0 0 1 7-7h42a7 7 0 0 1 7 7L36 38a7 7 0 0 1-8 0z", grad("#b9f0ff", "#4fc3f7")) + circle(53, 14, 8, grad("#ff8a70", "#e0364c")),
+  creations: ["#ffb35c,#e5552d", "#e477f0,#8b38d6", "#8fe3ff,#2b83ee"].map((c, i) => path(`M29.5 ${31 - i * 11}q2.5-1.3 5 0l23 11.5q3 1.5 0 3l-23 11.5q-2.5 1.3-5 0l-23-11.5q-3-1.5 0-3z`, grad(...c.split(","), 1), i ? 'opacity=".94"' : "")).join("") + `<ellipse cx="32" cy="22" rx="9" ry="4.6" fill="#fff" opacity=".85"/>`,
+  site: circle(32, 32, 27, grad("#4ad6e8", "#1548c6", 1)) + path("M12 17q10-3 14 3t9 4q-1 8-9 9t-3 13q-13-4-17-16 1-8 6-13zM40 34q9-4 18 1-3 14-15 20-6-10-3-21zM38 7q9 2 14 8-7 5-12 1z", grad("#9df5a0", "#1fa46a")) + `<ellipse cx="24" cy="15" rx="13" ry="7" fill="#fff" opacity=".28"/>`,
+  echecs: rect(11, 49, 42, 10, 5, grad("#6a5cf0", "#3b2aa8")) + path(KNIGHT, grad("#c9b8ff", "#5a42e0", 1)) + path("M30 9C42 9 50 20 49 33c0 7-2 11-2 17h-9c4-14 4-30-8-41z", "#3a249e", 'opacity=".35"') + circle(24, 20, 2.4, "#2a1a78"),
+  dames: disc(38, 35, 21, 13, 9, grad("#6d7690", "#3d4560"), "#22283c") + `<ellipse cx="38" cy="35" rx="13" ry="7.5" fill="none" stroke="#99a3c0" stroke-width="2"/>` + disc(26, 19, 21, 13, 9, grad("#ff9a7c", "#e8433f"), "#a81f38") + `<ellipse cx="26" cy="19" rx="13" ry="7.5" fill="none" stroke="#ffd4c4" stroke-width="2"/>`,
+  donjon: rect(4, 9, 56, 46, 8, grad("#3b4860", "#121826", 1)) + path("M4 17a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v3H4z", grad("#7c8cab", "#5a6885")) + line("M14 30l8 7-8 7", "#5ff0a0", 4.5) + line("M29 45h12", "#5ff0a0", 4.5) + path("M49 26q6 7 0 12-6-5 0-12z", grad("#ffe27a", "#ff7a2f")),
+  nouveau: rect(6, 6, 46, 50, 9, grad("#c4f7d6", "#2fb57c", 1)) + line("M29 19v22M18 30h22", "#fff", 6) + path("M38 47L55 30q3-3 6 0t0 6L44 53l-8 3z", grad("#ffcf5c", "#f0802a", 1)) + path("M38 47l6 6-8 3z", "#4b3a3a"),
+  fond: rect(4, 8, 56, 48, 8, grad("#ffb08a", "#e2559a")) + circle(42, 24, 8, "#fff1c2") + path("M4 44l15-17q3-3 6 0l24 29H12a8 8 0 0 1-8-8z", grad("#7a5cf0", "#3b2496")) + path("M30 56l13-15q3-3 6 0l11 12q-2 3-8 3z", grad("#4fc9ee", "#1f6fd8")),
+  parametres: path(gear(32, 32, 27, 20.5, 8), grad("#b4c4da", "#53698c", 1), `stroke="#7f94b4" stroke-width="3" stroke-linejoin="round"`) + circle(32, 32, 13, grad("#ffffff", "#c9d6ea")) + circle(32, 32, 7.5, grad("#3f9bff", "#1650c8")),
+};

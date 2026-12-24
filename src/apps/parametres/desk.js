@@ -1,14 +1,15 @@
-// ---------- Paramètres : couleur de la barre des tâches et bouton Windows ----------
+// ---------- Paramètres : style du bureau, icônes et couleur de la barre des tâches ----------
 const PREFS = "ccf-barre";
 const settings = wins.get("parametres");
 const colorInput = settings.querySelector("input[type=color]");
 let prefs = {};
 try { prefs = JSON.parse(localStorage.getItem(PREFS)) ?? {}; } catch {}
 function applyPrefs() {
-  const style = ["xp", "7"].includes(prefs.style) ? prefs.style : "xp";
-  bar.dataset.style = style;
-  document.body.dataset.os = style;
-  settings.querySelector(`input[value="${style}"]`).checked = true;
+  const style = STYLES.find((s) => s.id === prefs.style) ?? STYLES[0];
+  const icons = prefs.icons === "origine" || Object.hasOwn(ICON_SETS, prefs.icons ?? "") ? prefs.icons : "";
+  setLook(style, icons);
+  settings.querySelector(`input[name="style"][value="${style.id}"]`).checked = true;
+  settings.querySelector(`input[name="icons"][value="${icons}"]`).checked = true;
   if (/^#[0-9a-f]{6}$/i.test(prefs.color ?? "")) {
     bar.style.setProperty("--bar", prefs.color);
     // Texte noir sur une couleur claire, blanc sur une couleur foncée
@@ -18,14 +19,14 @@ function applyPrefs() {
     bar.style.removeProperty("--bar");
     bar.style.removeProperty("--bar-ink");
   }
-  colorInput.value = prefs.color ?? { xp: "#245edb", 7: "#2b4d73" }[style];
+  colorInput.value = prefs.color ?? style.bar;
 }
 function savePrefs(change) {
   Object.assign(prefs, change);
   try { localStorage.setItem(PREFS, JSON.stringify(prefs)); } catch {}
   applyPrefs();
 }
-for (const radio of settings.querySelectorAll("input[type=radio]")) radio.addEventListener("change", () => savePrefs({ style: radio.value }));
+for (const radio of settings.querySelectorAll("input[type=radio]")) radio.addEventListener("change", () => savePrefs({ [radio.name]: radio.value }));
 colorInput.addEventListener("input", () => savePrefs({ color: colorInput.value }));
 settings.querySelector("[data-color-reset]").addEventListener("click", () => savePrefs({ color: undefined }));
 applyPrefs();

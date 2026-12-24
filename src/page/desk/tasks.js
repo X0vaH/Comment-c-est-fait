@@ -30,6 +30,8 @@ function task(label, icon, id, pressed, run) {
   b.addEventListener("click", run);
 }
 function drawTasks() {
+  tile();
+  drawDock();
   tasks.textContent = "";
   for (const [id, w] of wins) {
     if (w.hidden) continue;
