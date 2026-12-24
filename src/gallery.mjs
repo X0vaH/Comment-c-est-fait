@@ -37,7 +37,7 @@ export function buildGallery({ root, creations, theme }) {
   const icons = APPS.map(({ id, name, icon }) => `<li><button type="button" class="dk-icon" data-open="${id}">${svg(icon)}<span>${esc(name)}</span></button></li>`).join("");
   const other = light ? "sombre" : "clair";
   const start = APPS.map(({ id, name, icon }) => `<li><button type="button" data-open="${id}">${svg(icon)}<span>${esc(name)}</span></button></li>`).join("");
-  const menu = `<header class="xp-bar" data-style="xp"><button type="button" class="xp-start" aria-expanded="false" aria-controls="xp-menu">${MARKS}<span>démarrer</span></button><div class="xp-tray"><a href="${light ? "dark.html" : "index.html"}" class="dk-theme" aria-label="Passer au thème ${other}" title="Passer au thème ${other}">${THEME_LOGO}</a><button type="button" class="xp-clock" aria-expanded="false" aria-controls="xp-cal"></button></div></header><nav class="xp-menu" id="xp-menu" aria-label="Menu démarrer" hidden><p>Comment c'est fait?</p><ul>${start}</ul></nav><div class="xp-cal" id="xp-cal" role="dialog" aria-label="Calendrier" hidden><div class="xp-cal-title">Date et heure</div><div class="xp-cal-head"><button type="button" data-month="-1" aria-label="Mois précédent">‹</button><strong></strong><button type="button" data-month="1" aria-label="Mois suivant">›</button></div><table><thead><tr>${["D", "L", "M", "M", "J", "V", "S"].map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody></tbody></table><p class="xp-cal-label">Créations</p><ul></ul></div>`;
+  const menu = `<header class="xp-bar" data-style="xp"><button type="button" class="xp-start" aria-expanded="false" aria-controls="xp-menu">${MARKS}<span>démarrer</span></button><div class="xp-tray"><a href="${light ? "dark.html" : "index.html"}" class="dk-theme" aria-label="Passer au thème ${other}" title="Passer au thème ${other}">${THEME_LOGO}</a><button type="button" class="xp-clock" aria-expanded="false" aria-controls="xp-cal"></button></div></header><nav class="xp-menu" id="xp-menu" aria-label="Menu démarrer" hidden><p>Le Bureau</p><ul>${start}</ul></nav><div class="xp-cal" id="xp-cal" role="dialog" aria-label="Calendrier" hidden><div class="xp-cal-title">Date et heure</div><div class="xp-cal-head"><button type="button" data-month="-1" aria-label="Mois précédent">‹</button><strong></strong><button type="button" data-month="1" aria-label="Mois suivant">›</button></div><table><thead><tr>${["D", "L", "M", "M", "J", "V", "S"].map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody></tbody></table><p class="xp-cal-label">Créations</p><ul></ul></div>`;
   // Dates de création pour le calendrier
   const events = creations.filter((v) => /^\d{4}-\d{2}-\d{2}$/.test(v.cree ?? "")).map((v) => ({ date: v.cree, titre: v.titre, href: v.statut === "publié" ? `${v.slug}/${page}` : null }));
   // Lus à côté du module : root peut ne contenir que les données de la galerie (tests).
@@ -47,8 +47,8 @@ export function buildGallery({ root, creations, theme }) {
   const script = scripts.map(read).join("").replace("__EVENTS__", () => JSON.stringify(events).replace(/</g, "\\u003c"));
   const css = ["gallery", "os", "desktop-os"].map((f) => read(`./page/${f}.css`)).join("") + SIZES;
   const body = `<style>${css}</style>${DEFS}${menu}<main class="dk"><ul class="dk-icons">${icons}</ul>${windows}</main>`;
-  const html = withShare(k.pageHtml({ title: "Comment c'est fait?", theme, body, script, width: 1240 }).replace('<html lang="en">', '<html lang="fr-CA">'), {
-    title: "Comment c'est fait?",
+  const html = withShare(k.pageHtml({ title: "Le Bureau", theme, body, script, width: 1240 }).replace('<html lang="en">', '<html lang="fr-CA">'), {
+    title: "Le Bureau",
     description: "Un bureau d'ordinateur dans le navigateur : des objets démontés pièce par pièce, des échecs, des dames et un donjon.",
     path: "",
     image: "apercu.png",

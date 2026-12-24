@@ -1,5 +1,5 @@
 {
-  "name": "comment-cest-fait",
+  "name": "le-bureau",
   "private": true,
   "scripts": {
     "build": "node build.mjs && node build.mjs --light",

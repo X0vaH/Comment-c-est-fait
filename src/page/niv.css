@@ -32,5 +32,5 @@ html,body,.niv,.niv *{background:#fff!important;color:#000!important}
 .niv{margin:0;max-width:none}
 .niv-table{overflow:visible;box-shadow:none;border:1px solid #bbb}
 .niv-table tr{break-inside:avoid}
-.niv-result[data-date]::after{content:"Exporté le " attr(data-date) " avec Comment c'est fait?";display:block;margin-top:16px;font-size:11px;color:#444}
+.niv-result[data-date]::after{content:"Exporté le " attr(data-date) " avec Le Bureau";display:block;margin-top:16px;font-size:11px;color:#444}
 }

@@ -1,12 +1,14 @@
-# Comment c'est fait?
+# Le Bureau
 
 Référence des sessions Claude Code. Présentation : [README.md](README.md) ; commandes : `package.json`.
 
 ## Projet
 
-Encyclopédie illustrée personnelle de « comment les choses marchent », **sur n'importe quel sujet** (ordinateur, appareil,
-arme, bâtiment, corps humain, véhicule…), pour l'usage du propriétaire seulement. Une « création » par sujet. Site statique
-sur GitHub Pages, généré par Node (modules ES), sans framework ni dépendance.
+Site personnel d'Alex Héroux, en forme de bureau d'ordinateur : projets et CV pour les recruteurs, jeux, et « créations », des
+anatomies illustrées de « comment les choses marchent » **sur n'importe quel sujet** (ordinateur, appareil, arme, bâtiment,
+corps humain, véhicule…). Site statique sur GitHub Pages, généré par Node (modules ES), sans framework ni dépendance à
+l'exécution. Ancien nom : « Comment c'est fait? » ; les clés du navigateur gardent son préfixe `ccf-`, ne pas les renommer (les
+notes et réglages des visiteurs seraient perdus).
 
 **Décisions :** dessin isométrique par `anatomy` pour tout sujet, planches par couches pour le vivant ; pas de vue 3D
 (essayée et retirée) ; accueil en bureau d'ordinateur ([DESIGN.md](DESIGN.md)) ; ni comptes ni backend ; site gratuit, qui
@@ -28,12 +30,15 @@ fonctionne sans IA.
 | `src/app-pages.mjs`, `src/share.mjs` | pages des applis (`docs/<id>/`) ; aperçu des liens partagés |
 | `src/nav.mjs` | navigation des pages de création |
 | `data/` | données sourcées ; `data/research/<slug>.md` : la recherche de chaque modèle |
-| `src/niv-*.mjs`, `contracts/`, `services/`, `mcp/` | véhicules seulement : NIV et serveur MCP (`vin.mjs` et `match.mjs` vont dans la page) |
+| `src/niv-*.mjs`, `contracts/`, `services/`, `mcp/` | véhicules seulement : NIV et serveur MCP ([mode d'emploi](services/README.md)) ; `vin.mjs` et `match.mjs` vont dans la page |
+| `vendor/<id>/` | bibliothèques et sons tiers d'une appli, avec leur licence et leur `SOURCE.md` |
+| `scripts/` | tests, vérifications, aperçus et serveur local |
 | `kit/` | moteur isométrique et audit, code tiers (MIT) : à modifier le moins possible |
 | `docs/` | **site généré et committé** (ne pas éditer les `.html`) |
 | `.github/workflows/verify.yml`, `.githooks/`, `biome.json` | CI, hook pre-commit (`npm run hooks` pour l'activer), règles de lint |
 
-L'accueil ne charge le site personnel (`x0vah.github.io`) que si on ouvre sa fenêtre.
+Appels externes, seulement sur une action du visiteur : `x0vah.github.io` (fenêtre « Mon site web »), chess.com (échecs, onglet
+« Joueurs »), vPIC, NHTSA et EPA (NIV).
 
 ## Nouveau modèle
 
@@ -77,18 +82,24 @@ Jamais sur les mêmes fichiers ; ils ne committent pas et n'en lancent pas d'aut
 
 Ces points ne s'appliquent qu'à une création de type véhicule.
 
-- La page a une section NIV sous l'anatomie, seule à appeler des services (vPIC, rappels NHTSA, EPA), et seulement quand
-  on identifie un NIV. **Le NIV n'est jamais conservé** ; aucun vrai NIV dans un fichier, le cache, les journaux ou git.
+- La page a une section NIV sous l'anatomie, qui n'appelle vPIC, NHTSA et EPA que quand on identifie un NIV. **Le NIV n'est jamais conservé** ; aucun vrai NIV dans un fichier, le cache, les journaux ou git.
 - Ne pas mélanger deux motorisations ou transmissions.
 - Les fiches affichent les magasins ; prix Canadian Tire seulement pour un produit que le site confirme pour la voiture.
 - À prendre : remplacer Mitchell 1 (manuel du propriétaire proposé).
 
 ## Vérifier
 
-Node 22 ou plus récent, Chrome pour les tests. Avant toute intégration : `npm run verify` (validation, lint, build, check, tests).
-Si la géométrie change : `npm run verify:geometry` (ajoute `audit` et `lines`). `npm run verify:fast` (validation, lint, fiches)
-est ce que lance le hook pre-commit. La CI (GitHub Actions) refait tout et échoue si `docs/` n'est pas à jour : après un
-changement de source, relancer `npm run build` et committer `docs/`.
+Node 22 ou plus récent, Chrome pour les tests (`CHROME_PATH` s'il n'est pas trouvé).
+
+| Commande | Quand |
+|---|---|
+| `npm run verify:fast` | validation, lint, fiches ; lancée par le hook pre-commit |
+| `npm run verify` | avant toute intégration : ajoute le build et les tests |
+| `npm run verify:geometry` | si la géométrie change : ajoute `audit` et `lines` |
+| `npm run preview` | si un dessin ou l'accueil change : refait les aperçus (images) de `docs/` |
+
+La CI (GitHub Actions) refait tout et échoue si `docs/` n'est pas à jour : après un changement de source, relancer
+`npm run build` et committer `docs/`.
 
 Les fichiers de `src/page/` partagent une seule portée dans la page ; l'ordre est dans `PAGE_SCRIPTS` (`src/page-assets.mjs`).
 Le lint ignore donc les variables « inutilisées » de ces fichiers.

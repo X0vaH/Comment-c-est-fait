@@ -34,7 +34,7 @@ const STATE = `(()=>{const d=document.documentElement;return {lang:d.lang,h1:doc
 const wait = ["wait", 600];
 const light = drive(join(ROOT, "docs/index.html"), [wait, ["eval", STATE], ["click", ".dk-icon[data-open=creations]"], wait, ["eval", STATE], ["click", "#w-creations .dk-close"], ["eval", STATE]]);
 const [a = {}, b = {}, c = {}] = light.evals;
-check(a.lang === "fr-CA" && a.h1 === "Comment c'est fait?", "titre et langue", a.h1);
+check(a.lang === "fr-CA" && a.h1 === "Le Bureau", "titre et langue", a.h1);
 check(JSON.stringify(a.icons) === JSON.stringify(["Bienvenue", "Mes projets", "Mon CV", "Me contacter", "Mes créations", "Mon site web", "Échecs", "Dames", "Donjon", "Nouveau modèle", "Fond d'écran", "Paramètres"]), "douze icônes", JSON.stringify(a.icons));
 check(JSON.stringify(a.open) === '["bienvenue"]' && !a.frame, "au départ : Bienvenue seulement, site non chargé", JSON.stringify(a.open));
 check(b.open?.includes("creations") && !c.open?.includes("creations"), "l'icône ouvre la fenêtre, × la ferme", JSON.stringify([b.open, c.open]));
@@ -141,7 +141,7 @@ for (const [page, theme, gallery, other, label] of [
   ["docs/impreza-2013/dark.html", "Passer au thème clair", "../dark.html", "index.html", "page sombre"],
 ]) {
   const n = navOf(page);
-  const want = [[gallery, "Comment c'est fait?"], [`${gallery}#creations`, "Mes créations"], ["#anatomie", "Anatomie"], [other, theme]];
+  const want = [[gallery, "Le Bureau"], [`${gallery}#creations`, "Mes créations"], ["#anatomie", "Anatomie"], [other, theme]];
   check(n.label === "Principale" && JSON.stringify(n.links) === JSON.stringify(want), `${label} : barre avec retour à la galerie du même thème`, JSON.stringify(n.links));
   check(n.theme === other && n.old === 0, `${label} : a.nv-theme vers l'autre thème, anciens liens retirés`, `${n.theme} · ${n.old}`);
   check(n.anchors?.length === 1 && n.anchors.every(Boolean), `${label} : les ancres existent`, JSON.stringify(n.anchors));

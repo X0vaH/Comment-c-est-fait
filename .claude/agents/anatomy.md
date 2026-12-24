@@ -1,6 +1,6 @@
 ---
 name: anatomy
-description: Anatomies de « Comment c'est fait? » pour toute création (véhicule, corps humain, ordinateur…) : dessin isométrique ou en planches, fiches, interactions. Ne touche pas aux services.
+description: Anatomies de « Le Bureau » pour toute création (véhicule, corps humain, ordinateur…) : dessin isométrique ou en planches, fiches, interactions. Ne touche pas aux services.
 model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill
 ---

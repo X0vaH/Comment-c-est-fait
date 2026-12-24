@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Subaru Impreza 2013 · anatomie</title><meta name="description" content="Châssis roulant en isométrique : boxer FB20, CVT, transmission intégrale, 119 pièces avec fiches et prix en magasin."><meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta property="og:site_name" content="Comment c'est fait?"><meta property="og:title" content="Subaru Impreza 2013 2.0i berline"><meta property="og:description" content="Châssis roulant en isométrique : boxer FB20, CVT, transmission intégrale, 119 pièces avec fiches et prix en magasin."><meta property="og:url" content="https://x0vah.github.io/Comment-c-est-fait/impreza-2013/"><meta property="og:image" content="https://x0vah.github.io/Comment-c-est-fait/impreza-2013/preview.png"><meta name="twitter:card" content="summary_large_image"><style>
+<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Subaru Impreza 2013 · anatomie</title><meta name="description" content="Châssis roulant en isométrique : boxer FB20, CVT, transmission intégrale, 119 pièces avec fiches et prix en magasin."><meta property="og:type" content="website"><meta property="og:locale" content="fr_CA"><meta property="og:site_name" content="Le Bureau"><meta property="og:title" content="Subaru Impreza 2013 2.0i berline"><meta property="og:description" content="Châssis roulant en isométrique : boxer FB20, CVT, transmission intégrale, 119 pièces avec fiches et prix en magasin."><meta property="og:url" content="https://x0vah.github.io/le-bureau/impreza-2013/"><meta property="og:image" content="https://x0vah.github.io/le-bureau/impreza-2013/preview.png"><meta name="twitter:card" content="summary_large_image"><style>
 .iso{
   --anatomy-page:#0b0b0b;--anatomy-card:#131313;--anatomy-text:#a3a3a3;--anatomy-strong:#e6e6e6;--anatomy-muted:#6e6e6e;
   --anatomy-paper:#131313;--anatomy-face:#1b1b1b;--anatomy-top:#1c1c1c;
@@ -387,9 +387,9 @@ html,body,.niv,.niv *{background:#fff!important;color:#000!important}
 .niv{margin:0;max-width:none}
 .niv-table{overflow:visible;box-shadow:none;border:1px solid #bbb}
 .niv-table tr{break-inside:avoid}
-.niv-result[data-date]::after{content:"Exporté le " attr(data-date) " avec Comment c'est fait?";display:block;margin-top:16px;font-size:11px;color:#444}
+.niv-result[data-date]::after{content:"Exporté le " attr(data-date) " avec Le Bureau";display:block;margin-top:16px;font-size:11px;color:#444}
 }
-</style><nav class="nv" aria-label="Principale"><a class="nv-brand" href="../index.html">Comment c'est fait?</a><a href="../index.html#creations">Mes créations</a><a href="#anatomie">Anatomie</a><a class="nv-theme" href="dark.html" aria-label="Passer au thème sombre" title="Passer au thème sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nv-theme-fill" d="M12 3a9 9 0 0 0 0 18z"/><circle cx="12" cy="12" r="9"/></svg></a></nav><style>/* Style Windows choisi dans les paramètres de l'accueil (body[data-os]) : bureau et pages des créations. */
+</style><nav class="nv" aria-label="Principale"><a class="nv-brand" href="../index.html">Le Bureau</a><a href="../index.html#creations">Mes créations</a><a href="#anatomie">Anatomie</a><a class="nv-theme" href="dark.html" aria-label="Passer au thème sombre" title="Passer au thème sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nv-theme-fill" d="M12 3a9 9 0 0 0 0 18z"/><circle cx="12" cy="12" r="9"/></svg></a></nav><style>/* Style Windows choisi dans les paramètres de l'accueil (body[data-os]) : bureau et pages des créations. */
 body[data-os]{--os-font:Tahoma,"Segoe UI",Verdana,sans-serif;--os-title:"Trebuchet MS",Tahoma,sans-serif;--os-frame:#0855dd;--os-bw:3px;--os-radius:9px;--os-btn-radius:3px;--os-face:#ece9d8;--os-ink:#000;--os-bar-bg:linear-gradient(#3d95ff,#0a5ae0 14%,#0a5ae0 72%,#3d95ff 92%,#0a5ae0);--os-bar-ink:#fff;--os-btn:linear-gradient(#fff,#ecebe5 80%,#d6d0c5);--os-btn-line:#003c74;--os-shadow:3px 5px 14px #0006}
 body[data-os="7"]{--os-font:"Segoe UI",Tahoma,sans-serif;--os-title:"Segoe UI",Tahoma,sans-serif;--os-frame:#9ab9d9;--os-bw:6px;--os-radius:8px;--os-face:#f0f0f0;--os-bar-bg:linear-gradient(#d8e8f8,#b9d1ea 45%,#9ab9d9 50%,#b4cde8);--os-bar-ink:#10243a;--os-btn:linear-gradient(#f2f2f2,#ebebeb 48%,#ddd 52%,#cfcfcf);--os-btn-line:#707070;--os-shadow:0 0 0 1px #3c5a78,0 8px 24px #0007}
 body[data-os][data-theme="dark"]{--os-face:#26262a;--os-ink:#f2f2f2;--os-btn:#38383e;--os-btn-line:#6a6a74}
@@ -2158,7 +2158,7 @@ function pdfButton(vehicle) {
   const button = el("button", "Exporter en PDF", { type: "button", class: "niv-pdf" });
   button.addEventListener("click", () => {
     const title = document.title;
-    document.title = `Comment c'est fait - ${vehicle}`;
+    document.title = `Le Bureau - ${vehicle}`;
     out.dataset.date = new Date().toLocaleDateString("fr-CA");
     print();
     document.title = title;
