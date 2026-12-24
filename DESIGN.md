@@ -19,6 +19,7 @@ Ces règles valent pour l'accueil et les applis. Les couleurs sont les variables
   thème sombre. La souris les tire, un clic lance une onde.
 - Au choix : jaune uni (olive foncé en thème sombre) ou un fichier personnel, gardé dans le navigateur et jamais publié.
 - C'est la seule animation du bureau. Elle est immobile sans la souris si le système demande moins de mouvement.
+  Elle s'arrête aussi sous une fenêtre agrandie, et son dessin est limité à 2,5 millions de pixels sur un écran très dense.
 
 ## Fenêtres
 

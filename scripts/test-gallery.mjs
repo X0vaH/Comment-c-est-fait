@@ -81,6 +81,10 @@ check(night && night !== pulled, "le thème sombre change les couleurs des ligne
 check(plain === null && kept === null && back, "jaune uni gardé après rechargement, puis retour aux lignes", JSON.stringify([plain, kept, back]));
 check(file === null, "un fichier personnel remplace les lignes", String(file));
 clean(l, "fond Lignes");
+const MAX = "document.querySelector('#w-bienvenue .dk-max').click();1";
+const h = drive(join(ROOT, "docs/index.html"), [wait, ["eval", MAX], ["wait", 200], ["eval", LINES], ["wait", 400], ["eval", LINES], ["eval", MAX], ["wait", 400], ["eval", LINES]]);
+const [, hidden, paused, , resumed] = h.evals;
+check(hidden && hidden === paused && resumed !== paused, "le fond s'arrête sous une fenêtre agrandie, puis repart", JSON.stringify([hidden, paused, resumed]));
 
 // ---------- Une création s'ouvre en fenêtres, le thème change sans recharger ----------
 const OPEN = `window.marker=1;document.querySelector('.mv-card a').click();1`;

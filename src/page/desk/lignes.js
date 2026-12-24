@@ -14,6 +14,8 @@ function startLines() {
     [24, "#101a4a", "#f2ecff", "#9fb4ff", "#1b2a66", "#0a1030"],
   ];
   const STEP = 9; // pixels entre deux points d'un trait
+  const BUDGET = 2.5e6; // pixels du dessin au plus : le navigateur en garde plusieurs copies de 4 octets par pixel
+  const COVER = ".dk-win[data-max]:not([hidden], [data-min])"; // une fenêtre agrandie cache tout le fond
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = (dt, speed) => 1 - Math.exp(-dt * speed);
@@ -38,24 +40,26 @@ function startLines() {
   canvas.className = "dk-lines";
   canvas.setAttribute("aria-hidden", "true");
   desk.prepend(canvas);
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { alpha: false });
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const p = { x: 0, y: 0, vx: 0, tx: 0, ty: 0, on: false, down: false };
-  let W = 0, H = 0, rows = [], rings = [], drift = 0, wind = 0.45, time = 0;
+  let W = 0, H = 0, rows = [], rings = [], tones = null, drift = 0, wind = 0.45, time = 0;
   let last = 0, awake = 0, frame = 0;
 
   function resize() {
-    const k = Math.min(devicePixelRatio || 1, 2);
     W = desk.clientWidth;
     H = desk.clientHeight;
+    // Écran très dense : moins de pixels que l'écran, mais jamais moins d'un par pixel CSS
+    const k = Math.min(devicePixelRatio || 1, 2, Math.max(1, Math.sqrt(BUDGET / (W * H || 1))));
     canvas.width = Math.round(W * k);
     canvas.height = Math.round(H * k);
     ctx.setTransform(k, 0, 0, k, 0, 0);
     const count = W < 700 ? 30 : 40, points = Math.ceil(W / STEP) + 2;
     rows = Array.from({ length: count }, (_, i) => {
       const near = i / (count - 1);
-      return { near, y: H * mix(0.5, 1.06, near ** 1.35), lift: new Float32Array(points), speed: new Float32Array(points) };
+      return { near, y: H * mix(0.5, 1.06, near ** 1.35), lift: new Float32Array(points), speed: new Float32Array(points), top: new Float32Array(points) };
     });
+    tones = null;
     draw();
   }
 
@@ -87,12 +91,21 @@ function startLines() {
     }
   }
 
+  // Couleurs du moment, gardées jusqu'à la minute suivante
+  function paint(hour) {
+    const i = TONES.findIndex((tone) => tone[0] > hour), from = TONES[i - 1], to = TONES[i];
+    const [sky, star, line, far, near] = from.slice(1).map((c, j) => blend(c, to[j + 1], (hour - from[0]) / (to[0] - from[0])));
+    const fills = rows.map((row) => blend(far, near, row.near ** 0.8));
+    const strokes = rows.map((row) => blend(blend(far, line, 0.55), line, row.near));
+    return { hour, sky, star, fills, strokes };
+  }
+
   function draw() {
     // Le thème sombre garde les couleurs de la nuit ; le clair suit l'horloge.
     const now = new Date();
     const hour = document.body.dataset.theme === "dark" ? 0 : now.getHours() + now.getMinutes() / 60;
-    const i = TONES.findIndex((tone) => tone[0] > hour), from = TONES[i - 1], to = TONES[i];
-    const [sky, star, line, far, near] = from.slice(1).map((c, j) => blend(c, to[j + 1], (hour - from[0]) / (to[0] - from[0])));
+    if (tones?.hour !== hour) tones = paint(hour);
+    const { sky, star, fills, strokes } = tones;
     // Course du soleil (6 h à 20 h) ou de la lune, de gauche à droite
     const u = hour > 5.7 && hour < 20.3 ? (hour - 5.7) / 14.6 : ((hour + 3.7) % 24) / 9.4;
     const R = Math.min(W * 0.3, H * 0.25), sx = W * (0.22 + 0.56 * u), sy = H * (0.6 - 0.3 * Math.sin(u * Math.PI));
@@ -107,25 +120,33 @@ function startLines() {
     ctx.lineJoin = "round";
     for (const row of rows) {
       const d = row.near, height = H * mix(0.2, 0.09, d), length = mix(330, 760, d);
-      ctx.beginPath();
-      row.lift.forEach((lift, j) => {
+      row.low = 0;
+      for (let j = 0; j < row.top.length; j++) {
         const x = j * STEP;
         const hill = large(x / length + drift * mix(0.5, 1.4, d) + d * 1.86 + 7) * 0.8 + medium(x / (length * 0.36) + drift * 1.5 + d * 5.27 + 30) * 0.3;
-        ctx.lineTo(x, row.y - height * (clamp(hill + 0.25, 0, 1.3) ** 1.6 + fine(x / 46 + d * 23) * 0.05) - lift);
-      });
-      ctx.lineTo(W + 20, H + 4);
-      ctx.lineTo(-4, H + 4);
-      ctx.closePath();
-      ctx.fillStyle = blend(far, near, d ** 0.8);
-      ctx.fill();
-      ctx.strokeStyle = blend(blend(far, line, 0.55), line, d);
-      ctx.lineWidth = mix(1, 2.6, d);
-      ctx.stroke();
+        row.top[j] = row.y - height * (clamp(hill + 0.25, 0, 1.3) ** 1.6 + fine(x / 46 + d * 23) * 0.05) - row.lift[j];
+        row.low = Math.max(row.low, row.top[j]);
+      }
     }
+    rows.forEach((row, i) => {
+      // Le sol s'arrête sous le creux de la ligne suivante, qui cache le reste
+      const floor = Math.max(row.low, rows[i + 1]?.low ?? H) + 4;
+      ctx.beginPath();
+      for (let j = 0; j < row.top.length; j++) ctx.lineTo(j * STEP, row.top[j]);
+      ctx.lineTo(W + 20, floor);
+      ctx.lineTo(-4, floor);
+      ctx.closePath();
+      ctx.fillStyle = fills[i];
+      ctx.fill();
+      ctx.strokeStyle = strokes[i];
+      ctx.lineWidth = mix(1, 2.6, row.near);
+      ctx.stroke();
+    });
   }
 
   function tick(now) {
     frame = requestAnimationFrame(tick);
+    if (wide.matches && desk.querySelector(COVER)) { last = now; return; }
     const idle = now > awake;
     if (idle && calm.matches) { last = now; return; } // mouvement réduit : rien ne bouge sans la souris
     if (idle && now - last < 30) return; // au repos, deux fois moins d'images
