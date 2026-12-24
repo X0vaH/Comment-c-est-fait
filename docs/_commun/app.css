@@ -1,5 +1,6 @@
 /* Commun aux applis qui ont leur propre page : couleurs selon body[data-theme], boutons, question dans la page. */
 body{margin:0;--ink:#14140f;--face:#fff;--line:#8f8f80;--accent:#1d4fb8;background:var(--face);color:var(--ink);font:15px/1.5 Tahoma,"Segoe UI",system-ui,sans-serif}
+html:has(body[data-theme="dark"]){color-scheme:dark}
 body[data-theme="dark"]{--ink:#f2f1e6;--face:#1d1e18;--line:#5a5b48;--accent:#9cc0ff;color-scheme:dark}
 .btn{padding:7px 14px;border:1px solid var(--line);border-radius:4px;background:var(--face);color:inherit;font:inherit;cursor:pointer}
 .btn:hover:not(:disabled){border-color:var(--accent)}

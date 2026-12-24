@@ -16,6 +16,11 @@ propriétaire (idée seulement : aucune image ni texte repris). Accueil seulemen
   fond d'écran, rangement des icônes, thème, paramètres.
 - Icône « Échecs » : partie contre Stockfish (dans le navigateur), dans une fenêtre qui charge `echecs/` à l'ouverture.
   Niveaux 500 et 1000 imités (Stockfish ne descend pas sous 1320 Elo) : Elo visé, approximatif.
+  Onglet « Théorie » : italienne (blancs) et Caro-Kann (noirs) d'après deux vidéos ; chaque conseil dit s'il vient de la
+  vidéo ou de Stockfish. Partie à deux sur le même écran, sans moteur adverse. Barre d'évaluation (Stockfish à pleine force) dans les deux
+  onglets. Sons de vraies pièces en bois (CC0, `vendor/echecs/`).
+  Dans « Théorie », « Partie libre » : on bouge les deux couleurs, avec les flèches de la vidéo ou de Stockfish pour chacune.
+  Onglet « Joueurs » : stats publiques d'un pseudo chess.com, demandées à chess.com seulement quand on cherche. Deux boutons cachent la barre et coupent les sons.
 - Icône « Dames » : dames 10×10 à deux sur le même écran, règles de l'application Android du propriétaire.
 - Icônes « Mes projets », « Mon CV » et « Me contacter » : juste après « Bienvenue », pour un recruteur pressé. Les mêmes
   textes se lisent dans le terminal (`projets`, `cv`, `contact`).

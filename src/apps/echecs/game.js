@@ -14,14 +14,16 @@ function canMate(chess, color) {
 }
 
 // options : level (niveau ou Elo), control (cadence ou id), color (celle du joueur), start (FEN), now,
+// duo (deux joueurs sur le même écran : ni niveau ni couleur) et turnBoard (tourner l'échiquier à chaque coup),
 // ou un résultat de toJSON() (moves, clock, over). La partie reprise est mise en pause : appeler resume().
 export function createGame(options) {
   const level = typeof options.level === "object" ? options.level : LEVELS.find((l) => l.elo === options.level);
   const control = typeof options.control === "object" ? options.control : CONTROLS.find((c) => c.id === options.control);
   const now = options.now ?? Date.now;
-  const color = options.color;
+  const duo = options.duo === true;
+  const color = duo ? null : options.color;
   // Une sauvegarde abîmée (localStorage) doit échouer ici, pas plus tard dans la page.
-  if (!level || !control || (color !== "w" && color !== "b")) throw new Error("Partie invalide.");
+  if (!control || (!duo && (!level || (color !== "w" && color !== "b")))) throw new Error("Partie invalide.");
   const saved = options.clock;
   if (saved && !["w", "b"].every((c) => Number.isFinite(saved.left?.[c]) && saved.left[c] >= 0)) throw new Error("Horloge invalide.");
   if (options.moves != null && !Array.isArray(options.moves)) throw new Error("Coups invalides.");
@@ -40,7 +42,10 @@ export function createGame(options) {
   const game = {
     level,
     control,
-    color,
+    duo,
+    turnBoard: duo && options.turnBoard === true,
+    // À deux, la couleur du joueur est toujours celle qui a le trait.
+    get color() { return color ?? chess.turn(); },
     clock,
     fen: () => chess.fen(),
     turn: () => chess.turn(),
@@ -64,8 +69,15 @@ export function createGame(options) {
       if (game.result()) clock.pause();
       return true;
     },
+    // Reprend le dernier coup, à deux seulement. Le temps déjà passé reste passé.
+    undo() {
+      if (!duo || game.result() || !chess.undo()) return false;
+      moves.pop();
+      clock.start(chess.turn());
+      return true;
+    },
     resign() {
-      over = { winner: OPPONENT[color], reason: "abandon" };
+      over = { winner: OPPONENT[game.color], reason: "abandon" };
       clock.pause();
     },
     // null tant que la partie continue ; sinon { winner: "w"|"b"|null, reason }
@@ -84,7 +96,7 @@ export function createGame(options) {
     resume() {
       if (!game.result()) clock.start(chess.turn());
     },
-    toJSON: () => ({ level: level.elo, control: control.id, color, start, moves: [...moves], clock: clock.toJSON(), over }),
+    toJSON: () => ({ level: level?.elo ?? null, control: control.id, color, duo, turnBoard: game.turnBoard, start, moves: [...moves], clock: clock.toJSON(), over }),
   };
   return game;
 }

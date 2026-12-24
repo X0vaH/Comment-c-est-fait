@@ -27,8 +27,10 @@ L'accueil fonctionne comme un bureau d'ordinateur.
 - Thème clair ou sombre, sans recharger la page.
 - **Barre des tâches** : chaque fenêtre ouverte a sa touche ; on peut la réduire, la restaurer ou l'agrandir (double-clic sur la barre
   de titre). Les trois fenêtres d'une création se réduisent et s'agrandissent aussi.
-- **Échecs** : une partie contre l'ordinateur, avec cadence au choix (1, 3 + 2, 5, 10 ou 30 minutes, ou sans horloge) et
+- **Échecs** : une partie contre l'ordinateur ou à deux sur le même écran, barre d'évaluation, avec cadence au choix (1, 3 + 2, 5, 10 ou 30 minutes, ou sans horloge) et
   niveau visé de 500, 1000, 1500, 2000 ou maximum. La partie se poursuit après un rechargement.
+  La section **Théorie** apprend l'italienne (blancs) et la Caro-Kann (noirs) coup par coup, d'après deux vidéos de
+  ChesswithAkeem ; hors des vidéos, Stockfish conseille. La section **Joueurs** montre les stats publiques d'un pseudo chess.com.
 - **Dames** : dames internationales 10×10 à deux sur le même écran, portées de [jeu-de-dames](https://github.com/X0vaH/jeu-de-dames) (Java).
 - **Mes projets**, **Mon CV** et **Me contacter** : textes dans `src/apps/_commun/profil.js`.
 - **Donjon** : un terminal avec quelques commandes (`projets`, `cv`, `contact`, `ouvrir`, `aide`) et le jeu porté de [donjon-console](https://github.com/X0vaH/donjon-console) (C#).
@@ -57,7 +59,7 @@ Les sources et leurs limites sont données pour chaque création :
 
 Site statique généré avec Node, sans compte, sans serveur et sans dépendance npm. Pour essayer le site en local : `npm run serve`, puis http://localhost:8080 (les jeux ne démarrent pas depuis un fichier ouvert directement). Les échecs utilisent
 [chess.js](https://github.com/jhlywa/chess.js) (BSD-2-Clause) pour les règles et
-[Stockfish](https://github.com/nmrugg/stockfish.js) (GPL-3.0) pour l'adversaire, copiés tels quels dans `vendor/echecs/`
+[Stockfish](https://github.com/nmrugg/stockfish.js) (GPL-3.0) pour l'adversaire et l'évaluation, copiés tels quels dans `vendor/echecs/`
 avec leur licence (voir `SOURCE.md`). Le moteur isométrique vient de
 [anatomy](https://github.com/wheresryan22/anatomy) de Ryan, sous licence MIT ([kit/LICENSE](kit/LICENSE)).
 Réalisé par Alex, avec l'aide de Claude.

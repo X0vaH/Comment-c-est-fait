@@ -1,13 +1,14 @@
 /* App Échecs : clair et sombre selon body[data-theme] */
 body{--dark-sq:#b58863;--light-sq:#f0d9b5;--sel:#f6f669}
-body[data-theme="dark"]{--dark-sq:#6b4f33;--light-sq:#a98c62;--sel:#b8b84a}
-.ch{max-width:560px;margin:0 auto;padding:10px 14px 16px}
-.ch h1{margin:0 0 8px;font-size:20px}
+body[data-theme="dark"]{--dark-sq:#8a6847;--light-sq:#cdb48c;--sel:#b8b84a}
+.ch{max-width:900px;margin:0 auto;padding:10px 14px 16px}
+.ch h1{margin:0 0 6px;font-size:20px}
+#ch-panel-play{max-width:560px;margin:0 auto}
 .ch button:focus-visible,.ch select:focus-visible,.ch input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .ch-setup{display:grid;gap:12px}
 .ch-setup[hidden],.ch-game[hidden]{display:none}
 .ch-field{display:grid;gap:4px;border:0;padding:0;margin:0;font-weight:600}
-.ch-field select{padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:var(--face);color:inherit;font:inherit;font-weight:400}
+.ch-field select,.st-form input{padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:var(--face);color:inherit;font:inherit;font-weight:400}
 .ch-radio{display:inline-block;margin-right:14px;font-weight:400}
 .ch-note{margin:0;opacity:.75;font-size:13px}
 .ch-btn,.ch-promo-btn{padding:7px 14px;border:1px solid var(--line);border-radius:4px;background:var(--face);color:inherit;font:inherit;cursor:pointer}
@@ -27,6 +28,17 @@ body[data-theme="dark"]{--dark-sq:#6b4f33;--light-sq:#a98c62;--sel:#b8b84a}
 .ch-sq[data-check]{box-shadow:inset 0 0 0 100cqw #e5484dcc}
 .ch-sq[data-target]::after{content:"";width:28%;height:28%;border-radius:50%;background:#14140f55;position:absolute}
 .ch-sq:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.ch-sq[data-dragging]{overflow:visible;z-index:3}
+.ch-sq[data-dragging] .ch-piece{pointer-events:none;cursor:grabbing}
+.ch-sq[data-rank]::before,.ch-sq[data-file]::before{position:absolute;font:600 max(9px,2.2cqw)/1 Tahoma,"Segoe UI",system-ui,sans-serif;color:#2b1c0d}
+.ch-sq[data-rank]::before{content:attr(data-rank);top:3px;left:3px}
+.ch-sq[data-file]::before{content:attr(data-file);bottom:3px;right:3px}
+.ch-sq[data-rank][data-file]::before{content:attr(data-file) attr(data-rank);top:auto;left:3px;right:auto}
+.ch-arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.ch-arrow path{fill:#1d4fb8;fill-opacity:.8;stroke:#fff;stroke-width:.03}
+.ch-arrow .also{fill-opacity:.35;stroke-opacity:.6}
+body[data-theme="dark"] .ch-sq.dark::before{color:#fff3dc}
+.ch-piece{touch-action:none;user-select:none}
 .ch-piece.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 1px #000}
 .ch-piece.b{color:#111;text-shadow:0 0 1px #fff8}
 .ch-promo{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;align-content:center;padding:12%;background:#000a}
@@ -35,3 +47,78 @@ body[data-theme="dark"]{--dark-sq:#6b4f33;--light-sq:#a98c62;--sel:#b8b84a}
 .ch-moves{display:flex;flex-wrap:wrap;gap:2px 14px;list-style:decimal inside;margin:0 0 8px;padding:0;max-height:7em;overflow:auto;font-size:13px}
 .ch-moves li{white-space:nowrap}
 .ch-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Sections et son */
+.ch-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.ch-tabs{display:flex;gap:2px}
+.ch-tab{padding:7px 16px;border:1px solid transparent;border-bottom:3px solid transparent;background:none;color:inherit;font:inherit;cursor:pointer}
+.ch-tab:hover{border-bottom-color:var(--line)}
+.ch-tab[aria-selected=true]{border-bottom-color:var(--accent);font-weight:600}
+.ch-sound{padding:4px 10px;margin-bottom:5px;font-size:13px}
+
+/* Théorie : échiquier à gauche, conseil à droite ; l'un sous l'autre dans une fenêtre étroite */
+#ch-panel-theory{container-type:inline-size}
+.th-choice{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:end;margin-bottom:10px}
+.th-side{display:flex}
+.th-side .ch-btn{border-radius:0}
+.th-side .ch-btn:first-child{border-radius:4px 0 0 4px}
+.th-side .ch-btn:last-child{border-radius:0 4px 4px 0;border-left:0}
+.th-side [aria-pressed=true]{background:var(--accent);color:var(--face);border-color:var(--accent);font-weight:600}
+.th-line[hidden]{display:none}
+.th-line{flex:1 1 220px;min-width:0}
+.th-line select{width:100%}
+.th-hints{font-size:14px;padding:6px 0}
+.th-body{display:grid;gap:14px}
+.th-main{min-width:0}
+@container (min-width:680px){.th-body{grid-template-columns:clamp(300px,100vh - 190px,56cqi) minmax(0,1fr)}}
+.th-card p{margin:0 0 8px}
+.th-last{padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.th-last:empty{display:none}
+.th-card h2{margin:0 0 4px;font-size:22px;line-height:1.25}
+.th-source{display:inline-block;margin:0 0 6px;padding:1px 8px;border:1px solid var(--line);border-radius:4px;font-size:12px}
+.th-also,.th-extra{font-size:14px}
+.th-card .ch-actions{margin:10px 0}
+.th-card .main{background:var(--accent);color:var(--face);border-color:var(--accent);font-weight:600}
+.th-about{margin-top:12px;font-size:13px}
+.th-about a{color:var(--accent)}
+.th-side-col .ch-moves{margin-top:10px}
+
+/* Barre d'évaluation */
+.ch-stage{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.ch-eval{position:relative;width:26px;margin:4px 6px 4px 0;background:#35342e;border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.ch-eval[hidden]{display:none}
+.ch-eval.flipped{justify-content:flex-start}
+.ch-eval-white{height:50%;background:#f4f3ec;transition:height .35s ease-out}
+.ch-eval-text{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:600 11px/1 Tahoma,"Segoe UI",system-ui,sans-serif;color:#f4f3ec}
+.ch-eval-text.top{bottom:auto;top:3px}
+.ch-eval-text.on-white{color:#14140f}
+.ch-toggles{display:flex;gap:6px}
+.ch-sound[aria-pressed=true]::before{content:"✓ "}
+.ch-sound[aria-pressed=false]{opacity:.75;text-decoration:line-through}
+.ch-field[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.ch-eval-white{transition:none}}
+
+/* Joueurs : gagnées, nulles, perdues ont toujours leur mot, jamais la couleur seule */
+body{--win:#2f7d32;--draw:#77776a;--loss:#b3261e}
+body[data-theme="dark"]{--win:#7ccf7f;--draw:#a9a996;--loss:#ff9c92}
+.st-form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.st-form .ch-field{flex:1 1 200px;max-width:320px}
+.st-form .main{background:var(--accent);color:var(--face);border-color:var(--accent);font-weight:600}
+.st-out h2{margin:0;font-size:22px}
+.st-out h3{margin:0;font-size:15px}
+.st-out p{margin:4px 0}
+.st-out a{color:var(--accent)}
+.st-about,.st-small{font-size:13px}
+.st-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;margin:14px 0;padding:12px 0;border:solid var(--line);border-width:1px 0}
+.st-out .st-rating{margin:0;font-size:30px;font-weight:600;line-height:1.2}
+.st-bar{display:flex;gap:2px;height:8px;margin:8px 0}
+.st-bar .win{background:var(--win)}
+.st-bar .draw{background:var(--draw)}
+.st-bar .loss{background:var(--loss)}
+.st-games{list-style:none;margin:6px 0 12px;padding:0}
+.st-games li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.st-games .st-small{display:block}
+.st-result{font-weight:600}
+.st-result.win{color:var(--win)}
+.st-result.draw{color:var(--draw)}
+.st-result.loss{color:var(--loss)}

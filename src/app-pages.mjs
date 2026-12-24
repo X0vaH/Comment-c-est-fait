@@ -7,7 +7,7 @@ import { shareTags } from "./share.mjs";
 
 function copy(from, to) {
   mkdirSync(to, { recursive: true });
-  for (const file of readdirSync(from)) if (/\.(js|css|wasm|txt|md|webp)$/.test(file) && file !== "desk.js") copyFileSync(join(from, file), join(to, file));
+  for (const file of readdirSync(from)) if (/\.(js|css|wasm|mp3|txt|md|webp)$/.test(file) && file !== "desk.js") copyFileSync(join(from, file), join(to, file));
 }
 
 export function buildAppPages({ root, theme }) {
