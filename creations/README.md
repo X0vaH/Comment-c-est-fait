@@ -13,35 +13,52 @@ creations/
     parts/           _systems.json, _order.json, une fiche JSON par système
 ```
 
-- `cree` : date de création (`AAAA-MM-JJ`), montrée dans le calendrier de l'accueil.
-- `type` : absent = véhicule (NIV, magasins). Autre valeur (`corps`, `ordinateur`…) : ni NIV, et pas de magasins sauf ceux que `model.mjs` déclare (`STORES`).
-- Le **dessin** ne dépend pas du type : isométrique pour n'importe quel sujet ; planches seulement si `model.mjs`
-  exporte `PANELS`.
+- `cree` : date de création (`AAAA-MM-JJ`), montrée dans le calendrier de l'accueil. Obligatoire à la publication, jamais changée ensuite.
+- `statut` : `en préparation` (carte grisée, sans lien) ou `publié`.
+- `type` : absent = véhicule (NIV, magasins). Autre valeur (`corps`, `ordinateur`…) : ni NIV, et pas de magasins sauf ceux que
+  `model.mjs` déclare (`STORES`).
+- Le **dessin** ne dépend pas du type : isométrique pour n'importe quel sujet ; planches seulement si `model.mjs` exporte `PANELS`.
 
 ## Avant de dessiner
 
-Pour tout nouveau modèle : le sous-agent `collect-data` écrit `data/research/<slug>.md` (sources officielles lues et
-vérifiées) ; ajouter ensuite sa date du jour dans `cree`.
+Suivre la procédure « Nouveau modèle » de [CLAUDE.md](../CLAUDE.md#nouveau-modèle). Le sous-agent `collect-data` écrit d'abord
+`data/research/<slug>.md`, avec des sources lues et vérifiées.
 
-## Créer un dessin isométrique (tout sujet)
+## Dessin isométrique (tout sujet)
 
-Dessiné par le sous-agent `anatomy`. `model.mjs` exporte `SIZE` (`{ length, width, height }`, en unités du dessin ;
-un véhicule exporte plutôt `CAR` et `TIRE`), `GEOMETRY` et `FIGURE` (`corner`, `label`, `footprint`, `whole`). Les modules
-de `geometry/` utilisent les outils de `src/ctx.mjs` (`box`, `cylV`, `prism`, `rod`, `route`…). `drive` est facultatif
-(il ajoute l'accélérateur ; `THROTTLE` en change le nom et `readout(state, angle)` le texte affiché). `motion(angle)` et `MOTION` animent ce qui est dessiné dans `ctx.move(clé, pivot, dessin)`, (`freeRpm`, rendu par `drive`, plafonne le second angle passé à `motion` pour les pièces trop rapides), et `PAINT` donne une couleur vraie à une pièce (`data-paint`, `src/page/page.css`). Facultatifs : `WHOLE` (ids des pièces en plusieurs exemplaires que la fiche garde entières), `CAMERA` (autre angle de vue), `STORES` et `BUY` (magasins et pièces à
-acheter ; les autres fiches disent avec quoi elles viennent, champ `included`), `FLOWS` (parcours sous la figure). Puis `npm run build`, `check`, `audit`, `lines`, `preview`.
+Dessiné par le sous-agent `anatomy`. Les modules de `geometry/` utilisent les outils de `src/ctx.mjs` (`box`, `cylV`, `prism`,
+`rod`, `route`…). `locomotive-hall/` et `montre-mecanique/` servent d'exemples animés, `tour-gaming/` d'exemple immobile.
 
-## Créer une création en planches
+| Export de `model.mjs` | Rôle |
+|---|---|
+| `SIZE` | **obligatoire** : `{ length, width, height }`, en unités du dessin (un véhicule exporte plutôt `CAR` et `TIRE`) |
+| `GEOMETRY` | **obligatoire** : modules de `geometry/`, dans l'ordre d'appel |
+| `FIGURE` | **obligatoire** : `title`, `corner`, `label`, `footprint` ; `whole` (nom de l'ensemble) est facultatif |
+| `CAMERA` | autre angle de vue |
+| `PAINT` | vraie couleur d'une pièce (`data-paint`, `src/page/page.css`) |
+| `WHOLE` | pièces en plusieurs exemplaires que la fiche garde entières |
+| `FLOWS` | parcours sous la figure : un nom et des étapes `[texte, [ids]]` |
+| `STORES`, `BUY` | magasins et pièces à acheter ; les autres fiches disent avec quoi elles viennent (`included`) |
+| `drive`, `THROTTLE`, `readout(state, angle)` | curseur d'animation, son nom et le texte affiché |
+| `motion(angle)`, `MOTION` | mouvement de ce qui est dessiné dans `ctx.move(clé, pivot, dessin)` ; demandent `drive` |
 
-Prendre `corps-humain/` pour modèle : `model.mjs` exporte `PANELS`, `CELL`, `COLUMNS`,
-`SILHOUETTE`, `GEOMETRY`, `FIGURE` ; les modules dessinent avec `g.on`, et `g.shape`
-(`src/plan.mjs`). Puis `npm run build`, `npm run check`, `npm run preview`.
+- `ctx.move` ne fait que des translations et des rotations dans le plan vertical (x, z) : dresser les pièces tournantes face à y.
+- `freeRpm`, rendu par `drive`, plafonne le second angle passé à `motion`, pour les pièces trop rapides à l'œil.
+- `drive`, `motion`, `readout` et `pinOf` sont recopiées telles quelles dans la page : elles ne lisent que leurs arguments et
+  les constantes déjà dans la page (`ENGINE`, `DRIVE`, `TIRE`, `MOTION` ; voir le début de `src/page/live.js`).
+
+Puis `npm run build`, `check`, `audit`, `lines` et `preview`.
+
+## Dessin en planches (le vivant)
+
+Prendre `corps-humain/` pour modèle : `model.mjs` exporte `PANELS`, `CELL`, `COLUMNS`, `SILHOUETTE`, `GEOMETRY` et `FIGURE` ;
+les modules dessinent avec `g.on` et `g.shape` (`src/plan.mjs`). Puis `npm run build`, `check` et `preview`.
 
 ## Construire un véhicule de la file
 
 `npm run add` crée l'entrée « en préparation » de `creations.json` et sa configuration
 (`data/configurations/<id>.json`, champ `configuration` de l'entrée). Lancée au terminal, elle ouvre ensuite Claude Code
-(s'il est installé) pour la construction ; sinon, lui demander « construis `<slug>` » :
+(s'il est installé) pour la construction ([options](../services/README.md)) ; sinon, lui demander « construis `<slug>` » :
 
 1. **Compléter la configuration.** Demander au propriétaire les champs restés à `null` (ou le laisser relancer
    `npm run add` avec les options). Ne rien deviner, ne pas demander le NIV.

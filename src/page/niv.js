@@ -128,7 +128,7 @@ function pdfButton(vehicle) {
   const button = el("button", "Exporter en PDF", { type: "button", class: "niv-pdf" });
   button.addEventListener("click", () => {
     const title = document.title;
-    document.title = `Comment c'est fait - ${vehicle}`;
+    document.title = `Le Bureau - ${vehicle}`;
     out.dataset.date = new Date().toLocaleDateString("fr-CA");
     print();
     document.title = title;

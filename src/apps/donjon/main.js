@@ -146,7 +146,7 @@ function deskIcons() {
 }
 function openApp(name) {
   const icons = deskIcons();
-  if (!icons.length) return print("  Ouvre d'abord le bureau : ").append(link("../index.html", "Comment c'est fait?"));
+  if (!icons.length) return print("  Ouvre d'abord le bureau : ").append(link("../index.html", "Le Bureau"));
   const key = plain(name);
   const icon = key && icons.find((b) => b.dataset.open === key || plain(b.textContent) === key);
   if (icon) return icon.click();

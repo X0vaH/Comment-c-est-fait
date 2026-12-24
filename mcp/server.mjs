@@ -79,7 +79,7 @@ function components({ configuration_id, system, component_id }) {
       fr: part.fr,
       en: part.en,
       sys: part.sys,
-      source: { title: `creations/${drawing}/parts/${part.sys}.json`, publisher: "Comment c'est fait?", url: null, type: "tierce" },
+      source: { title: `creations/${drawing}/parts/${part.sys}.json`, publisher: "Le Bureau", url: null, type: "tierce" },
       verified_on: null,
       confidence: "à confirmer",
       ...(detail && { role_fr: part.role_fr, specs: part.specs }),
@@ -183,7 +183,7 @@ async function handle(line) {
       return send({ id, result: {
         protocolVersion: VERSIONS.includes(params.protocolVersion) ? params.protocolVersion : VERSIONS[0],
         capabilities: { tools: {} },
-        serverInfo: { name: "comment-cest-fait", version: "0.1.0" },
+        serverInfo: { name: "le-bureau", version: "0.1.0" },
       } });
     }
     if (method === "ping") return send({ id, result: {} });
