@@ -3,6 +3,7 @@
 import { copyFileSync, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { APPS } from "./apps.mjs";
+import { withCsp } from "./csp.mjs";
 import { shareTags } from "./share.mjs";
 
 function copy(from, to) {
@@ -20,7 +21,7 @@ export function buildAppPages({ root, theme }) {
     const file = theme === "light" ? "index.html" : "dark.html";
     const share = shareTags({ title: name, description: page.description, path: `${id}/`, image: "apercu.png" });
     const html = `<!doctype html><html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${name}</title>${share}<link rel="stylesheet" href="../_commun/app.css"><link rel="stylesheet" href="${page.css}"></head><body data-theme="${theme}"><main class="${page.className}"><h1>${name}</h1><div id="${page.root}"></div></main><script>if(location.protocol==="file:")document.getElementById("${page.root}").textContent="Cette appli ne fonctionne pas depuis un fichier ouvert directement. Ouvre le site (en ligne) ou lance « npm run serve » puis http://localhost:8080."</script><script type="module" src="main.js"></script></body></html>`;
-    writeFileSync(join(out, file), html);
+    writeFileSync(join(out, file), withCsp(html, { files: true, connect: page.connect }));
     return `docs/${id}/${file}`;
   });
 }

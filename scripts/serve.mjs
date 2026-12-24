@@ -9,9 +9,10 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", "
 const port = Number(process.argv[2]) || 8080;
 
 createServer((req, res) => {
-  let file = join(DOCS, normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)));
-  if (!file.startsWith(DOCS)) return res.writeHead(403).end();
   try {
+    // Une adresse mal écrite (« /%zz ») lève une erreur : elle donne 404 comme un fichier absent.
+    let file = join(DOCS, normalize(decodeURIComponent(new URL(req.url, "http://x").pathname)));
+    if (!file.startsWith(DOCS)) return res.writeHead(403).end();
     if (statSync(file).isDirectory()) file = join(file, "index.html");
     const body = readFileSync(file);
     res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" }).end(body);

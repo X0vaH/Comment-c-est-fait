@@ -28,6 +28,7 @@ fonctionne sans IA.
 | `src/gallery.mjs`, `src/page/desk/` | accueil : bureau, fenêtres, barre des tâches, notes |
 | `src/apps/` | une appli du bureau par dossier ([mode d'emploi](src/apps/README.md)) ; `_commun/` : thème, pause, question |
 | `src/app-pages.mjs`, `src/share.mjs` | pages des applis (`docs/<id>/`) ; aperçu des liens partagés |
+| `src/csp.mjs` | règle de sécurité (CSP) de chaque page ; un nouveau site externe doit y être permis par l'appelant |
 | `src/nav.mjs` | navigation des pages de création |
 | `data/` | données sourcées ; `data/research/<slug>.md` : la recherche de chaque modèle |
 | `src/niv-*.mjs`, `contracts/`, `services/`, `mcp/` | véhicules seulement : NIV et serveur MCP ([mode d'emploi](services/README.md)) ; `vin.mjs` et `match.mjs` vont dans la page |
