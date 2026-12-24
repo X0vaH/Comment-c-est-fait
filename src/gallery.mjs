@@ -5,6 +5,7 @@ import { join } from "node:path";
 import * as k from "../kit/iso-kit.mjs";
 import { APPS } from "./apps.mjs";
 import { ICON_DEFS, ICON_SETS } from "./icons/index.mjs";
+import { withCsp } from "./csp.mjs";
 import { withShare } from "./share.mjs";
 import { STYLES } from "./styles.mjs";
 
@@ -61,6 +62,6 @@ export function buildGallery({ root, creations, theme }) {
   });
   const name = `docs/${page}`;
   mkdirSync(join(root, "docs"), { recursive: true });
-  writeFileSync(join(root, name), html);
+  writeFileSync(join(root, name), withCsp(html, { frame: ["'self'", "https://x0vah.github.io"] }));
   return name;
 }

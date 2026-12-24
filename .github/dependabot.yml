@@ -1,0 +1,11 @@
+# Une pull request par mois quand une action ou un outil de développement a une nouvelle version.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
