@@ -16,12 +16,15 @@ import { buildGallery } from "./src/gallery.mjs";
 import { legendHtml } from "./src/legend.mjs";
 import { footerHtml, navHtml } from "./src/nav.mjs";
 import { pageCss, pageScript } from "./src/page-assets.mjs";
+import { withCsp } from "./src/csp.mjs";
 import { withShare } from "./src/share.mjs";
 import { drawPlan } from "./src/plan.mjs";
 import { nivSection } from "./src/niv-section.mjs";
 import { flowBar, shopSection } from "./src/shop-section.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+// Services appelés par src/page/niv.js
+const NIV_HOSTS = ["https://vpic.nhtsa.dot.gov", "https://api.nhtsa.gov", "https://www.fueleconomy.gov"];
 const THEME = process.argv.includes("--light") ? "light" : "dark";
 const at = process.argv.indexOf("--creation");
 const only = at >= 0 ? (process.argv[at + 1] ?? "") : null;
@@ -109,7 +112,7 @@ async function buildCreation(creation) {
 
   const name = `docs/${creation.slug}/${THEME === "light" ? "index" : "dark"}.html`;
   mkdirSync(join(HERE, "docs", creation.slug), { recursive: true });
-  writeFileSync(join(HERE, name), page);
+  writeFileSync(join(HERE, name), withCsp(page, { connect: isCar ? NIV_HOSTS : [] }));
   console.log("wrote", name, `${(page.length / 1024).toFixed(0)} KB`, `${drawn.used.size} pièces nommées`);
   if (drawn.audit) A.auditOrExit(drawn.audit.R, drawn.audit.P);
 }

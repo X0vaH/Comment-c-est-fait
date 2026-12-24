@@ -15,7 +15,7 @@ Une appli = un dossier. `app.mjs` suffit pour qu'elle apparaisse sur le bureau, 
      icon: `<path …/>`,    // dessin SVG de 48 × 48 ; dégradés url(#g-blue), #g-gold, #g-grey et #g-green
      html: (ctx) => `…`,   // contenu simple, écrit dans la fenêtre
      // ou une page à part, chargée à l'ouverture de la fenêtre :
-     page: { className: "ma", root: "ma-app", css: "ma.css", description: "Pour les liens partagés." },
+     page: { className: "ma", root: "ma-app", css: "ma.css", description: "Pour les liens partagés." }, // et connect: ["https://…"] si elle interroge un autre site
    };
    ```
 
