@@ -27,6 +27,7 @@ fonctionne sans IA.
 | `src/page/` | code du navigateur, concaténé dans la page |
 | `src/gallery.mjs`, `src/page/desk/` | accueil : bureau, fenêtres, barre des tâches, notes |
 | `src/apps/` | une appli du bureau par dossier ([mode d'emploi](src/apps/README.md)) ; `_commun/` : thème, pause, question |
+| `src/styles.mjs`, `src/icons/` | styles du bureau et jeux d'icônes, au choix dans Paramètres ([DESIGN.md](DESIGN.md)) |
 | `src/app-pages.mjs`, `src/share.mjs` | pages des applis (`docs/<id>/`) ; aperçu des liens partagés |
 | `src/nav.mjs` | navigation des pages de création |
 | `data/` | données sourcées ; `data/research/<slug>.md` : la recherche de chaque modèle |

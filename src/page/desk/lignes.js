@@ -13,6 +13,11 @@ function startLines() {
     [21, "#2a1f63", "#ffd0e0", "#f39ac0", "#46297a", "#140f3c"],
     [24, "#101a4a", "#f2ecff", "#9fb4ff", "#1b2a66", "#0a1030"],
   ];
+  // Styles qui ont leurs propres couleurs, à toute heure : ciel, astre, trait, sol lointain, sol proche
+  const OWN = {
+    "linux-tuiles": { light: ["#ddd4fa", "#ff9d8c", "#6a55c0", "#c6b9f2", "#a292e4"], dark: ["#17122b", "#ff8a7a", "#8a78d8", "#2a2050", "#120d24"] },
+    eclatee: { light: ["#eef3fb", "#ffb27d", "#3a5fc4", "#e4ecf9", "#cbd9f3"], dark: ["#12306e", "#f07b35", "#bcd0ff", "#16387e", "#0d2456"] },
+  };
   const STEP = 9; // pixels entre deux points d'un trait
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const mix = (a, b, t) => a + (b - a) * t;
@@ -92,7 +97,7 @@ function startLines() {
     const now = new Date();
     const hour = document.body.dataset.theme === "dark" ? 0 : now.getHours() + now.getMinutes() / 60;
     const i = TONES.findIndex((tone) => tone[0] > hour), from = TONES[i - 1], to = TONES[i];
-    const [sky, star, line, far, near] = from.slice(1).map((c, j) => blend(c, to[j + 1], (hour - from[0]) / (to[0] - from[0])));
+    const [sky, star, line, far, near] = OWN[document.body.dataset.os]?.[document.body.dataset.theme] ?? from.slice(1).map((c, j) => blend(c, to[j + 1], (hour - from[0]) / (to[0] - from[0])));
     // Course du soleil (6 h à 20 h) ou de la lune, de gauche à droite
     const u = hour > 5.7 && hour < 20.3 ? (hour - 5.7) / 14.6 : ((hour + 3.7) % 24) / 9.4;
     const R = Math.min(W * 0.3, H * 0.25), sx = W * (0.22 + 0.56 * u), sy = H * (0.6 - 0.3 * Math.sin(u * Math.PI));
@@ -165,7 +170,7 @@ function startLines() {
   const size = new ResizeObserver(resize);
   size.observe(desk);
   const theme = new MutationObserver(draw);
-  theme.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+  theme.observe(document.body, { attributes: true, attributeFilter: ["data-theme", "data-os"] });
   const clock = setInterval(draw, 60000); // l'heure avance même quand rien ne bouge
   frame = requestAnimationFrame(tick);
   return () => {

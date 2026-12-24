@@ -32,7 +32,8 @@ body[data-theme="dark"]{--d-desk:#2d2f16;--d-bar:#14150a;--d-win:#1d1e18;--d-ink
 .xp-cal li a{color:#0046d5}
 .dk-wall,.dk-lines{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .dk-icons li,.dk-win{z-index:1}
-.dk{isolation:isolate;position:relative;height:calc(100vh - 34px);min-height:600px;overflow:hidden}
+/* --dk-left et --dk-bottom : place du dock (desktop-styles.css) */
+.dk{--dk-left:0px;--dk-bottom:0px;isolation:isolate;position:relative;height:calc(100vh - 34px);min-height:600px;overflow:hidden}
 .dk-icons{list-style:none;margin:0;padding:0}
 .dk-icons li{position:absolute;width:104px}
 .dk-icon{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:8px 4px;border:2px solid transparent;border-radius:8px;background:transparent;color:inherit;font:600 12px/1.25 inherit;font-family:system-ui,sans-serif;text-align:center;cursor:pointer;touch-action:none;user-select:none}
@@ -40,7 +41,7 @@ body[data-theme="dark"]{--d-desk:#2d2f16;--d-bar:#14150a;--d-win:#1d1e18;--d-ink
 .dk-icon:hover,.dk-icon:focus-visible{background:#316ac566;border-color:#316ac5}
 .dk svg{width:46px;height:46px;stroke-linejoin:round;filter:drop-shadow(2px 2px 2px #0006)}
 /* --w : largeur voulue ; la cascade (--n) s'arrête avant le bord droit. */
-.dk-win{--w:560px;position:absolute;left:min(calc(var(--icons,150px) + var(--n,0) * 30px),max(var(--icons,150px),calc(100% - var(--w) - 12px)));top:calc(28px + var(--n,0) * 24px);display:flex;flex-direction:column;width:min(var(--w),calc(100% - var(--icons,150px) - 20px));max-height:calc(100% - 130px);background:var(--d-win);border:2px solid var(--d-line);border-radius:10px;box-shadow:5px 6px 0 #0000003d}
+.dk-win{--w:560px;position:absolute;left:min(calc(var(--icons,150px) + var(--n,0) * 30px),max(var(--icons,150px),calc(100% - var(--w) - 12px)));top:calc(28px + var(--n,0) * 24px);display:flex;flex-direction:column;width:min(var(--w),calc(100% - var(--icons,150px) - 20px));max-height:calc(100% - var(--dk-bottom) - 130px);background:var(--d-win);border:2px solid var(--d-line);border-radius:10px;box-shadow:5px 6px 0 #0000003d}
 .dk-win[hidden],.dk-result[hidden]{display:none}
 .dk-bar{display:flex;align-items:center;gap:8px;padding:6px 8px;border-bottom:2px solid var(--d-line);cursor:grab;touch-action:none;user-select:none}
 .dk .dk-bar svg{width:18px;height:18px}
@@ -71,7 +72,8 @@ body[data-theme="dark"]{--d-desk:#2d2f16;--d-bar:#14150a;--d-win:#1d1e18;--d-ink
 .dk-form .dk-btn{align-self:flex-start}
 @media (max-width:759px){
   .dk{height:auto;min-height:0;overflow:visible;display:flex;flex-direction:column;gap:14px;padding:12px}
-  .dk-icons{display:grid;grid-template-columns:repeat(3,1fr);order:-1}
+  .dk-launch{order:-1}
+  .dk-icons{display:grid;grid-template-columns:repeat(3,1fr)}
   .dk-icons li{position:static;width:auto}
   .dk-icon{touch-action:auto}
   .dk-win{position:static;width:auto;max-height:none}
@@ -101,7 +103,7 @@ body[data-theme="dark"]{--d-desk:#2d2f16;--d-bar:#14150a;--d-win:#1d1e18;--d-ink
 .dk fieldset input{width:auto}
 .dk input[type=color]{width:52px;height:32px;padding:2px;vertical-align:middle}
 /* Création ouverte : cadre transparent sur le bureau ; sur petit écran, il couvre tout sous la barre. */
-.dk-creation{position:absolute;inset:0;width:100%;height:100%;border:0}
+.dk-creation{position:absolute;left:var(--dk-left);top:0;width:calc(100% - var(--dk-left));height:calc(100% - var(--dk-bottom));border:0}
 @media (max-width:759px){.dk-creation{position:fixed;top:34px;height:calc(100% - 34px);background:var(--d-desk)}}
 .dk-creation{color-scheme:light;opacity:0;pointer-events:none;transition:opacity .18s}
 .dk-creation[data-ready]{opacity:1;pointer-events:auto}
@@ -109,7 +111,7 @@ body[data-theme="dark"]{--d-desk:#2d2f16;--d-bar:#14150a;--d-win:#1d1e18;--d-ink
 @media (prefers-reduced-motion:reduce){.dk-creation{transition:none}}
 /* Fenêtres du bureau redimensionnables par le coin */
 @media (min-width:760px){
-.dk-win{resize:both;overflow:hidden;min-width:280px;min-height:160px;max-height:calc(100% - 44px - var(--n,0) * 24px)}
+.dk-win{resize:both;overflow:hidden;min-width:280px;min-height:160px;max-height:calc(100% - var(--dk-bottom) - 44px - var(--n,0) * 24px)}
 .dk-body{flex:1;min-height:0}
 .dk-body:has(>iframe){display:flex;flex-direction:column}
 .dk-win iframe{flex:1;min-height:0}
@@ -135,7 +137,7 @@ body[data-theme="dark"]{--d-desk:#2d2f16;--d-bar:#14150a;--d-win:#1d1e18;--d-ink
 .xp-tasks button svg{width:16px;height:16px;flex:none}
 .xp-tasks button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dk-win[data-min]{display:none}
-.dk-win[data-max]{left:0!important;top:0!important;width:100%!important;height:100%!important;max-height:none!important;border-radius:0;resize:none}
+.dk-win[data-max]{left:var(--dk-left)!important;top:0!important;width:calc(100% - var(--dk-left))!important;height:calc(100% - var(--dk-bottom))!important;max-height:none!important;border-radius:0;resize:none}
 .dk-win[data-max] .dk-bar{cursor:default}
 @media (max-width:759px){.xp-tasks,.dk-min,.dk-max{display:none}}
 @media (max-width:759px){.dk-win .dk-app{height:78vh}}

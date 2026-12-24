@@ -1,0 +1,122 @@
+/* Bureau : disposition de macOS, Linux GNOME, Linux tuiles et Vue éclatée. Couleurs et fenêtres : os.css. */
+.dk-dock,.dk-sheet,.dk-launch label,#dk-find,.m-bureau,.dk .m-bureau{display:none}
+.dk-dock svg{display:block;width:100%;height:100%;stroke-linejoin:round}
+.dk-sets svg{width:26px;height:26px;margin-left:4px;vertical-align:middle;filter:none}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]){--d-win:var(--os-face);--d-ink:var(--os-ink);--d-line:var(--os-btn-line);--d-soft:var(--os-btn);--d-link:var(--os-accent)}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .dk-btn:hover{border-color:var(--os-accent);box-shadow:none}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) #w-bienvenue .dk-btn:first-child{background:var(--os-accent);border-color:var(--os-accent);color:var(--os-face)}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .dk-body h1{font-weight:700;letter-spacing:-.02em}
+
+/* Barre */
+.xp-bar[data-style]:is([data-style="macos"],[data-style="gnome"],[data-style="linux-tuiles"],[data-style="eclatee"]){background:var(--bar,var(--bar0));color:var(--bar-ink,var(--ink0));font-family:var(--os-font)}
+.xp-bar[data-style="macos"]{--bar0:#e9e6f0;--ink0:#1d1d20}
+.xp-bar[data-style="gnome"]{--bar0:#121014;--ink0:#fff}
+.xp-bar[data-style="linux-tuiles"]{--bar0:#fbf9ff;--ink0:#2b2148}
+.xp-bar[data-style="eclatee"]{--bar0:#fff;--ink0:#16234f}
+body[data-theme="dark"] .xp-bar[data-style="macos"]{--bar0:#1f1d2a;--ink0:#f4f3f7}
+body[data-theme="dark"] .xp-bar[data-style="linux-tuiles"]{--bar0:#1a142f;--ink0:#eae4ff}
+body[data-theme="dark"] .xp-bar[data-style="eclatee"]{--bar0:#0f2a62;--ink0:#eaf0ff}
+.xp-bar:is([data-style="macos"],[data-style="gnome"],[data-style="linux-tuiles"],[data-style="eclatee"]) :is(.xp-start,.xp-clock,.dk-theme){color:inherit}
+.xp-bar:is([data-style="macos"],[data-style="gnome"],[data-style="linux-tuiles"],[data-style="eclatee"]) .m-bureau{display:block;width:20px;height:20px}
+.xp-bar:is([data-style="macos"],[data-style="gnome"],[data-style="linux-tuiles"],[data-style="eclatee"]) .xp-start{font:600 14px var(--os-font);text-shadow:none}
+.xp-bar:is([data-style="macos"],[data-style="gnome"],[data-style="linux-tuiles"],[data-style="eclatee"]) .xp-start:hover{background:#8884}
+.xp-bar:is([data-style="gnome"],[data-style="eclatee"]) .xp-start>span{display:inline}
+.xp-bar:is([data-style="macos"],[data-style="gnome"],[data-style="linux-tuiles"],[data-style="eclatee"]) .xp-tray{background:transparent;box-shadow:none}
+.xp-bar:is([data-style="macos"],[data-style="gnome"],[data-style="linux-tuiles"],[data-style="eclatee"]) .xp-tasks button{border-color:#0000;background:transparent;color:inherit}
+.xp-bar:is([data-style="macos"],[data-style="gnome"],[data-style="linux-tuiles"],[data-style="eclatee"]) .xp-tasks button:hover{background:#8883}
+.xp-bar:is([data-style="macos"],[data-style="gnome"],[data-style="linux-tuiles"],[data-style="eclatee"]) .xp-tasks button[aria-pressed="true"]{background:#8884;box-shadow:none;font-weight:700}
+.xp-bar[data-style="macos"] .xp-tasks svg{display:none}
+.xp-bar[data-style="eclatee"] .xp-tasks{gap:0;margin:0;padding:0}
+.xp-bar[data-style="eclatee"] .xp-start,.xp-bar[data-style="eclatee"] .xp-tasks button{border:0;border-right:1px solid;border-radius:0}
+.xp-bar[data-style="eclatee"] .xp-tasks button[aria-pressed="true"]{background:transparent;box-shadow:inset 0 -4px var(--os-accent)}
+.xp-bar[data-style="eclatee"] .xp-tasks button svg{width:26px;height:26px}
+.xp-bar[data-style="eclatee"] .xp-tray{border-left:1px solid}
+
+/* Menu, calendrier et menu du clic droit */
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) :is(.xp-menu,.xp-cal,.dk-menu){border:var(--os-bw) solid var(--os-frame);border-radius:var(--os-radius);background:var(--os-face);color:var(--os-ink);font-family:var(--os-font);box-shadow:0 0 0 1px #0002,0 12px 34px #0006}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) :is(.xp-menu,.xp-cal){top:40px}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .xp-menu{left:8px}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .xp-menu p{border:0;background:transparent;color:inherit}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) :is(.xp-menu,.dk-menu) button{border-radius:var(--os-btn-radius)}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) :is(.xp-menu,.dk-menu) button:is(:hover,:focus-visible){background:var(--os-accent);color:var(--os-face)}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .dk-menu{padding:5px}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .xp-cal{padding-bottom:6px}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) :is(.xp-cal-title,.xp-cal-head){background:transparent;color:inherit}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .xp-cal-head button{border:1px solid var(--os-btn-line);background:var(--os-btn);color:inherit}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .xp-cal table{border-color:var(--os-btn-line);background:transparent}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .xp-cal :is(th,li button){border-color:var(--os-btn-line);color:inherit}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .xp-cal li a{color:var(--os-accent)}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .xp-cal td[data-event]{background:var(--os-accent);color:var(--os-face)}
+
+/* Étiquettes des icônes */
+body[data-os="eclatee"] .dk-icon,body[data-os="linux-tuiles"] .dk-icon{color:var(--os-ink);text-shadow:none}
+body[data-os="eclatee"] .dk-icon{text-shadow:0 0 3px var(--halo),0 0 6px var(--halo),0 0 2px var(--halo);--halo:#fff;font-size:13px}
+body[data-os="eclatee"][data-theme="dark"] .dk-icon{--halo:#0d2456}
+body[data-os="eclatee"] .dk .dk-icon svg{width:56px;height:52px;margin:-3px 0 -3px;filter:none}
+body[data-os="eclatee"] .dk-icon:hover{background:transparent;border-color:transparent}
+body[data-os="eclatee"] .dk::before{content:"";position:absolute;inset:0;background:linear-gradient(#3a5fc41f 1px,transparent 0) 0 0/24px 24px,linear-gradient(90deg,#3a5fc41f 1px,transparent 0) 0 0/24px 24px;pointer-events:none}
+body[data-os="macos"] .dk .dk-icon svg{width:50px;height:50px}
+body[data-os="macos"] .dk-icon:is(:hover,:focus-visible),body[data-os="gnome"] .dk-icon:is(:hover,:focus-visible){background:#ffffff2b;border-color:#ffffff59}
+
+@media (min-width:760px){
+.dk-icons li[data-docked]{display:none}
+/* Dock */
+.dk-dock button{position:relative;flex:none;border:0;background:transparent;padding:0;cursor:pointer}
+.dk-dock button span{position:absolute;z-index:1;padding:4px 10px;border-radius:7px;background:var(--os-face);color:var(--os-ink);font:13px var(--os-font);white-space:nowrap;box-shadow:0 2px 10px #0005;opacity:0;pointer-events:none}
+.dk-dock button:is(:hover,:focus-visible) span{opacity:1}
+.dk-dock button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:12px}
+body[data-os="macos"] .dk{--dk-bottom:84px}
+body[data-os="macos"] .dk-dock{position:fixed;z-index:800;left:50%;bottom:8px;display:flex;align-items:flex-end;height:66px;padding:0 9px 9px;box-sizing:border-box;transform:translateX(-50%);border-radius:20px;background:#ffffff4d;box-shadow:inset 0 0 0 1px #ffffff59,0 8px 28px #0005;backdrop-filter:blur(22px) saturate(1.5)}
+body[data-os="macos"] .dk-dock button{width:calc(46px * var(--zoom,1));height:calc(46px * var(--zoom,1));margin:0 3px}
+body[data-os="macos"] .dk-dock button span{left:50%;bottom:calc(100% + 10px);transform:translateX(-50%)}
+.dk-dock button[data-running]::after{content:"";position:absolute;left:50%;bottom:-6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #0005}
+body[data-os="gnome"] .dk{--dk-left:62px}
+body[data-os="gnome"] .dk-dock{position:fixed;z-index:800;left:0;top:34px;bottom:0;display:flex;flex-direction:column;justify-content:center;gap:2px;width:62px;background:#121014c7;backdrop-filter:blur(16px)}
+body[data-os="gnome"] .dk-dock button{flex:0 1 52px;min-height:28px;width:52px;margin:0 5px;padding:5px;border-radius:11px}
+body[data-os="gnome"] .dk-dock button:hover{background:#ffffff29}
+body[data-os="gnome"] .dk-dock button span{left:58px;top:50%;transform:translateY(-50%)}
+body[data-os="gnome"] .dk-dock button[data-running]::after{left:-4px;bottom:auto;top:50%;width:5px;height:14px;margin:-7px 0 0;border-radius:3px;background:#ff9d87;box-shadow:none}
+
+/* GNOME : heure au centre, applis en plein écran */
+.xp-bar[data-style="gnome"] .xp-tasks{flex:0 1 auto;max-width:calc(50% - 210px);margin-right:auto}
+.xp-bar[data-style="gnome"] .xp-clock{position:absolute;left:50%;top:0;height:34px;transform:translateX(-50%);font-weight:700}
+body[data-os="gnome"] .xp-menu{position:fixed;inset:34px 0 0 62px;width:auto;padding:6vh 6vw;overflow:auto;border:0;border-radius:0;background:#1d1a21eb;color:#fff;box-shadow:none;backdrop-filter:blur(16px)}
+body[data-os="gnome"] .xp-menu p{margin-bottom:3vh;text-align:center;font-size:24px}
+body[data-os="gnome"] .xp-menu ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;max-width:860px;margin:0 auto}
+body[data-os="gnome"] .xp-menu button{flex-direction:column;padding:16px 4px;border-radius:18px;color:#fff;font-size:14px;text-align:center}
+body[data-os="gnome"] .xp-menu button:is(:hover,:focus-visible){background:#ffffff29;color:#fff}
+body[data-os="gnome"] .xp-menu svg{width:68px;height:68px}
+body[data-os="gnome"] .xp-cal{right:auto;left:50%;transform:translateX(-50%)}
+
+/* Tuiles : le lanceur prend la première colonne (--launch, posée par tile()) */
+body[data-os="linux-tuiles"] .dk-launch{position:absolute;z-index:1;left:10px;top:10px;bottom:10px;width:var(--launch,300px);box-sizing:border-box;padding:16px;overflow:auto;border:2px solid var(--os-frame);border-radius:var(--os-radius);background:var(--os-face);color:var(--os-ink)}
+body[data-os="linux-tuiles"] .dk-launch label{display:block;margin-bottom:6px;font-weight:600;font-size:14px}
+body[data-os="linux-tuiles"] #dk-find{display:block;margin-bottom:14px}
+body[data-os="linux-tuiles"] .dk-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:4px}
+body[data-os="linux-tuiles"] .dk-icons li{position:static;width:auto}
+body[data-os="linux-tuiles"] .dk-icons li[hidden]{display:none}
+body[data-os="linux-tuiles"] .dk-icon:is(:hover,:focus-visible){background:var(--os-btn);border-color:var(--os-frame)}
+body[data-os="linux-tuiles"] .dk-win{min-width:0;min-height:0;resize:none;transition:left .18s,top .18s,width .18s,height .18s}
+body[data-os="linux-tuiles"] .dk-win .dk-bar{cursor:default}
+body[data-os="linux-tuiles"] .dk-win[data-active]{border-color:var(--os-accent)}
+body[data-os="linux-tuiles"] .xp-menu ul{display:grid;grid-template-columns:1fr 1fr}
+body[data-os="linux-tuiles"] .xp-menu{width:400px}
+
+/* Vue éclatée : barre en bas, et un cartouche de dessin technique sous chaque fenêtre */
+.xp-bar[data-style="eclatee"]{position:fixed;left:0;right:0;bottom:0;border-top:2px solid var(--os-frame);box-sizing:border-box;height:36px}
+body[data-os="eclatee"] .dk{height:calc(100vh - 36px)}
+body[data-os="eclatee"] :is(.xp-menu,.xp-cal){position:fixed;top:auto;bottom:46px}
+body[data-os="eclatee"] .xp-menu{width:470px}
+body[data-os="eclatee"] .xp-menu ul{display:grid;grid-template-columns:repeat(4,1fr)}
+body[data-os="eclatee"] .xp-menu button{flex-direction:column;gap:4px;padding:10px 2px;text-align:center}
+body[data-os="eclatee"] .xp-menu button:is(:hover,:focus-visible){background:transparent;color:var(--os-accent)}
+body[data-os="eclatee"] .xp-menu svg{width:54px;height:54px}
+}
+body[data-os="eclatee"] .dk-sheet{display:grid;flex:none;grid-template-columns:1fr 1.2fr auto;border-top:2px solid var(--os-frame);font-size:13px}
+.dk-sheet>*{padding:4px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-sheet>*+*{border-left:1px solid var(--os-frame)}
+@media (max-width:759px){
+body[data-os] .dk .dk-win :is(.dk-min,.dk-max){display:none}
+body:is([data-os="macos"],[data-os="gnome"]) .dk-icon span{padding:2px 6px;border-radius:7px;background:#0a1030b0;text-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){body[data-os] .dk-win{transition:none}}

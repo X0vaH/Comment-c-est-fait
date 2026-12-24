@@ -58,7 +58,7 @@ const ACTIONS = [
   ["Fond jaune uni", () => choose(PLAIN)],
   ["Ranger les icônes", () => {
     saved = {};
-    try { localStorage.removeItem(STORE); } catch {}
+    try { localStorage.removeItem(placesKey()); } catch {}
     placeIcons();
   }],
   ["Changer de thème", () => document.querySelector(".dk-theme").click()],

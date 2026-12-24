@@ -11,3 +11,12 @@ body[data-theme="dark"]{--ink:#f2f1e6;--face:#1d1e18;--line:#5a5b48;--accent:#9c
 .ask::backdrop{background:#0007}
 .ask p{margin:0 0 14px}
 .ask div{display:flex;gap:8px;justify-content:flex-end}
+/* Style du bureau (body[data-os], posé par followDesk) : police et couleurs des fenêtres */
+body[data-os="macos"]{--accent:#0a5fd6;--face:#fbfbfd;--ink:#1d1d20;--line:#b9b8c2;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",system-ui,sans-serif}
+body[data-os="gnome"]{--accent:#b43a26;--face:#fbfaf9;--ink:#2a272d;--line:#b5aea7;font-family:Cantarell,"Adwaita Sans",Ubuntu,system-ui,sans-serif}
+body[data-os="linux-tuiles"]{--accent:#b8331f;--face:#fbf9ff;--ink:#2b2148;--line:#a99bdc;font-family:ui-monospace,"Cascadia Code",Consolas,"Liberation Mono",monospace}
+body[data-os="eclatee"]{--accent:#b5470f;--face:#fff;--ink:#16234f;--line:#16234f;font-family:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif}
+body[data-os="macos"][data-theme="dark"]{--accent:#8ab8ff;--face:#26252b;--ink:#f4f3f7;--line:#5a5964}
+body[data-os="gnome"][data-theme="dark"]{--accent:#ff9d87;--face:#2a272d;--ink:#f6f3f1;--line:#5d5764}
+body[data-os="linux-tuiles"][data-theme="dark"]{--accent:#ff9a8a;--face:#1a142f;--ink:#eae4ff;--line:#5d4d9e}
+body[data-os="eclatee"][data-theme="dark"]{--accent:#ffa15e;--face:#0f2a62;--ink:#eaf0ff;--line:#a9c0f5}

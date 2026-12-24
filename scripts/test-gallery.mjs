@@ -5,7 +5,10 @@ import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { APPS } from "../src/apps.mjs";
 import { buildGallery } from "../src/gallery.mjs";
+import { ICON_SETS } from "../src/icons/index.mjs";
+import { STYLES } from "../src/styles.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, "..");
@@ -68,6 +71,29 @@ check(style === "7" && color === "#102030", "paramètres gardés après recharge
 check(walls === 2 && shown, "anciens fonds d'écran gardés, le dernier affiché", String(walls));
 check(/ · /.test(time), "date et heure dans la barre", time);
 check(events === creations.filter((v) => v.cree).length && events === creations.length, "chaque création a sa date au calendrier", String(events));
+
+// ---------- Styles du bureau et jeux d'icônes ----------
+for (const [set, icons] of Object.entries(ICON_SETS)) check(APPS.every((app) => icons[app.id]) && !/undefined|NaN/.test(JSON.stringify(icons)), `icônes « ${set} » : une par appli`);
+const PICK = (name, value) => `document.querySelector('input[name="${name}"][value="${value}"]').click(),1`;
+// Fenêtres dans l'espace libre (hors du dock), sans chevauchement en tuiles ; icônes du bon jeu ; dock seulement où il est prévu
+const LOOK = `(()=>{const d=document.querySelector('.dk'),r=d.getBoundingClientRect(),v=(n)=>parseInt(getComputedStyle(d).getPropertyValue(n),10)||0;const b=[...document.querySelectorAll('.dk-win')].filter(w=>!w.hidden).map(w=>w.getBoundingClientRect());const hit=(a,c)=>a!==c&&a.left<c.right-1&&c.left<a.right-1&&a.top<c.bottom-1&&c.top<a.bottom-1;return {os:document.body.dataset.os,n:b.length,out:b.filter(x=>x.left<r.left+v('--dk-left')||x.right>r.right||x.bottom>r.bottom-v('--dk-bottom')||x.top<r.top).length,over:b.some(a=>b.some(c=>hit(a,c))),icon:document.querySelector('.dk-icon svg').getAttribute('class'),dock:document.querySelector('.dk-dock').getClientRects().length>0,shown:[...document.querySelectorAll('.dk-icon')].filter(i=>i.getClientRects().length).length,sw:document.documentElement.scrollWidth<=document.documentElement.clientWidth}})()`;
+const OPEN2 = `for(const i of ['cv','projets'])document.querySelector('.xp-menu [data-open='+i+']').click();1`;
+const looks = drive(join(ROOT, "docs/index.html"), [wait, ["eval", OPEN2], ...STYLES.flatMap((s) => [["eval", PICK("style", s.id)], ["wait", 300], ["eval", LOOK]])]);
+const seen = looks.evals.filter((e) => e?.os);
+for (const [i, s] of STYLES.entries()) {
+  const e = seen[i] ?? {};
+  check(e.os === s.id && e.n === 3 && e.out === 0 && e.sw && (!s.tiled || !e.over), `style ${s.name} : fenêtres entières à l'écran${s.tiled ? ", côte à côte" : ""}`, JSON.stringify(e));
+  check(e.icon === (ICON_SETS[s.icons] ? `ic-${s.icons}` : "") && e.dock === !!s.only && e.shown === (s.only?.length ?? APPS.length), `style ${s.name} : icônes assorties${s.only ? " et dock" : ""}`);
+}
+clean(looks, "styles");
+// Mélange gardé après rechargement ; le lanceur des tuiles ouvre une appli au clavier
+const FIND = `(()=>{const f=document.querySelector('#dk-find');f.value='cv';f.dispatchEvent(new Event('input'));f.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));return {cv:!document.querySelector('#w-cv').hidden,all:document.querySelectorAll('.dk-icons li:not([hidden])').length}})()`;
+const mixed = drive(join(ROOT, "docs/index.html"), [wait, ["eval", PICK("style", "linux-tuiles")], ["eval", PICK("icons", "objets")], ["eval", "location.reload();1"], ["wait", 1200], ["eval", LOOK], ["eval", FIND], ["eval", "localStorage.clear();1"]]);
+const [mix = {}, launch = {}] = mixed.evals.filter((e) => typeof e === "object");
+check(mix.os === "linux-tuiles" && mix.icon === "ic-objets", "style et icônes mélangés, gardés après rechargement", JSON.stringify(mix));
+check(launch.cv && launch.all === APPS.length, "le lanceur ouvre une appli au clavier", JSON.stringify(launch));
+const pocket = drive(join(ROOT, "docs/index.html"), [wait, ...STYLES.flatMap((s) => [["eval", PICK("style", s.id)], ["wait", 200], ["eval", LOOK]])], PHONE);
+check(pocket.evals.filter((e) => e?.os && e.sw && !e.dock && e.shown === APPS.length).length === STYLES.length, "390 px : chaque style montre toutes les icônes, sans défilement horizontal");
 
 // ---------- Fond « Lignes » : par défaut, tiré par la souris, remplacé par le jaune uni ou un fichier ----------
 const LINES = `(()=>{const c=document.querySelector('.dk-lines');if(!c)return null;const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let h=0;for(let i=0;i<d.length;i+=404)h=(h*31+d[i]+d[i+1]*3+d[i+2]*7)>>>0;return h})()`;

@@ -1,13 +1,15 @@
 // Commun aux applis qui ont leur propre page : lien avec le bureau et question dans la page.
 export const make = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls ?? "", textContent: text ?? "" });
 
-// Suit le thème du bureau, et prévient quand la fenêtre est cachée (fermée ou réduite) ou montrée.
+// Suit le thème et le style du bureau, et prévient quand la fenêtre est cachée (fermée ou réduite) ou montrée.
 // Retourne une fonction : la fenêtre est-elle visible ? Hors du bureau, l'appli l'est toujours.
 export function followDesk(onVisible = () => {}) {
   let visible = true;
   if (window.parent === window) return () => visible;
   try {
-    document.body.dataset.theme = window.parent.document.body.dataset.theme || document.body.dataset.theme;
+    const { theme, os } = window.parent.document.body.dataset;
+    document.body.dataset.theme = theme || document.body.dataset.theme;
+    if (os) document.body.dataset.os = os;
     // Fenêtre déjà fermée avant la fin du chargement
     const win = window.frameElement.closest(".dk-win");
     visible = !win.hidden && !win.hasAttribute("data-min");
@@ -15,6 +17,7 @@ export function followDesk(onVisible = () => {}) {
   addEventListener("message", (e) => {
     if (e.source !== window.parent || !e.data?.ccf) return;
     if (e.data.theme === "light" || e.data.theme === "dark") document.body.dataset.theme = e.data.theme;
+    if (typeof e.data.os === "string") document.body.dataset.os = e.data.os;
     if (typeof e.data.visible === "boolean" && e.data.visible !== visible) {
       visible = e.data.visible;
       onVisible(visible);

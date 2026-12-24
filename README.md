@@ -19,7 +19,7 @@ démontés pièce par pièce pour comprendre comment ils marchent.
 | Donjon | Un terminal avec quelques commandes et un jeu, porté de [donjon-console](https://github.com/X0vaH/donjon-console) (C#) |
 | Nouveau modèle | Décrire un sujet et obtenir la demande à coller dans Claude Code |
 | Fond d'écran | Choisir les lignes animées, le jaune uni ou une image, un GIF ou une vidéo de son ordinateur |
-| Paramètres | Choisir le style Windows XP ou 7 et la couleur de la barre des tâches |
+| Paramètres | Choisir le style du bureau (Windows XP ou 7, macOS, Linux GNOME, Linux tuiles, Vue éclatée), les icônes et la couleur de la barre |
 
 Les fenêtres se déplacent, se redimensionnent, se réduisent et s'agrandissent. Un clic droit sur le fond permet d'ajouter une
 note, de ranger les icônes ou de changer de thème.

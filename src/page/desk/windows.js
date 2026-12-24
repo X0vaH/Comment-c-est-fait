@@ -2,7 +2,8 @@
 const desk = document.querySelector(".dk");
 const wins = new Map([...desk.querySelectorAll(".dk-win")].map((w) => [w.dataset.app, w]));
 const wide = matchMedia("(min-width: 760px)");
-const STORE = "ccf-icones";
+// Places des icônes : une par disposition, car macOS et GNOME n'en montrent que quelques-unes, à droite
+const placesKey = () => (look.only ? `ccf-icones-${look.id}` : "ccf-icones");
 let top = 10;
 let opener = null;
 
@@ -38,13 +39,14 @@ function drag(handle, el, done) {
     // Un bouton à l'intérieur de la poignée (fermer, réduire…) ne la déplace pas ; la poignée elle-même peut être un bouton (icône).
     const inner = e.target.closest("button");
     if (!wide.matches || e.button || (inner && inner !== handle) || el.hasAttribute("data-max")) return;
+    if (tiled() && !el.matches(".dk-note")) return; // en tuiles, rien ne se déplace sauf les notes
     const sx = e.clientX - el.offsetLeft, sy = e.clientY - el.offsetTop;
     let moved = false;
     const move = (m) => {
       if (!moved && Math.hypot(m.clientX - sx - el.offsetLeft, m.clientY - sy - el.offsetTop) < 5) return;
       moved = true;
-      el.style.left = `${Math.max(0, Math.min(desk.clientWidth - 60, m.clientX - sx))}px`;
-      el.style.top = `${Math.max(0, Math.min(desk.clientHeight - 40, m.clientY - sy))}px`;
+      el.style.left = `${Math.max(inset("left"), Math.min(desk.clientWidth - 60, m.clientX - sx))}px`;
+      el.style.top = `${Math.max(0, Math.min(desk.clientHeight - inset("bottom") - 40, m.clientY - sy))}px`;
     };
     const up = () => {
       removeEventListener("pointermove", move);
@@ -57,21 +59,32 @@ function drag(handle, el, done) {
 }
 
 let saved = {};
-try { saved = JSON.parse(localStorage.getItem(STORE)) ?? {}; } catch {}
 // Icônes en colonnes, selon la hauteur du bureau. Une icône déplacée garde sa place, sans jamais sortir de l'écran.
 const ROW = 96, COLUMN = 108;
 const icons = [...desk.querySelectorAll(".dk-icons li")];
 function placeIcons() {
-  const rows = Math.max(1, Math.floor((desk.clientHeight - 20) / ROW));
-  icons.forEach((li, i) => {
-    const [x, y] = saved[li.firstElementChild.dataset.open] ?? [12 + Math.floor(i / rows) * COLUMN, 12 + (i % rows) * ROW];
-    li.style.left = `${Math.max(0, Math.min(x, desk.clientWidth - COLUMN))}px`;
-    li.style.top = `${Math.max(0, Math.min(y, desk.clientHeight - ROW))}px`;
+  const left = inset("left"), width = desk.clientWidth, height = desk.clientHeight - inset("bottom");
+  const rows = Math.max(1, Math.floor((height - 20) / ROW));
+  const shown = icons.filter((li) => {
+    const id = li.firstElementChild.dataset.open, off = !!look.only && !look.only.includes(id);
+    li.toggleAttribute("data-docked", off); // caché sur grand écran seulement : le dock le remplace
+    return !off;
+  });
+  shown.forEach((li, i) => {
+    const column = Math.floor(i / rows) * COLUMN;
+    const [x, y] = saved[li.firstElementChild.dataset.open] ?? [look.only ? width - COLUMN - 8 - column : 12 + column, 12 + (i % rows) * ROW];
+    li.style.left = `${Math.max(left, Math.min(x, width - COLUMN))}px`;
+    li.style.top = `${Math.max(0, Math.min(y, height - ROW))}px`;
   });
   // Les fenêtres s'ouvrent à droite des colonnes (gallery.css, creations.js).
-  desk.style.setProperty("--icons", `${42 + Math.ceil(icons.length / rows) * COLUMN}px`);
+  desk.style.setProperty("--icons", `${look.only || tiled() ? left + 24 : 42 + Math.ceil(shown.length / rows) * COLUMN}px`);
 }
-placeIcons();
+function loadPlaces() {
+  saved = {};
+  try { saved = JSON.parse(localStorage.getItem(placesKey())) ?? {}; } catch {}
+  placeIcons();
+}
+loadPlaces();
 addEventListener("resize", placeIcons);
 icons.forEach((li) => {
   const button = li.firstElementChild;
@@ -81,7 +94,7 @@ icons.forEach((li) => {
     button.dataset.moved = "";
     setTimeout(() => delete button.dataset.moved);
     saved[id] = [li.offsetLeft, li.offsetTop];
-    try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch {}
+    try { localStorage.setItem(placesKey(), JSON.stringify(saved)); } catch {}
   });
 });
 

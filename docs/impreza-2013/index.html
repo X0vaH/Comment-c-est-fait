@@ -389,15 +389,50 @@ html,body,.niv,.niv *{background:#fff!important;color:#000!important}
 .niv-table tr{break-inside:avoid}
 .niv-result[data-date]::after{content:"Exporté le " attr(data-date) " avec Le Bureau";display:block;margin-top:16px;font-size:11px;color:#444}
 }
-</style><nav class="nv" aria-label="Principale"><a class="nv-brand" href="../index.html">Le Bureau</a><a href="../index.html#creations">Mes créations</a><a href="#anatomie">Anatomie</a><a class="nv-theme" href="dark.html" aria-label="Passer au thème sombre" title="Passer au thème sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nv-theme-fill" d="M12 3a9 9 0 0 0 0 18z"/><circle cx="12" cy="12" r="9"/></svg></a></nav><style>/* Style Windows choisi dans les paramètres de l'accueil (body[data-os]) : bureau et pages des créations. */
+</style><nav class="nv" aria-label="Principale"><a class="nv-brand" href="../index.html">Le Bureau</a><a href="../index.html#creations">Mes créations</a><a href="#anatomie">Anatomie</a><a class="nv-theme" href="dark.html" aria-label="Passer au thème sombre" title="Passer au thème sombre"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nv-theme-fill" d="M12 3a9 9 0 0 0 0 18z"/><circle cx="12" cy="12" r="9"/></svg></a></nav><style>/* Style choisi dans les paramètres de l'accueil (body[data-os], src/styles.mjs) : bureau et pages des créations. */
 body[data-os]{--os-font:Tahoma,"Segoe UI",Verdana,sans-serif;--os-title:"Trebuchet MS",Tahoma,sans-serif;--os-frame:#0855dd;--os-bw:3px;--os-radius:9px;--os-btn-radius:3px;--os-face:#ece9d8;--os-ink:#000;--os-bar-bg:linear-gradient(#3d95ff,#0a5ae0 14%,#0a5ae0 72%,#3d95ff 92%,#0a5ae0);--os-bar-ink:#fff;--os-btn:linear-gradient(#fff,#ecebe5 80%,#d6d0c5);--os-btn-line:#003c74;--os-shadow:3px 5px 14px #0006}
 body[data-os="7"]{--os-font:"Segoe UI",Tahoma,sans-serif;--os-title:"Segoe UI",Tahoma,sans-serif;--os-frame:#9ab9d9;--os-bw:6px;--os-radius:8px;--os-face:#f0f0f0;--os-bar-bg:linear-gradient(#d8e8f8,#b9d1ea 45%,#9ab9d9 50%,#b4cde8);--os-bar-ink:#10243a;--os-btn:linear-gradient(#f2f2f2,#ebebeb 48%,#ddd 52%,#cfcfcf);--os-btn-line:#707070;--os-shadow:0 0 0 1px #3c5a78,0 8px 24px #0007}
 body[data-os][data-theme="dark"]{--os-face:#26262a;--os-ink:#f2f2f2;--os-btn:#38383e;--os-btn-line:#6a6a74}
+
+/* macOS, Linux GNOME, Linux tuiles et Vue éclatée. --os-accent : boutons principaux, liens et focus ; --os-nv : barre des pages */
+body[data-os="macos"]{--os-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;--os-title:var(--os-font);--os-frame:#0000;--os-bw:0px;--os-radius:12px;--os-btn-radius:7px;--os-face:#fbfbfd;--os-ink:#1d1d20;--os-bar-bg:#f0eff4;--os-bar-ink:#1d1d20;--os-btn:#fff;--os-btn-line:#c9c8d0;--os-shadow:0 0 0 1px #0003,0 18px 48px #0006;--os-accent:#0a5fd6;--os-nv:#3a3650}
+body[data-os="macos"][data-theme="dark"]{--os-face:#26252b;--os-ink:#f4f3f7;--os-bar-bg:#34333b;--os-bar-ink:#f4f3f7;--os-btn:#3b3a43;--os-btn-line:#5a5964;--os-accent:#8ab8ff}
+body[data-os="gnome"]{--os-font:Cantarell,"Adwaita Sans",Ubuntu,system-ui,sans-serif;--os-title:var(--os-font);--os-frame:#0000;--os-bw:0px;--os-radius:14px;--os-btn-radius:9px;--os-face:#fbfaf9;--os-ink:#2a272d;--os-bar-bg:#e6e2de;--os-bar-ink:#2a272d;--os-btn:#e6e2de;--os-btn-line:#d3cdc7;--os-shadow:0 0 0 1px #0003,0 10px 30px #0005;--os-accent:#b43a26;--os-nv:#121014}
+body[data-os="gnome"][data-theme="dark"]{--os-face:#2a272d;--os-ink:#f6f3f1;--os-bar-bg:#3b3740;--os-bar-ink:#f6f3f1;--os-btn:#47424d;--os-btn-line:#5d5764;--os-accent:#ff9d87}
+body[data-os="linux-tuiles"]{--os-font:ui-monospace,"Cascadia Code","JetBrains Mono","SF Mono",Consolas,"Liberation Mono",monospace;--os-title:var(--os-font);--os-frame:#8a78d8;--os-bw:2px;--os-radius:10px;--os-btn-radius:5px;--os-face:#fbf9ff;--os-ink:#2b2148;--os-bar-bg:#ece6fb;--os-bar-ink:#2b2148;--os-btn:#ece6fb;--os-btn-line:#a99bdc;--os-shadow:none;--os-accent:#b8331f;--os-nv:#1a142f}
+body[data-os="linux-tuiles"][data-theme="dark"]{--os-frame:#5d4d9e;--os-face:#1a142f;--os-ink:#eae4ff;--os-bar-bg:#251d42;--os-bar-ink:#eae4ff;--os-btn:#2c2350;--os-btn-line:#5d4d9e;--os-accent:#ff9a8a}
+body[data-os="eclatee"]{--os-font:Bahnschrift,"DIN Alternate","Avenir Next Condensed","Roboto Condensed","Liberation Sans Narrow","Arial Narrow",sans-serif;--os-title:var(--os-font);--os-frame:#16234f;--os-bw:2px;--os-radius:0px;--os-btn-radius:0px;--os-face:#fff;--os-ink:#16234f;--os-bar-bg:#fff;--os-bar-ink:#16234f;--os-btn:#fff;--os-btn-line:#16234f;--os-shadow:7px 8px 0 #16234f33;--os-accent:#b5470f;--os-nv:#16234f}
+body[data-os="eclatee"][data-theme="dark"]{--os-frame:#a9c0f5;--os-face:#0f2a62;--os-ink:#eaf0ff;--os-bar-bg:#0f2a62;--os-bar-ink:#eaf0ff;--os-btn:#17397c;--os-btn-line:#a9c0f5;--os-shadow:7px 8px 0 #0005;--os-accent:#ffa15e}
+
+/* Boutons des fenêtres : sur le bureau (dk-) et dans les créations (fr-) */
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) :is(.dk-win,.fr-win) :is(.dk-min,.dk-max,.dk-close,.fr-min,.fr-max,.fr-close){position:relative;display:grid;flex:none;place-items:center;width:30px;height:26px;margin:0;padding:0;border:0;border-radius:var(--os-btn-radius);background:transparent;color:inherit;font:600 14px/1 system-ui,sans-serif}
+body:is([data-os="linux-tuiles"],[data-os="eclatee"]) :is(.dk-win,.fr-win) :is(.dk-min,.dk-max,.dk-close,.fr-min,.fr-max,.fr-close):hover{background:var(--os-accent);color:var(--os-face)}
+body[data-os="gnome"] :is(.dk-win,.fr-win) :is(.dk-min,.dk-max,.dk-close,.fr-min,.fr-max,.fr-close){width:26px;border-radius:50%;background:#8883}
+body[data-os="gnome"] :is(.dk-win,.fr-win) :is(.dk-min,.dk-max,.dk-close,.fr-min,.fr-max,.fr-close):hover{background:#8887}
+body[data-os="gnome"] :is(.dk-win .dk-bar,.fr-bar){min-height:42px;box-sizing:border-box;padding-right:10px}
+body[data-os="gnome"] :is(.dk-win .dk-bar,.fr-bar) h2{text-align:center;font-size:14px;font-weight:700}
+body[data-os="macos"] :is(.dk-win .dk-bar,.fr-bar){min-height:38px;box-sizing:border-box;padding-left:14px}
+body[data-os="macos"] :is(.dk-win,.fr-win) :is(.dk-min,.dk-max,.dk-close,.fr-min,.fr-max,.fr-close){order:-1;width:14px;height:14px;margin-right:2px;border-radius:50%;color:#0000;font-size:11px}
+body[data-os="macos"] :is(.dk-win,.fr-win) :is(.dk-min,.dk-max,.dk-close,.fr-min,.fr-max,.fr-close)::before{content:"";position:absolute;inset:-9px -4px}
+body[data-os="macos"] :is(.dk-bar,.fr-bar):hover button,body[data-os="macos"] :is(.dk-bar,.fr-bar) button:focus-visible{color:#000b!important}
+body[data-os="macos"] :is(.dk-win .dk-close,.fr-close){order:-2!important;background:#fb5d54!important}
+body[data-os="macos"] :is(.dk-win .dk-min,.fr-min){background:#fcbb40!important}
+body[data-os="macos"] :is(.dk-win .dk-max,.fr-max){background:#34c648!important}
+body[data-os="eclatee"] :is(.dk-win .dk-bar,.fr-bar){border-bottom:1px solid var(--os-frame)}
+body[data-os="eclatee"] :is(.dk-win .dk-bar,.fr-bar) h2{font-size:15px}
+
+/* Jeux d'icônes (src/icons/) */
+svg[class^="ic-"]{overflow:visible}
+.ic-objets [fill]:not([stroke]){stroke:#16234f;stroke-width:1;stroke-linejoin:round}
+.ic-objets .lay{transition:transform .38s cubic-bezier(.3,1.5,.5,1)}
+:is(button,label):hover>.ic-objets .lay,button:focus-visible>.ic-objets .lay{transform:translateY(calc(var(--k) * -6px + 5px))}
+@media (prefers-reduced-motion:reduce){.ic-objets .lay{transition:none}}
 
 /* Pages des créations */
 body[data-os] .iso-page{font-family:var(--os-font)}
 body[data-os] .nv{--mc-display:var(--os-font);background:var(--bar,#245edb);box-shadow:0 0 0 100vmax var(--bar,#245edb);font-family:var(--os-font)}
 body[data-os="7"] .nv{background:var(--bar,#2b4d73);box-shadow:0 0 0 100vmax var(--bar,#2b4d73)}
+body:is([data-os="macos"],[data-os="gnome"],[data-os="linux-tuiles"],[data-os="eclatee"]) .nv{background:var(--bar,var(--os-nv));box-shadow:0 0 0 100vmax var(--bar,var(--os-nv))}
 body[data-os] .nv a{color:var(--bar-ink,#fff)}
 body[data-os] .sb,body[data-os] .niv{--mc-display:var(--os-title)}
 body[data-os] .iso-plate,body[data-os] .sb-legend,body[data-os] .niv{border:var(--os-bw) solid var(--os-frame);border-radius:var(--os-radius);box-shadow:var(--os-shadow)}
@@ -405,14 +440,14 @@ body[data-os] .iso-plate{position:relative;overflow:hidden}
 body[data-os] .iso-plate-corner[data-corner="title"]{top:-18px;left:-20px;right:-20px;text-transform:none;letter-spacing:0;padding:6px 12px;background:var(--os-bar-bg);color:var(--os-bar-ink);text-align:left;font:600 14px/1.5 var(--os-title)}
 body[data-os] .sb button,body[data-os] .niv button{border-radius:var(--os-btn-radius)}
 body[data-os] .niv{padding:14px 18px 18px}
-</style><script>// Applique le style Windows et la couleur de barre choisis dans les paramètres de l'accueil.
+</style><script>// Applique le style du bureau (src/styles.mjs) et la couleur de barre choisis dans les paramètres de l'accueil.
 (function apply() {
   if (!apply.watching) { apply.watching = true; addEventListener("storage", () => apply()); }
   document.body.style.removeProperty("--bar");
   document.body.style.removeProperty("--bar-ink");
   let prefs = {};
   try { prefs = JSON.parse(localStorage.getItem("ccf-barre")) ?? {}; } catch {}
-  document.body.dataset.os = ["xp", "7"].includes(prefs.style) ? prefs.style : "xp";
+  document.body.dataset.os = ["xp","7","macos","gnome","linux-tuiles","eclatee"].includes(prefs.style) ? prefs.style : "xp";
   if (/^#[0-9a-f]{6}$/i.test(prefs.color ?? "")) {
     const [r, g, b] = [1, 3, 5].map((i) => parseInt(prefs.color.slice(i, i + 2), 16));
     document.body.style.setProperty("--bar", prefs.color);
